@@ -1,0 +1,250 @@
+{
+  "schema_version": "1.0.0",
+  "metadata": {
+    "id": "lpag_27444",
+    "codigo_oficial": "D.S. N.° 004-2019-JUS (TUO de la Ley N.° 27444)",
+    "titulo": "Texto Único Ordenado de la Ley N.° 27444, Ley del Procedimiento Administrativo General",
+    "tipo": "tuo",
+    "entidad_emisora": "Ministerio de Justicia y Derechos Humanos",
+    "fecha_publicacion": "2019-01-25",
+    "fecha_vigencia": "2019-01-26",
+    "fecha_corte": "2026-12-16",
+    "fuente_oficial": "SPIJ / Diario Oficial El Peruano",
+    "fuente_url": "https://spij.minjus.gob.pe/",
+    "archivo_raw": "data/raw/lpag_27444_tuo_2019_y_ley_31603.txt"
+  },
+  "titulos": [
+    {
+      "numero": "I",
+      "titulo": "Del régimen jurídico de los actos administrativos",
+      "capitulos": [
+        {
+          "numero": "III",
+          "titulo": "Eficacia de los actos administrativos",
+          "articulos": [
+            {
+              "numero": "24",
+              "epigrafe": "Plazo y contenido para efectuar la notificación",
+              "texto": "Regula el plazo máximo de cinco (5) días hábiles desde la expedición del acto para practicar la notificación al administrado.",
+              "fecha_vigencia": "2019-01-26",
+              "vigente": true,
+              "lean_symbol": "LexVerify.Laws.LPAG_27444.plazoNotificacionHabiles",
+              "incisos": [
+                {
+                  "id": "24.1",
+                  "label": "24.1",
+                  "texto": "Toda notificación deberá practicarse a más tardar dentro del plazo de cinco (5) días, a partir de la expedición del acto que se notifique."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "numero": "II",
+      "titulo": "Del procedimiento administrativo",
+      "capitulos": [
+        {
+          "numero": "I",
+          "titulo": "Disposiciones Generales",
+          "articulos": [
+            {
+              "numero": "35",
+              "epigrafe": "Procedimiento de evaluación previa con silencio positivo",
+              "texto": "Establece los supuestos generales y recursivos de procedencia del silencio administrativo positivo.",
+              "fecha_vigencia": "2019-01-26",
+              "vigente": true,
+              "lean_symbol": "LexVerify.Laws.LPAG_27444.aplicaPositivoArt35_1_2",
+              "incisos": [
+                {
+                  "id": "35.1",
+                  "label": "35.1",
+                  "texto": "Los procedimientos de evaluación previa están sujetos a silencio positivo, cuando se trate de algunos de los siguientes supuestos:",
+                  "sub_incisos": [
+                    {
+                      "id": "35.1.1",
+                      "label": "1.-",
+                      "texto": "Todos los procedimientos a instancia de parte no sujetos al silencio administrativo negativo taxativo contemplado en el artículo 38."
+                    },
+                    {
+                      "id": "35.1.2",
+                      "label": "2.-",
+                      "texto": "Recursos destinados a cuestionar la desestimación de una solicitud cuando el particular haya optado por la aplicación del silencio administrativo negativo."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "numero": "38",
+              "epigrafe": "Procedimientos de evaluación previa con silencio negativo",
+              "texto": "Delimita los supuestos excepcionales en los que aplica el silencio administrativo negativo por afectación significativa al interés público y bienes jurídicos protegidos.",
+              "fecha_vigencia": "2019-01-26",
+              "vigente": true,
+              "lean_symbol": "LexVerify.Laws.LPAG_27444.aplicaNegativoArt38_2",
+              "incisos": [
+                {
+                  "id": "38.1",
+                  "label": "38.1",
+                  "texto": "Excepcionalmente, el silencio negativo es aplicable cuando la petición puede afectar significativamente el interés público e incida en bienes jurídicos tutelados (salud, medio ambiente, recursos naturales, seguridad ciudadana, sistema financiero, etc.)."
+                },
+                {
+                  "id": "38.2",
+                  "label": "38.2",
+                  "texto": "Adicionalmente, procede la aplicación de silencio administrativo negativo en aquellos casos en los que se interponga un recurso administrativo contra la desestimación de una solicitud o contra la estimación de una solicitud formulada por un tercero, cuando se afecte los bienes jurídicos tutelados enumerados en el párrafo precedente."
+                }
+              ]
+            },
+            {
+              "numero": "39",
+              "epigrafe": "Plazo máximo del procedimiento administrativo de evaluación previa",
+              "texto": "El plazo desde el inicio de un procedimiento de evaluación previa hasta la emisión de la resolución respectiva no puede exceder de treinta (30) días hábiles, salvo ley o decreto legislativo que establezca duración mayor.",
+              "fecha_vigencia": "2019-01-26",
+              "vigente": true,
+              "lean_symbol": "LexVerify.Laws.LPAG_27444.plazoMaximoProcedimientoHabiles"
+            }
+          ]
+        },
+        {
+          "numero": "IV",
+          "titulo": "Plazos y Términos",
+          "articulos": [
+            {
+              "numero": "145",
+              "epigrafe": "Transcurso del plazo",
+              "texto": "Define el cómputo de plazos en días hábiles consecutivos y la prórroga automática al primer día hábil siguiente cuando el vencimiento cae en día inhábil.",
+              "fecha_vigencia": "2019-01-26",
+              "vigente": true,
+              "lean_symbol": "LexVerify.Core.prorrogarSiInhabil",
+              "incisos": [
+                {
+                  "id": "145.1",
+                  "label": "145.1",
+                  "texto": "Cuando el plazo es señalado por días, se entenderá por hábiles consecutivos, excluyendo del cómputo los no laborables del servicio y feriados nacionales o regionales."
+                },
+                {
+                  "id": "145.2",
+                  "label": "145.2",
+                  "texto": "Cuando el último día del plazo es inhábil o no funciona la atención al público en horario normal, se entiende prorrogado al primer día hábil siguiente."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "numero": "VIII",
+          "titulo": "Fin del Procedimiento",
+          "articulos": [
+            {
+              "numero": "199",
+              "epigrafe": "Efectos del silencio administrativo",
+              "texto": "Regula los efectos sustantivos y procedimentales del silencio administrativo positivo y negativo, incluyendo la adición del plazo de notificación y la regla en procedimientos sancionadores.",
+              "fecha_vigencia": "2019-01-26",
+              "vigente": true,
+              "lean_symbol": "LexVerify.Laws.LPAG_27444.estadoSilencioEnDia",
+              "incisos": [
+                {
+                  "id": "199.1",
+                  "label": "199.1",
+                  "texto": "Los procedimientos sujetos a silencio positivo quedan automáticamente aprobados si transcurrido el plazo máximo, más el plazo del numeral 24.1 del artículo 24, la entidad no hubiere notificado su pronunciamiento."
+                },
+                {
+                  "id": "199.3",
+                  "label": "199.3",
+                  "texto": "El silencio administrativo negativo habilita al administrado a interponer los recursos administrativos y acciones judiciales pertinentes."
+                },
+                {
+                  "id": "199.4",
+                  "label": "199.4",
+                  "texto": "Aun cuando opere el silencio administrativo negativo, la administración mantiene la obligación de resolver bajo responsabilidad hasta que el asunto se someta a jurisdicción o se interponga recurso."
+                },
+                {
+                  "id": "199.6",
+                  "label": "199.6",
+                  "texto": "En los procedimientos sancionadores, los recursos contra sanciones están sujetos a silencio negativo; cuando el administrado opte por silencio negativo, aplica silencio positivo en siguientes instancias."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "numero": "III",
+      "titulo": "De la revisión de los actos en vía administrativa",
+      "capitulos": [
+        {
+          "numero": "II",
+          "titulo": "Recursos Administrativos",
+          "articulos": [
+            {
+              "numero": "218",
+              "epigrafe": "Recursos administrativos",
+              "texto": "Establece los recursos administrativos de reconsideración y apelación, el plazo perentorio de interposición de 15 días hábiles y los plazos máximos de resolución.",
+              "fecha_vigencia": "2022-11-06",
+              "vigente": true,
+              "lean_symbol": "LexVerify.Laws.LPAG_27444.plazoResolucionRecurso",
+              "modificatorias": [
+                {
+                  "norma_modificatoria": "Ley N.° 31603",
+                  "articulo_modificatorio": "Artículo Único (modifica Art. 207 de la Ley 27444)",
+                  "fecha_publicacion": "2022-11-05",
+                  "fecha_vigencia": "2022-11-06",
+                  "tipo_cambio": "modificacion",
+                  "resumen": "Reduce de 30 a 15 días hábiles el plazo máximo para resolver el recurso de reconsideración."
+                }
+              ],
+              "incisos": [
+                {
+                  "id": "218.1",
+                  "label": "218.1",
+                  "texto": "Los recursos administrativos son: a) Recurso de reconsideración; b) Recurso de apelación (y revisión solo cuando ley expresa lo disponga)."
+                },
+                {
+                  "id": "218.2",
+                  "label": "218.2",
+                  "texto": "El término para la interposición de los recursos es de quince (15) días perentorios, y deberán resolverse en el plazo de treinta (30) días, con excepción del recurso de reconsideración que se resuelve en el plazo de quince (15) días."
+                }
+              ]
+            },
+            {
+              "numero": "225",
+              "epigrafe": "Silencio administrativo en materia de recursos",
+              "texto": "El silencio administrativo en materia de recursos se regirá por lo dispuesto por el artículo 38 y el numeral 2) del párrafo 35.1 del artículo 35.",
+              "fecha_vigencia": "2019-01-26",
+              "vigente": true,
+              "lean_symbol": "LexVerify.Laws.LPAG_27444.evaluarSilencioRecursoArt225"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "disposiciones_complementarias": [
+    {
+      "categoria": "final",
+      "numero": "ÚNICA (Ley N.° 31603)",
+      "texto": "El Poder Ejecutivo adecúa el TUO de la Ley 27444 aprobado por D.S. 004-2019-JUS a lo dispuesto por la Ley 31603 en un plazo máximo de treinta (30) días hábiles.",
+      "fecha_vigencia": "2022-11-06"
+    }
+  ],
+  "historial_modificatorias": [
+    {
+      "norma_modificatoria": "Decreto Supremo N.° 004-2019-JUS",
+      "articulo_modificatorio": "Texto íntegro TUO",
+      "fecha_publicacion": "2019-01-25",
+      "fecha_vigencia": "2019-01-26",
+      "tipo_cambio": "creacion",
+      "resumen": "Aprueba el Texto Único Ordenado de la Ley N.° 27444, Ley del Procedimiento Administrativo General."
+    },
+    {
+      "norma_modificatoria": "Ley N.° 31603",
+      "articulo_modificatorio": "Artículo Único",
+      "fecha_publicacion": "2022-11-05",
+      "fecha_vigencia": "2022-11-06",
+      "tipo_cambio": "modificacion",
+      "resumen": "Modifica el plazo de resolución del recurso de reconsideración de 30 días hábiles a 15 días hábiles."
+    }
+  ]
+}

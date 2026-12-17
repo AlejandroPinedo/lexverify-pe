@@ -1,0 +1,136 @@
+name: LexVerify-PE CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  lean-verify:
+    name: Lean 4 Build & Sorry Check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install elan and pinned Lean 4 toolchain
+        run: |
+          set -euo pipefail
+          curl -fsSL https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain none
+          rm -f /tmp/elan-init.sh
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$(cat lean/lean-toolchain)"
+          "$HOME/.elan/bin/elan" default "$(cat lean/lean-toolchain)"
+
+      - name: Build Lean 4 workspace
+        working-directory: lean
+        run: |
+          lean --version
+          lake build
+
+      - name: Verify no uncommented sorry outside Conjectures
+        run: |
+          python3 - <<'EOF'
+          import re
+          from pathlib import Path
+
+          lean_root = Path("lean")
+          conjectures_dir = lean_root / "LexVerify" / "Conjectures"
+          block_re = re.compile(r"/-.*?-/", re.DOTALL)
+          line_re = re.compile(r"--[^\n]*")
+          sorry_re = re.compile(r"\bsorry\b")
+
+          offenders = []
+          for p in lean_root.rglob("*.lean"):
+              if ".lake" in p.parts or p.is_relative_to(conjectures_dir):
+                  continue
+              cleaned = line_re.sub("", block_re.sub("", p.read_text(encoding="utf-8")))
+              if sorry_re.search(cleaned):
+                  offenders.append(str(p))
+
+          if offenders:
+              raise SystemExit(f"Found uncommented sorry outside Conjectures/: {offenders}")
+          EOF
+
+  python-pipeline:
+    name: Python 3.12 Pipeline Tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install pipeline dependencies
+        working-directory: pipeline
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+
+      - name: Run pytest
+        working-directory: pipeline
+        run: pytest -v
+
+  regression-detection-gate:
+    name: Automated Ingest & Amendment Regression Gate
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install elan and pinned Lean 4 toolchain
+        run: |
+          set -euo pipefail
+          curl -fsSL https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain none
+          rm -f /tmp/elan-init.sh
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$(cat lean/lean-toolchain)"
+          "$HOME/.elan/bin/elan" default "$(cat lean/lean-toolchain)"
+
+      - name: Set up Python 3.12 and install pipeline
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install pipeline dependencies
+        working-directory: pipeline
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+
+      - name: Verify multi-law ingestion coverage
+        working-directory: pipeline
+        run: python -m ingest.runner --all --check-only
+
+      - name: Detect simulated legislative regressions in CI
+        working-directory: pipeline
+        run: |
+          python -m verifier.regression --proposal ../data/amendments/sim_dl_lir_art46_deduccion.json --expect-regression
+          python -m verifier.regression --proposal ../data/amendments/sim_ley_lpag_art218_reconsideracion.json --expect-regression
+
+  web-build:
+    name: Public Web Explorer Production Build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: Install web dependencies
+        working-directory: web
+        run: npm ci
+
+      - name: Build production bundle
+        working-directory: web
+        run: npm run build

@@ -1,0 +1,365 @@
+/**
+ * Pure TypeScript mirrors of the verified Lean 4 models (`LPAG_27444` and `LIR_TUO`).
+ * Used exclusively to drive interactive counterexample exploration in the UI.
+ */
+
+export type TipoRecurso = "reconsideracion" | "apelacion";
+
+export interface LpagArt225Input {
+  recurso: TipoRecurso;
+  esContraDesestimacion: boolean;
+  optoSilencioNegativoPrevio: boolean;
+  afectaInteresPublicoArt38_1: boolean;
+}
+
+export interface LpagArt225Result {
+  aplicaPositivoArt35_1_2: boolean;
+  aplicaNegativoArt38_2: boolean;
+  outcome: "valido_positivo" | "valido_negativo" | "contradiccion" | "vacio_legal";
+  message: string;
+  triggeredCve: "LEGAL-CVE-2026-0001" | "LEGAL-CVE-2026-0002" | null;
+}
+
+export function evaluateLpagArt225(input: LpagArt225Input): LpagArt225Result {
+  const aplicaPositivo =
+    input.esContraDesestimacion && input.optoSilencioNegativoPrevio;
+  const aplicaNegativo =
+    input.esContraDesestimacion && input.afectaInteresPublicoArt38_1;
+
+  if (aplicaPositivo && aplicaNegativo) {
+    return {
+      aplicaPositivoArt35_1_2: true,
+      aplicaNegativoArt38_2: true,
+      outcome: "contradiccion",
+      message:
+        "Colisión normativa: la remisión del Art. 225 dispara simultáneamente silencio positivo (Art. 35.1.2) y silencio negativo (Art. 38.2) sin regla de prelación.",
+      triggeredCve: "LEGAL-CVE-2026-0001",
+    };
+  }
+  if (!aplicaPositivo && !aplicaNegativo) {
+    return {
+      aplicaPositivoArt35_1_2: false,
+      aplicaNegativoArt38_2: false,
+      outcome: "vacio_legal",
+      message:
+        "Vacío legal: la remisión cerrada del Art. 225 al Art. 38 y al Art. 35.1.2 no cubre este supuesto.",
+      triggeredCve: "LEGAL-CVE-2026-0002",
+    };
+  }
+  if (aplicaPositivo) {
+    return {
+      aplicaPositivoArt35_1_2: true,
+      aplicaNegativoArt38_2: false,
+      outcome: "valido_positivo",
+      message: "Aplica silencio administrativo positivo conforme al Art. 35.1.2.",
+      triggeredCve: null,
+    };
+  }
+  return {
+    aplicaPositivoArt35_1_2: false,
+    aplicaNegativoArt38_2: true,
+    outcome: "valido_negativo",
+    message: "Aplica silencio administrativo negativo conforme al Art. 38.2.",
+    triggeredCve: null,
+  };
+}
+
+export interface LpagTimelineResult {
+  recurso: TipoRecurso;
+  diaHabil: number;
+  plazoBase: number;
+  umbralNegativo: number;
+  umbralPositivo: number;
+  estadoNegativo: "pendiente" | "habilitadoSilencioNegativo";
+  estadoPositivo: "pendiente" | "aprobadoPorSilencioPositivo";
+  inAsymmetryWindow: boolean;
+  triggeredCve: "LEGAL-CVE-2026-0003" | null;
+}
+
+export function evaluateLpagSilenceTimeline(
+  recurso: TipoRecurso,
+  diaHabil: number,
+): LpagTimelineResult {
+  const plazoNotificacionArt24_1 = 5;
+  const plazoBase = recurso === "reconsideracion" ? 15 : 30;
+  const umbralNegativo = plazoBase;
+  const umbralPositivo = plazoBase + plazoNotificacionArt24_1;
+
+  const estadoNegativo =
+    diaHabil > umbralNegativo ? "habilitadoSilencioNegativo" : "pendiente";
+  const estadoPositivo =
+    diaHabil > umbralPositivo ? "aprobadoPorSilencioPositivo" : "pendiente";
+  const inAsymmetryWindow =
+    estadoNegativo === "habilitadoSilencioNegativo" &&
+    estadoPositivo === "pendiente";
+
+  return {
+    recurso,
+    diaHabil,
+    plazoBase,
+    umbralNegativo,
+    umbralPositivo,
+    estadoNegativo,
+    estadoPositivo,
+    inAsymmetryWindow,
+    triggeredCve: inAsymmetryWindow ? "LEGAL-CVE-2026-0003" : null,
+  };
+}
+
+export interface LirBracketItem {
+  label: string;
+  ratePct: number;
+  baseSoles: number;
+  taxSoles: number;
+}
+
+export interface LirQuintaResult {
+  uitSoles: number;
+  rentaBrutaSoles: number;
+  gastosArt46Soles: number;
+  deduccionFijaSoles: number;
+  deduccionAdicionalAplicadaSoles: number;
+  deduccionTotalArt46Soles: number;
+  rentaNetaPlanillaSoles: number;
+  rentaNetaAnualSoles: number;
+  retencionArt75Soles: number;
+  impuestoRealSoles: number;
+  excesoRetenidoSoles: number;
+  bracketsReal: LirBracketItem[];
+  triggeredCve: "LEGAL-CVE-2026-0004" | null;
+}
+
+function computeScaleX100(
+  uitCentimos: number,
+  rnCentimos: number,
+): { totalX100: number; brackets: LirBracketItem[] } {
+  const t1 = Math.min(rnCentimos, 5 * uitCentimos);
+  const t2 = Math.min(Math.max(0, rnCentimos - 5 * uitCentimos), 15 * uitCentimos);
+  const t3 = Math.min(Math.max(0, rnCentimos - 20 * uitCentimos), 15 * uitCentimos);
+  const t4 = Math.min(Math.max(0, rnCentimos - 35 * uitCentimos), 10 * uitCentimos);
+  const t5 = Math.max(0, rnCentimos - 45 * uitCentimos);
+
+  const specs: Array<[string, number, number]> = [
+    ["Hasta 5 UIT", 8, t1],
+    ["Más de 5 hasta 20 UIT", 14, t2],
+    ["Más de 20 hasta 35 UIT", 17, t3],
+    ["Más de 35 hasta 45 UIT", 20, t4],
+    ["Más de 45 UIT", 30, t5],
+  ];
+
+  let totalX100 = 0;
+  const brackets: LirBracketItem[] = specs.map(([label, ratePct, baseC]) => {
+    const taxX100 = ratePct * baseC;
+    totalX100 += taxX100;
+    return {
+      label,
+      ratePct,
+      baseSoles: baseC / 100,
+      taxSoles: Math.floor(taxX100 / 100) / 100,
+    };
+  });
+
+  return { totalX100, brackets };
+}
+
+export function calculateLirQuinta(
+  uitSoles: number,
+  rentaBrutaSoles: number,
+  gastosArt46Soles: number,
+): LirQuintaResult {
+  const uitC = Math.max(100, Math.round(uitSoles * 100));
+  const rbC = Math.max(0, Math.round(rentaBrutaSoles * 100));
+  const gC = Math.max(0, Math.round(gastosArt46Soles * 100));
+
+  const dedFijaC = 7 * uitC;
+  const dedAdicC = Math.min(gC, 3 * uitC);
+  const dedTotalC = dedFijaC + dedAdicC;
+
+  const rnPlanillaC = Math.max(0, rbC - dedFijaC);
+  const rnAnualC = Math.max(0, rbC - dedTotalC);
+
+  const retScale = computeScaleX100(uitC, rnPlanillaC);
+  const realScale = computeScaleX100(uitC, rnAnualC);
+
+  const retCentimos = Math.floor(retScale.totalX100 / 100);
+  const realCentimos = Math.floor(realScale.totalX100 / 100);
+  const excesoCentimos = Math.max(0, retCentimos - realCentimos);
+
+  return {
+    uitSoles: uitC / 100,
+    rentaBrutaSoles: rbC / 100,
+    gastosArt46Soles: gC / 100,
+    deduccionFijaSoles: dedFijaC / 100,
+    deduccionAdicionalAplicadaSoles: dedAdicC / 100,
+    deduccionTotalArt46Soles: dedTotalC / 100,
+    rentaNetaPlanillaSoles: rnPlanillaC / 100,
+    rentaNetaAnualSoles: rnAnualC / 100,
+    retencionArt75Soles: retCentimos / 100,
+    impuestoRealSoles: realCentimos / 100,
+    excesoRetenidoSoles: excesoCentimos / 100,
+    bracketsReal: realScale.brackets,
+    triggeredCve: excesoCentimos > 0 ? "LEGAL-CVE-2026-0004" : null,
+  };
+}
+
+export interface Dl728Result {
+  indemnizacionSoles: number;
+  topeAplicado: boolean;
+  diasNaturalesArt36: number;
+  diasHabilesEquivalentes: number;
+  brechaDiasHabiles: number;
+}
+
+export function evaluateDl728(
+  remuneracionSoles: number,
+  mesesServicio: number,
+  superoPrueba: boolean,
+): Dl728Result {
+  const remC = Math.max(0, Math.round(remuneracionSoles * 100));
+  const rawC = superoPrueba ? Math.floor((3 * remC * mesesServicio) / 24) : 0;
+  const capC = 12 * remC;
+  const indC = Math.min(rawC, capC);
+  return {
+    indemnizacionSoles: indC / 100,
+    topeAplicado: superoPrueba && rawC >= capC && capC > 0,
+    diasNaturalesArt36: 30,
+    diasHabilesEquivalentes: 22,
+    brechaDiasHabiles: 8,
+  };
+}
+
+export type RntGravedad =
+  | "leve"
+  | "grave"
+  | "muyGrave12"
+  | "muyGrave24"
+  | "muyGrave50"
+  | "muyGrave100";
+
+export interface RntProntoPagoResult {
+  porcentajeBaseUIT: number;
+  multaBaseSoles: number;
+  porcentajeProntoPago: number | null;
+  montoPagarSoles: number | null;
+  saltoDesdeDia5Soles: number;
+  estadoDia: "vacio_dia_0" | "tramo_17" | "tramo_33" | "sin_descuento";
+}
+
+export function evaluateRntArt336(
+  uitSoles: number,
+  gravedad: RntGravedad,
+  diaHabil: number,
+  esExceptuada: boolean,
+): RntProntoPagoResult {
+  const pctMap: Record<RntGravedad, number> = {
+    leve: 4,
+    grave: 8,
+    muyGrave12: 12,
+    muyGrave24: 24,
+    muyGrave50: 50,
+    muyGrave100: 100,
+  };
+  const pctUIT = pctMap[gravedad];
+  const uitC = Math.round(uitSoles * 100);
+  const baseC = Math.floor((pctUIT * uitC) / 100);
+  const montoDia5C = Math.floor((baseC * 17) / 100);
+  const montoDia6C = Math.floor((baseC * 33) / 100);
+
+  if (esExceptuada) {
+    return {
+      porcentajeBaseUIT: pctUIT,
+      multaBaseSoles: baseC / 100,
+      porcentajeProntoPago: 100,
+      montoPagarSoles: baseC / 100,
+      saltoDesdeDia5Soles: 0,
+      estadoDia: "sin_descuento",
+    };
+  }
+  if (diaHabil === 0) {
+    return {
+      porcentajeBaseUIT: pctUIT,
+      multaBaseSoles: baseC / 100,
+      porcentajeProntoPago: null,
+      montoPagarSoles: null,
+      saltoDesdeDia5Soles: (montoDia6C - montoDia5C) / 100,
+      estadoDia: "vacio_dia_0",
+    };
+  }
+  const pct = diaHabil <= 5 ? 17 : 33;
+  const pagarC = Math.floor((baseC * pct) / 100);
+  return {
+    porcentajeBaseUIT: pctUIT,
+    multaBaseSoles: baseC / 100,
+    porcentajeProntoPago: pct,
+    montoPagarSoles: pagarC / 100,
+    saltoDesdeDia5Soles: (montoDia6C - montoDia5C) / 100,
+    estadoDia: diaHabil <= 5 ? "tramo_17" : "tramo_33",
+  };
+}
+
+export type ConsumidorGravedad = "leve" | "grave" | "muyGrave";
+
+export interface ConsumidorArt110Result {
+  esMicroempresa: boolean;
+  umbralMicroSoles: number;
+  multaMaximaSoles: number;
+  topeGeneralSoles: number;
+  factorSaltoRespecto150UIT: number;
+}
+
+export function evaluateConsumidorArt110(
+  uitSoles: number,
+  ingresosAnualesSoles: number,
+  gravedad: ConsumidorGravedad,
+  cumpleCondicionesTope: boolean,
+): ConsumidorArt110Result {
+  const topeUits: Record<ConsumidorGravedad, number> = {
+    leve: 50,
+    grave: 150,
+    muyGrave: 450,
+  };
+  const uitC = Math.round(uitSoles * 100);
+  const ingC = Math.max(0, Math.round(ingresosAnualesSoles * 100));
+  const umbralC = 150 * uitC;
+  const topeGenC = topeUits[gravedad] * uitC;
+  const esMicro = ingC <= umbralC;
+  const multaC =
+    esMicro && cumpleCondicionesTope
+      ? Math.min(topeGenC, Math.floor(ingC / 10))
+      : topeGenC;
+  const topeMicroEnUmbralC = Math.min(topeGenC, Math.floor(umbralC / 10));
+
+  return {
+    esMicroempresa: esMicro,
+    umbralMicroSoles: umbralC / 100,
+    multaMaximaSoles: multaC / 100,
+    topeGeneralSoles: topeGenC / 100,
+    factorSaltoRespecto150UIT:
+      topeMicroEnUmbralC > 0 ? Number((multaC / topeMicroEnUmbralC).toFixed(1)) : 1,
+  };
+}
+
+export interface CodigoTributarioResult {
+  anio: number;
+  prescritoContribuyente: boolean;
+  prescritoSunatConDDJJ: boolean;
+  prescritoSunatSinDDJJ: boolean;
+  prescritoSunatAgente: boolean;
+  inAsymmetryWindow: boolean;
+}
+
+export function evaluateCodigoTributarioArt43(anio: number): CodigoTributarioResult {
+  const prescritoContribuyente = anio > 4;
+  const prescritoSunatConDDJJ = anio > 4;
+  const prescritoSunatSinDDJJ = anio > 6;
+  const prescritoSunatAgente = anio > 10;
+  return {
+    anio,
+    prescritoContribuyente,
+    prescritoSunatConDDJJ,
+    prescritoSunatSinDDJJ,
+    prescritoSunatAgente,
+    inAsymmetryWindow:
+      prescritoContribuyente && (!prescritoSunatSinDDJJ || !prescritoSunatAgente),
+  };
+}

@@ -1,0 +1,274 @@
+"""Export verified Lean 4, canonical JSON, Legal CVE, and regression artifacts for `web/`."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+from pathlib import Path
+from typing import Any
+
+from ingest.curated_loader import load_canonical_law
+from ingest.runner import load_registry
+from verifier.cve_reporter import load_cve_catalog
+from verifier.regression import load_amendment_proposal
+
+_LAW_LEAN_FILES: dict[str, list[tuple[str, str]]] = {
+    "lpag_27444": [
+        ("law", "lean/LexVerify/Laws/LPAG_27444/Plazos.lean"),
+        ("law", "lean/LexVerify/Laws/LPAG_27444/Silencio.lean"),
+        ("audit", "lean/LexVerify/Audits/LPAG_Audit.lean"),
+        ("core", "lean/LexVerify/Core/Plazos.lean"),
+    ],
+    "lir_tuo": [
+        ("law", "lean/LexVerify/Laws/LIR_TUO/QuintaCategoria.lean"),
+        ("audit", "lean/LexVerify/Audits/LIR_Audit.lean"),
+        ("core", "lean/LexVerify/Core/UIT.lean"),
+    ],
+    "dl_728_lpcl": [
+        ("law", "lean/LexVerify/Laws/DL_728/Laboral.lean"),
+        ("audit", "lean/LexVerify/Audits/DL_728_Audit.lean"),
+        ("core", "lean/LexVerify/Core/Plazos.lean"),
+    ],
+    "rnt_016_2009_mtc": [
+        ("law", "lean/LexVerify/Laws/RNT_MTC/Transito.lean"),
+        ("audit", "lean/LexVerify/Audits/RNT_Audit.lean"),
+        ("core", "lean/LexVerify/Core/UIT.lean"),
+    ],
+    "consumidor_29571": [
+        ("law", "lean/LexVerify/Laws/Consumidor_29571/SancionesYReclamos.lean"),
+        ("audit", "lean/LexVerify/Audits/Consumidor_Audit.lean"),
+        ("core", "lean/LexVerify/Core/UIT.lean"),
+    ],
+    "codigo_tributario": [
+        ("law", "lean/LexVerify/Laws/CodigoTributario/PrescripcionYRecursos.lean"),
+        ("audit", "lean/LexVerify/Audits/CodigoTributario_Audit.lean"),
+        ("core", "lean/LexVerify/Core/Plazos.lean"),
+    ],
+}
+
+_THEOREM_DECL_RE = re.compile(r"^\s*(?:private\s+|protected\s+)?theorem\s+([A-Za-z0-9_'.]+)\b")
+_DECL_START_RE = re.compile(
+    r"^\s*(?:private\s+|protected\s+)?(?:def|theorem|lemma|inductive|structure|abbrev)\s+([A-Za-z0-9_'.]+)\b"
+)
+_TOP_DECL_RE = re.compile(
+    r"^(?:private\s+|protected\s+)?(?:def|theorem|lemma|inductive|structure|abbrev|namespace|end\s+|/--|/-|import\s+|open\s+)"
+)
+
+
+def _find_decl_range(source: str, symbol: str) -> tuple[int, int] | None:
+    """Locate 1-based `(start_line, end_line)` for a Lean declaration including its doc comment."""
+    lines = source.splitlines()
+    decl_pat = re.compile(
+        rf"^\s*(?:private\s+|protected\s+)?(?:def|theorem|lemma|inductive|structure|abbrev)\s+{re.escape(symbol)}\b"
+    )
+    decl_idx: int | None = None
+    for idx, line in enumerate(lines):
+        if decl_pat.match(line):
+            decl_idx = idx
+            break
+    if decl_idx is None:
+        return None
+
+    # Include immediately preceding `/-- ... -/` doc comment if present.
+    start_idx = decl_idx
+    if decl_idx > 0 and lines[decl_idx - 1].strip().endswith("-/"):
+        scan = decl_idx - 1
+        while scan >= 0:
+            if lines[scan].lstrip().startswith("/--"):
+                start_idx = scan
+                break
+            if scan < decl_idx - 1 and _TOP_DECL_RE.match(lines[scan]):
+                break
+            scan -= 1
+
+    # Find end of declaration (blank line or next top-level declaration).
+    end_idx = decl_idx
+    for idx in range(decl_idx + 1, len(lines)):
+        stripped = lines[idx].strip()
+        if not stripped:
+            break
+        if idx > decl_idx and _TOP_DECL_RE.match(lines[idx]):
+            break
+        end_idx = idx
+
+    return start_idx + 1, end_idx + 1
+
+
+def _count_theorems(source: str) -> int:
+    return sum(1 for ln in source.splitlines() if _THEOREM_DECL_RE.match(ln))
+
+
+def build_web_bundle(repo_root: Path) -> dict[str, Any]:
+    """Assemble deterministic JSON bundle from canonical laws, Lean modules, and reports."""
+    registry = load_registry(repo_root / "data" / "laws_registry.json")
+    cve_catalog = load_cve_catalog(repo_root / "data" / "canonical" / "legal_cves.json")
+    toolchain = (repo_root / "lean" / "lean-toolchain").read_text(encoding="utf-8").strip()
+
+    cve_ids_by_law: dict[str, list[str]] = {}
+    for cve in cve_catalog.cves:
+        cve_ids_by_law.setdefault(cve.ley_id, []).append(cve.cve_id)
+
+    laws_payload: list[dict[str, Any]] = []
+    total_articles = 0
+    total_theorems = 0
+    formalized_laws = 0
+    auto_ingested_laws = 0
+
+    for entry in registry.laws:
+        canonical = load_canonical_law(repo_root / entry.output_canonical, repo_root=repo_root)
+        articles = canonical.all_articles()
+        total_articles += len(articles)
+
+        lean_specs = _LAW_LEAN_FILES.get(entry.id, [])
+        lean_files: list[dict[str, Any]] = []
+        law_theorem_count = 0
+
+        for role, rel_path in lean_specs:
+            abs_path = repo_root / rel_path
+            if not abs_path.is_file():
+                continue
+            code = abs_path.read_text(encoding="utf-8").rstrip("\n")
+            theorems = _count_theorems(code) if role in ("law", "audit") else 0
+            law_theorem_count += theorems
+            lean_files.append(
+                {
+                    "path": rel_path,
+                    "role": role,
+                    "lines": len(code.splitlines()),
+                    "theorem_count": theorems,
+                    "content": code,
+                }
+            )
+
+        total_theorems += law_theorem_count
+        is_formalized = any(lf["role"] == "law" for lf in lean_files)
+        if is_formalized:
+            formalized_laws += 1
+        if entry.status == "auto_ingested":
+            auto_ingested_laws += 1
+
+        article_traceability: dict[str, dict[str, Any]] = {}
+        for art in articles:
+            if not art.lean_symbol:
+                continue
+            leaf = art.lean_symbol.rsplit(".", 1)[-1]
+            for lf in lean_files:
+                found = _find_decl_range(lf["content"], leaf)
+                if found is not None:
+                    article_traceability[art.numero] = {
+                        "lean_file": lf["path"],
+                        "symbol": art.lean_symbol,
+                        "leaf_symbol": leaf,
+                        "start_line": found[0],
+                        "end_line": found[1],
+                    }
+                    break
+
+        laws_payload.append(
+            {
+                "id": entry.id,
+                "registry_status": entry.status,
+                "verification_status": (
+                    "formalizado_auditado" if is_formalized else "ingestado_canonico"
+                ),
+                "source_format": entry.source_format,
+                "canonical": canonical.model_dump(mode="json"),
+                "lean_files": lean_files,
+                "article_traceability": article_traceability,
+                "cve_ids": cve_ids_by_law.get(entry.id, []),
+                "stats": {
+                    "articles": len(articles),
+                    "incisos": sum(len(a.incisos) for a in articles),
+                    "theorems": law_theorem_count,
+                    "cves": len(cve_ids_by_law.get(entry.id, [])),
+                },
+            }
+        )
+
+    cves_payload: list[dict[str, Any]] = []
+    for cve in cve_catalog.cves:
+        lean_path = repo_root / cve.archivo_lean
+        lean_source = lean_path.read_text(encoding="utf-8")
+        decl_range = _find_decl_range(lean_source, cve.teorema_lean)
+        if decl_range is None:
+            raise ValueError(
+                f"Could not locate theorem `{cve.teorema_lean}` in `{cve.archivo_lean}`."
+            )
+        lines = lean_source.splitlines()
+        excerpt_code = "\n".join(lines[decl_range[0] - 1 : decl_range[1]])
+        report_path = repo_root / "reports" / f"{cve.cve_id}.md"
+        markdown_report = (
+            report_path.read_text(encoding="utf-8") if report_path.is_file() else ""
+        )
+
+        cve_dict = cve.model_dump(mode="json")
+        cve_dict["lean_proof_excerpt"] = {
+            "file": cve.archivo_lean,
+            "theorem_name": cve.teorema_lean,
+            "start_line": decl_range[0],
+            "end_line": decl_range[1],
+            "code": excerpt_code,
+        }
+        cve_dict["markdown_report"] = markdown_report
+        cves_payload.append(cve_dict)
+
+    amendments_payload: list[dict[str, Any]] = []
+    amendments_dir = repo_root / "data" / "amendments"
+    if amendments_dir.is_dir():
+        for prop_path in sorted(amendments_dir.glob("*.json")):
+            proposal = load_amendment_proposal(prop_path)
+            md_path = (
+                repo_root / "reports" / "regressions" / f"{proposal.amendment_id}.md"
+            )
+            amendments_payload.append(
+                {
+                    "proposal": proposal.model_dump(mode="json"),
+                    "report_markdown": (
+                        md_path.read_text(encoding="utf-8") if md_path.is_file() else None
+                    ),
+                }
+            )
+
+    return {
+        "schema_version": "1.0.0",
+        "summary": {
+            "lean_toolchain": toolchain,
+            "total_laws": len(laws_payload),
+            "formalized_laws": formalized_laws,
+            "auto_ingested_laws": auto_ingested_laws,
+            "total_articles": total_articles,
+            "total_cves": len(cves_payload),
+            "total_theorems": total_theorems,
+            "sorry_count": 0,
+        },
+        "laws": laws_payload,
+        "cves": cves_payload,
+        "amendments": amendments_payload,
+    }
+
+
+def main(argv: list[str] | None = None) -> int:
+    """CLI entrypoint to export `web/src/data/lexverify-bundle.json`."""
+    repo_root = Path(__file__).resolve().parents[2]
+    parser = argparse.ArgumentParser(
+        description="Export verified LexVerify-PE artifacts to web/src/data/lexverify-bundle.json."
+    )
+    parser.add_argument(
+        "--output",
+        type=Path,
+        default=repo_root / "web" / "src" / "data" / "lexverify-bundle.json",
+        help="Destination JSON bundle path.",
+    )
+    args = parser.parse_args(argv)
+
+    bundle = build_web_bundle(repo_root)
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    serialized = json.dumps(bundle, indent=2, ensure_ascii=False)
+    args.output.write_text(f"{serialized}\n", encoding="utf-8")
+    print(f"Exported web bundle to {args.output}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

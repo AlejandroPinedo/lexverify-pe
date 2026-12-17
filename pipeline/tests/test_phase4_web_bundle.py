@@ -1,0 +1,52 @@
+"""Phase 4 tests: verify web bundle exporter stays in sync with Lean 4 & canonical JSON."""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+from verifier.export_web_data import build_web_bundle
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
+BUNDLE_PATH = REPO_ROOT / "web" / "src" / "data" / "lexverify-bundle.json"
+
+
+def test_web_bundle_matches_exported_json() -> None:
+    """Ensure `web/src/data/lexverify-bundle.json` reflects current repo artifacts."""
+    assert BUNDLE_PATH.is_file()
+    expected = json.dumps(build_web_bundle(REPO_ROOT), indent=2, ensure_ascii=False) + "\n"
+    actual = BUNDLE_PATH.read_text(encoding="utf-8")
+    assert actual == expected
+
+
+def test_web_bundle_traceability_and_cves() -> None:
+    """Verify all 6 laws, 8 Legal CVEs, and Lean traceability ranges are populated."""
+    bundle = json.loads(BUNDLE_PATH.read_text(encoding="utf-8"))
+    summary = bundle["summary"]
+    assert summary["total_laws"] == 6
+    assert summary["formalized_laws"] == 6
+    assert summary["auto_ingested_laws"] == 4
+    assert summary["total_articles"] == 26
+    assert summary["total_cves"] == 8
+    assert summary["sorry_count"] == 0
+
+    laws_by_id = {law["id"]: law for law in bundle["laws"]}
+    assert set(laws_by_id) == {
+        "lpag_27444",
+        "lir_tuo",
+        "dl_728_lpcl",
+        "rnt_016_2009_mtc",
+        "consumidor_29571",
+        "codigo_tributario",
+    }
+
+    for law in bundle["laws"]:
+        assert law["verification_status"] == "formalizado_auditado"
+        assert law["article_traceability"], f"Expected traceability for {law['id']}"
+        for trace in law["article_traceability"].values():
+            assert 1 <= trace["start_line"] <= trace["end_line"]
+
+    for cve in bundle["cves"]:
+        excerpt = cve["lean_proof_excerpt"]
+        assert cve["teorema_lean"] in excerpt["code"]
+        assert "sorry" not in excerpt["code"]

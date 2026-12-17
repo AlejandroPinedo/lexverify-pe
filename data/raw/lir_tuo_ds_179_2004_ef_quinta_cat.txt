@@ -1,0 +1,76 @@
+================================================================================
+NORMA: Texto Único Ordenado de la Ley del Impuesto a la Renta (LIR)
+APROBACIÓN: Decreto Supremo N.º 179-2004-EF
+PUBLICACIÓN: 8 de diciembre de 2004 (Diario Oficial El Peruano)
+VIGENCIA BASE: 1 de enero de 2005
+MODIFICATORIAS CURADAS (Quinta Categoría / Trabajo):
+  - Ley N.º 30296 (publicada 31-12-2014, vigente desde 01-01-2015): Art. 53°
+  - Decreto Legislativo N.º 1258 (publicado 08-12-2016, vigente desde
+    01-01-2017): Art. 46° (deducción adicional de hasta 3 UIT)
+VALOR DE REFERENCIA UIT VIGENTE 2026:
+  - Decreto Supremo N.º 301-2025-EF (publicado 17-12-2025, vigente desde
+    01-01-2026): UIT = S/ 5,500.00 (550,000 céntimos)
+FUENTE: SUNAT / MEF / Diario Oficial El Peruano
+FECHA DE CORTE: 2026-12-16
+================================================================================
+
+CAPÍTULO VI - DE LA RENTA NETA
+
+Artículo 46°.- De las rentas de cuarta y quinta categorías podrán deducirse
+anualmente, un monto fijo equivalente a siete (7) Unidades Impositivas
+Tributarias.
+Adicionalmente, se podrán deducir como gasto los importes pagados por concepto
+de arrendamiento y/o subarrendamiento de inmuebles situados en el país,
+servicios médicos y odontológicos, servicios profesionales generadores de renta
+de cuarta categoría, aportaciones al Seguro Social de Salud - ESSALUD respecto
+de trabajadores del hogar y otros conceptos autorizados por decreto supremo.
+La deducción de los gastos señalados en este artículo y los que se señalen
+mediante decreto supremo se deducirán en el ejercicio gravable en que se paguen
+y no podrán exceder en conjunto de tres (3) Unidades Impositivas Tributarias por
+cada ejercicio. Los contribuyentes que obtengan rentas de cuarta y quinta
+categorías solo podrán deducir el monto fijo y el monto que corresponda a los
+gastos a que se refiere este artículo por una vez.
+
+--------------------------------------------------------------------------------
+CAPÍTULO VIII - DE LAS TASAS DEL IMPUESTO
+
+Artículo 53°.- (Modificado por el artículo 1 de la Ley N.º 30296, vigente a
+partir del ejercicio gravable 2015)
+El impuesto a cargo de personas naturales, sucesiones indivisas y sociedades
+conyugales que optaron por tributar como tales, domiciliadas en el país, se
+determina aplicando a la suma de su renta neta del trabajo y la renta de fuente
+extranjera a que se refiere el artículo 51° de esta Ley, la escala progresiva
+acumulativa de acuerdo a lo siguiente:
+
+  Suma de la Renta Neta de Trabajo y de la Renta de Fuente Extranjera   | Tasa
+  --------------------------------------------------------------------|-----
+  Hasta 5 UIT                                                         |  8%
+  Más de 5 UIT hasta 20 UIT                                           | 14%
+  Más de 20 UIT hasta 35 UIT                                          | 17%
+  Más de 35 UIT hasta 45 UIT                                          | 20%
+  Más de 45 UIT                                                       | 30%
+
+--------------------------------------------------------------------------------
+CAPÍTULO X - DE LOS RESPONSABLES DE LA RETENCIÓN DEL IMPUESTO
+
+Artículo 75°.- Las personas naturales y jurídicas o entidades públicas o
+privadas que paguen rentas comprendidas en la quinta categoría, deberán retener
+mensualmente sobre las remuneraciones que abonen a sus servidores un dozavo del
+impuesto que, conforme a las normas de esta ley, les corresponda tributar sobre
+el total de las remuneraciones gravadas a percibir en el año, dicho total se
+disminuirá en el importe de la deducción correspondiente al monto fijo a que se
+refiere el primer párrafo del artículo 46°.
+Tratándose de personas que presten servicios para más de un empleador, la
+retención la efectuará aquél que abone mayor renta de acuerdo al procedimiento
+que fije el reglamento.
+Esta retención deberá abonarse al Fisco dentro de los plazos previstos por el
+Código Tributario para las obligaciones de periodicidad mensual.
+
+--------------------------------------------------------------------------------
+NORMA COMPLEMENTARIA DE VALORIZACIÓN UIT 2026
+Decreto Supremo N.º 301-2025-EF (El Peruano, 17-12-2025, vigente 01-01-2026):
+Artículo 1.- Aprobación de la UIT para el año 2026
+Durante el año 2026, el valor de la Unidad Impositiva Tributaria (UIT) como
+índice de referencia en normas tributarias será de Cinco Mil Quinientos y
+00/100 Soles (S/ 5 500,00).
+================================================================================

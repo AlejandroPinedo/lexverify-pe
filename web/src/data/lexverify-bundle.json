@@ -1,0 +1,1867 @@
+{
+  "schema_version": "1.0.0",
+  "summary": {
+    "lean_toolchain": "leanprover/lean4:v4.37.0",
+    "total_laws": 6,
+    "formalized_laws": 6,
+    "auto_ingested_laws": 4,
+    "total_articles": 26,
+    "total_cves": 8,
+    "total_theorems": 35,
+    "sorry_count": 0
+  },
+  "laws": [
+    {
+      "id": "lpag_27444",
+      "registry_status": "curated",
+      "verification_status": "formalizado_auditado",
+      "source_format": "curated_json",
+      "canonical": {
+        "schema_version": "1.0.0",
+        "metadata": {
+          "id": "lpag_27444",
+          "codigo_oficial": "D.S. N.° 004-2019-JUS (TUO de la Ley N.° 27444)",
+          "titulo": "Texto Único Ordenado de la Ley N.° 27444, Ley del Procedimiento Administrativo General",
+          "tipo": "tuo",
+          "entidad_emisora": "Ministerio de Justicia y Derechos Humanos",
+          "fecha_publicacion": "2019-01-25",
+          "fecha_vigencia": "2019-01-26",
+          "fecha_corte": "2026-12-16",
+          "fuente_oficial": "SPIJ / Diario Oficial El Peruano",
+          "fuente_url": "https://spij.minjus.gob.pe/",
+          "archivo_raw": "data/raw/lpag_27444_tuo_2019_y_ley_31603.txt"
+        },
+        "titulos": [
+          {
+            "numero": "I",
+            "titulo": "Del régimen jurídico de los actos administrativos",
+            "capitulos": [
+              {
+                "numero": "III",
+                "titulo": "Eficacia de los actos administrativos",
+                "articulos": [
+                  {
+                    "numero": "24",
+                    "epigrafe": "Plazo y contenido para efectuar la notificación",
+                    "texto": "Regula el plazo máximo de cinco (5) días hábiles desde la expedición del acto para practicar la notificación al administrado.",
+                    "incisos": [
+                      {
+                        "id": "24.1",
+                        "label": "24.1",
+                        "texto": "Toda notificación deberá practicarse a más tardar dentro del plazo de cinco (5) días, a partir de la expedición del acto que se notifique.",
+                        "sub_incisos": [],
+                        "modificatorias": []
+                      }
+                    ],
+                    "fecha_vigencia": "2019-01-26",
+                    "vigente": true,
+                    "modificatorias": [],
+                    "lean_symbol": "LexVerify.Laws.LPAG_27444.plazoNotificacionHabiles"
+                  }
+                ]
+              }
+            ],
+            "articulos_directos": []
+          },
+          {
+            "numero": "II",
+            "titulo": "Del procedimiento administrativo",
+            "capitulos": [
+              {
+                "numero": "I",
+                "titulo": "Disposiciones Generales",
+                "articulos": [
+                  {
+                    "numero": "35",
+                    "epigrafe": "Procedimiento de evaluación previa con silencio positivo",
+                    "texto": "Establece los supuestos generales y recursivos de procedencia del silencio administrativo positivo.",
+                    "incisos": [
+                      {
+                        "id": "35.1",
+                        "label": "35.1",
+                        "texto": "Los procedimientos de evaluación previa están sujetos a silencio positivo, cuando se trate de algunos de los siguientes supuestos:",
+                        "sub_incisos": [
+                          {
+                            "id": "35.1.1",
+                            "label": "1.-",
+                            "texto": "Todos los procedimientos a instancia de parte no sujetos al silencio administrativo negativo taxativo contemplado en el artículo 38.",
+                            "sub_incisos": [],
+                            "modificatorias": []
+                          },
+                          {
+                            "id": "35.1.2",
+                            "label": "2.-",
+                            "texto": "Recursos destinados a cuestionar la desestimación de una solicitud cuando el particular haya optado por la aplicación del silencio administrativo negativo.",
+                            "sub_incisos": [],
+                            "modificatorias": []
+                          }
+                        ],
+                        "modificatorias": []
+                      }
+                    ],
+                    "fecha_vigencia": "2019-01-26",
+                    "vigente": true,
+                    "modificatorias": [],
+                    "lean_symbol": "LexVerify.Laws.LPAG_27444.aplicaPositivoArt35_1_2"
+                  },
+                  {
+                    "numero": "38",
+                    "epigrafe": "Procedimientos de evaluación previa con silencio negativo",
+                    "texto": "Delimita los supuestos excepcionales en los que aplica el silencio administrativo negativo por afectación significativa al interés público y bienes jurídicos protegidos.",
+                    "incisos": [
+                      {
+                        "id": "38.1",
+                        "label": "38.1",
+                        "texto": "Excepcionalmente, el silencio negativo es aplicable cuando la petición puede afectar significativamente el interés público e incida en bienes jurídicos tutelados (salud, medio ambiente, recursos naturales, seguridad ciudadana, sistema financiero, etc.).",
+                        "sub_incisos": [],
+                        "modificatorias": []
+                      },
+                      {
+                        "id": "38.2",
+                        "label": "38.2",
+                        "texto": "Adicionalmente, procede la aplicación de silencio administrativo negativo en aquellos casos en los que se interponga un recurso administrativo contra la desestimación de una solicitud o contra la estimación de una solicitud formulada por un tercero, cuando se afecte los bienes jurídicos tutelados enumerados en el párrafo precedente.",
+                        "sub_incisos": [],
+                        "modificatorias": []
+                      }
+                    ],
+                    "fecha_vigencia": "2019-01-26",
+                    "vigente": true,
+                    "modificatorias": [],
+                    "lean_symbol": "LexVerify.Laws.LPAG_27444.aplicaNegativoArt38_2"
+                  },
+                  {
+                    "numero": "39",
+                    "epigrafe": "Plazo máximo del procedimiento administrativo de evaluación previa",
+                    "texto": "El plazo desde el inicio de un procedimiento de evaluación previa hasta la emisión de la resolución respectiva no puede exceder de treinta (30) días hábiles, salvo ley o decreto legislativo que establezca duración mayor.",
+                    "incisos": [],
+                    "fecha_vigencia": "2019-01-26",
+                    "vigente": true,
+                    "modificatorias": [],
+                    "lean_symbol": "LexVerify.Laws.LPAG_27444.plazoMaximoProcedimientoHabiles"
+                  }
+                ]
+              },
+              {
+                "numero": "IV",
+                "titulo": "Plazos y Términos",
+                "articulos": [
+                  {
+                    "numero": "145",
+                    "epigrafe": "Transcurso del plazo",
+                    "texto": "Define el cómputo de plazos en días hábiles consecutivos y la prórroga automática al primer día hábil siguiente cuando el vencimiento cae en día inhábil.",
+                    "incisos": [
+                      {
+                        "id": "145.1",
+                        "label": "145.1",
+                        "texto": "Cuando el plazo es señalado por días, se entenderá por hábiles consecutivos, excluyendo del cómputo los no laborables del servicio y feriados nacionales o regionales.",
+                        "sub_incisos": [],
+                        "modificatorias": []
+                      },
+                      {
+                        "id": "145.2",
+                        "label": "145.2",
+                        "texto": "Cuando el último día del plazo es inhábil o no funciona la atención al público en horario normal, se entiende prorrogado al primer día hábil siguiente.",
+                        "sub_incisos": [],
+                        "modificatorias": []
+                      }
+                    ],
+                    "fecha_vigencia": "2019-01-26",
+                    "vigente": true,
+                    "modificatorias": [],
+                    "lean_symbol": "LexVerify.Core.prorrogarSiInhabil"
+                  }
+                ]
+              },
+              {
+                "numero": "VIII",
+                "titulo": "Fin del Procedimiento",
+                "articulos": [
+                  {
+                    "numero": "199",
+                    "epigrafe": "Efectos del silencio administrativo",
+                    "texto": "Regula los efectos sustantivos y procedimentales del silencio administrativo positivo y negativo, incluyendo la adición del plazo de notificación y la regla en procedimientos sancionadores.",
+                    "incisos": [
+                      {
+                        "id": "199.1",
+                        "label": "199.1",
+                        "texto": "Los procedimientos sujetos a silencio positivo quedan automáticamente aprobados si transcurrido el plazo máximo, más el plazo del numeral 24.1 del artículo 24, la entidad no hubiere notificado su pronunciamiento.",
+                        "sub_incisos": [],
+                        "modificatorias": []
+                      },
+                      {
+                        "id": "199.3",
+                        "label": "199.3",
+                        "texto": "El silencio administrativo negativo habilita al administrado a interponer los recursos administrativos y acciones judiciales pertinentes.",
+                        "sub_incisos": [],
+                        "modificatorias": []
+                      },
+                      {
+                        "id": "199.4",
+                        "label": "199.4",
+                        "texto": "Aun cuando opere el silencio administrativo negativo, la administración mantiene la obligación de resolver bajo responsabilidad hasta que el asunto se someta a jurisdicción o se interponga recurso.",
+                        "sub_incisos": [],
+                        "modificatorias": []
+                      },
+                      {
+                        "id": "199.6",
+                        "label": "199.6",
+                        "texto": "En los procedimientos sancionadores, los recursos contra sanciones están sujetos a silencio negativo; cuando el administrado opte por silencio negativo, aplica silencio positivo en siguientes instancias.",
+                        "sub_incisos": [],
+                        "modificatorias": []
+                      }
+                    ],
+                    "fecha_vigencia": "2019-01-26",
+                    "vigente": true,
+                    "modificatorias": [],
+                    "lean_symbol": "LexVerify.Laws.LPAG_27444.estadoSilencioEnDia"
+                  }
+                ]
+              }
+            ],
+            "articulos_directos": []
+          },
+          {
+            "numero": "III",
+            "titulo": "De la revisión de los actos en vía administrativa",
+            "capitulos": [
+              {
+                "numero": "II",
+                "titulo": "Recursos Administrativos",
+                "articulos": [
+                  {
+                    "numero": "218",
+                    "epigrafe": "Recursos administrativos",
+                    "texto": "Establece los recursos administrativos de reconsideración y apelación, el plazo perentorio de interposición de 15 días hábiles y los plazos máximos de resolución.",
+                    "incisos": [
+                      {
+                        "id": "218.1",
+                        "label": "218.1",
+                        "texto": "Los recursos administrativos son: a) Recurso de reconsideración; b) Recurso de apelación (y revisión solo cuando ley expresa lo disponga).",
+                        "sub_incisos": [],
+                        "modificatorias": []
+                      },
+                      {
+                        "id": "218.2",
+                        "label": "218.2",
+                        "texto": "El término para la interposición de los recursos es de quince (15) días perentorios, y deberán resolverse en el plazo de treinta (30) días, con excepción del recurso de reconsideración que se resuelve en el plazo de quince (15) días.",
+                        "sub_incisos": [],
+                        "modificatorias": []
+                      }
+                    ],
+                    "fecha_vigencia": "2022-11-06",
+                    "vigente": true,
+                    "modificatorias": [
+                      {
+                        "norma_modificatoria": "Ley N.° 31603",
+                        "articulo_modificatorio": "Artículo Único (modifica Art. 207 de la Ley 27444)",
+                        "fecha_publicacion": "2022-11-05",
+                        "fecha_vigencia": "2022-11-06",
+                        "tipo_cambio": "modificacion",
+                        "resumen": "Reduce de 30 a 15 días hábiles el plazo máximo para resolver el recurso de reconsideración.",
+                        "fuente_url": null
+                      }
+                    ],
+                    "lean_symbol": "LexVerify.Laws.LPAG_27444.plazoResolucionRecurso"
+                  },
+                  {
+                    "numero": "225",
+                    "epigrafe": "Silencio administrativo en materia de recursos",
+                    "texto": "El silencio administrativo en materia de recursos se regirá por lo dispuesto por el artículo 38 y el numeral 2) del párrafo 35.1 del artículo 35.",
+                    "incisos": [],
+                    "fecha_vigencia": "2019-01-26",
+                    "vigente": true,
+                    "modificatorias": [],
+                    "lean_symbol": "LexVerify.Laws.LPAG_27444.evaluarSilencioRecursoArt225"
+                  }
+                ]
+              }
+            ],
+            "articulos_directos": []
+          }
+        ],
+        "disposiciones_complementarias": [
+          {
+            "categoria": "final",
+            "numero": "ÚNICA (Ley N.° 31603)",
+            "texto": "El Poder Ejecutivo adecúa el TUO de la Ley 27444 aprobado por D.S. 004-2019-JUS a lo dispuesto por la Ley 31603 en un plazo máximo de treinta (30) días hábiles.",
+            "fecha_vigencia": "2022-11-06"
+          }
+        ],
+        "historial_modificatorias": [
+          {
+            "norma_modificatoria": "Decreto Supremo N.° 004-2019-JUS",
+            "articulo_modificatorio": "Texto íntegro TUO",
+            "fecha_publicacion": "2019-01-25",
+            "fecha_vigencia": "2019-01-26",
+            "tipo_cambio": "creacion",
+            "resumen": "Aprueba el Texto Único Ordenado de la Ley N.° 27444, Ley del Procedimiento Administrativo General.",
+            "fuente_url": null
+          },
+          {
+            "norma_modificatoria": "Ley N.° 31603",
+            "articulo_modificatorio": "Artículo Único",
+            "fecha_publicacion": "2022-11-05",
+            "fecha_vigencia": "2022-11-06",
+            "tipo_cambio": "modificacion",
+            "resumen": "Modifica el plazo de resolución del recurso de reconsideración de 30 días hábiles a 15 días hábiles.",
+            "fuente_url": null
+          }
+        ]
+      },
+      "lean_files": [
+        {
+          "path": "lean/LexVerify/Laws/LPAG_27444/Plazos.lean",
+          "role": "law",
+          "lines": 118,
+          "theorem_count": 0,
+          "content": "import LexVerify.Core\n\nnamespace LexVerify.Laws.LPAG_27444\n\nopen LexVerify.Core\n\n/-- Trazabilidad: D.S. N.° 004-2019-JUS (TUO Ley 27444), Art. 24, inc. 24.1. -/\ndef refArt24_1 : NormRef :=\n  { ley := \"D.S. N.° 004-2019-JUS (TUO Ley N.° 27444)\"\n  , articulo := \"Art. 24\"\n  , inciso := some \"24.1\"\n  , fechaVigencia := \"2019-01-26\"\n  , fuente := \"SPIJ / El Peruano\"\n  }\n\n/-- Trazabilidad: D.S. N.° 004-2019-JUS (TUO Ley 27444), Art. 39. -/\ndef refArt39 : NormRef :=\n  { ley := \"D.S. N.° 004-2019-JUS (TUO Ley N.° 27444)\"\n  , articulo := \"Art. 39\"\n  , inciso := none\n  , fechaVigencia := \"2019-01-26\"\n  , fuente := \"SPIJ / El Peruano\"\n  }\n\n/-- Trazabilidad: D.S. N.° 004-2019-JUS (TUO Ley 27444), Art. 145, inc. 145.1. -/\ndef refArt145_1 : NormRef :=\n  { ley := \"D.S. N.° 004-2019-JUS (TUO Ley N.° 27444)\"\n  , articulo := \"Art. 145\"\n  , inciso := some \"145.1\"\n  , fechaVigencia := \"2019-01-26\"\n  , fuente := \"SPIJ / El Peruano\"\n  }\n\n/-- Trazabilidad: D.S. N.° 004-2019-JUS (TUO Ley 27444), Art. 145, inc. 145.2. -/\ndef refArt145_2 : NormRef :=\n  { ley := \"D.S. N.° 004-2019-JUS (TUO Ley N.° 27444)\"\n  , articulo := \"Art. 145\"\n  , inciso := some \"145.2\"\n  , fechaVigencia := \"2019-01-26\"\n  , fuente := \"SPIJ / El Peruano\"\n  }\n\n/-- Trazabilidad: D.S. N.° 004-2019-JUS, Art. 218, inc. 218.2 mod. Ley N.° 31603. -/\ndef refArt218_2 : NormRef :=\n  { ley := \"D.S. N.° 004-2019-JUS (mod. Ley N.° 31603)\"\n  , articulo := \"Art. 218\"\n  , inciso := some \"218.2\"\n  , fechaVigencia := \"2022-11-06\"\n  , fuente := \"SPIJ / El Peruano (Ley N.° 31603, 2022-11-05)\"\n  }\n\n/--\nPlazo máximo para practicar la notificación: 5 días hábiles desde la expedición.\nTrazabilidad: ley = D.S. N.° 004-2019-JUS, articulo = Art. 24, inciso = 24.1,\nfecha_vigencia = 2019-01-26, fuente = SPIJ / El Peruano.\n-/\ndef plazoNotificacionHabiles : Nat := 5\n\n/--\nPlazo máximo del procedimiento de evaluación previa: 30 días hábiles.\nTrazabilidad: ley = D.S. N.° 004-2019-JUS, articulo = Art. 39, inciso = none,\nfecha_vigencia = 2019-01-26, fuente = SPIJ / El Peruano.\n-/\ndef plazoMaximoProcedimientoHabiles : Nat := 30\n\n/--\nTérmino perentorio para interponer recursos administrativos: 15 días hábiles.\nTrazabilidad: ley = D.S. N.° 004-2019-JUS, articulo = Art. 218, inciso = 218.2,\nfecha_vigencia = 2022-11-06, fuente = SPIJ / El Peruano.\n-/\ndef plazoInterposicionRecursoHabiles : Nat := 15\n\n/--\nRecursos administrativos ordinarios previstos en el Art. 218.1.\nTrazabilidad: ley = D.S. N.° 004-2019-JUS, articulo = Art. 218, inciso = 218.1,\nfecha_vigencia = 2019-01-26, fuente = SPIJ / El Peruano.\n-/\ninductive TipoRecurso where\n  | reconsideracion\n  | apelacion\n  deriving Repr, DecidableEq\n\n/--\nPlazo máximo para resolver recursos tras la Ley N.° 31603:\n- Reconsideración: 15 días hábiles (antes 30).\n- Apelación: 30 días hábiles.\nTrazabilidad: ley = Ley N.° 31603 / D.S. N.° 004-2019-JUS, articulo = Art. 218,\ninciso = 218.2, fecha_vigencia = 2022-11-06, fuente = El Peruano.\n-/\ndef plazoResolucionRecurso : TipoRecurso → Nat\n  | .reconsideracion => 15\n  | .apelacion => 30\n\n/--\nPlazo efectivo para configurar silencio positivo: plazo máximo + plazo de notificación (Art. 24.1).\nTrazabilidad: ley = D.S. N.° 004-2019-JUS, articulo = Art. 199, inciso = 199.1,\nfecha_vigencia = 2019-01-26, fuente = SPIJ / El Peruano.\n-/\ndef plazoEfectivoSilencioPositivo (plazoBase : Nat) : Nat :=\n  plazoBase + plazoNotificacionHabiles\n\n/--\nPlazo efectivo para habilitar silencio negativo: vencimiento del plazo base sin notificación adicional.\nTrazabilidad: ley = D.S. N.° 004-2019-JUS, articulo = Art. 199, inciso = 199.3,\nfecha_vigencia = 2019-01-26, fuente = SPIJ / El Peruano.\n-/\ndef plazoEfectivoSilencioNegativo (plazoBase : Nat) : Nat :=\n  plazoBase\n\n/--\nVerifica si el recurso fue interpuesto dentro del plazo perentorio de 15 días hábiles.\nTrazabilidad: ley = D.S. N.° 004-2019-JUS, articulo = Art. 218, inciso = 218.2,\nfecha_vigencia = 2022-11-06, fuente = SPIJ / El Peruano.\n-/\ndef recursoEnPlazo (diasDesdeNotificacion : Nat) : Bool :=\n  decide (diasDesdeNotificacion ≤ plazoInterposicionRecursoHabiles)\n\nend LexVerify.Laws.LPAG_27444"
+        },
+        {
+          "path": "lean/LexVerify/Laws/LPAG_27444/Silencio.lean",
+          "role": "law",
+          "lines": 164,
+          "theorem_count": 0,
+          "content": "import LexVerify.Core\nimport LexVerify.Laws.LPAG_27444.Plazos\n\nnamespace LexVerify.Laws.LPAG_27444\n\nopen LexVerify.Core\n\n/-- Trazabilidad: D.S. N.° 004-2019-JUS (TUO Ley 27444), Art. 35, inc. 35.1.1. -/\ndef refArt35_1_1 : NormRef :=\n  { ley := \"D.S. N.° 004-2019-JUS (TUO Ley N.° 27444)\"\n  , articulo := \"Art. 35\"\n  , inciso := some \"35.1.1\"\n  , fechaVigencia := \"2019-01-26\"\n  , fuente := \"SPIJ / El Peruano\"\n  }\n\n/-- Trazabilidad: D.S. N.° 004-2019-JUS (TUO Ley 27444), Art. 35, inc. 35.1.2. -/\ndef refArt35_1_2 : NormRef :=\n  { ley := \"D.S. N.° 004-2019-JUS (TUO Ley N.° 27444)\"\n  , articulo := \"Art. 35\"\n  , inciso := some \"35.1.2\"\n  , fechaVigencia := \"2019-01-26\"\n  , fuente := \"SPIJ / El Peruano\"\n  }\n\n/-- Trazabilidad: D.S. N.° 004-2019-JUS (TUO Ley 27444), Art. 38, inc. 38.1. -/\ndef refArt38_1 : NormRef :=\n  { ley := \"D.S. N.° 004-2019-JUS (TUO Ley N.° 27444)\"\n  , articulo := \"Art. 38\"\n  , inciso := some \"38.1\"\n  , fechaVigencia := \"2019-01-26\"\n  , fuente := \"SPIJ / El Peruano\"\n  }\n\n/-- Trazabilidad: D.S. N.° 004-2019-JUS (TUO Ley N.° 27444), Art. 38, inc. 38.2. -/\ndef refArt38_2 : NormRef :=\n  { ley := \"D.S. N.° 004-2019-JUS (TUO Ley N.° 27444)\"\n  , articulo := \"Art. 38\"\n  , inciso := some \"38.2\"\n  , fechaVigencia := \"2019-01-26\"\n  , fuente := \"SPIJ / El Peruano\"\n  }\n\n/-- Trazabilidad: D.S. N.° 004-2019-JUS (TUO Ley 27444), Art. 199, inc. 199.1. -/\ndef refArt199_1 : NormRef :=\n  { ley := \"D.S. N.° 004-2019-JUS (TUO Ley N.° 27444)\"\n  , articulo := \"Art. 199\"\n  , inciso := some \"199.1\"\n  , fechaVigencia := \"2019-01-26\"\n  , fuente := \"SPIJ / El Peruano\"\n  }\n\n/-- Trazabilidad: D.S. N.° 004-2019-JUS (TUO Ley 27444), Art. 199, inc. 199.3. -/\ndef refArt199_3 : NormRef :=\n  { ley := \"D.S. N.° 004-2019-JUS (TUO Ley N.° 27444)\"\n  , articulo := \"Art. 199\"\n  , inciso := some \"199.3\"\n  , fechaVigencia := \"2019-01-26\"\n  , fuente := \"SPIJ / El Peruano\"\n  }\n\n/-- Trazabilidad: D.S. N.° 004-2019-JUS (TUO Ley 27444), Art. 199, inc. 199.6. -/\ndef refArt199_6 : NormRef :=\n  { ley := \"D.S. N.° 004-2019-JUS (TUO Ley N.° 27444)\"\n  , articulo := \"Art. 199\"\n  , inciso := some \"199.6\"\n  , fechaVigencia := \"2019-01-26\"\n  , fuente := \"SPIJ / El Peruano\"\n  }\n\n/-- Trazabilidad: D.S. N.° 004-2019-JUS (TUO Ley 27444), Art. 225. -/\ndef refArt225 : NormRef :=\n  { ley := \"D.S. N.° 004-2019-JUS (TUO Ley N.° 27444)\"\n  , articulo := \"Art. 225\"\n  , inciso := none\n  , fechaVigencia := \"2019-01-26\"\n  , fuente := \"SPIJ / El Peruano\"\n  }\n\n/-- Caracterización normativa de un recurso administrativo para evaluar el silencio aplicable. -/\nstructure CasoRecurso where\n  recurso : TipoRecurso\n  esSancionador : Bool\n  optoSilencioNegativoPrevio : Bool\n  afectaInteresPublicoArt38_1 : Bool\n  esContraDesestimacion : Bool\n  deriving Repr, DecidableEq\n\n/--\nRegla de silencio administrativo en primera instancia (Art. 35.1.1 vs Art. 38.1).\nTrazabilidad: ley = D.S. N.° 004-2019-JUS, articulo = Arts. 35 y 38,\ninciso = 35.1.1 / 38.1, fecha_vigencia = 2019-01-26, fuente = SPIJ / El Peruano.\n-/\ndef evaluarSilencioPrimeraInstancia (afectaArt38_1 : Bool) : TipoSilencio :=\n  if afectaArt38_1 then .negativo else .positivo\n\n/--\nSupuesto de silencio positivo en recursos: impugnación de desestimación tras optar por silencio negativo.\nTrazabilidad: ley = D.S. N.° 004-2019-JUS, articulo = Art. 35, inciso = 35.1.2,\nfecha_vigencia = 2019-01-26, fuente = SPIJ / El Peruano.\n-/\ndef aplicaPositivoArt35_1_2 (c : CasoRecurso) : Bool :=\n  c.esContraDesestimacion && c.optoSilencioNegativoPrevio\n\n/--\nSupuesto de silencio negativo en recursos cuando incide en bienes jurídicos protegidos del Art. 38.1.\nTrazabilidad: ley = D.S. N.° 004-2019-JUS, articulo = Art. 38, inciso = 38.2,\nfecha_vigencia = 2019-01-26, fuente = SPIJ / El Peruano.\n-/\ndef aplicaNegativoArt38_2 (c : CasoRecurso) : Bool :=\n  c.esContraDesestimacion && c.afectaInteresPublicoArt38_1\n\n/--\nEn procedimientos sancionadores, el recurso inicial contra sanción queda sujeto a silencio negativo.\nTrazabilidad: ley = D.S. N.° 004-2019-JUS, articulo = Art. 199, inciso = 199.6,\nfecha_vigencia = 2019-01-26, fuente = SPIJ / El Peruano.\n-/\ndef aplicaNegativoArt199_6 (c : CasoRecurso) : Bool :=\n  c.esSancionador && !c.optoSilencioNegativoPrevio\n\n/--\nEn procedimientos sancionadores, si el administrado ya optó por silencio negativo, aplica silencio positivo en siguientes instancias.\nTrazabilidad: ley = D.S. N.° 004-2019-JUS, articulo = Art. 199, inciso = 199.6,\nfecha_vigencia = 2019-01-26, fuente = SPIJ / El Peruano.\n-/\ndef aplicaPositivoArt199_6 (c : CasoRecurso) : Bool :=\n  c.esSancionador && c.optoSilencioNegativoPrevio\n\n/--\nEvaluación literal del Art. 225 (remisión conjunta a Art. 38 y Art. 35.1.2 sin regla de precedencia).\nTrazabilidad: ley = D.S. N.° 004-2019-JUS, articulo = Art. 225, inciso = none,\nfecha_vigencia = 2019-01-26, fuente = SPIJ / El Peruano.\n-/\ndef evaluarSilencioRecursoArt225 (c : CasoRecurso) : ResultadoNormativo TipoSilencio :=\n  match aplicaPositivoArt35_1_2 c, aplicaNegativoArt38_2 c with\n  | true, false => .valido .positivo\n  | false, true => .valido .negativo\n  | true, true =>\n      .contradiccion\n        \"Colisión entre Art. 35.1.2 (silencio positivo por opción previa) y Art. 38.2 (silencio negativo por interés público) en la remisión del Art. 225.\"\n  | false, false =>\n      .vacioLegal\n        \"Vacío en Art. 225: la remisión a Art. 38.2 y Art. 35.1.2 no cubre recursos contra resolución expresa favorable ni casos sin opción previa fuera del Art. 38.1.\"\n\n/--\nDetermina el estado del silencio administrativo en un día hábil transcurrido dado.\nTrazabilidad: ley = D.S. N.° 004-2019-JUS, articulo = Art. 199 y Art. 24,\ninciso = 199.1 / 199.3 / 24.1, fecha_vigencia = 2019-01-26, fuente = SPIJ / El Peruano.\n-/\ndef estadoSilencioEnDia (tipo : TipoSilencio) (plazoBase diasTranscurridos : Nat) :\n    ResultadoSilencio :=\n  match tipo with\n  | .positivo =>\n      if plazoVencido diasTranscurridos (plazoEfectivoSilencioPositivo plazoBase) then\n        .aprobadoPorSilencioPositivo\n      else\n        .pendiente\n  | .negativo =>\n      if plazoVencido diasTranscurridos (plazoEfectivoSilencioNegativo plazoBase) then\n        .habilitadoSilencioNegativo\n      else\n        .pendiente\n\nend LexVerify.Laws.LPAG_27444"
+        },
+        {
+          "path": "lean/LexVerify/Audits/LPAG_Audit.lean",
+          "role": "audit",
+          "lines": 113,
+          "theorem_count": 7,
+          "content": "import LexVerify.Laws.LPAG_27444\n\nnamespace LexVerify.Audits.LPAG\n\nopen LexVerify.Core\nopen LexVerify.Laws.LPAG_27444\n\n-- ============================================================================\n-- Invariantes Positivos Verificados (LPAG - D.S. N.° 004-2019-JUS)\n-- ============================================================================\n\n/-- En primera instancia, la regla general (Art. 35.1.1) y la excepción (Art. 38.1) son excluyentes. -/\ntheorem primera_instancia_sin_contradiccion (afectaArt38_1 : Bool) :\n    evaluarSilencioPrimeraInstancia afectaArt38_1 = .positivo ↔ afectaArt38_1 = false := by\n  cases afectaArt38_1 <;> simp [evaluarSilencioPrimeraInstancia]\n\n/-- En procedimientos sancionadores (Art. 199.6), el régimen de silencio en recursos es exhaustivo y excluyente. -/\ntheorem sancionador_art199_6_exhaustivo_y_excluyente (c : CasoRecurso)\n    (hSanc : c.esSancionador = true) :\n    aplicaNegativoArt199_6 c = true ↔ aplicaPositivoArt199_6 c = false := by\n  simp [aplicaNegativoArt199_6, aplicaPositivoArt199_6, hSanc]\n\n/-- La Ley N.° 31603 redujo el plazo de resolución de reconsideración estrictamente por debajo del de apelación. -/\ntheorem reconsideracion_ley31603_menor_que_apelacion :\n    plazoResolucionRecurso .reconsideracion < plazoResolucionRecurso .apelacion := by\n  decide\n\n-- ============================================================================\n-- Legal CVEs Demostrados con Contraejemplo Concreto\n-- ============================================================================\n\n/--\nTestigo concreto para LEGAL-CVE-2026-0001:\nRecurso de apelación contra la denegatoria ficta (opción por silencio negativo)\nde un procedimiento que incide en bienes jurídicos protegidos del Art. 38.1\n(p. ej. medio ambiente o salud pública).\n-/\ndef casoColisionArt225 : CasoRecurso :=\n  { recurso := .apelacion\n  , esSancionador := false\n  , optoSilencioNegativoPrevio := true\n  , afectaInteresPublicoArt38_1 := true\n  , esContraDesestimacion := true\n  }\n\n/--\nLEGAL-CVE-2026-0001: Contradicción normativa en la remisión del Art. 225.\nDispara simultáneamente silencio positivo (Art. 35.1.2) y silencio negativo (Art. 38.2)\nsin regla legal de precedencia en el propio Art. 225.\n-/\ntheorem cve_lpag_art225_contradiccion :\n    aplicaPositivoArt35_1_2 casoColisionArt225 = true ∧\n    aplicaNegativoArt38_2 casoColisionArt225 = true ∧\n    ∃ msg, evaluarSilencioRecursoArt225 casoColisionArt225 = .contradiccion msg := by\n  refine ⟨by decide, by decide, ?_⟩\n  exact ⟨_, rfl⟩\n\n/--\nTestigo concreto para LEGAL-CVE-2026-0002:\nRecurso interpuesto contra una resolución expresa estimatoria (favorable a un\ntercero) que NO afecta los bienes jurídicos del Art. 38.1, o recurso contra\nresolución expresa desestimatoria sin opción previa de silencio negativo y sin\nafectación al Art. 38.1.\n-/\ndef casoVacioArt225 : CasoRecurso :=\n  { recurso := .reconsideracion\n  , esSancionador := false\n  , optoSilencioNegativoPrevio := false\n  , afectaInteresPublicoArt38_1 := false\n  , esContraDesestimacion := true\n  }\n\n/--\nLEGAL-CVE-2026-0002: Vacío legal de cobertura en el Art. 225.\nLa remisión exclusiva al Art. 38 y al Art. 35.1.2 deja sin regla de silencio\nadministrativo a recursos ordinarios contra resoluciones expresas fuera del Art. 38.1.\n-/\ntheorem cve_lpag_art225_vacio_legal :\n    aplicaPositivoArt35_1_2 casoVacioArt225 = false ∧\n    aplicaNegativoArt38_2 casoVacioArt225 = false ∧\n    ∃ msg, evaluarSilencioRecursoArt225 casoVacioArt225 = .vacioLegal msg := by\n  refine ⟨by decide, by decide, ?_⟩\n  exact ⟨_, rfl⟩\n\n/--\nLEGAL-CVE-2026-0003 (Teorema general): Ventana asimétrica de 5 días hábiles\nentre el silencio negativo (Art. 199.3, vence en `plazoBase`) y el silencio\npositivo (Art. 199.1 + Art. 24.1, vence en `plazoBase + 5`).\n-/\ntheorem cve_lpag_asimetria_plazo_silencio (plazoBase d : Nat)\n    (h1 : plazoBase < d)\n    (h2 : d ≤ plazoBase + plazoNotificacionHabiles) :\n    estadoSilencioEnDia .negativo plazoBase d = .habilitadoSilencioNegativo ∧\n    estadoSilencioEnDia .positivo plazoBase d = .pendiente := by\n  simp only [estadoSilencioEnDia, plazoVencido, plazoEfectivoSilencioNegativo,\n    plazoEfectivoSilencioPositivo]\n  have hPos : ¬ (plazoBase + plazoNotificacionHabiles < d) := by omega\n  simp [h1, hPos]\n\n/--\nTestigo concreto para LEGAL-CVE-2026-0003 tras la Ley N.° 31603:\nEn un recurso de reconsideración (plazo = 15 días hábiles), al día hábil 16\nel silencio negativo ya se encuentra habilitado pero el positivo sigue pendiente\nhasta el día 21 (15 + 5 días de notificación del Art. 24.1).\n-/\ntheorem cve_lpag_asimetria_reconsideracion_dia16 :\n    estadoSilencioEnDia .negativo (plazoResolucionRecurso .reconsideracion) 16 =\n      .habilitadoSilencioNegativo ∧\n    estadoSilencioEnDia .positivo (plazoResolucionRecurso .reconsideracion) 16 =\n      .pendiente := by\n  decide\n\nend LexVerify.Audits.LPAG"
+        },
+        {
+          "path": "lean/LexVerify/Core/Plazos.lean",
+          "role": "core",
+          "lines": 55,
+          "theorem_count": 0,
+          "content": "namespace LexVerify.Core\n\n/-- Distinguishes business-day deadlines from calendar-day deadlines. -/\ninductive UnidadPlazo where\n  | diasHabiles\n  | diasCalendario\n  deriving Repr, DecidableEq\n\n/-- True iff `diasTranscurridos` strictly exceeds the statutory deadline `plazo`. -/\ndef plazoVencido (diasTranscurridos plazo : Nat) : Bool :=\n  decide (plazo < diasTranscurridos)\n\n/-- Weekly business-day predicate (`dia % 7 < 5` for Mon–Fri) excluding holidays in `feriados`. -/\ndef esDiaHabilSemanal (feriados : List Nat) (dia : Nat) : Bool :=\n  decide (dia % 7 < 5) && !feriados.contains dia\n\n/--\nAdvance `dia` up to `maxSalto` steps until `esHabil` holds.\nModels automatic extension of an inhabil deadline to the next business day.\n-/\ndef prorrogarSiInhabil (esHabil : Nat → Bool) (dia : Nat) : Nat → Nat\n  | 0 => dia\n  | maxSalto + 1 =>\n      if esHabil dia then dia\n      else prorrogarSiInhabil esHabil (dia + 1) maxSalto\n\ntheorem plazoVencido_mono (d₁ d₂ plazo : Nat) (h : d₁ ≤ d₂) :\n    plazoVencido d₁ plazo = true → plazoVencido d₂ plazo = true := by\n  simp only [plazoVencido, decide_eq_true_eq]\n  omega\n\ntheorem plazo_no_vencido_en_limite (plazo : Nat) :\n    plazoVencido plazo plazo = false := by\n  simp [plazoVencido]\n\ntheorem plazo_vencido_dia_siguiente (plazo : Nat) :\n    plazoVencido (plazo + 1) plazo = true := by\n  simp [plazoVencido]\n\ntheorem prorrogarSiInhabil_ge (esHabil : Nat → Bool) (dia maxSalto : Nat) :\n    dia ≤ prorrogarSiInhabil esHabil dia maxSalto := by\n  induction maxSalto generalizing dia with\n  | zero => simp [prorrogarSiInhabil]\n  | succ k ih =>\n      simp only [prorrogarSiInhabil]\n      split\n      · exact Nat.le_refl dia\n      · exact Nat.le_trans (Nat.le_succ dia) (ih (dia + 1))\n\ntheorem prorrogarSiInhabil_id_si_habil (esHabil : Nat → Bool) (dia maxSalto : Nat)\n    (h : esHabil dia = true) :\n    prorrogarSiInhabil esHabil dia (maxSalto + 1) = dia := by\n  simp [prorrogarSiInhabil, h]\n\nend LexVerify.Core"
+        }
+      ],
+      "article_traceability": {
+        "24": {
+          "lean_file": "lean/LexVerify/Laws/LPAG_27444/Plazos.lean",
+          "symbol": "LexVerify.Laws.LPAG_27444.plazoNotificacionHabiles",
+          "leaf_symbol": "plazoNotificacionHabiles",
+          "start_line": 52,
+          "end_line": 57
+        },
+        "35": {
+          "lean_file": "lean/LexVerify/Laws/LPAG_27444/Silencio.lean",
+          "symbol": "LexVerify.Laws.LPAG_27444.aplicaPositivoArt35_1_2",
+          "leaf_symbol": "aplicaPositivoArt35_1_2",
+          "start_line": 97,
+          "end_line": 103
+        },
+        "38": {
+          "lean_file": "lean/LexVerify/Laws/LPAG_27444/Silencio.lean",
+          "symbol": "LexVerify.Laws.LPAG_27444.aplicaNegativoArt38_2",
+          "leaf_symbol": "aplicaNegativoArt38_2",
+          "start_line": 105,
+          "end_line": 111
+        },
+        "39": {
+          "lean_file": "lean/LexVerify/Laws/LPAG_27444/Plazos.lean",
+          "symbol": "LexVerify.Laws.LPAG_27444.plazoMaximoProcedimientoHabiles",
+          "leaf_symbol": "plazoMaximoProcedimientoHabiles",
+          "start_line": 59,
+          "end_line": 64
+        },
+        "145": {
+          "lean_file": "lean/LexVerify/Core/Plazos.lean",
+          "symbol": "LexVerify.Core.prorrogarSiInhabil",
+          "leaf_symbol": "prorrogarSiInhabil",
+          "start_line": 17,
+          "end_line": 25
+        },
+        "199": {
+          "lean_file": "lean/LexVerify/Laws/LPAG_27444/Silencio.lean",
+          "symbol": "LexVerify.Laws.LPAG_27444.estadoSilencioEnDia",
+          "leaf_symbol": "estadoSilencioEnDia",
+          "start_line": 145,
+          "end_line": 162
+        },
+        "218": {
+          "lean_file": "lean/LexVerify/Laws/LPAG_27444/Plazos.lean",
+          "symbol": "LexVerify.Laws.LPAG_27444.plazoResolucionRecurso",
+          "leaf_symbol": "plazoResolucionRecurso",
+          "start_line": 83,
+          "end_line": 92
+        },
+        "225": {
+          "lean_file": "lean/LexVerify/Laws/LPAG_27444/Silencio.lean",
+          "symbol": "LexVerify.Laws.LPAG_27444.evaluarSilencioRecursoArt225",
+          "leaf_symbol": "evaluarSilencioRecursoArt225",
+          "start_line": 129,
+          "end_line": 143
+        }
+      },
+      "cve_ids": [
+        "LEGAL-CVE-2026-0001",
+        "LEGAL-CVE-2026-0002",
+        "LEGAL-CVE-2026-0003"
+      ],
+      "stats": {
+        "articles": 8,
+        "incisos": 12,
+        "theorems": 7,
+        "cves": 3
+      }
+    },
+    {
+      "id": "lir_tuo",
+      "registry_status": "curated",
+      "verification_status": "formalizado_auditado",
+      "source_format": "curated_json",
+      "canonical": {
+        "schema_version": "1.0.0",
+        "metadata": {
+          "id": "lir_tuo",
+          "codigo_oficial": "D.S. N.° 179-2004-EF (TUO de la LIR)",
+          "titulo": "Texto Único Ordenado de la Ley del Impuesto a la Renta (Rentas de Quinta Categoría)",
+          "tipo": "tuo",
+          "entidad_emisora": "Ministerio de Economía y Finanzas",
+          "fecha_publicacion": "2004-12-08",
+          "fecha_vigencia": "2005-01-01",
+          "fecha_corte": "2026-12-16",
+          "fuente_oficial": "SUNAT / MEF / Diario Oficial El Peruano",
+          "fuente_url": "https://www.sunat.gob.pe/legislacion/renta/tuo.html",
+          "archivo_raw": "data/raw/lir_tuo_ds_179_2004_ef_quinta_cat.txt"
+        },
+        "titulos": [
+          {
+            "numero": "VI",
+            "titulo": "De la Renta Neta (Capítulo VI)",
+            "capitulos": [],
+            "articulos_directos": [
+              {
+                "numero": "46",
+                "epigrafe": "Deducciones de rentas de cuarta y quinta categorías",
+                "texto": "Establece la deducción fija anual de siete (7) UIT sobre las rentas de cuarta y quinta categorías y la deducción adicional de gastos personales sustentados de hasta tres (3) UIT por ejercicio gravable.",
+                "incisos": [
+                  {
+                    "id": "46.1",
+                    "label": "Primer párrafo",
+                    "texto": "De las rentas de cuarta y quinta categorías podrán deducirse anualmente, un monto fijo equivalente a siete (7) Unidades Impositivas Tributarias.",
+                    "sub_incisos": [],
+                    "modificatorias": []
+                  },
+                  {
+                    "id": "46.2",
+                    "label": "Segundo a penúltimo párrafo",
+                    "texto": "Adicionalmente, se podrán deducir como gasto determinados importes pagados en el ejercicio gravable hasta un máximo conjunto de tres (3) UIT por ejercicio.",
+                    "sub_incisos": [],
+                    "modificatorias": []
+                  }
+                ],
+                "fecha_vigencia": "2017-01-01",
+                "vigente": true,
+                "modificatorias": [
+                  {
+                    "norma_modificatoria": "Decreto Legislativo N.° 1258",
+                    "articulo_modificatorio": "Artículo 3",
+                    "fecha_publicacion": "2016-12-08",
+                    "fecha_vigencia": "2017-01-01",
+                    "tipo_cambio": "modificacion",
+                    "resumen": "Incorpora la deducción adicional de hasta 3 UIT por gastos personales sustentados con comprobantes.",
+                    "fuente_url": null
+                  }
+                ],
+                "lean_symbol": "LexVerify.Laws.LIR_TUO.deduccionTotalArt46"
+              }
+            ]
+          },
+          {
+            "numero": "VIII",
+            "titulo": "De las Tasas del Impuesto (Capítulo VIII)",
+            "capitulos": [],
+            "articulos_directos": [
+              {
+                "numero": "53",
+                "epigrafe": "Escala progresiva acumulativa para rentas del trabajo",
+                "texto": "Determina el impuesto anual de personas naturales domiciliadas aplicando una escala progresiva acumulativa por tramos en UIT: hasta 5 UIT (8%), más de 5 hasta 20 UIT (14%), más de 20 hasta 35 UIT (17%), más de 35 hasta 45 UIT (20%), y más de 45 UIT (30%).",
+                "incisos": [
+                  {
+                    "id": "53.tramo1",
+                    "label": "Tramo 1",
+                    "texto": "Hasta 5 UIT: tasa de 8%.",
+                    "sub_incisos": [],
+                    "modificatorias": []
+                  },
+                  {
+                    "id": "53.tramo2",
+                    "label": "Tramo 2",
+                    "texto": "Más de 5 UIT hasta 20 UIT: tasa de 14%.",
+                    "sub_incisos": [],
+                    "modificatorias": []
+                  },
+                  {
+                    "id": "53.tramo3",
+                    "label": "Tramo 3",
+                    "texto": "Más de 20 UIT hasta 35 UIT: tasa de 17%.",
+                    "sub_incisos": [],
+                    "modificatorias": []
+                  },
+                  {
+                    "id": "53.tramo4",
+                    "label": "Tramo 4",
+                    "texto": "Más de 35 UIT hasta 45 UIT: tasa de 20%.",
+                    "sub_incisos": [],
+                    "modificatorias": []
+                  },
+                  {
+                    "id": "53.tramo5",
+                    "label": "Tramo 5",
+                    "texto": "Más de 45 UIT: tasa de 30%.",
+                    "sub_incisos": [],
+                    "modificatorias": []
+                  }
+                ],
+                "fecha_vigencia": "2015-01-01",
+                "vigente": true,
+                "modificatorias": [
+                  {
+                    "norma_modificatoria": "Ley N.° 30296",
+                    "articulo_modificatorio": "Artículo 1",
+                    "fecha_publicacion": "2014-12-31",
+                    "fecha_vigencia": "2015-01-01",
+                    "tipo_cambio": "modificacion",
+                    "resumen": "Introduce la escala progresiva acumulativa de 5 tramos (8%, 14%, 17%, 20%, 30%) desde el ejercicio 2015.",
+                    "fuente_url": null
+                  }
+                ],
+                "lean_symbol": "LexVerify.Laws.LIR_TUO.impuestoEscalaArt53X100"
+              }
+            ]
+          },
+          {
+            "numero": "X",
+            "titulo": "De los Responsables de la Retención del Impuesto (Capítulo X)",
+            "capitulos": [],
+            "articulos_directos": [
+              {
+                "numero": "75",
+                "epigrafe": "Retenciones mensuales por rentas de quinta categoría",
+                "texto": "Las entidades o empleadores que paguen rentas de quinta categoría retienen mensualmente un dozavo del impuesto proyectado anual aplicando únicamente la deducción del monto fijo (7 UIT) a que se refiere el primer párrafo del artículo 46°.",
+                "incisos": [
+                  {
+                    "id": "75.1",
+                    "label": "Primer párrafo",
+                    "texto": "El empleador disminuye la remuneración anual proyectada únicamente en el importe fijo del primer párrafo del artículo 46° (7 UIT), sin descontar la deducción adicional de hasta 3 UIT.",
+                    "sub_incisos": [],
+                    "modificatorias": []
+                  }
+                ],
+                "fecha_vigencia": "2005-01-01",
+                "vigente": true,
+                "modificatorias": [],
+                "lean_symbol": "LexVerify.Laws.LIR_TUO.retencionAnualArt75X100"
+              }
+            ]
+          }
+        ],
+        "disposiciones_complementarias": [
+          {
+            "categoria": "final",
+            "numero": "D.S. N.° 301-2025-EF (Art. 1)",
+            "texto": "Fija el valor de la Unidad Impositiva Tributaria (UIT) para el ejercicio gravable 2026 en S/ 5,500.00 (550,000 céntimos).",
+            "fecha_vigencia": "2026-01-01"
+          }
+        ],
+        "historial_modificatorias": [
+          {
+            "norma_modificatoria": "Decreto Supremo N.° 179-2004-EF",
+            "articulo_modificatorio": "Texto íntegro TUO",
+            "fecha_publicacion": "2004-12-08",
+            "fecha_vigencia": "2005-01-01",
+            "tipo_cambio": "creacion",
+            "resumen": "Aprueba el Texto Único Ordenado de la Ley del Impuesto a la Renta.",
+            "fuente_url": null
+          },
+          {
+            "norma_modificatoria": "Ley N.° 30296",
+            "articulo_modificatorio": "Artículo 1",
+            "fecha_publicacion": "2014-12-31",
+            "fecha_vigencia": "2015-01-01",
+            "tipo_cambio": "modificacion",
+            "resumen": "Modifica el artículo 53° fijando los tramos de 8%, 14%, 17%, 20% y 30%.",
+            "fuente_url": null
+          },
+          {
+            "norma_modificatoria": "Decreto Legislativo N.° 1258",
+            "articulo_modificatorio": "Artículo 3",
+            "fecha_publicacion": "2016-12-08",
+            "fecha_vigencia": "2017-01-01",
+            "tipo_cambio": "modificacion",
+            "resumen": "Modifica el artículo 46° agregando la deducción adicional de hasta 3 UIT por gastos personales.",
+            "fuente_url": null
+          },
+          {
+            "norma_modificatoria": "Decreto Supremo N.° 301-2025-EF",
+            "articulo_modificatorio": "Artículo 1",
+            "fecha_publicacion": "2025-12-17",
+            "fecha_vigencia": "2026-01-01",
+            "tipo_cambio": "modificacion",
+            "resumen": "Aprueba la UIT 2026 en S/ 5,500.00.",
+            "fuente_url": null
+          }
+        ]
+      },
+      "lean_files": [
+        {
+          "path": "lean/LexVerify/Laws/LIR_TUO/QuintaCategoria.lean",
+          "role": "law",
+          "lines": 139,
+          "theorem_count": 0,
+          "content": "import LexVerify.Core\n\nnamespace LexVerify.Laws.LIR_TUO\n\nopen LexVerify.Core\n\n/-- Trazabilidad: D.S. N.° 179-2004-EF (TUO LIR), Art. 46°, mod. D.L. N.° 1258. -/\ndef refArt46_LIR : NormRef :=\n  { ley := \"D.S. N.° 179-2004-EF (mod. D.L. N.° 1258)\"\n  , articulo := \"Art. 46°\"\n  , inciso := some \"Párrafos 1 y 2\"\n  , fechaVigencia := \"2017-01-01\"\n  , fuente := \"SUNAT / El Peruano\"\n  }\n\n/-- Trazabilidad: D.S. N.° 179-2004-EF (TUO LIR), Art. 53°, mod. Ley N.° 30296. -/\ndef refArt53_LIR : NormRef :=\n  { ley := \"D.S. N.° 179-2004-EF (mod. Ley N.° 30296)\"\n  , articulo := \"Art. 53°\"\n  , inciso := none\n  , fechaVigencia := \"2015-01-01\"\n  , fuente := \"SUNAT / El Peruano\"\n  }\n\n/-- Trazabilidad: D.S. N.° 179-2004-EF (TUO LIR), Art. 75° (retenciones 5ta categoría). -/\ndef refArt75_LIR : NormRef :=\n  { ley := \"D.S. N.° 179-2004-EF (TUO LIR)\"\n  , articulo := \"Art. 75°\"\n  , inciso := some \"Párrafo 1\"\n  , fechaVigencia := \"2005-01-01\"\n  , fuente := \"SUNAT / El Peruano\"\n  }\n\n/-- Trazabilidad: D.S. N.° 301-2025-EF, Art. 1 (UIT 2026 = S/ 5,500.00). -/\ndef refDS301_2025_EF : NormRef :=\n  { ley := \"D.S. N.° 301-2025-EF\"\n  , articulo := \"Art. 1\"\n  , inciso := none\n  , fechaVigencia := \"2026-01-01\"\n  , fuente := \"MEF / El Peruano (2025-12-17)\"\n  }\n\n/--\nDeducción fija anual de 7 UIT para rentas de cuarta y quinta categorías.\nTrazabilidad: ley = D.S. N.° 179-2004-EF, articulo = Art. 46°, inciso = Párrafo 1,\nfecha_vigencia = 2005-01-01, fuente = SUNAT / El Peruano.\n-/\ndef deduccionFija7UIT (uit : UITCentimos) : MontoCentimos :=\n  multiplosUIT 7 uit\n\n/--\nDeducción adicional de gastos personales sustentados con tope de 3 UIT.\nTrazabilidad: ley = D.S. N.° 179-2004-EF (mod. D.L. N.° 1258), articulo = Art. 46°,\ninciso = Párrafo 2 a penúltimo, fecha_vigencia = 2017-01-01, fuente = SUNAT / El Peruano.\n-/\ndef deduccionAdicional3UIT (uit : UITCentimos) (gastos : MontoCentimos) : MontoCentimos :=\n  min gastos (multiplosUIT 3 uit)\n\n/--\nDeducción total anual aplicable en la determinación anual del Art. 46°.\nTrazabilidad: ley = D.S. N.° 179-2004-EF (mod. D.L. N.° 1258), articulo = Art. 46°,\ninciso = none, fecha_vigencia = 2017-01-01, fuente = SUNAT / El Peruano.\n-/\ndef deduccionTotalArt46 (uit : UITCentimos) (gastos : MontoCentimos) : MontoCentimos :=\n  deduccionFija7UIT uit + deduccionAdicional3UIT uit gastos\n\n/--\nRenta neta anual del trabajo tras aplicar las deducciones del Art. 46° (7 UIT + hasta 3 UIT).\nTrazabilidad: ley = D.S. N.° 179-2004-EF, articulo = Art. 46°, inciso = none,\nfecha_vigencia = 2017-01-01, fuente = SUNAT / El Peruano.\n-/\ndef rentaNetaAnual (uit : UITCentimos) (rentaBruta gastos : MontoCentimos) : MontoCentimos :=\n  rentaBruta - deduccionTotalArt46 uit gastos\n\n/--\nRenta neta anual proyectada por el empleador bajo el Art. 75° (solo deduce 7 UIT).\nTrazabilidad: ley = D.S. N.° 179-2004-EF, articulo = Art. 75°, inciso = Párrafo 1,\nfecha_vigencia = 2005-01-01, fuente = SUNAT / El Peruano.\n-/\ndef rentaNetaPlanillaArt75 (uit : UITCentimos) (rentaBruta : MontoCentimos) : MontoCentimos :=\n  rentaBruta - deduccionFija7UIT uit\n\n/-- Tramo 1 de la escala progresiva acumulativa (hasta 5 UIT -> 8%). -/\ndef tramo1 (uit : UITCentimos) (rn : MontoCentimos) : MontoCentimos :=\n  min rn (5 * uit)\n\n/-- Tramo 2 de la escala progresiva acumulativa (más de 5 UIT hasta 20 UIT -> 14%). -/\ndef tramo2 (uit : UITCentimos) (rn : MontoCentimos) : MontoCentimos :=\n  min (rn - 5 * uit) (15 * uit)\n\n/-- Tramo 3 de la escala progresiva acumulativa (más de 20 UIT hasta 35 UIT -> 17%). -/\ndef tramo3 (uit : UITCentimos) (rn : MontoCentimos) : MontoCentimos :=\n  min (rn - 20 * uit) (15 * uit)\n\n/-- Tramo 4 de la escala progresiva acumulativa (más de 35 UIT hasta 45 UIT -> 20%). -/\ndef tramo4 (uit : UITCentimos) (rn : MontoCentimos) : MontoCentimos :=\n  min (rn - 35 * uit) (10 * uit)\n\n/-- Tramo 5 de la escala progresiva acumulativa (más de 45 UIT -> 30%). -/\ndef tramo5 (uit : UITCentimos) (rn : MontoCentimos) : MontoCentimos :=\n  rn - 45 * uit\n\n/--\nImpuesto anual por tramos en centésimos de céntimo (escala x 100 para aritmética entera exacta).\nTrazabilidad: ley = D.S. N.° 179-2004-EF (mod. Ley N.° 30296), articulo = Art. 53°,\ninciso = none, fecha_vigencia = 2015-01-01, fuente = SUNAT / El Peruano.\n-/\ndef impuestoEscalaArt53X100 (uit : UITCentimos) (rn : MontoCentimos) : Nat :=\n  8 * tramo1 uit rn +\n  14 * tramo2 uit rn +\n  17 * tramo3 uit rn +\n  20 * tramo4 uit rn +\n  30 * tramo5 uit rn\n\n/--\nImpuesto anual de quinta categoría determinado considerando Art. 46° completo (en x100 céntimos).\nTrazabilidad: ley = D.S. N.° 179-2004-EF, articulo = Arts. 46° y 53°,\ninciso = none, fecha_vigencia = 2017-01-01, fuente = SUNAT / El Peruano.\n-/\ndef impuestoAnualQuintaX100 (uit rentaBruta gastos : Nat) : Nat :=\n  impuestoEscalaArt53X100 uit (rentaNetaAnual uit rentaBruta gastos)\n\n/--\nRetención anual proyectada en planilla según el Art. 75° (en x100 céntimos).\nTrazabilidad: ley = D.S. N.° 179-2004-EF, articulo = Arts. 75° y 53°,\ninciso = Párrafo 1, fecha_vigencia = 2005-01-01, fuente = SUNAT / El Peruano.\n-/\ndef retencionAnualArt75X100 (uit rentaBruta : Nat) : Nat :=\n  impuestoEscalaArt53X100 uit (rentaNetaPlanillaArt75 uit rentaBruta)\n\n/-- Impuesto anual de quinta categoría expresado en céntimos enteros. -/\ndef impuestoAnualQuintaCentimos (uit rentaBruta gastos : Nat) : MontoCentimos :=\n  desdeX100 (impuestoAnualQuintaX100 uit rentaBruta gastos)\n\n/-- Retención anual proyectada bajo el Art. 75° expresada en céntimos enteros. -/\ndef retencionAnualArt75Centimos (uit rentaBruta : Nat) : MontoCentimos :=\n  desdeX100 (retencionAnualArt75X100 uit rentaBruta)\n\nend LexVerify.Laws.LIR_TUO"
+        },
+        {
+          "path": "lean/LexVerify/Audits/LIR_Audit.lean",
+          "role": "audit",
+          "lines": 121,
+          "theorem_count": 11,
+          "content": "import LexVerify.Laws.LIR_TUO\n\nnamespace LexVerify.Audits.LIR\n\nopen LexVerify.Core\nopen LexVerify.Laws.LIR_TUO\n\n-- ============================================================================\n-- Lema Algebraico Auxiliar de la Escala Progresiva (Art. 53°)\n-- ============================================================================\n\n/--\nIdentidad algebraica exacta entre la suma por tramos acotados y la forma\ntelescópica marginal de saltos (+8%, +6%, +3%, +3%, +10%).\n-/\ntheorem impuesto_forma_marginal_equivalente (uit rn : Nat) :\n    impuestoEscalaArt53X100 uit rn =\n      8 * rn +\n      6 * (rn - 5 * uit) +\n      3 * (rn - 20 * uit) +\n      3 * (rn - 35 * uit) +\n      10 * (rn - 45 * uit) := by\n  unfold impuestoEscalaArt53X100 tramo1 tramo2 tramo3 tramo4 tramo5\n  omega\n\n-- ============================================================================\n-- Invariantes Positivos Verificados (TUO LIR - D.S. N.° 179-2004-EF)\n-- ============================================================================\n\n/-- Exhaustividad: los cinco tramos del Art. 53° particionan exactamente cualquier renta neta. -/\ntheorem tramos_art53_exhaustivos (uit rn : Nat) :\n    tramo1 uit rn + tramo2 uit rn + tramo3 uit rn + tramo4 uit rn + tramo5 uit rn = rn := by\n  unfold tramo1 tramo2 tramo3 tramo4 tramo5\n  dsimp only [MontoCentimos, UITCentimos]\n  omega\n\n/-- Acotación legal de la deducción total del Art. 46°: siempre entre 7 UIT y 10 UIT. -/\ntheorem deduccion_art46_acotada (uit g : Nat) :\n    7 * uit ≤ deduccionTotalArt46 uit g ∧ deduccionTotalArt46 uit g ≤ 10 * uit := by\n  unfold deduccionTotalArt46 deduccionFija7UIT deduccionAdicional3UIT multiplosUIT\n  dsimp only [MontoCentimos, UITCentimos]\n  omega\n\n/-- Inafectación bajo 7 UIT: si rentaBruta ≤ 7 UIT, el impuesto anual de 5ta categoría es 0. -/\ntheorem inafecto_hasta_7_uit (uit rb g : Nat) (h : rb ≤ 7 * uit) :\n    impuestoAnualQuintaX100 uit rb g = 0 := by\n  unfold impuestoAnualQuintaX100 rentaNetaAnual deduccionTotalArt46\n    deduccionFija7UIT deduccionAdicional3UIT multiplosUIT\n  rw [impuesto_forma_marginal_equivalente]\n  simp only [Nat.min_def]\n  omega\n\n/-- Monotonicidad: mayor renta neta nunca produce menor impuesto. -/\ntheorem impuesto_art53_monotono (uit r₁ r₂ : Nat) (h : r₁ ≤ r₂) :\n    impuestoEscalaArt53X100 uit r₁ ≤ impuestoEscalaArt53X100 uit r₂ := by\n  rw [impuesto_forma_marginal_equivalente, impuesto_forma_marginal_equivalente]\n  omega\n\n/-- Monotonicidad estricta: si sube la renta neta gravable, sube estrictamente el impuesto. -/\ntheorem impuesto_art53_estrictamente_monotono (uit r₁ r₂ : Nat) (h : r₁ < r₂) :\n    impuestoEscalaArt53X100 uit r₁ < impuestoEscalaArt53X100 uit r₂ := by\n  rw [impuesto_forma_marginal_equivalente, impuesto_forma_marginal_equivalente]\n  omega\n\n/-- Continuidad (Lipschitz con constante 30%): sin saltos discretos en los umbrales de UIT. -/\ntheorem impuesto_art53_continuo_lipschitz (uit r₁ r₂ : Nat) (h : r₁ ≤ r₂) :\n    impuestoEscalaArt53X100 uit r₂ - impuestoEscalaArt53X100 uit r₁ ≤ 30 * (r₂ - r₁) := by\n  rw [impuesto_forma_marginal_equivalente, impuesto_forma_marginal_equivalente]\n  omega\n\n/-- No-regresividad marginal: ganar más renta neta nunca reduce el ingreso disponible post-impuesto. -/\ntheorem ingreso_neto_monotono (uit r₁ r₂ : Nat) (h : r₁ ≤ r₂) :\n    100 * r₁ - impuestoEscalaArt53X100 uit r₁ ≤ 100 * r₂ - impuestoEscalaArt53X100 uit r₂ := by\n  rw [impuesto_forma_marginal_equivalente, impuesto_forma_marginal_equivalente]\n  omega\n\n/-- Estabilidad ante reajuste de la UIT: un incremento de la UIT nunca aumenta el impuesto para igual renta. -/\ntheorem impuesto_no_sube_si_sube_uit (uit₁ uit₂ rb g : Nat) (h : uit₁ ≤ uit₂) :\n    impuestoAnualQuintaX100 uit₂ rb g ≤ impuestoAnualQuintaX100 uit₁ rb g := by\n  unfold impuestoAnualQuintaX100 rentaNetaAnual deduccionTotalArt46\n    deduccionFija7UIT deduccionAdicional3UIT multiplosUIT\n  rw [impuesto_forma_marginal_equivalente, impuesto_forma_marginal_equivalente]\n  omega\n\n-- ============================================================================\n-- Legal CVE Demostrado con Contraejemplo Concreto\n-- ============================================================================\n\n/--\nLEGAL-CVE-2026-0004 (Teorema general): Descalce estructural de retención en\nexceso entre el Art. 75° (solo deduce 7 UIT en planilla) y el Art. 46°\n(deduce hasta 3 UIT adicionales en la liquidación anual).\nPara toda UIT > 0, renta bruta > 7 UIT y gastos deducibles > 0, la retención\nproyectada por el empleador supera estrictamente el impuesto real anual.\n-/\ntheorem cve_lir_sobre_retencion_art75_vs_art46 (uit rb g : Nat)\n    (hUit : 0 < uit) (hRb : 7 * uit < rb) (hG : 0 < g) :\n    impuestoAnualQuintaX100 uit rb g < retencionAnualArt75X100 uit rb := by\n  unfold impuestoAnualQuintaX100 retencionAnualArt75X100\n    rentaNetaAnual rentaNetaPlanillaArt75\n    deduccionTotalArt46 deduccionFija7UIT deduccionAdicional3UIT multiplosUIT\n  rw [impuesto_forma_marginal_equivalente, impuesto_forma_marginal_equivalente]\n  omega\n\n/--\nTestigo concreto 2026 (UIT = S/ 5,500.00 = 550,000 céntimos, D.S. N.° 301-2025-EF):\nTrabajador de 5ta categoría con remuneración bruta anual de S/ 100,000.00\n(10,000,000 céntimos) y gastos deducibles del Art. 46° equivalentes a 3 UIT\n(S/ 16,500.00 = 1,650,000 céntimos):\n- Retención en planilla (Art. 75°): S/ 6,960.00 (696,000 céntimos)\n- Impuesto real anual (Art. 46° + 53°): S/ 4,650.00 (465,000 céntimos)\n- Retención en exceso generada por la ley: S/ 2,310.00 (231,000 céntimos)\n-/\ntheorem cve_lir_contraejemplo_2026 :\n    retencionAnualArt75Centimos uit2026 10000000 = 696000 ∧\n    impuestoAnualQuintaCentimos uit2026 10000000 1650000 = 465000 ∧\n    retencionAnualArt75Centimos uit2026 10000000 -\n      impuestoAnualQuintaCentimos uit2026 10000000 1650000 = 231000 := by\n  decide\n\nend LexVerify.Audits.LIR"
+        },
+        {
+          "path": "lean/LexVerify/Core/UIT.lean",
+          "role": "core",
+          "lines": 41,
+          "theorem_count": 0,
+          "content": "import LexVerify.Core.Basic\n\nnamespace LexVerify.Core\n\n/-- Unidad Impositiva Tributaria (UIT) expressed in céntimos (S/ 1.00 = 100 céntimos). -/\nabbrev UITCentimos := MontoCentimos\n\n/--\nUIT vigente para el ejercicio 2025: S/ 5,350.00 = 535,000 céntimos.\nTrazabilidad: D.S. N.° 260-2024-EF, Art. 1, vigente desde 2025-01-01 (El Peruano).\n-/\ndef uit2025 : UITCentimos := 535000\n\n/--\nUIT vigente para el ejercicio 2026: S/ 5,500.00 = 550,000 céntimos.\nTrazabilidad: D.S. N.° 301-2025-EF, Art. 1, publicado 2025-12-17, vigente desde 2026-01-01 (El Peruano).\n-/\ndef uit2026 : UITCentimos := 550000\n\n/-- Compute an integer multiple of a UIT value in céntimos. -/\ndef multiplosUIT (n : Nat) (uit : UITCentimos) : MontoCentimos :=\n  n * uit\n\n/-- Convert scaled hundredths of céntimos (percentage points * céntimos) back to céntimos. -/\ndef desdeX100 (valorX100 : Nat) : MontoCentimos :=\n  valorX100 / 100\n\ntheorem multiplosUIT_mono (n : Nat) (uit₁ uit₂ : UITCentimos) (h : uit₁ ≤ uit₂) :\n    multiplosUIT n uit₁ ≤ multiplosUIT n uit₂ := by\n  simp only [multiplosUIT]\n  exact Nat.mul_le_mul_left n h\n\ntheorem multiplosUIT_add (a b : Nat) (uit : UITCentimos) :\n    multiplosUIT a uit + multiplosUIT b uit = multiplosUIT (a + b) uit := by\n  simp only [multiplosUIT]\n  exact (Nat.add_mul a b uit).symm\n\ntheorem uit2026_gt_uit2025 : uit2025 < uit2026 := by\n  decide\n\nend LexVerify.Core"
+        }
+      ],
+      "article_traceability": {
+        "46": {
+          "lean_file": "lean/LexVerify/Laws/LIR_TUO/QuintaCategoria.lean",
+          "symbol": "LexVerify.Laws.LIR_TUO.deduccionTotalArt46",
+          "leaf_symbol": "deduccionTotalArt46",
+          "start_line": 59,
+          "end_line": 65
+        },
+        "53": {
+          "lean_file": "lean/LexVerify/Laws/LIR_TUO/QuintaCategoria.lean",
+          "symbol": "LexVerify.Laws.LIR_TUO.impuestoEscalaArt53X100",
+          "leaf_symbol": "impuestoEscalaArt53X100",
+          "start_line": 103,
+          "end_line": 113
+        },
+        "75": {
+          "lean_file": "lean/LexVerify/Laws/LIR_TUO/QuintaCategoria.lean",
+          "symbol": "LexVerify.Laws.LIR_TUO.retencionAnualArt75X100",
+          "leaf_symbol": "retencionAnualArt75X100",
+          "start_line": 123,
+          "end_line": 129
+        }
+      },
+      "cve_ids": [
+        "LEGAL-CVE-2026-0004"
+      ],
+      "stats": {
+        "articles": 3,
+        "incisos": 8,
+        "theorems": 11,
+        "cves": 1
+      }
+    },
+    {
+      "id": "dl_728_lpcl",
+      "registry_status": "auto_ingested",
+      "verification_status": "formalizado_auditado",
+      "source_format": "html",
+      "canonical": {
+        "schema_version": "1.0.0",
+        "metadata": {
+          "id": "dl_728_lpcl",
+          "codigo_oficial": "D.S. N.° 003-97-TR (TUO del D.L. N.° 728)",
+          "titulo": "Texto Único Ordenado del Decreto Legislativo N.° 728, Ley de Productividad y Competitividad Laboral",
+          "tipo": "tuo",
+          "entidad_emisora": "Ministerio de Trabajo y Promoción Social",
+          "fecha_publicacion": "1997-03-27",
+          "fecha_vigencia": "1997-03-28",
+          "fecha_corte": "2026-12-16",
+          "fuente_oficial": "SPIJ / Diario Oficial El Peruano",
+          "fuente_url": "https://spij.minjus.gob.pe/",
+          "archivo_raw": "data/raw/dl_728_lpcl_ds_003_97_tr.html"
+        },
+        "titulos": [
+          {
+            "numero": "I",
+            "titulo": "DEL CONTRATO DE TRABAJO",
+            "capitulos": [
+              {
+                "numero": "II",
+                "titulo": "Del Período de Prueba",
+                "articulos": [
+                  {
+                    "numero": "10",
+                    "epigrafe": "Período de prueba",
+                    "texto": "El período de prueba es de tres meses, a cuyo término el trabajador alcanza derecho a la protección contra el despido arbitrario. Las partes pueden pactar un término mayor en caso las labores requieran de un período de capacitación o adaptación o que por su naturaleza o grado de responsabilidad tal prolongación pueda resultar justificada. La ampliación del período de prueba debe constar por escrito y no podrá exceder, en conjunto con el período inicial, de:",
+                    "incisos": [
+                      {
+                        "id": "10.a",
+                        "label": "a)",
+                        "texto": "Seis meses en el caso de trabajadores calificados o de confianza;",
+                        "sub_incisos": [],
+                        "modificatorias": []
+                      },
+                      {
+                        "id": "10.b",
+                        "label": "b)",
+                        "texto": "Un año en el caso de personal de dirección.",
+                        "sub_incisos": [],
+                        "modificatorias": []
+                      }
+                    ],
+                    "fecha_vigencia": "1997-03-28",
+                    "vigente": true,
+                    "modificatorias": [],
+                    "lean_symbol": "LexVerify.Laws.DL_728.periodoPruebaMeses"
+                  }
+                ]
+              },
+              {
+                "numero": "IV",
+                "titulo": "De la Extinción",
+                "articulos": [
+                  {
+                    "numero": "22",
+                    "epigrafe": "Causa justa de despido",
+                    "texto": "Para el despido de un trabajador sujeto a régimen de la actividad privada, que labore cuatro o más horas diarias para un mismo empleador, es indispensable la existencia de causa justa contemplada en la ley y debidamente comprobada. La causa justa puede estar relacionada con la capacidad o con la conducta del trabajador.",
+                    "incisos": [],
+                    "fecha_vigencia": "1997-03-28",
+                    "vigente": true,
+                    "modificatorias": [],
+                    "lean_symbol": null
+                  },
+                  {
+                    "numero": "25",
+                    "epigrafe": "Falta grave",
+                    "texto": "Falta grave es la infracción por el trabajador de los deberes esenciales que emanan del contrato, de tal índole, que haga irrazonable la subsistencia de la relación. Son faltas graves:",
+                    "incisos": [
+                      {
+                        "id": "25.a",
+                        "label": "a)",
+                        "texto": "El incumplimiento de las obligaciones de trabajo que supone el quebrantamiento de la buena fe laboral, la reiterada resistencia a las órdenes relacionadas con las labores, la reiterada paralización intempestiva de labores y la inobservancia del Reglamento Interno de Trabajo o del Reglamento de Seguridad e Higiene Industrial.",
+                        "sub_incisos": [],
+                        "modificatorias": []
+                      },
+                      {
+                        "id": "25.b",
+                        "label": "b)",
+                        "texto": "La disminución deliberada y reiterada en el rendimiento de las labores o del volumen o de la calidad de producción, verificada fehacientemente o con el concurso de los servicios inspectivos del Ministerio de Trabajo y Promoción del Empleo.",
+                        "sub_incisos": [],
+                        "modificatorias": []
+                      },
+                      {
+                        "id": "25.c",
+                        "label": "c)",
+                        "texto": "La apropiación consumada o frustrada de bienes o servicios del empleador o que se encuentran bajo su custodia, así como la retención o utilización indebidas de los mismos, en beneficio propio o de terceros, con prescindencia de su valor.",
+                        "sub_incisos": [],
+                        "modificatorias": []
+                      },
+                      {
+                        "id": "25.h",
+                        "label": "h)",
+                        "texto": "El abandono de trabajo por más de tres días consecutivos, las ausencias injustificadas por más de cinco días en un período de treinta días calendario o más de quince días en un período de ciento ochenta días calendario.",
+                        "sub_incisos": [],
+                        "modificatorias": []
+                      }
+                    ],
+                    "fecha_vigencia": "1997-03-28",
+                    "vigente": true,
+                    "modificatorias": [],
+                    "lean_symbol": null
+                  },
+                  {
+                    "numero": "34",
+                    "epigrafe": "Despido arbitrario",
+                    "texto": "El despido del trabajador fundado en causas relacionadas con su conducta o su capacidad no da lugar a indemnización. Si el despido es arbitrario por no haberse expresado causa o no poderse demostrar ésta en juicio, el trabajador tiene derecho al pago de la indemnización establecida en el Artículo 38, como única reparación por el daño sufrido.",
+                    "incisos": [],
+                    "fecha_vigencia": "1997-03-28",
+                    "vigente": true,
+                    "modificatorias": [],
+                    "lean_symbol": "LexVerify.Laws.DL_728.indemnizacionDespidoArbitrario"
+                  },
+                  {
+                    "numero": "36",
+                    "epigrafe": "Plazo de caducidad",
+                    "texto": "El plazo para accionar judicialmente en los casos de nulidad de despido, despido arbitrario y hostilidad caduca a los treinta días naturales de producido el hecho.",
+                    "incisos": [],
+                    "fecha_vigencia": "1997-03-28",
+                    "vigente": true,
+                    "modificatorias": [],
+                    "lean_symbol": "LexVerify.Laws.DL_728.plazoCaducidadNaturales"
+                  },
+                  {
+                    "numero": "38",
+                    "epigrafe": "Indemnización por despido arbitrario",
+                    "texto": "La indemnización por despido arbitrario es equivalente a una remuneración y media ordinaria mensual por cada año completo de servicios con un máximo de doce (12) remuneraciones. Las fracciones de año se abonan por dozavos y treintavos, según corresponda. Su abono procede superado el período de prueba.",
+                    "incisos": [],
+                    "fecha_vigencia": "1997-03-28",
+                    "vigente": true,
+                    "modificatorias": [],
+                    "lean_symbol": "LexVerify.Laws.DL_728.indemnizacionDespidoArbitrario"
+                  }
+                ]
+              }
+            ],
+            "articulos_directos": []
+          }
+        ],
+        "disposiciones_complementarias": [
+          {
+            "categoria": "final",
+            "numero": "PRIMERA",
+            "texto": "El presente Texto Único Ordenado entra en vigencia a partir del día siguiente de su publicación en el Diario Oficial El Peruano y sistematiza las normas de la Ley de Productividad y Competitividad Laboral.",
+            "fecha_vigencia": "1997-03-28"
+          }
+        ],
+        "historial_modificatorias": [
+          {
+            "norma_modificatoria": "Decreto Supremo N.° 003-97-TR",
+            "articulo_modificatorio": "Texto íntegro TUO",
+            "fecha_publicacion": "1997-03-27",
+            "fecha_vigencia": "1997-03-28",
+            "tipo_cambio": "creacion",
+            "resumen": "Aprueba el Texto Único Ordenado del Decreto Legislativo N.° 728, Ley de Productividad y Competitividad Laboral.",
+            "fuente_url": null
+          }
+        ]
+      },
+      "lean_files": [
+        {
+          "path": "lean/LexVerify/Laws/DL_728/Laboral.lean",
+          "role": "law",
+          "lines": 88,
+          "theorem_count": 0,
+          "content": "import LexVerify.Core\n\nnamespace LexVerify.Laws.DL_728\n\nopen LexVerify.Core\n\n/-- Trazabilidad: D.S. N.° 003-97-TR (TUO D.L. N.° 728), Art. 10°. -/\ndef refArt10_DL728 : NormRef :=\n  { ley := \"D.S. N.° 003-97-TR (TUO D.L. N.° 728)\"\n  , articulo := \"Art. 10°\"\n  , inciso := some \"a y b\"\n  , fechaVigencia := \"1997-03-28\"\n  , fuente := \"SPIJ / El Peruano\"\n  }\n\n/-- Trazabilidad: D.S. N.° 003-97-TR (TUO D.L. N.° 728), Art. 34°. -/\ndef refArt34_DL728 : NormRef :=\n  { ley := \"D.S. N.° 003-97-TR (TUO D.L. N.° 728)\"\n  , articulo := \"Art. 34°\"\n  , inciso := none\n  , fechaVigencia := \"1997-03-28\"\n  , fuente := \"SPIJ / El Peruano\"\n  }\n\n/-- Trazabilidad: D.S. N.° 003-97-TR (TUO D.L. N.° 728), Art. 36°. -/\ndef refArt36_DL728 : NormRef :=\n  { ley := \"D.S. N.° 003-97-TR (TUO D.L. N.° 728)\"\n  , articulo := \"Art. 36°\"\n  , inciso := none\n  , fechaVigencia := \"1997-03-28\"\n  , fuente := \"SPIJ / El Peruano\"\n  }\n\n/-- Trazabilidad: D.S. N.° 003-97-TR (TUO D.L. N.° 728), Art. 38°. -/\ndef refArt38_DL728 : NormRef :=\n  { ley := \"D.S. N.° 003-97-TR (TUO D.L. N.° 728)\"\n  , articulo := \"Art. 38°\"\n  , inciso := none\n  , fechaVigencia := \"1997-03-28\"\n  , fuente := \"SPIJ / El Peruano\"\n  }\n\n/-- Categoría laboral para determinar el tope máximo del período de prueba (Art. 10°). -/\ninductive CategoriaTrabajador where\n  | ordinario\n  | calificadoConfianza\n  | direccion\n  deriving Repr, DecidableEq\n\n/--\nDuración máxima del período de prueba en meses según categoría del trabajador.\nTrazabilidad: ley = D.S. N.° 003-97-TR, articulo = Art. 10°, inciso = a y b,\nfecha_vigencia = 1997-03-28, fuente = SPIJ / El Peruano.\n-/\ndef periodoPruebaMeses : CategoriaTrabajador → Nat\n  | .ordinario => 3\n  | .calificadoConfianza => 6\n  | .direccion => 12\n\n/--\nPlazo de caducidad para accionar por despido arbitrario, nulidad o hostilidad: 30 días naturales.\nTrazabilidad: ley = D.S. N.° 003-97-TR, articulo = Art. 36°, inciso = none,\nfecha_vigencia = 1997-03-28, fuente = SPIJ / El Peruano.\n-/\ndef plazoCaducidadNaturales : Nat := 30\n\n/--\nIndemnización por despido arbitrario: 1.5 remuneraciones mensuales por año completo\n(fracciones por dozavos = 3/24 por mes), con tope de 12 remuneraciones y sujeta a\nhaber superado el período de prueba.\nTrazabilidad: ley = D.S. N.° 003-97-TR, articulo = Arts. 34° y 38°, inciso = none,\nfecha_vigencia = 1997-03-28, fuente = SPIJ / El Peruano.\n-/\ndef indemnizacionDespidoArbitrario (remMes : MontoCentimos) (mesesServicio : Nat)\n    (superoPrueba : Bool) : MontoCentimos :=\n  if !superoPrueba then 0\n  else min ((3 * remMes * mesesServicio) / 24) (12 * remMes)\n\n/--\nCuenta los días hábiles semanales (lunes a viernes, sin feriados) contenidos en `n` días naturales.\nModela la divergencia frente al cómputo por días hábiles judiciales.\n-/\ndef diasHabilesEnPeriodo : Nat → Nat\n  | 0 => 0\n  | n + 1 =>\n      diasHabilesEnPeriodo n + (if esDiaHabilSemanal [] n then 1 else 0)\n\nend LexVerify.Laws.DL_728"
+        },
+        {
+          "path": "lean/LexVerify/Audits/DL_728_Audit.lean",
+          "role": "audit",
+          "lines": 53,
+          "theorem_count": 5,
+          "content": "import LexVerify.Laws.DL_728\n\nnamespace LexVerify.Audits.DL_728\n\nopen LexVerify.Core\nopen LexVerify.Laws.DL_728\n\n-- ============================================================================\n-- Invariantes Positivos Verificados (TUO D.L. N.° 728 - D.S. N.° 003-97-TR)\n-- ============================================================================\n\n/-- Jerarquía estricta del período de prueba: ordinario (3) < confianza (6) < dirección (12). -/\ntheorem periodo_prueba_orden_estricto :\n    periodoPruebaMeses .ordinario < periodoPruebaMeses .calificadoConfianza ∧\n    periodoPruebaMeses .calificadoConfianza < periodoPruebaMeses .direccion := by\n  decide\n\n/-- Durante el período de prueba no corresponde indemnización por despido arbitrario (Art. 38°). -/\ntheorem sin_indemnizacion_en_prueba (remMes meses : Nat) :\n    indemnizacionDespidoArbitrario remMes meses false = 0 := by\n  simp [indemnizacionDespidoArbitrario]\n\n/-- La indemnización por despido arbitrario nunca supera el tope de 12 remuneraciones (Art. 38°). -/\ntheorem indemnizacion_acotada_12_remuneraciones (remMes meses : Nat) (supero : Bool) :\n    indemnizacionDespidoArbitrario remMes meses supero ≤ 12 * remMes := by\n  unfold indemnizacionDespidoArbitrario\n  dsimp only [MontoCentimos]\n  cases supero <;> simp <;> omega\n\n/-- A los 8 años completos (96 meses), la fórmula alcanza exactamente el tope de 12 remuneraciones. -/\ntheorem indemnizacion_tope_en_8_anios (remMes : Nat) :\n    indemnizacionDespidoArbitrario remMes 96 true = 12 * remMes := by\n  unfold indemnizacionDespidoArbitrario\n  dsimp only [MontoCentimos]\n  simp only [Bool.not_true, Bool.false_eq_true, ↓reduceIte]\n  omega\n\n-- ============================================================================\n-- Legal CVE Demostrado con Contraejemplo Concreto\n-- ============================================================================\n\n/--\nLEGAL-CVE-2026-0005: Divergencia procesal del Art. 36° (30 días naturales) frente al\ncómputo por días hábiles judiciales. Un período de 30 días naturales contiene solo\n22 días hábiles semanales (aun sin feriados nacionales), reduciendo en al menos\n8 días hábiles el plazo real frente a procedimientos contados en días hábiles.\n-/\ntheorem cve_dl728_art36_divergencia_naturales_vs_habiles :\n    diasHabilesEnPeriodo plazoCaducidadNaturales = 22 ∧\n    diasHabilesEnPeriodo plazoCaducidadNaturales < 30 := by\n  decide\n\nend LexVerify.Audits.DL_728"
+        },
+        {
+          "path": "lean/LexVerify/Core/Plazos.lean",
+          "role": "core",
+          "lines": 55,
+          "theorem_count": 0,
+          "content": "namespace LexVerify.Core\n\n/-- Distinguishes business-day deadlines from calendar-day deadlines. -/\ninductive UnidadPlazo where\n  | diasHabiles\n  | diasCalendario\n  deriving Repr, DecidableEq\n\n/-- True iff `diasTranscurridos` strictly exceeds the statutory deadline `plazo`. -/\ndef plazoVencido (diasTranscurridos plazo : Nat) : Bool :=\n  decide (plazo < diasTranscurridos)\n\n/-- Weekly business-day predicate (`dia % 7 < 5` for Mon–Fri) excluding holidays in `feriados`. -/\ndef esDiaHabilSemanal (feriados : List Nat) (dia : Nat) : Bool :=\n  decide (dia % 7 < 5) && !feriados.contains dia\n\n/--\nAdvance `dia` up to `maxSalto` steps until `esHabil` holds.\nModels automatic extension of an inhabil deadline to the next business day.\n-/\ndef prorrogarSiInhabil (esHabil : Nat → Bool) (dia : Nat) : Nat → Nat\n  | 0 => dia\n  | maxSalto + 1 =>\n      if esHabil dia then dia\n      else prorrogarSiInhabil esHabil (dia + 1) maxSalto\n\ntheorem plazoVencido_mono (d₁ d₂ plazo : Nat) (h : d₁ ≤ d₂) :\n    plazoVencido d₁ plazo = true → plazoVencido d₂ plazo = true := by\n  simp only [plazoVencido, decide_eq_true_eq]\n  omega\n\ntheorem plazo_no_vencido_en_limite (plazo : Nat) :\n    plazoVencido plazo plazo = false := by\n  simp [plazoVencido]\n\ntheorem plazo_vencido_dia_siguiente (plazo : Nat) :\n    plazoVencido (plazo + 1) plazo = true := by\n  simp [plazoVencido]\n\ntheorem prorrogarSiInhabil_ge (esHabil : Nat → Bool) (dia maxSalto : Nat) :\n    dia ≤ prorrogarSiInhabil esHabil dia maxSalto := by\n  induction maxSalto generalizing dia with\n  | zero => simp [prorrogarSiInhabil]\n  | succ k ih =>\n      simp only [prorrogarSiInhabil]\n      split\n      · exact Nat.le_refl dia\n      · exact Nat.le_trans (Nat.le_succ dia) (ih (dia + 1))\n\ntheorem prorrogarSiInhabil_id_si_habil (esHabil : Nat → Bool) (dia maxSalto : Nat)\n    (h : esHabil dia = true) :\n    prorrogarSiInhabil esHabil dia (maxSalto + 1) = dia := by\n  simp [prorrogarSiInhabil, h]\n\nend LexVerify.Core"
+        }
+      ],
+      "article_traceability": {
+        "10": {
+          "lean_file": "lean/LexVerify/Laws/DL_728/Laboral.lean",
+          "symbol": "LexVerify.Laws.DL_728.periodoPruebaMeses",
+          "leaf_symbol": "periodoPruebaMeses",
+          "start_line": 50,
+          "end_line": 58
+        },
+        "34": {
+          "lean_file": "lean/LexVerify/Laws/DL_728/Laboral.lean",
+          "symbol": "LexVerify.Laws.DL_728.indemnizacionDespidoArbitrario",
+          "leaf_symbol": "indemnizacionDespidoArbitrario",
+          "start_line": 67,
+          "end_line": 77
+        },
+        "36": {
+          "lean_file": "lean/LexVerify/Laws/DL_728/Laboral.lean",
+          "symbol": "LexVerify.Laws.DL_728.plazoCaducidadNaturales",
+          "leaf_symbol": "plazoCaducidadNaturales",
+          "start_line": 60,
+          "end_line": 65
+        },
+        "38": {
+          "lean_file": "lean/LexVerify/Laws/DL_728/Laboral.lean",
+          "symbol": "LexVerify.Laws.DL_728.indemnizacionDespidoArbitrario",
+          "leaf_symbol": "indemnizacionDespidoArbitrario",
+          "start_line": 67,
+          "end_line": 77
+        }
+      },
+      "cve_ids": [
+        "LEGAL-CVE-2026-0005"
+      ],
+      "stats": {
+        "articles": 6,
+        "incisos": 6,
+        "theorems": 5,
+        "cves": 1
+      }
+    },
+    {
+      "id": "rnt_016_2009_mtc",
+      "registry_status": "auto_ingested",
+      "verification_status": "formalizado_auditado",
+      "source_format": "txt",
+      "canonical": {
+        "schema_version": "1.0.0",
+        "metadata": {
+          "id": "rnt_016_2009_mtc",
+          "codigo_oficial": "D.S. N.° 016-2009-MTC (TUO del RNT)",
+          "titulo": "Texto Único Ordenado del Reglamento Nacional de Tránsito — Código de Tránsito",
+          "tipo": "tuo",
+          "entidad_emisora": "Ministerio de Transportes y Comunicaciones",
+          "fecha_publicacion": "2009-04-22",
+          "fecha_vigencia": "2009-07-21",
+          "fecha_corte": "2026-12-16",
+          "fuente_oficial": "SPIJ / SUTRAN / Diario Oficial El Peruano",
+          "fuente_url": "https://www.gob.pe/mtc",
+          "archivo_raw": "data/raw/rnt_ds_016_2009_mtc.txt"
+        },
+        "titulos": [
+          {
+            "numero": "VII",
+            "titulo": "INFRACCIONES Y SANCIONES",
+            "capitulos": [
+              {
+                "numero": "I",
+                "titulo": "Infracciones",
+                "articulos": [
+                  {
+                    "numero": "296",
+                    "epigrafe": "Tipificación y calificación de las infracciones",
+                    "texto": "Las infracciones al tránsito se clasifican de acuerdo con su gravedad en Leves (L), Graves (G) y Muy Graves (MG), conforme al Cuadro de Tipificación, Sanciones y Medidas Preventivas aplicables a las infracciones al tránsito terrestre que forma parte del presente Reglamento.",
+                    "incisos": [],
+                    "fecha_vigencia": "2009-07-21",
+                    "vigente": true,
+                    "modificatorias": [],
+                    "lean_symbol": "LexVerify.Laws.RNT_MTC.GravedadTransito"
+                  }
+                ]
+              },
+              {
+                "numero": "II",
+                "titulo": "Medidas Preventivas y Sanciones",
+                "articulos": [
+                  {
+                    "numero": "311",
+                    "epigrafe": "Sanción pecuniaria",
+                    "texto": "Sanción pecuniaria",
+                    "incisos": [
+                      {
+                        "id": "311.1",
+                        "label": "1.",
+                        "texto": "Las sanciones pecuniarias por infracciones de tránsito aplicables a los conductores se imponen de acuerdo a los siguientes porcentajes de la Unidad Impositiva Tributaria (UIT) vigente al momento del pago:",
+                        "sub_incisos": [
+                          {
+                            "id": "311.1.1",
+                            "label": "1.1",
+                            "texto": "Infracciones Muy Graves (MG): Multa equivalente al 100%, 50%, 24% o 12% de la Unidad Impositiva Tributaria, según corresponda al código de infracción.",
+                            "sub_incisos": [],
+                            "modificatorias": []
+                          },
+                          {
+                            "id": "311.1.2",
+                            "label": "1.2",
+                            "texto": "Infracciones Graves (G): Multa equivalente al 8% de la Unidad Impositiva Tributaria.",
+                            "sub_incisos": [],
+                            "modificatorias": []
+                          },
+                          {
+                            "id": "311.1.3",
+                            "label": "1.3",
+                            "texto": "Infracciones Leves (L): Multa equivalente al 4% de la Unidad Impositiva Tributaria.",
+                            "sub_incisos": [],
+                            "modificatorias": []
+                          }
+                        ],
+                        "modificatorias": []
+                      }
+                    ],
+                    "fecha_vigencia": "2009-07-21",
+                    "vigente": true,
+                    "modificatorias": [],
+                    "lean_symbol": "LexVerify.Laws.RNT_MTC.multaBaseCentimos"
+                  },
+                  {
+                    "numero": "313",
+                    "epigrafe": "Sanciones no pecuniarias",
+                    "texto": "Sanciones no pecuniarias",
+                    "incisos": [
+                      {
+                        "id": "313.1",
+                        "label": "1.",
+                        "texto": "Por acumulación de infracciones firmes en sede administrativa mediante el Sistema de Control de Licencias de Conducir por Puntos, cuando el conductor alcance el tope de cien (100) puntos se aplicarán las siguientes sanciones:",
+                        "sub_incisos": [
+                          {
+                            "id": "313.1.1",
+                            "label": "1.1",
+                            "texto": "Primera acumulación de cien (100) puntos: Suspensión de la licencia de conducir por un período de seis (6) meses.",
+                            "sub_incisos": [],
+                            "modificatorias": []
+                          },
+                          {
+                            "id": "313.1.2",
+                            "label": "1.2",
+                            "texto": "Segunda acumulación de cien (100) puntos: Suspensión de la licencia de conducir por un período de doce (12) meses.",
+                            "sub_incisos": [],
+                            "modificatorias": []
+                          },
+                          {
+                            "id": "313.1.3",
+                            "label": "1.3",
+                            "texto": "Tercera acumulación de cien (100) puntos: Cancelación definitiva de la licencia de conducir e inhabilitación del conductor.",
+                            "sub_incisos": [],
+                            "modificatorias": []
+                          }
+                        ],
+                        "modificatorias": []
+                      }
+                    ],
+                    "fecha_vigencia": "2009-07-21",
+                    "vigente": true,
+                    "modificatorias": [],
+                    "lean_symbol": "LexVerify.Laws.RNT_MTC.evaluarSancionPuntosArt313"
+                  }
+                ]
+              },
+              {
+                "numero": "IV",
+                "titulo": "Procedimiento Sancionador",
+                "articulos": [
+                  {
+                    "numero": "336",
+                    "epigrafe": "Trámite del procedimiento sancionador",
+                    "texto": "Recibida la copia de la papeleta de infracción, el presunto infractor puede acogerse a los siguientes supuestos:",
+                    "incisos": [
+                      {
+                        "id": "336.1",
+                        "label": "1.",
+                        "texto": "Si existe reconocimiento voluntario de la infracción:",
+                        "sub_incisos": [
+                          {
+                            "id": "336.1.1",
+                            "label": "1.1",
+                            "texto": "Abonar el diecisiete por ciento (17%) del importe previsto para la infracción cometida, dentro de los cinco (5) días hábiles contados a partir del día siguiente de su notificación, salvo las infracciones expresamente exceptuadas de este beneficio.",
+                            "sub_incisos": [],
+                            "modificatorias": []
+                          },
+                          {
+                            "id": "336.1.2",
+                            "label": "1.2",
+                            "texto": "Abonar el treinta y tres por ciento (33%) del referido importe, dentro del período comprendido desde el sexto día hábil hasta el último día hábil previo a la notificación de la resolución administrativa sancionadora.",
+                            "sub_incisos": [],
+                            "modificatorias": []
+                          }
+                        ],
+                        "modificatorias": []
+                      },
+                      {
+                        "id": "336.2",
+                        "label": "2.",
+                        "texto": "Si no existe reconocimiento voluntario de la infracción: Presentar su descargo ante la unidad orgánica o dependencia que la autoridad competente señale, dentro de los cinco (5) días hábiles contados a partir del día siguiente de la notificación de la presunta infracción.",
+                        "sub_incisos": [],
+                        "modificatorias": []
+                      }
+                    ],
+                    "fecha_vigencia": "2009-07-21",
+                    "vigente": true,
+                    "modificatorias": [],
+                    "lean_symbol": "LexVerify.Laws.RNT_MTC.evaluarProntoPagoArt336"
+                  }
+                ]
+              }
+            ],
+            "articulos_directos": []
+          }
+        ],
+        "disposiciones_complementarias": [
+          {
+            "categoria": "final",
+            "numero": "PRIMERA",
+            "texto": "El Anexo I del presente Texto Único Ordenado contiene el Cuadro de Tipificación, Sanciones, Medidas Preventivas y Control de Puntos aplicables a las infracciones al tránsito terrestre.",
+            "fecha_vigencia": "2009-07-21"
+          }
+        ],
+        "historial_modificatorias": [
+          {
+            "norma_modificatoria": "Decreto Supremo N.° 016-2009-MTC",
+            "articulo_modificatorio": "Texto íntegro TUO",
+            "fecha_publicacion": "2009-04-22",
+            "fecha_vigencia": "2009-07-21",
+            "tipo_cambio": "creacion",
+            "resumen": "Aprueba el Texto Único Ordenado del Reglamento Nacional de Tránsito — Código de Tránsito.",
+            "fuente_url": null
+          }
+        ]
+      },
+      "lean_files": [
+        {
+          "path": "lean/LexVerify/Laws/RNT_MTC/Transito.lean",
+          "role": "law",
+          "lines": 116,
+          "theorem_count": 0,
+          "content": "import LexVerify.Core\n\nnamespace LexVerify.Laws.RNT_MTC\n\nopen LexVerify.Core\n\n/-- Trazabilidad: D.S. N.° 016-2009-MTC (TUO RNT), Art. 296°. -/\ndef refArt296_RNT : NormRef :=\n  { ley := \"D.S. N.° 016-2009-MTC (TUO RNT)\"\n  , articulo := \"Art. 296°\"\n  , inciso := none\n  , fechaVigencia := \"2009-07-21\"\n  , fuente := \"SPIJ / SUTRAN / El Peruano\"\n  }\n\n/-- Trazabilidad: D.S. N.° 016-2009-MTC (TUO RNT), Art. 311°, inc. 1. -/\ndef refArt311_RNT : NormRef :=\n  { ley := \"D.S. N.° 016-2009-MTC (TUO RNT)\"\n  , articulo := \"Art. 311°\"\n  , inciso := some \"1.1 - 1.3\"\n  , fechaVigencia := \"2009-07-21\"\n  , fuente := \"SPIJ / SUTRAN / El Peruano\"\n  }\n\n/-- Trazabilidad: D.S. N.° 016-2009-MTC (TUO RNT), Art. 313°, inc. 1. -/\ndef refArt313_RNT : NormRef :=\n  { ley := \"D.S. N.° 016-2009-MTC (TUO RNT)\"\n  , articulo := \"Art. 313°\"\n  , inciso := some \"1.1 - 1.3\"\n  , fechaVigencia := \"2009-07-21\"\n  , fuente := \"SPIJ / SUTRAN / El Peruano\"\n  }\n\n/-- Trazabilidad: D.S. N.° 016-2009-MTC (TUO RNT), Art. 336°, inc. 1. -/\ndef refArt336_RNT : NormRef :=\n  { ley := \"D.S. N.° 016-2009-MTC (TUO RNT)\"\n  , articulo := \"Art. 336°\"\n  , inciso := some \"1.1 - 1.2\"\n  , fechaVigencia := \"2009-07-21\"\n  , fuente := \"SPIJ / SUTRAN / El Peruano\"\n  }\n\n/--\nCalificación pecuniaria de infracciones de tránsito según Art. 296° y Art. 311°.\nTrazabilidad: ley = D.S. N.° 016-2009-MTC, articulo = Arts. 296° y 311°,\ninciso = 1.1 - 1.3, fecha_vigencia = 2009-07-21, fuente = SPIJ / SUTRAN.\n-/\ninductive GravedadTransito where\n  | leve\n  | grave\n  | muyGrave12\n  | muyGrave24\n  | muyGrave50\n  | muyGrave100\n  deriving Repr, DecidableEq\n\n/-- Porcentaje de la UIT aplicable según la gravedad de la infracción (Art. 311°). -/\ndef porcentajeUITArt311 : GravedadTransito → Nat\n  | .leve => 4\n  | .grave => 8\n  | .muyGrave12 => 12\n  | .muyGrave24 => 24\n  | .muyGrave50 => 50\n  | .muyGrave100 => 100\n\n/-- Monto base de la multa en céntimos según valor de la UIT (Art. 311°). -/\ndef multaBaseCentimos (uit : UITCentimos) (g : GravedadTransito) : MontoCentimos :=\n  (porcentajeUITArt311 g * uit) / 100\n\n/-- Sanciones no pecuniarias por acumulación de 100 puntos firmes (Art. 313°). -/\ninductive SancionPuntos where\n  | sinSancion\n  | suspension6Meses\n  | suspension12Meses\n  | cancelacionDefinitiva\n  deriving Repr, DecidableEq\n\n/--\nDetermina la sanción no pecuniaria por acumulación de puntos (Art. 313° inc. 1).\nTrazabilidad: ley = D.S. N.° 016-2009-MTC, articulo = Art. 313°, inciso = 1.1 - 1.3,\nfecha_vigencia = 2009-07-21, fuente = SPIJ / SUTRAN / El Peruano.\n-/\ndef evaluarSancionPuntosArt313 (puntos acumulados100Previos : Nat) : SancionPuntos :=\n  if puntos < 100 then .sinSancion\n  else\n    match acumulados100Previos with\n    | 0 => .suspension6Meses\n    | 1 => .suspension12Meses\n    | _ => .cancelacionDefinitiva\n\n/--\nPorcentaje a abonar por reconocimiento voluntario según día hábil desde el día siguiente\na la notificación (Art. 336° inc. 1):\n- Días 1 a 5 hábiles: 17%\n- Desde el día 6 hábil hasta antes de resolución sancionadora: 33%\n- Día 0 (mismo día de notificación): vacío literal en la redacción \"a partir del día siguiente\".\nTrazabilidad: ley = D.S. N.° 016-2009-MTC, articulo = Art. 336°, inciso = 1.1 - 1.2,\nfecha_vigencia = 2009-07-21, fuente = SPIJ / SUTRAN / El Peruano.\n-/\ndef evaluarProntoPagoArt336 (diaHabil : Nat) (esExceptuada : Bool) : ResultadoNormativo Nat :=\n  if esExceptuada then\n    .valido 100\n  else if diaHabil = 0 then\n    .vacioLegal\n      \"El Art. 336 inc. 1.1 inicia el cómputo desde el día hábil siguiente (día 1), dejando el día 0 sin cobertura literal.\"\n  else if diaHabil ≤ 5 then\n    .valido 17\n  else\n    .valido 33\n\n/-- Monto efectivo en céntimos aplicando el porcentaje correspondiente del Art. 336°. -/\ndef montoProntoPagoCentimos (uit : UITCentimos) (g : GravedadTransito) (porcentaje : Nat) :\n    MontoCentimos :=\n  (multaBaseCentimos uit g * porcentaje) / 100\n\nend LexVerify.Laws.RNT_MTC"
+        },
+        {
+          "path": "lean/LexVerify/Audits/RNT_Audit.lean",
+          "role": "audit",
+          "lines": 55,
+          "theorem_count": 4,
+          "content": "import LexVerify.Laws.RNT_MTC\n\nnamespace LexVerify.Audits.RNT\n\nopen LexVerify.Core\nopen LexVerify.Laws.RNT_MTC\n\n-- ============================================================================\n-- Invariantes Positivos Verificados (TUO RNT - D.S. N.° 016-2009-MTC)\n-- ============================================================================\n\n/-- Escala estrictamente creciente de sanciones pecuniarias del Art. 311° (% UIT). -/\ntheorem escala_multas_art311_creciente :\n    porcentajeUITArt311 .leve < porcentajeUITArt311 .grave ∧\n    porcentajeUITArt311 .grave < porcentajeUITArt311 .muyGrave12 ∧\n    porcentajeUITArt311 .muyGrave12 < porcentajeUITArt311 .muyGrave24 ∧\n    porcentajeUITArt311 .muyGrave24 < porcentajeUITArt311 .muyGrave50 ∧\n    porcentajeUITArt311 .muyGrave50 < porcentajeUITArt311 .muyGrave100 := by\n  decide\n\n/-- Con menos de 100 puntos firmes acumulados no procede sanción por puntos (Art. 313°). -/\ntheorem puntos_art313_sin_sancion_bajo_100 (pts prev : Nat) (h : pts < 100) :\n    evaluarSancionPuntosArt313 pts prev = .sinSancion := by\n  simp [evaluarSancionPuntosArt313, h]\n\n/-- Escalonamiento progresivo de 6 meses -> 12 meses -> cancelación definitiva (Art. 313°). -/\ntheorem puntos_art313_escalonamiento :\n    evaluarSancionPuntosArt313 100 0 = .suspension6Meses ∧\n    evaluarSancionPuntosArt313 100 1 = .suspension12Meses ∧\n    evaluarSancionPuntosArt313 100 2 = .cancelacionDefinitiva := by\n  decide\n\n-- ============================================================================\n-- Legal CVE Demostrado con Contraejemplo Concreto\n-- ============================================================================\n\n/--\nLEGAL-CVE-2026-0006: Doble defecto en el Art. 336° inc. 1 (pronto pago de papeletas):\n1. Vacío literal para el día 0 (mismo día de notificación antes del \"día hábil siguiente\").\n2. Salto discreto (cliff) nocturno del 17% al 33% entre el día hábil 5 y el día 6:\n   para una infracción Muy Grave de 100% UIT en 2026 (S/ 5,500.00), la multa a pagar\n   salta de S/ 935.00 (93,500 céntimos) a S/ 1,815.00 (181,500 céntimos), un\n   incremento abrupto de S/ 880.00 (88,000 céntimos) en un solo día.\n-/\ntheorem cve_rnt_art336_salto_y_dia_cero :\n    (∃ msg, evaluarProntoPagoArt336 0 false = .vacioLegal msg) ∧\n    evaluarProntoPagoArt336 5 false = .valido 17 ∧\n    evaluarProntoPagoArt336 6 false = .valido 33 ∧\n    montoProntoPagoCentimos uit2026 .muyGrave100 17 = 93500 ∧\n    montoProntoPagoCentimos uit2026 .muyGrave100 33 = 181500 ∧\n    montoProntoPagoCentimos uit2026 .muyGrave100 33 -\n      montoProntoPagoCentimos uit2026 .muyGrave100 17 = 88000 := by\n  refine ⟨⟨_, rfl⟩, by decide, by decide, by decide, by decide, by decide⟩\n\nend LexVerify.Audits.RNT"
+        },
+        {
+          "path": "lean/LexVerify/Core/UIT.lean",
+          "role": "core",
+          "lines": 41,
+          "theorem_count": 0,
+          "content": "import LexVerify.Core.Basic\n\nnamespace LexVerify.Core\n\n/-- Unidad Impositiva Tributaria (UIT) expressed in céntimos (S/ 1.00 = 100 céntimos). -/\nabbrev UITCentimos := MontoCentimos\n\n/--\nUIT vigente para el ejercicio 2025: S/ 5,350.00 = 535,000 céntimos.\nTrazabilidad: D.S. N.° 260-2024-EF, Art. 1, vigente desde 2025-01-01 (El Peruano).\n-/\ndef uit2025 : UITCentimos := 535000\n\n/--\nUIT vigente para el ejercicio 2026: S/ 5,500.00 = 550,000 céntimos.\nTrazabilidad: D.S. N.° 301-2025-EF, Art. 1, publicado 2025-12-17, vigente desde 2026-01-01 (El Peruano).\n-/\ndef uit2026 : UITCentimos := 550000\n\n/-- Compute an integer multiple of a UIT value in céntimos. -/\ndef multiplosUIT (n : Nat) (uit : UITCentimos) : MontoCentimos :=\n  n * uit\n\n/-- Convert scaled hundredths of céntimos (percentage points * céntimos) back to céntimos. -/\ndef desdeX100 (valorX100 : Nat) : MontoCentimos :=\n  valorX100 / 100\n\ntheorem multiplosUIT_mono (n : Nat) (uit₁ uit₂ : UITCentimos) (h : uit₁ ≤ uit₂) :\n    multiplosUIT n uit₁ ≤ multiplosUIT n uit₂ := by\n  simp only [multiplosUIT]\n  exact Nat.mul_le_mul_left n h\n\ntheorem multiplosUIT_add (a b : Nat) (uit : UITCentimos) :\n    multiplosUIT a uit + multiplosUIT b uit = multiplosUIT (a + b) uit := by\n  simp only [multiplosUIT]\n  exact (Nat.add_mul a b uit).symm\n\ntheorem uit2026_gt_uit2025 : uit2025 < uit2026 := by\n  decide\n\nend LexVerify.Core"
+        }
+      ],
+      "article_traceability": {
+        "296": {
+          "lean_file": "lean/LexVerify/Laws/RNT_MTC/Transito.lean",
+          "symbol": "LexVerify.Laws.RNT_MTC.GravedadTransito",
+          "leaf_symbol": "GravedadTransito",
+          "start_line": 43,
+          "end_line": 55
+        },
+        "311": {
+          "lean_file": "lean/LexVerify/Laws/RNT_MTC/Transito.lean",
+          "symbol": "LexVerify.Laws.RNT_MTC.multaBaseCentimos",
+          "leaf_symbol": "multaBaseCentimos",
+          "start_line": 66,
+          "end_line": 68
+        },
+        "313": {
+          "lean_file": "lean/LexVerify/Laws/RNT_MTC/Transito.lean",
+          "symbol": "LexVerify.Laws.RNT_MTC.evaluarSancionPuntosArt313",
+          "leaf_symbol": "evaluarSancionPuntosArt313",
+          "start_line": 78,
+          "end_line": 89
+        },
+        "336": {
+          "lean_file": "lean/LexVerify/Laws/RNT_MTC/Transito.lean",
+          "symbol": "LexVerify.Laws.RNT_MTC.evaluarProntoPagoArt336",
+          "leaf_symbol": "evaluarProntoPagoArt336",
+          "start_line": 91,
+          "end_line": 109
+        }
+      },
+      "cve_ids": [
+        "LEGAL-CVE-2026-0006"
+      ],
+      "stats": {
+        "articles": 4,
+        "incisos": 4,
+        "theorems": 4,
+        "cves": 1
+      }
+    },
+    {
+      "id": "consumidor_29571",
+      "registry_status": "auto_ingested",
+      "verification_status": "formalizado_auditado",
+      "source_format": "txt",
+      "canonical": {
+        "schema_version": "1.0.0",
+        "metadata": {
+          "id": "consumidor_29571",
+          "codigo_oficial": "Ley N.° 29571 (mod. Ley N.° 31435)",
+          "titulo": "Código de Protección y Defensa del Consumidor",
+          "tipo": "ley",
+          "entidad_emisora": "Congreso de la República",
+          "fecha_publicacion": "2010-09-02",
+          "fecha_vigencia": "2010-10-02",
+          "fecha_corte": "2026-12-16",
+          "fuente_oficial": "SPIJ / INDECOPI / Diario Oficial El Peruano",
+          "fuente_url": "https://www.gob.pe/indecopi",
+          "archivo_raw": "data/raw/consumidor_ley_29571_y_31435.txt"
+        },
+        "titulos": [
+          {
+            "numero": "I",
+            "titulo": "DERECHOS DE LOS CONSUMIDORES Y RELACIÓN DE CONSUMO",
+            "capitulos": [
+              {
+                "numero": "III",
+                "titulo": "Protección de los Intereses Económicos",
+                "articulos": [
+                  {
+                    "numero": "24",
+                    "epigrafe": "Servicio de atención de reclamos",
+                    "texto": "Servicio de atención de reclamos",
+                    "incisos": [
+                      {
+                        "id": "24.24.1",
+                        "label": "24.1",
+                        "texto": "Sin perjuicio del derecho de los consumidores de iniciar las acciones correspondientes ante las autoridades competentes, los proveedores están obligados a atender los reclamos presentados por sus consumidores y dar respuesta a los mismos en un plazo no mayor de quince (15) días hábiles improrrogables.",
+                        "sub_incisos": [],
+                        "modificatorias": []
+                      }
+                    ],
+                    "fecha_vigencia": "2010-10-02",
+                    "vigente": true,
+                    "modificatorias": [],
+                    "lean_symbol": "LexVerify.Laws.Consumidor_29571.plazoRespuestaReclamoHabiles"
+                  }
+                ]
+              }
+            ],
+            "articulos_directos": []
+          },
+          {
+            "numero": "V",
+            "titulo": "RESPONSABILIDAD Y SANCIONES",
+            "capitulos": [
+              {
+                "numero": "III",
+                "titulo": "Procedimiento Sancionador en Materia de Protección al Consumidor",
+                "articulos": [
+                  {
+                    "numero": "110",
+                    "epigrafe": "Sanciones administrativas",
+                    "texto": "El órgano resolutivo puede sancionar las infracciones administrativas a que se refiere el artículo 108 con amonestación y multas de hasta cuatrocientos cincuenta (450) Unidades Impositivas Tributarias (UIT), las cuales son calificadas de la siguiente manera:",
+                    "incisos": [
+                      {
+                        "id": "110.1",
+                        "label": "1.",
+                        "texto": "Infracciones leves, con una amonestación o con una multa de hasta cincuenta (50) UIT.",
+                        "sub_incisos": [],
+                        "modificatorias": []
+                      },
+                      {
+                        "id": "110.2",
+                        "label": "2.",
+                        "texto": "Infracciones graves, con una multa de hasta ciento cincuenta (150) UIT.",
+                        "sub_incisos": [],
+                        "modificatorias": []
+                      },
+                      {
+                        "id": "110.3",
+                        "label": "3.",
+                        "texto": "Infracciones muy graves, con una multa de hasta cuatrocientos cincuenta (450) UIT.",
+                        "sub_incisos": [],
+                        "modificatorias": []
+                      },
+                      {
+                        "id": "110.4",
+                        "label": "4.",
+                        "texto": "En el caso de las microempresas, la multa no puede superar el diez por ciento (10%) de las ventas o ingresos brutos percibidos por el infractor, relativos a todas sus actividades económicas, correspondientes al ejercicio inmediato anterior al de la expedición de la resolución de primera instancia, siempre que se haya acreditado dichos ingresos, no se configure reincidencia y el caso no verse sobre la vida, salud o integridad de los consumidores.",
+                        "sub_incisos": [],
+                        "modificatorias": []
+                      }
+                    ],
+                    "fecha_vigencia": "2010-10-02",
+                    "vigente": true,
+                    "modificatorias": [],
+                    "lean_symbol": "LexVerify.Laws.Consumidor_29571.multaMaximaArt110"
+                  }
+                ]
+              }
+            ],
+            "articulos_directos": []
+          }
+        ],
+        "disposiciones_complementarias": [
+          {
+            "categoria": "final",
+            "numero": "PRIMERA",
+            "texto": "El presente Código entra en vigencia a los treinta (30) días calendario contados a partir del día siguiente de su publicación en el Diario Oficial El Peruano, siendo de aplicación supletoria las disposiciones de la Ley del Procedimiento Administrativo General.",
+            "fecha_vigencia": "2010-10-02"
+          }
+        ],
+        "historial_modificatorias": [
+          {
+            "norma_modificatoria": "Ley N.° 29571",
+            "articulo_modificatorio": "Texto original",
+            "fecha_publicacion": "2010-09-02",
+            "fecha_vigencia": "2010-10-02",
+            "tipo_cambio": "creacion",
+            "resumen": "Promulga el Código de Protección y Defensa del Consumidor.",
+            "fuente_url": null
+          },
+          {
+            "norma_modificatoria": "Ley N.° 31435",
+            "articulo_modificatorio": "Artículo Único (modifica Art. 24.1)",
+            "fecha_publicacion": "2022-03-22",
+            "fecha_vigencia": "2022-05-21",
+            "tipo_cambio": "modificacion",
+            "resumen": "Reduce el plazo de respuesta de reclamos de 30 días calendario prorrogables a 15 días hábiles improrrogables.",
+            "fuente_url": null
+          }
+        ]
+      },
+      "lean_files": [
+        {
+          "path": "lean/LexVerify/Laws/Consumidor_29571/SancionesYReclamos.lean",
+          "role": "law",
+          "lines": 69,
+          "theorem_count": 0,
+          "content": "import LexVerify.Core\n\nnamespace LexVerify.Laws.Consumidor_29571\n\nopen LexVerify.Core\n\n/-- Trazabilidad: Ley N.° 29571, Art. 24°, inc. 24.1 mod. Ley N.° 31435. -/\ndef refArt24_1_Consumidor : NormRef :=\n  { ley := \"Ley N.° 29571 (mod. Ley N.° 31435)\"\n  , articulo := \"Art. 24°\"\n  , inciso := some \"24.1\"\n  , fechaVigencia := \"2022-05-21\"\n  , fuente := \"SPIJ / INDECOPI / El Peruano\"\n  }\n\n/-- Trazabilidad: Ley N.° 29571, Art. 110° (sanciones administrativas y tope microempresa). -/\ndef refArt110_Consumidor : NormRef :=\n  { ley := \"Ley N.° 29571\"\n  , articulo := \"Art. 110°\"\n  , inciso := some \"1 - 4\"\n  , fechaVigencia := \"2010-10-02\"\n  , fuente := \"SPIJ / INDECOPI / El Peruano\"\n  }\n\n/--\nPlazo máximo improrrogable para responder reclamos de consumo tras la Ley N.° 31435.\nTrazabilidad: ley = Ley N.° 29571 (mod. Ley N.° 31435), articulo = Art. 24°,\ninciso = 24.1, fecha_vigencia = 2022-05-21, fuente = SPIJ / El Peruano.\n-/\ndef plazoRespuestaReclamoHabiles : Nat := 15\n\n/-- Verifica si el proveedor respondió dentro de los 15 días hábiles improrrogables. -/\ndef reclamoRespondidoEnPlazo (diasHabiles : Nat) : Bool :=\n  decide (diasHabiles ≤ plazoRespuestaReclamoHabiles)\n\n/-- Calificación de infracciones administrativas ante INDECOPI (Art. 110°). -/\ninductive GravedadConsumidor where\n  | leve\n  | grave\n  | muyGrave\n  deriving Repr, DecidableEq\n\n/-- Tope máximo de multa en UIT según gravedad de la infracción (Art. 110°, inc. 1-3). -/\ndef topeMultaUITArt110 : GravedadConsumidor → Nat\n  | .leve => 50\n  | .grave => 150\n  | .muyGrave => 450\n\n/-- Umbral de ventas anuales para calificación como microempresa (150 UIT, TUO Ley MYPE). -/\ndef limiteVentasMicroempresaUIT : Nat := 150\n\n/--\nMulta máxima legal aplicable bajo el Art. 110° considerando el tope del 10% de\ningresos brutos anuales cuando el proveedor califica como microempresa (≤ 150 UIT)\ny cumple las condiciones legales (ingresos acreditados, sin reincidencia ni afectación\na vida/salud/integridad).\nTrazabilidad: ley = Ley N.° 29571, articulo = Art. 110°, inciso = 1 - 4,\nfecha_vigencia = 2010-10-02, fuente = SPIJ / INDECOPI / El Peruano.\n-/\ndef multaMaximaArt110 (uit ingresosAnuales : MontoCentimos) (g : GravedadConsumidor)\n    (cumpleCondicionesTope : Bool) : MontoCentimos :=\n  let topeGeneral := multiplosUIT (topeMultaUITArt110 g) uit\n  let esMicro := decide (ingresosAnuales ≤ multiplosUIT limiteVentasMicroempresaUIT uit)\n  if esMicro && cumpleCondicionesTope then\n    min topeGeneral (ingresosAnuales / 10)\n  else\n    topeGeneral\n\nend LexVerify.Laws.Consumidor_29571"
+        },
+        {
+          "path": "lean/LexVerify/Audits/Consumidor_Audit.lean",
+          "role": "audit",
+          "lines": 54,
+          "theorem_count": 4,
+          "content": "import LexVerify.Laws.Consumidor_29571\n\nnamespace LexVerify.Audits.Consumidor\n\nopen LexVerify.Core\nopen LexVerify.Laws.Consumidor_29571\n\n-- ============================================================================\n-- Invariantes Positivos Verificados (Ley N.° 29571 / Ley N.° 31435)\n-- ============================================================================\n\n/-- Escala creciente de topes de multa en el Art. 110°: 50 < 150 < 450 UIT. -/\ntheorem topes_art110_crecientes :\n    topeMultaUITArt110 .leve < topeMultaUITArt110 .grave ∧\n    topeMultaUITArt110 .grave < topeMultaUITArt110 .muyGrave := by\n  decide\n\n/-- El plazo improrrogable de respuesta de reclamos (Ley 31435) vence exactamente tras el día 15. -/\ntheorem reclamo_ley31435_en_plazo_limite :\n    reclamoRespondidoEnPlazo 15 = true ∧ reclamoRespondidoEnPlazo 16 = false := by\n  decide\n\n/-- Cuando aplica el tope protector de microempresa, la multa nunca excede 10% de sus ingresos. -/\ntheorem tope_microempresa_acotado (uit ingresos : Nat) (g : GravedadConsumidor)\n    (hMicro : ingresos ≤ 150 * uit) :\n    multaMaximaArt110 uit ingresos g true ≤ ingresos / 10 := by\n  unfold multaMaximaArt110 multiplosUIT limiteVentasMicroempresaUIT\n  dsimp only [MontoCentimos, UITCentimos]\n  have hDec : decide (ingresos ≤ 150 * uit) = true := decide_eq_true hMicro\n  simp [hDec]\n  omega\n\n-- ============================================================================\n-- Legal CVE Demostrado con Contraejemplo Concreto\n-- ============================================================================\n\n/--\nLEGAL-CVE-2026-0007: Acantilado sancionador (\"cliff\") de 30x en el Art. 110° por\nel umbral rígido de microempresa (150 UIT). Con UIT 2026 = S/ 5,500.00:\n- Con ingresos anuales de 150 UIT exactas (S/ 825,000.00 = 82,500,000 céntimos),\n  la multa máxima por infracción muy grave tiene tope de 10% = S/ 82,500.00\n  (8,250,000 céntimos).\n- Ganar S/ 1.00 adicional (S/ 825,001.00 = 82,500,100 céntimos) hace perder la\n  condición de microempresa y dispara el tope máximo legal a 450 UIT =\n  S/ 2,475,000.00 (247,500,000 céntimos): un salto de 30 veces por S/ 1.00 de ventas.\n-/\ntheorem cve_consumidor_art110_acantilado_microempresa_2026 :\n    multaMaximaArt110 uit2026 82500000 .muyGrave true = 8250000 ∧\n    multaMaximaArt110 uit2026 82500100 .muyGrave true = 247500000 ∧\n    multaMaximaArt110 uit2026 82500100 .muyGrave true =\n      30 * multaMaximaArt110 uit2026 82500000 .muyGrave true := by\n  decide\n\nend LexVerify.Audits.Consumidor"
+        },
+        {
+          "path": "lean/LexVerify/Core/UIT.lean",
+          "role": "core",
+          "lines": 41,
+          "theorem_count": 0,
+          "content": "import LexVerify.Core.Basic\n\nnamespace LexVerify.Core\n\n/-- Unidad Impositiva Tributaria (UIT) expressed in céntimos (S/ 1.00 = 100 céntimos). -/\nabbrev UITCentimos := MontoCentimos\n\n/--\nUIT vigente para el ejercicio 2025: S/ 5,350.00 = 535,000 céntimos.\nTrazabilidad: D.S. N.° 260-2024-EF, Art. 1, vigente desde 2025-01-01 (El Peruano).\n-/\ndef uit2025 : UITCentimos := 535000\n\n/--\nUIT vigente para el ejercicio 2026: S/ 5,500.00 = 550,000 céntimos.\nTrazabilidad: D.S. N.° 301-2025-EF, Art. 1, publicado 2025-12-17, vigente desde 2026-01-01 (El Peruano).\n-/\ndef uit2026 : UITCentimos := 550000\n\n/-- Compute an integer multiple of a UIT value in céntimos. -/\ndef multiplosUIT (n : Nat) (uit : UITCentimos) : MontoCentimos :=\n  n * uit\n\n/-- Convert scaled hundredths of céntimos (percentage points * céntimos) back to céntimos. -/\ndef desdeX100 (valorX100 : Nat) : MontoCentimos :=\n  valorX100 / 100\n\ntheorem multiplosUIT_mono (n : Nat) (uit₁ uit₂ : UITCentimos) (h : uit₁ ≤ uit₂) :\n    multiplosUIT n uit₁ ≤ multiplosUIT n uit₂ := by\n  simp only [multiplosUIT]\n  exact Nat.mul_le_mul_left n h\n\ntheorem multiplosUIT_add (a b : Nat) (uit : UITCentimos) :\n    multiplosUIT a uit + multiplosUIT b uit = multiplosUIT (a + b) uit := by\n  simp only [multiplosUIT]\n  exact (Nat.add_mul a b uit).symm\n\ntheorem uit2026_gt_uit2025 : uit2025 < uit2026 := by\n  decide\n\nend LexVerify.Core"
+        }
+      ],
+      "article_traceability": {
+        "24": {
+          "lean_file": "lean/LexVerify/Laws/Consumidor_29571/SancionesYReclamos.lean",
+          "symbol": "LexVerify.Laws.Consumidor_29571.plazoRespuestaReclamoHabiles",
+          "leaf_symbol": "plazoRespuestaReclamoHabiles",
+          "start_line": 25,
+          "end_line": 30
+        },
+        "110": {
+          "lean_file": "lean/LexVerify/Laws/Consumidor_29571/SancionesYReclamos.lean",
+          "symbol": "LexVerify.Laws.Consumidor_29571.multaMaximaArt110",
+          "leaf_symbol": "multaMaximaArt110",
+          "start_line": 52,
+          "end_line": 67
+        }
+      },
+      "cve_ids": [
+        "LEGAL-CVE-2026-0007"
+      ],
+      "stats": {
+        "articles": 2,
+        "incisos": 5,
+        "theorems": 4,
+        "cves": 1
+      }
+    },
+    {
+      "id": "codigo_tributario",
+      "registry_status": "auto_ingested",
+      "verification_status": "formalizado_auditado",
+      "source_format": "txt",
+      "canonical": {
+        "schema_version": "1.0.0",
+        "metadata": {
+          "id": "codigo_tributario",
+          "codigo_oficial": "D.S. N.° 133-2013-EF (TUO del Código Tributario)",
+          "titulo": "Texto Único Ordenado del Código Tributario",
+          "tipo": "tuo",
+          "entidad_emisora": "Ministerio de Economía y Finanzas",
+          "fecha_publicacion": "2013-06-22",
+          "fecha_vigencia": "2013-06-23",
+          "fecha_corte": "2026-12-16",
+          "fuente_oficial": "SUNAT / MEF / Diario Oficial El Peruano",
+          "fuente_url": "https://www.sunat.gob.pe/legislacion/codigo/",
+          "archivo_raw": "data/raw/codigo_tributario_ds_133_2013_ef.txt"
+        },
+        "titulos": [
+          {
+            "numero": "I",
+            "titulo": "LA OBLIGACIÓN TRIBUTARIA",
+            "capitulos": [
+              {
+                "numero": "IV",
+                "titulo": "Prescripción",
+                "articulos": [
+                  {
+                    "numero": "43",
+                    "epigrafe": "Plazos de prescripción",
+                    "texto": "La acción de la Administración Tributaria para determinar la obligación tributaria, así como la acción para exigir su pago y aplicar sanciones prescribe a los cuatro (4) años, y a los seis (6) años para quienes no hayan presentado la declaración respectiva. Dichas acciones prescriben a los diez (10) años cuando el Agente de retención o percepción no ha pagado el tributo retenido o percibido.",
+                    "incisos": [
+                      {
+                        "id": "43.1",
+                        "label": "1.",
+                        "texto": "Cuatro (4) años para determinar la obligación tributaria, exigir su pago y aplicar sanciones respecto de contribuyentes que presentaron la declaración respectiva.",
+                        "sub_incisos": [],
+                        "modificatorias": []
+                      },
+                      {
+                        "id": "43.2",
+                        "label": "2.",
+                        "texto": "Seis (6) años para determinar la obligación tributaria, exigir su pago y aplicar sanciones respecto de quienes no hayan presentado la declaración respectiva.",
+                        "sub_incisos": [],
+                        "modificatorias": []
+                      },
+                      {
+                        "id": "43.3",
+                        "label": "3.",
+                        "texto": "Diez (10) años cuando el agente de retención o percepción no ha pagado el tributo retenido o percibido.",
+                        "sub_incisos": [],
+                        "modificatorias": []
+                      },
+                      {
+                        "id": "43.4",
+                        "label": "4.",
+                        "texto": "Cuatro (4) años para la acción del contribuyente para solicitar o efectuar la compensación, así como para solicitar la devolución de pagos indebidos o en exceso.",
+                        "sub_incisos": [],
+                        "modificatorias": []
+                      }
+                    ],
+                    "fecha_vigencia": "2013-06-23",
+                    "vigente": true,
+                    "modificatorias": [],
+                    "lean_symbol": "LexVerify.Laws.CodigoTributario.plazoPrescripcionSunatAnios"
+                  }
+                ]
+              }
+            ],
+            "articulos_directos": []
+          },
+          {
+            "numero": "III",
+            "titulo": "PROCEDIMIENTO CONTENCIOSO TRIBUTARIO",
+            "capitulos": [
+              {
+                "numero": "II",
+                "titulo": "Reclamación",
+                "articulos": [
+                  {
+                    "numero": "137",
+                    "epigrafe": "Requisitos de admisibilidad",
+                    "texto": "La reclamación se iniciará de acuerdo a los requisitos y condiciones siguientes: tratándose de Resoluciones de Determinación, Resoluciones de Multa u otros actos reclamables, deberá presentarse en el término improrrogable de veinte (20) días hábiles computados desde el día hábil siguiente a aquél en que se notificó el acto o resolución recurrida.",
+                    "incisos": [],
+                    "fecha_vigencia": "2013-06-23",
+                    "vigente": true,
+                    "modificatorias": [],
+                    "lean_symbol": "LexVerify.Laws.CodigoTributario.plazoReclamacionHabiles"
+                  }
+                ]
+              },
+              {
+                "numero": "III",
+                "titulo": "Apelación y Queja",
+                "articulos": [
+                  {
+                    "numero": "146",
+                    "epigrafe": "Requisitos de la apelación",
+                    "texto": "La apelación de la resolución ante el Tribunal Fiscal deberá formularse dentro de los quince (15) días hábiles siguientes a aquél en que se efectuó su notificación. La Administración Tributaria notificará al apelante para que dentro del término de quince (15) días hábiles subsane las omisiones que pudieran existir cuando el recurso de apelación no cumpla con los requisitos para su admisión a trámite.",
+                    "incisos": [],
+                    "fecha_vigencia": "2013-06-23",
+                    "vigente": true,
+                    "modificatorias": [],
+                    "lean_symbol": "LexVerify.Laws.CodigoTributario.plazoApelacionTFHabiles"
+                  }
+                ]
+              }
+            ],
+            "articulos_directos": []
+          }
+        ],
+        "disposiciones_complementarias": [
+          {
+            "categoria": "final",
+            "numero": "PRIMERA",
+            "texto": "En lo no previsto expresamente en el presente Código Tributario o en otras normas tributarias, podrán aplicarse supletoriamente los principios del Derecho Tributario y, en su defecto, los principios generales del Derecho Administrativo.",
+            "fecha_vigencia": "2013-06-23"
+          }
+        ],
+        "historial_modificatorias": [
+          {
+            "norma_modificatoria": "Decreto Supremo N.° 133-2013-EF",
+            "articulo_modificatorio": "Texto íntegro TUO",
+            "fecha_publicacion": "2013-06-22",
+            "fecha_vigencia": "2013-06-23",
+            "tipo_cambio": "creacion",
+            "resumen": "Aprueba el Texto Único Ordenado del Código Tributario.",
+            "fuente_url": null
+          }
+        ]
+      },
+      "lean_files": [
+        {
+          "path": "lean/LexVerify/Laws/CodigoTributario/PrescripcionYRecursos.lean",
+          "role": "law",
+          "lines": 70,
+          "theorem_count": 0,
+          "content": "import LexVerify.Core\n\nnamespace LexVerify.Laws.CodigoTributario\n\nopen LexVerify.Core\n\n/-- Trazabilidad: D.S. N.° 133-2013-EF (TUO Código Tributario), Art. 43°. -/\ndef refArt43_CT : NormRef :=\n  { ley := \"D.S. N.° 133-2013-EF (TUO Código Tributario)\"\n  , articulo := \"Art. 43°\"\n  , inciso := some \"1 - 4\"\n  , fechaVigencia := \"2013-06-23\"\n  , fuente := \"SUNAT / MEF / El Peruano\"\n  }\n\n/-- Trazabilidad: D.S. N.° 133-2013-EF (TUO Código Tributario), Art. 137°. -/\ndef refArt137_CT : NormRef :=\n  { ley := \"D.S. N.° 133-2013-EF (TUO Código Tributario)\"\n  , articulo := \"Art. 137°\"\n  , inciso := none\n  , fechaVigencia := \"2013-06-23\"\n  , fuente := \"SUNAT / MEF / El Peruano\"\n  }\n\n/-- Trazabilidad: D.S. N.° 133-2013-EF (TUO Código Tributario), Art. 146°. -/\ndef refArt146_CT : NormRef :=\n  { ley := \"D.S. N.° 133-2013-EF (TUO Código Tributario)\"\n  , articulo := \"Art. 146°\"\n  , inciso := none\n  , fechaVigencia := \"2013-06-23\"\n  , fuente := \"SUNAT / MEF / El Peruano\"\n  }\n\n/--\nPlazo de prescripción (en años) de la acción de la Administración Tributaria\npara determinar, exigir pago y aplicar sanciones (Art. 43° inc. 1-3).\nTrazabilidad: ley = D.S. N.° 133-2013-EF, articulo = Art. 43°, inciso = 1 - 3,\nfecha_vigencia = 2013-06-23, fuente = SUNAT / El Peruano.\n-/\ndef plazoPrescripcionSunatAnios (presentoDeclaracion esAgenteRetencionNoPago : Bool) : Nat :=\n  if esAgenteRetencionNoPago then 10\n  else if presentoDeclaracion then 4\n  else 6\n\n/--\nPlazo de prescripción (en años) del contribuyente para solicitar compensación o devolución.\nTrazabilidad: ley = D.S. N.° 133-2013-EF, articulo = Art. 43°, inciso = 4,\nfecha_vigencia = 2013-06-23, fuente = SUNAT / El Peruano.\n-/\ndef plazoPrescripcionDevolucionAnios : Nat := 4\n\n/--\nPlazo improrrogable para interponer recurso de reclamación tributaria: 20 días hábiles.\nTrazabilidad: ley = D.S. N.° 133-2013-EF, articulo = Art. 137°, inciso = none,\nfecha_vigencia = 2013-06-23, fuente = SUNAT / El Peruano.\n-/\ndef plazoReclamacionHabiles : Nat := 20\n\n/--\nPlazo para formular apelación ante el Tribunal Fiscal y subsanar omisiones: 15 días hábiles.\nTrazabilidad: ley = D.S. N.° 133-2013-EF, articulo = Art. 146°, inciso = none,\nfecha_vigencia = 2013-06-23, fuente = SUNAT / El Peruano.\n-/\ndef plazoApelacionTFHabiles : Nat := 15\n\n/-- Verdadero si el número de años transcurridos supera el plazo legal de prescripción. -/\ndef prescritoEnAnio (aniosTranscurridos plazoAnios : Nat) : Bool :=\n  decide (plazoAnios < aniosTranscurridos)\n\nend LexVerify.Laws.CodigoTributario"
+        },
+        {
+          "path": "lean/LexVerify/Audits/CodigoTributario_Audit.lean",
+          "role": "audit",
+          "lines": 45,
+          "theorem_count": 4,
+          "content": "import LexVerify.Laws.CodigoTributario\n\nnamespace LexVerify.Audits.CodigoTributario\n\nopen LexVerify.Laws.CodigoTributario\n\n-- ============================================================================\n-- Invariantes Positivos Verificados (TUO Código Tributario - D.S. 133-2013-EF)\n-- ============================================================================\n\n/-- Todos los plazos de prescripción del Art. 43° se encuentran entre 4 y 10 años. -/\ntheorem prescripcion_art43_acotada (decl agente : Bool) :\n    4 ≤ plazoPrescripcionSunatAnios decl agente ∧\n    plazoPrescripcionSunatAnios decl agente ≤ 10 := by\n  cases decl <;> cases agente <;> decide\n\n/-- Jerarquía de prescripción SUNAT: con DDJJ (4) < sin DDJJ (6) < agente retenedor (10). -/\ntheorem prescripcion_art43_jerarquia :\n    plazoPrescripcionSunatAnios true false < plazoPrescripcionSunatAnios false false ∧\n    plazoPrescripcionSunatAnios false false < plazoPrescripcionSunatAnios true true := by\n  decide\n\n/-- El plazo de reclamación (20 días hábiles, Art. 137°) es mayor que el de apelación (15, Art. 146°). -/\ntheorem reclamacion_mayor_que_apelacion :\n    plazoApelacionTFHabiles < plazoReclamacionHabiles := by\n  decide\n\n-- ============================================================================\n-- Legal CVE Demostrado con Contraejemplo Concreto\n-- ============================================================================\n\n/--\nLEGAL-CVE-2026-0008: Asimetría estructural de prescripción en el Art. 43°.\nAl año 5, la acción del contribuyente para solicitar devolución o compensación\nde pagos indebidos o en exceso (4 años, inc. 4) ya prescribió, mientras la\nAdministración Tributaria conserva facultad vigente de cobro y sanción en los\nsupuestos de 6 años (sin declaración, inc. 2) y 10 años (retención no pagada, inc. 3).\n-/\ntheorem cve_ct_art43_asimetria_prescripcion :\n    prescritoEnAnio 5 plazoPrescripcionDevolucionAnios = true ∧\n    prescritoEnAnio 5 (plazoPrescripcionSunatAnios false false) = false ∧\n    prescritoEnAnio 5 (plazoPrescripcionSunatAnios true true) = false := by\n  decide\n\nend LexVerify.Audits.CodigoTributario"
+        },
+        {
+          "path": "lean/LexVerify/Core/Plazos.lean",
+          "role": "core",
+          "lines": 55,
+          "theorem_count": 0,
+          "content": "namespace LexVerify.Core\n\n/-- Distinguishes business-day deadlines from calendar-day deadlines. -/\ninductive UnidadPlazo where\n  | diasHabiles\n  | diasCalendario\n  deriving Repr, DecidableEq\n\n/-- True iff `diasTranscurridos` strictly exceeds the statutory deadline `plazo`. -/\ndef plazoVencido (diasTranscurridos plazo : Nat) : Bool :=\n  decide (plazo < diasTranscurridos)\n\n/-- Weekly business-day predicate (`dia % 7 < 5` for Mon–Fri) excluding holidays in `feriados`. -/\ndef esDiaHabilSemanal (feriados : List Nat) (dia : Nat) : Bool :=\n  decide (dia % 7 < 5) && !feriados.contains dia\n\n/--\nAdvance `dia` up to `maxSalto` steps until `esHabil` holds.\nModels automatic extension of an inhabil deadline to the next business day.\n-/\ndef prorrogarSiInhabil (esHabil : Nat → Bool) (dia : Nat) : Nat → Nat\n  | 0 => dia\n  | maxSalto + 1 =>\n      if esHabil dia then dia\n      else prorrogarSiInhabil esHabil (dia + 1) maxSalto\n\ntheorem plazoVencido_mono (d₁ d₂ plazo : Nat) (h : d₁ ≤ d₂) :\n    plazoVencido d₁ plazo = true → plazoVencido d₂ plazo = true := by\n  simp only [plazoVencido, decide_eq_true_eq]\n  omega\n\ntheorem plazo_no_vencido_en_limite (plazo : Nat) :\n    plazoVencido plazo plazo = false := by\n  simp [plazoVencido]\n\ntheorem plazo_vencido_dia_siguiente (plazo : Nat) :\n    plazoVencido (plazo + 1) plazo = true := by\n  simp [plazoVencido]\n\ntheorem prorrogarSiInhabil_ge (esHabil : Nat → Bool) (dia maxSalto : Nat) :\n    dia ≤ prorrogarSiInhabil esHabil dia maxSalto := by\n  induction maxSalto generalizing dia with\n  | zero => simp [prorrogarSiInhabil]\n  | succ k ih =>\n      simp only [prorrogarSiInhabil]\n      split\n      · exact Nat.le_refl dia\n      · exact Nat.le_trans (Nat.le_succ dia) (ih (dia + 1))\n\ntheorem prorrogarSiInhabil_id_si_habil (esHabil : Nat → Bool) (dia maxSalto : Nat)\n    (h : esHabil dia = true) :\n    prorrogarSiInhabil esHabil dia (maxSalto + 1) = dia := by\n  simp [prorrogarSiInhabil, h]\n\nend LexVerify.Core"
+        }
+      ],
+      "article_traceability": {
+        "43": {
+          "lean_file": "lean/LexVerify/Laws/CodigoTributario/PrescripcionYRecursos.lean",
+          "symbol": "LexVerify.Laws.CodigoTributario.plazoPrescripcionSunatAnios",
+          "leaf_symbol": "plazoPrescripcionSunatAnios",
+          "start_line": 34,
+          "end_line": 43
+        },
+        "137": {
+          "lean_file": "lean/LexVerify/Laws/CodigoTributario/PrescripcionYRecursos.lean",
+          "symbol": "LexVerify.Laws.CodigoTributario.plazoReclamacionHabiles",
+          "leaf_symbol": "plazoReclamacionHabiles",
+          "start_line": 52,
+          "end_line": 57
+        },
+        "146": {
+          "lean_file": "lean/LexVerify/Laws/CodigoTributario/PrescripcionYRecursos.lean",
+          "symbol": "LexVerify.Laws.CodigoTributario.plazoApelacionTFHabiles",
+          "leaf_symbol": "plazoApelacionTFHabiles",
+          "start_line": 59,
+          "end_line": 64
+        }
+      },
+      "cve_ids": [
+        "LEGAL-CVE-2026-0008"
+      ],
+      "stats": {
+        "articles": 3,
+        "incisos": 4,
+        "theorems": 4,
+        "cves": 1
+      }
+    }
+  ],
+  "cves": [
+    {
+      "cve_id": "LEGAL-CVE-2026-0001",
+      "titulo": "Contradicción normativa en la remisión del Art. 225 de la LPAG entre silencio positivo (Art. 35.1.2) y silencio negativo (Art. 38.2)",
+      "severidad": "critica",
+      "categoria": "contradiccion",
+      "ley_id": "lpag_27444",
+      "norma_oficial": "D.S. N.° 004-2019-JUS (TUO de la Ley N.° 27444)",
+      "articulos_afectados": [
+        "Art. 225",
+        "Art. 35 (inc. 35.1.2)",
+        "Art. 38 (inc. 38.1 y 38.2)"
+      ],
+      "invariante_violado": "Exclusividad del régimen de silencio administrativo en recursos administrativos",
+      "descripcion": "El artículo 225 remite conjuntamente al artículo 38 y al numeral 2 del párrafo 35.1 del artículo 35 sin establecer regla de precedencia. Cuando un administrado opta por silencio negativo en primera instancia respecto de un procedimiento que incide en bienes jurídicos protegidos del artículo 38.1 (por ejemplo, medio ambiente o salud pública) e interpone recurso de apelación contra la desestimación ficta, se satisfacen simultáneamente la hipótesis de silencio positivo (Art. 35.1.2) y la de silencio negativo (Art. 38.2).",
+      "contraejemplo": {
+        "recurso": "apelacion",
+        "es_sancionador": false,
+        "opto_silencio_negativo_previo": true,
+        "afecta_interes_publico_art_38_1": true,
+        "es_contra_desestimacion": true,
+        "resultado_art_35_1_2": "positivo",
+        "resultado_art_38_2": "negativo"
+      },
+      "archivo_lean": "lean/LexVerify/Audits/LPAG_Audit.lean",
+      "teorema_lean": "cve_lpag_art225_contradiccion",
+      "comando_verificacion": "cd lean && lake build LexVerify.Audits.LPAG_Audit",
+      "fecha_deteccion": "2026-12-16",
+      "estado": "verificado",
+      "recomendacion_legislativa": "Incorporar en el Art. 225 una regla explícita de prelación o excepción que delimite si prima el interés público del Art. 38.2 o la protección al administrado del Art. 35.1.2.",
+      "lean_proof_excerpt": {
+        "file": "lean/LexVerify/Audits/LPAG_Audit.lean",
+        "theorem_name": "cve_lpag_art225_contradiccion",
+        "start_line": 46,
+        "end_line": 56,
+        "code": "/--\nLEGAL-CVE-2026-0001: Contradicción normativa en la remisión del Art. 225.\nDispara simultáneamente silencio positivo (Art. 35.1.2) y silencio negativo (Art. 38.2)\nsin regla legal de precedencia en el propio Art. 225.\n-/\ntheorem cve_lpag_art225_contradiccion :\n    aplicaPositivoArt35_1_2 casoColisionArt225 = true ∧\n    aplicaNegativoArt38_2 casoColisionArt225 = true ∧\n    ∃ msg, evaluarSilencioRecursoArt225 casoColisionArt225 = .contradiccion msg := by\n  refine ⟨by decide, by decide, ?_⟩\n  exact ⟨_, rfl⟩"
+      },
+      "markdown_report": "# LEGAL-CVE-2026-0001: Contradicción normativa en la remisión del Art. 225 de la LPAG entre silencio positivo (Art. 35.1.2) y silencio negativo (Art. 38.2)\n\n| Campo | Valor |\n| :--- | :--- |\n| **ID** | `LEGAL-CVE-2026-0001` |\n| **Estado** | `verificado` |\n| **Severidad** | Crítica (`critica`) |\n| **Categoría** | `contradiccion` |\n| **Norma Oficial** | D.S. N.° 004-2019-JUS (TUO de la Ley N.° 27444) |\n| **Fecha de Detección** | `2026-12-16` |\n\n## Artículos Afectados\n\n- Art. 225\n- Art. 35 (inc. 35.1.2)\n- Art. 38 (inc. 38.1 y 38.2)\n\n## Invariante Violado\n\nExclusividad del régimen de silencio administrativo en recursos administrativos\n\n## Descripción del Hallazgo\n\nEl artículo 225 remite conjuntamente al artículo 38 y al numeral 2 del párrafo 35.1 del artículo 35 sin establecer regla de precedencia. Cuando un administrado opta por silencio negativo en primera instancia respecto de un procedimiento que incide en bienes jurídicos protegidos del artículo 38.1 (por ejemplo, medio ambiente o salud pública) e interpone recurso de apelación contra la desestimación ficta, se satisfacen simultáneamente la hipótesis de silencio positivo (Art. 35.1.2) y la de silencio negativo (Art. 38.2).\n\n## Contraejemplo Verificado\n\n| Parámetro / Resultado | Valor |\n| :--- | :--- |\n| `recurso` | `apelacion` |\n| `es_sancionador` | `False` |\n| `opto_silencio_negativo_previo` | `True` |\n| `afecta_interes_publico_art_38_1` | `True` |\n| `es_contra_desestimacion` | `True` |\n| `resultado_art_35_1_2` | `positivo` |\n| `resultado_art_38_2` | `negativo` |\n\n## Prueba Formal en Lean 4\n\n- **Archivo:** `lean/LexVerify/Audits/LPAG_Audit.lean`\n- **Teorema:** `cve_lpag_art225_contradiccion`\n- **Reproducibilidad:**\n\n```bash\ncd lean && lake build LexVerify.Audits.LPAG_Audit\n```\n\n## Recomendación Legislativa\n\nIncorporar en el Art. 225 una regla explícita de prelación o excepción que delimite si prima el interés público del Art. 38.2 o la protección al administrado del Art. 35.1.2.\n"
+    },
+    {
+      "cve_id": "LEGAL-CVE-2026-0002",
+      "titulo": "Vacío de cobertura en la remisión del Art. 225 de la LPAG para recursos fuera del Art. 38.1 sin silencio negativo previo",
+      "severidad": "alta",
+      "categoria": "vacio_legal",
+      "ley_id": "lpag_27444",
+      "norma_oficial": "D.S. N.° 004-2019-JUS (TUO de la Ley N.° 27444)",
+      "articulos_afectados": [
+        "Art. 225",
+        "Art. 35 (inc. 35.1.2)",
+        "Art. 38 (inc. 38.2)"
+      ],
+      "invariante_violado": "Exhaustividad del régimen de silencio administrativo en segunda instancia recursiva",
+      "descripcion": "La remisión cerrada del artículo 225 al artículo 38 y al numeral 35.1.2 no cubre recursos interpuestos contra resoluciones expresas desestimatorias (o contra actos favorables a terceros) cuando no se optó previamente por silencio negativo ni se afectan bienes jurídicos del artículo 38.1, generando indefinición normativa en el cómputo de silencio en la vía recursiva.",
+      "contraejemplo": {
+        "recurso": "reconsideracion",
+        "es_sancionador": false,
+        "opto_silencio_negativo_previo": false,
+        "afecta_interes_publico_art_38_1": false,
+        "es_contra_desestimacion": true,
+        "resultado_evaluacion": "vacioLegal"
+      },
+      "archivo_lean": "lean/LexVerify/Audits/LPAG_Audit.lean",
+      "teorema_lean": "cve_lpag_art225_vacio_legal",
+      "comando_verificacion": "cd lean && lake build LexVerify.Audits.LPAG_Audit",
+      "fecha_deteccion": "2026-12-16",
+      "estado": "verificado",
+      "recomendacion_legislativa": "Ampliar la remisión del Art. 225 para incluir expresamente la regla aplicable (positivo o negativo) cuando el recurso impugna resolución expresa en procedimientos no comprendidos en el Art. 38.1.",
+      "lean_proof_excerpt": {
+        "file": "lean/LexVerify/Audits/LPAG_Audit.lean",
+        "theorem_name": "cve_lpag_art225_vacio_legal",
+        "start_line": 73,
+        "end_line": 83,
+        "code": "/--\nLEGAL-CVE-2026-0002: Vacío legal de cobertura en el Art. 225.\nLa remisión exclusiva al Art. 38 y al Art. 35.1.2 deja sin regla de silencio\nadministrativo a recursos ordinarios contra resoluciones expresas fuera del Art. 38.1.\n-/\ntheorem cve_lpag_art225_vacio_legal :\n    aplicaPositivoArt35_1_2 casoVacioArt225 = false ∧\n    aplicaNegativoArt38_2 casoVacioArt225 = false ∧\n    ∃ msg, evaluarSilencioRecursoArt225 casoVacioArt225 = .vacioLegal msg := by\n  refine ⟨by decide, by decide, ?_⟩\n  exact ⟨_, rfl⟩"
+      },
+      "markdown_report": "# LEGAL-CVE-2026-0002: Vacío de cobertura en la remisión del Art. 225 de la LPAG para recursos fuera del Art. 38.1 sin silencio negativo previo\n\n| Campo | Valor |\n| :--- | :--- |\n| **ID** | `LEGAL-CVE-2026-0002` |\n| **Estado** | `verificado` |\n| **Severidad** | Alta (`alta`) |\n| **Categoría** | `vacio_legal` |\n| **Norma Oficial** | D.S. N.° 004-2019-JUS (TUO de la Ley N.° 27444) |\n| **Fecha de Detección** | `2026-12-16` |\n\n## Artículos Afectados\n\n- Art. 225\n- Art. 35 (inc. 35.1.2)\n- Art. 38 (inc. 38.2)\n\n## Invariante Violado\n\nExhaustividad del régimen de silencio administrativo en segunda instancia recursiva\n\n## Descripción del Hallazgo\n\nLa remisión cerrada del artículo 225 al artículo 38 y al numeral 35.1.2 no cubre recursos interpuestos contra resoluciones expresas desestimatorias (o contra actos favorables a terceros) cuando no se optó previamente por silencio negativo ni se afectan bienes jurídicos del artículo 38.1, generando indefinición normativa en el cómputo de silencio en la vía recursiva.\n\n## Contraejemplo Verificado\n\n| Parámetro / Resultado | Valor |\n| :--- | :--- |\n| `recurso` | `reconsideracion` |\n| `es_sancionador` | `False` |\n| `opto_silencio_negativo_previo` | `False` |\n| `afecta_interes_publico_art_38_1` | `False` |\n| `es_contra_desestimacion` | `True` |\n| `resultado_evaluacion` | `vacioLegal` |\n\n## Prueba Formal en Lean 4\n\n- **Archivo:** `lean/LexVerify/Audits/LPAG_Audit.lean`\n- **Teorema:** `cve_lpag_art225_vacio_legal`\n- **Reproducibilidad:**\n\n```bash\ncd lean && lake build LexVerify.Audits.LPAG_Audit\n```\n\n## Recomendación Legislativa\n\nAmpliar la remisión del Art. 225 para incluir expresamente la regla aplicable (positivo o negativo) cuando el recurso impugna resolución expresa en procedimientos no comprendidos en el Art. 38.1.\n"
+    },
+    {
+      "cve_id": "LEGAL-CVE-2026-0003",
+      "titulo": "Ventana asimétrica de 5 días hábiles entre silencio negativo y silencio positivo tras la reducción del plazo de reconsideración (Ley N.° 31603)",
+      "severidad": "media",
+      "categoria": "error_plazo",
+      "ley_id": "lpag_27444",
+      "norma_oficial": "D.S. N.° 004-2019-JUS (mod. Ley N.° 31603)",
+      "articulos_afectados": [
+        "Art. 24 (inc. 24.1)",
+        "Art. 199 (inc. 199.1 y 199.3)",
+        "Art. 218 (inc. 218.2)"
+      ],
+      "invariante_violado": "Simetría temporal en el vencimiento del silencio administrativo",
+      "descripcion": "El artículo 199.1 suma los 5 días hábiles de notificación del artículo 24.1 al plazo máximo para configurar el silencio positivo, mientras que el silencio negativo (Art. 199.3) se habilita al vencer el plazo base. Tras la Ley N.° 31603, que redujo el plazo de resolución de reconsideración de 30 a 15 días hábiles, entre el día hábil 16 y el día 20 existe una ventana asimétrica donde el silencio negativo ya está habilitado pero el positivo sigue pendiente.",
+      "contraejemplo": {
+        "recurso": "reconsideracion",
+        "plazo_base_habiles": 15,
+        "plazo_notificacion_art_24_1": 5,
+        "dia_habil_evaluado": 16,
+        "estado_silencio_negativo": "habilitadoSilencioNegativo",
+        "estado_silencio_positivo": "pendiente"
+      },
+      "archivo_lean": "lean/LexVerify/Audits/LPAG_Audit.lean",
+      "teorema_lean": "cve_lpag_asimetria_reconsideracion_dia16",
+      "comando_verificacion": "cd lean && lake build LexVerify.Audits.LPAG_Audit",
+      "fecha_deteccion": "2026-12-16",
+      "estado": "verificado",
+      "recomendacion_legislativa": "Clarificar en el Art. 199 si el plazo de notificación del Art. 24.1 también difiere la habilitación del silencio negativo o unificar el cómputo al vencimiento del plazo de resolución.",
+      "lean_proof_excerpt": {
+        "file": "lean/LexVerify/Audits/LPAG_Audit.lean",
+        "theorem_name": "cve_lpag_asimetria_reconsideracion_dia16",
+        "start_line": 100,
+        "end_line": 111,
+        "code": "/--\nTestigo concreto para LEGAL-CVE-2026-0003 tras la Ley N.° 31603:\nEn un recurso de reconsideración (plazo = 15 días hábiles), al día hábil 16\nel silencio negativo ya se encuentra habilitado pero el positivo sigue pendiente\nhasta el día 21 (15 + 5 días de notificación del Art. 24.1).\n-/\ntheorem cve_lpag_asimetria_reconsideracion_dia16 :\n    estadoSilencioEnDia .negativo (plazoResolucionRecurso .reconsideracion) 16 =\n      .habilitadoSilencioNegativo ∧\n    estadoSilencioEnDia .positivo (plazoResolucionRecurso .reconsideracion) 16 =\n      .pendiente := by\n  decide"
+      },
+      "markdown_report": "# LEGAL-CVE-2026-0003: Ventana asimétrica de 5 días hábiles entre silencio negativo y silencio positivo tras la reducción del plazo de reconsideración (Ley N.° 31603)\n\n| Campo | Valor |\n| :--- | :--- |\n| **ID** | `LEGAL-CVE-2026-0003` |\n| **Estado** | `verificado` |\n| **Severidad** | Media (`media`) |\n| **Categoría** | `error_plazo` |\n| **Norma Oficial** | D.S. N.° 004-2019-JUS (mod. Ley N.° 31603) |\n| **Fecha de Detección** | `2026-12-16` |\n\n## Artículos Afectados\n\n- Art. 24 (inc. 24.1)\n- Art. 199 (inc. 199.1 y 199.3)\n- Art. 218 (inc. 218.2)\n\n## Invariante Violado\n\nSimetría temporal en el vencimiento del silencio administrativo\n\n## Descripción del Hallazgo\n\nEl artículo 199.1 suma los 5 días hábiles de notificación del artículo 24.1 al plazo máximo para configurar el silencio positivo, mientras que el silencio negativo (Art. 199.3) se habilita al vencer el plazo base. Tras la Ley N.° 31603, que redujo el plazo de resolución de reconsideración de 30 a 15 días hábiles, entre el día hábil 16 y el día 20 existe una ventana asimétrica donde el silencio negativo ya está habilitado pero el positivo sigue pendiente.\n\n## Contraejemplo Verificado\n\n| Parámetro / Resultado | Valor |\n| :--- | :--- |\n| `recurso` | `reconsideracion` |\n| `plazo_base_habiles` | `15` |\n| `plazo_notificacion_art_24_1` | `5` |\n| `dia_habil_evaluado` | `16` |\n| `estado_silencio_negativo` | `habilitadoSilencioNegativo` |\n| `estado_silencio_positivo` | `pendiente` |\n\n## Prueba Formal en Lean 4\n\n- **Archivo:** `lean/LexVerify/Audits/LPAG_Audit.lean`\n- **Teorema:** `cve_lpag_asimetria_reconsideracion_dia16`\n- **Reproducibilidad:**\n\n```bash\ncd lean && lake build LexVerify.Audits.LPAG_Audit\n```\n\n## Recomendación Legislativa\n\nClarificar en el Art. 199 si el plazo de notificación del Art. 24.1 también difiere la habilitación del silencio negativo o unificar el cómputo al vencimiento del plazo de resolución.\n"
+    },
+    {
+      "cve_id": "LEGAL-CVE-2026-0004",
+      "titulo": "Descalce estructural de retención en exceso en 5ta categoría: Art. 75° ignora deducción adicional de 3 UIT del Art. 46°",
+      "severidad": "alta",
+      "categoria": "descalce_aritmetico",
+      "ley_id": "lir_tuo",
+      "norma_oficial": "D.S. N.° 179-2004-EF (TUO de la LIR, mod. D.L. N.° 1258 y Ley N.° 30296)",
+      "articulos_afectados": [
+        "Art. 46°",
+        "Art. 53°",
+        "Art. 75°",
+        "D.S. N.° 301-2025-EF (UIT 2026)"
+      ],
+      "invariante_violado": "Consistencia entre la retención anual proyectada en planilla y la obligación tributaria anual real",
+      "descripcion": "El artículo 75° obliga al empleador a calcular las retenciones mensuales de quinta categoría disminuyendo únicamente la deducción fija de 7 UIT (primer párrafo del Art. 46°), sin considerar la deducción adicional de hasta 3 UIT introducida por el D.L. N.° 1258 en el mismo artículo 46°. Formalmente se demuestra que para toda UIT > 0, renta bruta > 7 UIT y gastos deducibles > 0, la retención anual excede estrictamente el impuesto real.",
+      "contraejemplo": {
+        "uit_2026_centimos": 550000,
+        "uit_2026_soles": "S/ 5,500.00",
+        "renta_bruta_anual_centimos": 10000000,
+        "gastos_deducibles_3uit_centimos": 1650000,
+        "retencion_planilla_art75_centimos": 696000,
+        "impuesto_real_art46_53_centimos": 465000,
+        "exceso_retenido_centimos": 231000,
+        "exceso_retenido_soles": "S/ 2,310.00"
+      },
+      "archivo_lean": "lean/LexVerify/Audits/LIR_Audit.lean",
+      "teorema_lean": "cve_lir_contraejemplo_2026",
+      "comando_verificacion": "cd lean && lake build LexVerify.Audits.LIR_Audit",
+      "fecha_deteccion": "2026-12-16",
+      "estado": "verificado",
+      "recomendacion_legislativa": "Habilitar un mecanismo de ajuste semestral o proyección acreditada de gastos del Art. 46° en el Art. 75° para evitar retenciones sistemáticas en exceso y devoluciones diferidas.",
+      "lean_proof_excerpt": {
+        "file": "lean/LexVerify/Audits/LIR_Audit.lean",
+        "theorem_name": "cve_lir_contraejemplo_2026",
+        "start_line": 105,
+        "end_line": 119,
+        "code": "/--\nTestigo concreto 2026 (UIT = S/ 5,500.00 = 550,000 céntimos, D.S. N.° 301-2025-EF):\nTrabajador de 5ta categoría con remuneración bruta anual de S/ 100,000.00\n(10,000,000 céntimos) y gastos deducibles del Art. 46° equivalentes a 3 UIT\n(S/ 16,500.00 = 1,650,000 céntimos):\n- Retención en planilla (Art. 75°): S/ 6,960.00 (696,000 céntimos)\n- Impuesto real anual (Art. 46° + 53°): S/ 4,650.00 (465,000 céntimos)\n- Retención en exceso generada por la ley: S/ 2,310.00 (231,000 céntimos)\n-/\ntheorem cve_lir_contraejemplo_2026 :\n    retencionAnualArt75Centimos uit2026 10000000 = 696000 ∧\n    impuestoAnualQuintaCentimos uit2026 10000000 1650000 = 465000 ∧\n    retencionAnualArt75Centimos uit2026 10000000 -\n      impuestoAnualQuintaCentimos uit2026 10000000 1650000 = 231000 := by\n  decide"
+      },
+      "markdown_report": "# LEGAL-CVE-2026-0004: Descalce estructural de retención en exceso en 5ta categoría: Art. 75° ignora deducción adicional de 3 UIT del Art. 46°\n\n| Campo | Valor |\n| :--- | :--- |\n| **ID** | `LEGAL-CVE-2026-0004` |\n| **Estado** | `verificado` |\n| **Severidad** | Alta (`alta`) |\n| **Categoría** | `descalce_aritmetico` |\n| **Norma Oficial** | D.S. N.° 179-2004-EF (TUO de la LIR, mod. D.L. N.° 1258 y Ley N.° 30296) |\n| **Fecha de Detección** | `2026-12-16` |\n\n## Artículos Afectados\n\n- Art. 46°\n- Art. 53°\n- Art. 75°\n- D.S. N.° 301-2025-EF (UIT 2026)\n\n## Invariante Violado\n\nConsistencia entre la retención anual proyectada en planilla y la obligación tributaria anual real\n\n## Descripción del Hallazgo\n\nEl artículo 75° obliga al empleador a calcular las retenciones mensuales de quinta categoría disminuyendo únicamente la deducción fija de 7 UIT (primer párrafo del Art. 46°), sin considerar la deducción adicional de hasta 3 UIT introducida por el D.L. N.° 1258 en el mismo artículo 46°. Formalmente se demuestra que para toda UIT > 0, renta bruta > 7 UIT y gastos deducibles > 0, la retención anual excede estrictamente el impuesto real.\n\n## Contraejemplo Verificado\n\n| Parámetro / Resultado | Valor |\n| :--- | :--- |\n| `uit_2026_centimos` | `550000` |\n| `uit_2026_soles` | `S/ 5,500.00` |\n| `renta_bruta_anual_centimos` | `10000000` |\n| `gastos_deducibles_3uit_centimos` | `1650000` |\n| `retencion_planilla_art75_centimos` | `696000` |\n| `impuesto_real_art46_53_centimos` | `465000` |\n| `exceso_retenido_centimos` | `231000` |\n| `exceso_retenido_soles` | `S/ 2,310.00` |\n\n## Prueba Formal en Lean 4\n\n- **Archivo:** `lean/LexVerify/Audits/LIR_Audit.lean`\n- **Teorema:** `cve_lir_contraejemplo_2026`\n- **Reproducibilidad:**\n\n```bash\ncd lean && lake build LexVerify.Audits.LIR_Audit\n```\n\n## Recomendación Legislativa\n\nHabilitar un mecanismo de ajuste semestral o proyección acreditada de gastos del Art. 46° en el Art. 75° para evitar retenciones sistemáticas en exceso y devoluciones diferidas.\n"
+    },
+    {
+      "cve_id": "LEGAL-CVE-2026-0005",
+      "titulo": "Divergencia procesal del Art. 36° del TUO D.L. 728: 30 días naturales equivalen a solo 22 días hábiles judiciales",
+      "severidad": "media",
+      "categoria": "error_plazo",
+      "ley_id": "dl_728_lpcl",
+      "norma_oficial": "D.S. N.° 003-97-TR (TUO del D.L. N.° 728)",
+      "articulos_afectados": [
+        "Art. 36°",
+        "Art. 38°"
+      ],
+      "invariante_violado": "Homogeneidad procesal de plazos impugnatorios en días hábiles",
+      "descripcion": "Mientras la LPAG y el Código Tributario computan los plazos impugnatorios en días hábiles, el artículo 36° del TUO del D.L. 728 fija un plazo de caducidad de treinta (30) días naturales para demandar nulidad de despido, despido arbitrario u hostilidad. Se demuestra formalmente que 30 días naturales contienen exactamente 22 días hábiles semanales (aun sin contar feriados nacionales), recortando en al menos 8 días hábiles el margen efectivo de acceso a la justicia.",
+      "contraejemplo": {
+        "plazo_caducidad_art36_naturales": 30,
+        "dias_habiles_efectivos_minimos": 22,
+        "reduccion_en_dias_habiles": 8
+      },
+      "archivo_lean": "lean/LexVerify/Audits/DL_728_Audit.lean",
+      "teorema_lean": "cve_dl728_art36_divergencia_naturales_vs_habiles",
+      "comando_verificacion": "cd lean && lake build LexVerify.Audits.DL_728_Audit",
+      "fecha_deteccion": "2026-12-16",
+      "estado": "verificado",
+      "recomendacion_legislativa": "Uniformizar el cómputo del Art. 36° a días hábiles judiciales (conforme al criterio del Pleno Jurisdiccional Laboral) para evitar caducidades prematuras.",
+      "lean_proof_excerpt": {
+        "file": "lean/LexVerify/Audits/DL_728_Audit.lean",
+        "theorem_name": "cve_dl728_art36_divergencia_naturales_vs_habiles",
+        "start_line": 42,
+        "end_line": 51,
+        "code": "/--\nLEGAL-CVE-2026-0005: Divergencia procesal del Art. 36° (30 días naturales) frente al\ncómputo por días hábiles judiciales. Un período de 30 días naturales contiene solo\n22 días hábiles semanales (aun sin feriados nacionales), reduciendo en al menos\n8 días hábiles el plazo real frente a procedimientos contados en días hábiles.\n-/\ntheorem cve_dl728_art36_divergencia_naturales_vs_habiles :\n    diasHabilesEnPeriodo plazoCaducidadNaturales = 22 ∧\n    diasHabilesEnPeriodo plazoCaducidadNaturales < 30 := by\n  decide"
+      },
+      "markdown_report": "# LEGAL-CVE-2026-0005: Divergencia procesal del Art. 36° del TUO D.L. 728: 30 días naturales equivalen a solo 22 días hábiles judiciales\n\n| Campo | Valor |\n| :--- | :--- |\n| **ID** | `LEGAL-CVE-2026-0005` |\n| **Estado** | `verificado` |\n| **Severidad** | Media (`media`) |\n| **Categoría** | `error_plazo` |\n| **Norma Oficial** | D.S. N.° 003-97-TR (TUO del D.L. N.° 728) |\n| **Fecha de Detección** | `2026-12-16` |\n\n## Artículos Afectados\n\n- Art. 36°\n- Art. 38°\n\n## Invariante Violado\n\nHomogeneidad procesal de plazos impugnatorios en días hábiles\n\n## Descripción del Hallazgo\n\nMientras la LPAG y el Código Tributario computan los plazos impugnatorios en días hábiles, el artículo 36° del TUO del D.L. 728 fija un plazo de caducidad de treinta (30) días naturales para demandar nulidad de despido, despido arbitrario u hostilidad. Se demuestra formalmente que 30 días naturales contienen exactamente 22 días hábiles semanales (aun sin contar feriados nacionales), recortando en al menos 8 días hábiles el margen efectivo de acceso a la justicia.\n\n## Contraejemplo Verificado\n\n| Parámetro / Resultado | Valor |\n| :--- | :--- |\n| `plazo_caducidad_art36_naturales` | `30` |\n| `dias_habiles_efectivos_minimos` | `22` |\n| `reduccion_en_dias_habiles` | `8` |\n\n## Prueba Formal en Lean 4\n\n- **Archivo:** `lean/LexVerify/Audits/DL_728_Audit.lean`\n- **Teorema:** `cve_dl728_art36_divergencia_naturales_vs_habiles`\n- **Reproducibilidad:**\n\n```bash\ncd lean && lake build LexVerify.Audits.DL_728_Audit\n```\n\n## Recomendación Legislativa\n\nUniformizar el cómputo del Art. 36° a días hábiles judiciales (conforme al criterio del Pleno Jurisdiccional Laboral) para evitar caducidades prematuras.\n"
+    },
+    {
+      "cve_id": "LEGAL-CVE-2026-0006",
+      "titulo": "Vacío en día 0 y salto abrupto (cliff) de +S/ 880.00 en pronto pago de papeletas del Art. 336° del RNT",
+      "severidad": "alta",
+      "categoria": "vacio_legal",
+      "ley_id": "rnt_016_2009_mtc",
+      "norma_oficial": "D.S. N.° 016-2009-MTC (TUO del Reglamento Nacional de Tránsito)",
+      "articulos_afectados": [
+        "Art. 311° (inc. 1.1)",
+        "Art. 336° (inc. 1.1 y 1.2)"
+      ],
+      "invariante_violado": "Cobertura desde la fecha de notificación y continuidad gradual del beneficio de pronto pago",
+      "descripcion": "El artículo 336° inciso 1.1 fija el descuento del 17% dentro de los 5 días hábiles 'contados a partir del día siguiente de su notificación', dejando literalmente descubierto el día 0 (mismo día de la imposición). Asimismo, al pasar del día hábil 5 al día 6, el monto sube abruptamente del 17% al 33% sin escalonamiento: en una infracción Muy Grave de 100% UIT 2026 (S/ 5,500.00), la multa salta de S/ 935.00 a S/ 1,815.00 en 24 horas (+S/ 880.00).",
+      "contraejemplo": {
+        "uit_2026_soles": "S/ 5,500.00",
+        "dia_0_resultado": "vacioLegal",
+        "multa_dia_5_17pct_centimos": 93500,
+        "multa_dia_6_33pct_centimos": 181500,
+        "salto_nocturno_centimos": 88000,
+        "salto_nocturno_soles": "S/ 880.00"
+      },
+      "archivo_lean": "lean/LexVerify/Audits/RNT_Audit.lean",
+      "teorema_lean": "cve_rnt_art336_salto_y_dia_cero",
+      "comando_verificacion": "cd lean && lake build LexVerify.Audits.RNT_Audit",
+      "fecha_deteccion": "2026-12-16",
+      "estado": "verificado",
+      "recomendacion_legislativa": "Incluir expresamente el día mismo de la notificación en el Art. 336° inc. 1.1 y evaluar una transición gradual por tramos.",
+      "lean_proof_excerpt": {
+        "file": "lean/LexVerify/Audits/RNT_Audit.lean",
+        "theorem_name": "cve_rnt_art336_salto_y_dia_cero",
+        "start_line": 37,
+        "end_line": 53,
+        "code": "/--\nLEGAL-CVE-2026-0006: Doble defecto en el Art. 336° inc. 1 (pronto pago de papeletas):\n1. Vacío literal para el día 0 (mismo día de notificación antes del \"día hábil siguiente\").\n2. Salto discreto (cliff) nocturno del 17% al 33% entre el día hábil 5 y el día 6:\n   para una infracción Muy Grave de 100% UIT en 2026 (S/ 5,500.00), la multa a pagar\n   salta de S/ 935.00 (93,500 céntimos) a S/ 1,815.00 (181,500 céntimos), un\n   incremento abrupto de S/ 880.00 (88,000 céntimos) en un solo día.\n-/\ntheorem cve_rnt_art336_salto_y_dia_cero :\n    (∃ msg, evaluarProntoPagoArt336 0 false = .vacioLegal msg) ∧\n    evaluarProntoPagoArt336 5 false = .valido 17 ∧\n    evaluarProntoPagoArt336 6 false = .valido 33 ∧\n    montoProntoPagoCentimos uit2026 .muyGrave100 17 = 93500 ∧\n    montoProntoPagoCentimos uit2026 .muyGrave100 33 = 181500 ∧\n    montoProntoPagoCentimos uit2026 .muyGrave100 33 -\n      montoProntoPagoCentimos uit2026 .muyGrave100 17 = 88000 := by\n  refine ⟨⟨_, rfl⟩, by decide, by decide, by decide, by decide, by decide⟩"
+      },
+      "markdown_report": "# LEGAL-CVE-2026-0006: Vacío en día 0 y salto abrupto (cliff) de +S/ 880.00 en pronto pago de papeletas del Art. 336° del RNT\n\n| Campo | Valor |\n| :--- | :--- |\n| **ID** | `LEGAL-CVE-2026-0006` |\n| **Estado** | `verificado` |\n| **Severidad** | Alta (`alta`) |\n| **Categoría** | `vacio_legal` |\n| **Norma Oficial** | D.S. N.° 016-2009-MTC (TUO del Reglamento Nacional de Tránsito) |\n| **Fecha de Detección** | `2026-12-16` |\n\n## Artículos Afectados\n\n- Art. 311° (inc. 1.1)\n- Art. 336° (inc. 1.1 y 1.2)\n\n## Invariante Violado\n\nCobertura desde la fecha de notificación y continuidad gradual del beneficio de pronto pago\n\n## Descripción del Hallazgo\n\nEl artículo 336° inciso 1.1 fija el descuento del 17% dentro de los 5 días hábiles 'contados a partir del día siguiente de su notificación', dejando literalmente descubierto el día 0 (mismo día de la imposición). Asimismo, al pasar del día hábil 5 al día 6, el monto sube abruptamente del 17% al 33% sin escalonamiento: en una infracción Muy Grave de 100% UIT 2026 (S/ 5,500.00), la multa salta de S/ 935.00 a S/ 1,815.00 en 24 horas (+S/ 880.00).\n\n## Contraejemplo Verificado\n\n| Parámetro / Resultado | Valor |\n| :--- | :--- |\n| `uit_2026_soles` | `S/ 5,500.00` |\n| `dia_0_resultado` | `vacioLegal` |\n| `multa_dia_5_17pct_centimos` | `93500` |\n| `multa_dia_6_33pct_centimos` | `181500` |\n| `salto_nocturno_centimos` | `88000` |\n| `salto_nocturno_soles` | `S/ 880.00` |\n\n## Prueba Formal en Lean 4\n\n- **Archivo:** `lean/LexVerify/Audits/RNT_Audit.lean`\n- **Teorema:** `cve_rnt_art336_salto_y_dia_cero`\n- **Reproducibilidad:**\n\n```bash\ncd lean && lake build LexVerify.Audits.RNT_Audit\n```\n\n## Recomendación Legislativa\n\nIncluir expresamente el día mismo de la notificación en el Art. 336° inc. 1.1 y evaluar una transición gradual por tramos.\n"
+    },
+    {
+      "cve_id": "LEGAL-CVE-2026-0007",
+      "titulo": "Acantilado sancionador (30x) en el Art. 110° del Código del Consumidor al superar el umbral de 150 UIT de microempresa",
+      "severidad": "critica",
+      "categoria": "descalce_aritmetico",
+      "ley_id": "consumidor_29571",
+      "norma_oficial": "Ley N.° 29571 (Código de Protección y Defensa del Consumidor)",
+      "articulos_afectados": [
+        "Art. 110° (inc. 3 y 4)"
+      ],
+      "invariante_violado": "Continuidad y proporcionalidad de topes sancionadores respecto de ingresos brutos",
+      "descripcion": "El inciso 4 del artículo 110° limita la multa al 10% de las ventas anuales para microempresas (ingresos ≤ 150 UIT), pero no prevé atenuación progresiva para pequeñas empresas inmediatamente por encima del umbral. Con UIT 2026 = S/ 5,500.00, pasar de S/ 825,000.00 (150 UIT) a S/ 825,001.00 (+S/ 1.00 de facturación anual) multiplica por 30 el tope máximo de multa por infracción muy grave: de S/ 82,500.00 a S/ 2,475,000.00 (450 UIT).",
+      "contraejemplo": {
+        "uit_2026_centimos": 550000,
+        "ingresos_150_uit_centimos": 82500000,
+        "ingresos_mas_1_sol_centimos": 82500100,
+        "multa_tope_micro_centimos": 8250000,
+        "multa_tope_no_micro_centimos": 247500000,
+        "factor_salto": 30
+      },
+      "archivo_lean": "lean/LexVerify/Audits/Consumidor_Audit.lean",
+      "teorema_lean": "cve_consumidor_art110_acantilado_microempresa_2026",
+      "comando_verificacion": "cd lean && lake build LexVerify.Audits.Consumidor_Audit",
+      "fecha_deteccion": "2026-12-16",
+      "estado": "verificado",
+      "recomendacion_legislativa": "Introducir una escala gradual de tope porcentual sobre ingresos para empresas entre 150 UIT y 1,700 UIT evitando discontinuidades de 30x.",
+      "lean_proof_excerpt": {
+        "file": "lean/LexVerify/Audits/Consumidor_Audit.lean",
+        "theorem_name": "cve_consumidor_art110_acantilado_microempresa_2026",
+        "start_line": 37,
+        "end_line": 52,
+        "code": "/--\nLEGAL-CVE-2026-0007: Acantilado sancionador (\"cliff\") de 30x en el Art. 110° por\nel umbral rígido de microempresa (150 UIT). Con UIT 2026 = S/ 5,500.00:\n- Con ingresos anuales de 150 UIT exactas (S/ 825,000.00 = 82,500,000 céntimos),\n  la multa máxima por infracción muy grave tiene tope de 10% = S/ 82,500.00\n  (8,250,000 céntimos).\n- Ganar S/ 1.00 adicional (S/ 825,001.00 = 82,500,100 céntimos) hace perder la\n  condición de microempresa y dispara el tope máximo legal a 450 UIT =\n  S/ 2,475,000.00 (247,500,000 céntimos): un salto de 30 veces por S/ 1.00 de ventas.\n-/\ntheorem cve_consumidor_art110_acantilado_microempresa_2026 :\n    multaMaximaArt110 uit2026 82500000 .muyGrave true = 8250000 ∧\n    multaMaximaArt110 uit2026 82500100 .muyGrave true = 247500000 ∧\n    multaMaximaArt110 uit2026 82500100 .muyGrave true =\n      30 * multaMaximaArt110 uit2026 82500000 .muyGrave true := by\n  decide"
+      },
+      "markdown_report": "# LEGAL-CVE-2026-0007: Acantilado sancionador (30x) en el Art. 110° del Código del Consumidor al superar el umbral de 150 UIT de microempresa\n\n| Campo | Valor |\n| :--- | :--- |\n| **ID** | `LEGAL-CVE-2026-0007` |\n| **Estado** | `verificado` |\n| **Severidad** | Crítica (`critica`) |\n| **Categoría** | `descalce_aritmetico` |\n| **Norma Oficial** | Ley N.° 29571 (Código de Protección y Defensa del Consumidor) |\n| **Fecha de Detección** | `2026-12-16` |\n\n## Artículos Afectados\n\n- Art. 110° (inc. 3 y 4)\n\n## Invariante Violado\n\nContinuidad y proporcionalidad de topes sancionadores respecto de ingresos brutos\n\n## Descripción del Hallazgo\n\nEl inciso 4 del artículo 110° limita la multa al 10% de las ventas anuales para microempresas (ingresos ≤ 150 UIT), pero no prevé atenuación progresiva para pequeñas empresas inmediatamente por encima del umbral. Con UIT 2026 = S/ 5,500.00, pasar de S/ 825,000.00 (150 UIT) a S/ 825,001.00 (+S/ 1.00 de facturación anual) multiplica por 30 el tope máximo de multa por infracción muy grave: de S/ 82,500.00 a S/ 2,475,000.00 (450 UIT).\n\n## Contraejemplo Verificado\n\n| Parámetro / Resultado | Valor |\n| :--- | :--- |\n| `uit_2026_centimos` | `550000` |\n| `ingresos_150_uit_centimos` | `82500000` |\n| `ingresos_mas_1_sol_centimos` | `82500100` |\n| `multa_tope_micro_centimos` | `8250000` |\n| `multa_tope_no_micro_centimos` | `247500000` |\n| `factor_salto` | `30` |\n\n## Prueba Formal en Lean 4\n\n- **Archivo:** `lean/LexVerify/Audits/Consumidor_Audit.lean`\n- **Teorema:** `cve_consumidor_art110_acantilado_microempresa_2026`\n- **Reproducibilidad:**\n\n```bash\ncd lean && lake build LexVerify.Audits.Consumidor_Audit\n```\n\n## Recomendación Legislativa\n\nIntroducir una escala gradual de tope porcentual sobre ingresos para empresas entre 150 UIT y 1,700 UIT evitando discontinuidades de 30x.\n"
+    },
+    {
+      "cve_id": "LEGAL-CVE-2026-0008",
+      "titulo": "Asimetría temporal de prescripción en el Art. 43° del Código Tributario (4 años contribuyente vs 6/10 años SUNAT)",
+      "severidad": "alta",
+      "categoria": "error_plazo",
+      "ley_id": "codigo_tributario",
+      "norma_oficial": "D.S. N.° 133-2013-EF (TUO del Código Tributario)",
+      "articulos_afectados": [
+        "Art. 43° (inc. 1, 2, 3 y 4)"
+      ],
+      "invariante_violado": "Simetría en los plazos de prescripción entre Administración Tributaria y contribuyente",
+      "descripcion": "El artículo 43° fija un plazo único de 4 años para que el contribuyente solicite compensación o devolución de pagos indebidos o en exceso (inc. 4), pero extiende a 6 años (sin declaración, inc. 2) y 10 años (retención no pagada, inc. 3) la acción de la Administración. Al año 5, la pretensión restitutoria del contribuyente está prescrita mientras la facultad fiscalizadora sigue vigente.",
+      "contraejemplo": {
+        "anio_evaluado": 5,
+        "plazo_devolucion_contribuyente": 4,
+        "prescrito_contribuyente": true,
+        "plazo_sunat_sin_ddjj": 6,
+        "prescrito_sunat_sin_ddjj": false,
+        "plazo_sunat_agente": 10,
+        "prescrito_sunat_agente": false
+      },
+      "archivo_lean": "lean/LexVerify/Audits/CodigoTributario_Audit.lean",
+      "teorema_lean": "cve_ct_art43_asimetria_prescripcion",
+      "comando_verificacion": "cd lean && lake build LexVerify.Audits.CodigoTributario_Audit",
+      "fecha_deteccion": "2026-12-16",
+      "estado": "verificado",
+      "recomendacion_legislativa": "Habilitar la compensación o devolución conexa como defensa del contribuyente mientras siga abierta la acción de determinación para el mismo período.",
+      "lean_proof_excerpt": {
+        "file": "lean/LexVerify/Audits/CodigoTributario_Audit.lean",
+        "theorem_name": "cve_ct_art43_asimetria_prescripcion",
+        "start_line": 32,
+        "end_line": 43,
+        "code": "/--\nLEGAL-CVE-2026-0008: Asimetría estructural de prescripción en el Art. 43°.\nAl año 5, la acción del contribuyente para solicitar devolución o compensación\nde pagos indebidos o en exceso (4 años, inc. 4) ya prescribió, mientras la\nAdministración Tributaria conserva facultad vigente de cobro y sanción en los\nsupuestos de 6 años (sin declaración, inc. 2) y 10 años (retención no pagada, inc. 3).\n-/\ntheorem cve_ct_art43_asimetria_prescripcion :\n    prescritoEnAnio 5 plazoPrescripcionDevolucionAnios = true ∧\n    prescritoEnAnio 5 (plazoPrescripcionSunatAnios false false) = false ∧\n    prescritoEnAnio 5 (plazoPrescripcionSunatAnios true true) = false := by\n  decide"
+      },
+      "markdown_report": "# LEGAL-CVE-2026-0008: Asimetría temporal de prescripción en el Art. 43° del Código Tributario (4 años contribuyente vs 6/10 años SUNAT)\n\n| Campo | Valor |\n| :--- | :--- |\n| **ID** | `LEGAL-CVE-2026-0008` |\n| **Estado** | `verificado` |\n| **Severidad** | Alta (`alta`) |\n| **Categoría** | `error_plazo` |\n| **Norma Oficial** | D.S. N.° 133-2013-EF (TUO del Código Tributario) |\n| **Fecha de Detección** | `2026-12-16` |\n\n## Artículos Afectados\n\n- Art. 43° (inc. 1, 2, 3 y 4)\n\n## Invariante Violado\n\nSimetría en los plazos de prescripción entre Administración Tributaria y contribuyente\n\n## Descripción del Hallazgo\n\nEl artículo 43° fija un plazo único de 4 años para que el contribuyente solicite compensación o devolución de pagos indebidos o en exceso (inc. 4), pero extiende a 6 años (sin declaración, inc. 2) y 10 años (retención no pagada, inc. 3) la acción de la Administración. Al año 5, la pretensión restitutoria del contribuyente está prescrita mientras la facultad fiscalizadora sigue vigente.\n\n## Contraejemplo Verificado\n\n| Parámetro / Resultado | Valor |\n| :--- | :--- |\n| `anio_evaluado` | `5` |\n| `plazo_devolucion_contribuyente` | `4` |\n| `prescrito_contribuyente` | `True` |\n| `plazo_sunat_sin_ddjj` | `6` |\n| `prescrito_sunat_sin_ddjj` | `False` |\n| `plazo_sunat_agente` | `10` |\n| `prescrito_sunat_agente` | `False` |\n\n## Prueba Formal en Lean 4\n\n- **Archivo:** `lean/LexVerify/Audits/CodigoTributario_Audit.lean`\n- **Teorema:** `cve_ct_art43_asimetria_prescripcion`\n- **Reproducibilidad:**\n\n```bash\ncd lean && lake build LexVerify.Audits.CodigoTributario_Audit\n```\n\n## Recomendación Legislativa\n\nHabilitar la compensación o devolución conexa como defensa del contribuyente mientras siga abierta la acción de determinación para el mismo período.\n"
+    }
+  ],
+  "amendments": [
+    {
+      "proposal": {
+        "amendment_id": "SIM-DL-2026-001",
+        "norma_propuesta": "Proyecto de D.L. (Simulación) — Reducción de deducción fija Art. 46° TUO LIR de 7 UIT a 5 UIT",
+        "ley_afectada_id": "lir_tuo",
+        "audit_module": "LexVerify.Audits.LIR_Audit",
+        "fecha_propuesta": "2026-12-16",
+        "descripcion": "Simula una modificatoria legislativa que reduce la deducción fija incondicional de 7 UIT a 5 UIT en el primer párrafo del artículo 46° del TUO de la LIR, verificando qué invariantes de inafectación, acotación y contraejemplos vigentes se rompen en Lean 4.",
+        "patches": [
+          {
+            "article_numero": "46",
+            "inciso_id": "46.1",
+            "texto_anterior": "De las rentas de cuarta y quinta categorías podrán deducirse anualmente, un monto fijo equivalente a siete (7) Unidades Impositivas Tributarias.",
+            "texto_nuevo": "De las rentas de cuarta y quinta categorías podrán deducirse anualmente, un monto fijo equivalente a cinco (5) Unidades Impositivas Tributarias.",
+            "lean_file": "lean/LexVerify/Laws/LIR_TUO/QuintaCategoria.lean",
+            "lean_target_snippet": "def deduccionFija7UIT (uit : UITCentimos) : MontoCentimos :=\n  multiplosUIT 7 uit",
+            "lean_replacement_snippet": "def deduccionFija7UIT (uit : UITCentimos) : MontoCentimos :=\n  multiplosUIT 5 uit"
+          }
+        ]
+      },
+      "report_markdown": "# Reporte de Regresión Normativa: SIM-DL-2026-001\n\n| Campo | Valor |\n| :--- | :--- |\n| **ID Modificatoria** | `SIM-DL-2026-001` |\n| **Norma Propuesta** | Proyecto de D.L. (Simulación) — Reducción de deducción fija Art. 46° TUO LIR de 7 UIT a 5 UIT |\n| **Ley Afectada** | `lir_tuo` |\n| **Módulo Auditado** | `LexVerify.Audits.LIR_Audit` |\n| **Baseline (`lake build`)** | `True` |\n| **Post-Modificatoria** | `False` |\n| **Estado** | **REGRESIÓN DETECTADA** |\n\n## Teoremas e Invariantes Rotos\n\n| Teorema Roto | Archivo Lean | Línea | Error del Compilador |\n| :--- | :--- | ---: | :--- |\n| `deduccion_art46_acotada` | `LexVerify/Audits/LIR_Audit.lean` | 42 | `omega could not prove the goal:` |\n| `inafecto_hasta_7_uit` | `LexVerify/Audits/LIR_Audit.lean` | 51 | `omega could not prove the goal:` |\n| `cve_lir_contraejemplo_2026` | `LexVerify/Audits/LIR_Audit.lean` | 119 | `Tactic `decide` proved that the proposition` |\n\n## Diff del Texto Legal\n\n```diff\n--- a/Art. 46 (inc. 46.1)\n+++ b/Art. 46 (inc. 46.1)\n@@ -1 +1 @@\n-De las rentas de cuarta y quinta categorías podrán deducirse anualmente, un monto fijo equivalente a siete (7) Unidades Impositivas Tributarias.\n+De las rentas de cuarta y quinta categorías podrán deducirse anualmente, un monto fijo equivalente a cinco (5) Unidades Impositivas Tributarias.\n```\n\n## Diff en Formalización Lean 4\n\n```diff\n--- a/lean/LexVerify/Laws/LIR_TUO/QuintaCategoria.lean\n+++ b/lean/LexVerify/Laws/LIR_TUO/QuintaCategoria.lean\n@@ -1,2 +1,2 @@\n def deduccionFija7UIT (uit : UITCentimos) : MontoCentimos :=\n-  multiplosUIT 7 uit\n+  multiplosUIT 5 uit\n```\n\n## Salida del Compilador (`lake build`)\n\n```text\n✔ [3/18] Built LexVerify.Core.Basic (384ms)\n✔ [5/18] Built LexVerify.Core.Plazos (416ms)\n✔ [7/18] Built LexVerify.Core.Silencio (416ms)\n✔ [9/18] Built LexVerify.Core.UIT (285ms)\n✔ [11/18] Built LexVerify.Core (265ms)\n✔ [13/18] Built LexVerify.Laws.LIR_TUO.QuintaCategoria (270ms)\n✔ [15/18] Built LexVerify.Laws.LIR_TUO (248ms)\n✖ [17/18] Building LexVerify.Audits.LIR_Audit (3.1s)\ntrace: .> LEAN_PATH=/private/var/folders/y9/l517gtzj3n3_m2f5kz_mf56r0000gp/T/lexverify-shadow-g0bfdj6q/lean/.lake/build/lib/lean /Users/herivera/.elan/toolchains/leanprover--lean4---v4.37.0/bin/lean /private/var/folders/y9/l517gtzj3n3_m2f5kz_mf56r0000gp/T/lexverify-shadow-g0bfdj6q/lean/LexVerify/Audits/LIR_Audit.lean -o /private/var/folders/y9/l517gtzj3n3_m2f5kz_mf56r0000gp/T/lexverify-shadow-g0bfdj6q/lean/.lake/build/lib/lean/LexVerify/Audits/LIR_Audit.olean -i /private/var/folders/y9/l517gtzj3n3_m2f5kz_mf56r0000gp/T/lexverify-shadow-g0bfdj6q/lean/.lake/build/lib/lean/LexVerify/Audits/LIR_Audit.ilean -c /private/var/folders/y9/l517gtzj3n3_m2f5kz_mf56r0000gp/T/lexverify-shadow-g0bfdj6q/lean/.lake/build/ir/LexVerify/Audits/LIR_Audit.c --setup /private/var/folders/y9/l517gtzj3n3_m2f5kz_mf56r0000gp/T/lexverify-shadow-g0bfdj6q/lean/.lake/build/ir/LexVerify/Audits/LIR_Audit.setup.json --json\nerror: LexVerify/Audits/LIR_Audit.lean:42:2: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  b ≥ 0\n  a ≥ 0\n  2*a - b ≥ 1\n  3*a - b ≥ 0\nwhere\n a := ↑uit\n b := ↑g\nerror: LexVerify/Audits/LIR_Audit.lean:51:2: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  c ≥ 0\n  b ≥ 0\n  b ≥ 1\n  b ≥ 0\n  a ≥ 0\n  2*a - b - c ≥ 0\n  5*a - b ≥ 1\n  5*a + b + c ≥ 0\n  20*a - b ≥ 1\n  35*a - b ≥ 1\n  45*a - b ≥ 1\nwhere\n a := ↑uit\n b := ↑(rb - (5 * uit + if g ≤ 3 * uit then g else 3 * uit))\n c := ↑(if g ≤ 3 * uit then g else 3 * uit)\nerror: LexVerify/Audits/LIR_Audit.lean:119:2: Tactic `decide` proved that the proposition\n  retencionAnualArt75Centimos uit2026 10000000 = 696000 ∧\n    impuestoAnualQuintaCentimos uit2026 10000000 1650000 = 465000 ∧\n      retencionAnualArt75Centimos uit2026 10000000 - impuestoAnualQuintaCentimos uit2026 10000000 1650000 = 231000\nis false\nSome required targets logged failures:\n- LexVerify.Audits.LIR_Audit\nerror: build failed\n```\n"
+    },
+    {
+      "proposal": {
+        "amendment_id": "SIM-LEY-2026-002",
+        "norma_propuesta": "Proyecto de Ley (Simulación) — Reversión del plazo de reconsideración Art. 218.2 LPAG de 15 a 30 días hábiles",
+        "ley_afectada_id": "lpag_27444",
+        "audit_module": "LexVerify.Audits.LPAG_Audit",
+        "fecha_propuesta": "2026-12-16",
+        "descripcion": "Simula una contrarreforma que revierte el plazo de resolución del recurso de reconsideración introducido por la Ley N.° 31603 de 15 días hábiles a 30 días hábiles, rompiendo las garantías temporales y el testigo del día 16.",
+        "patches": [
+          {
+            "article_numero": "218",
+            "inciso_id": "218.2",
+            "texto_anterior": "con excepción del recurso de reconsideración que se resuelve en el plazo de quince (15) días.",
+            "texto_nuevo": "incluyendo el recurso de reconsideración que se resuelve en el plazo de treinta (30) días.",
+            "lean_file": "lean/LexVerify/Laws/LPAG_27444/Plazos.lean",
+            "lean_target_snippet": "def plazoResolucionRecurso : TipoRecurso → Nat\n  | .reconsideracion => 15\n  | .apelacion => 30",
+            "lean_replacement_snippet": "def plazoResolucionRecurso : TipoRecurso → Nat\n  | .reconsideracion => 30\n  | .apelacion => 30"
+          }
+        ]
+      },
+      "report_markdown": null
+    }
+  ]
+}

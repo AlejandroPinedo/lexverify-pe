@@ -1,0 +1,19 @@
+{
+  "amendment_id": "SIM-LEY-2026-002",
+  "norma_propuesta": "Proyecto de Ley (Simulación) — Reversión del plazo de reconsideración Art. 218.2 LPAG de 15 a 30 días hábiles",
+  "ley_afectada_id": "lpag_27444",
+  "audit_module": "LexVerify.Audits.LPAG_Audit",
+  "fecha_propuesta": "2026-12-16",
+  "descripcion": "Simula una contrarreforma que revierte el plazo de resolución del recurso de reconsideración introducido por la Ley N.° 31603 de 15 días hábiles a 30 días hábiles, rompiendo las garantías temporales y el testigo del día 16.",
+  "patches": [
+    {
+      "article_numero": "218",
+      "inciso_id": "218.2",
+      "texto_anterior": "con excepción del recurso de reconsideración que se resuelve en el plazo de quince (15) días.",
+      "texto_nuevo": "incluyendo el recurso de reconsideración que se resuelve en el plazo de treinta (30) días.",
+      "lean_file": "lean/LexVerify/Laws/LPAG_27444/Plazos.lean",
+      "lean_target_snippet": "def plazoResolucionRecurso : TipoRecurso → Nat\n  | .reconsideracion => 15\n  | .apelacion => 30",
+      "lean_replacement_snippet": "def plazoResolucionRecurso : TipoRecurso → Nat\n  | .reconsideracion => 30\n  | .apelacion => 30"
+    }
+  ]
+}

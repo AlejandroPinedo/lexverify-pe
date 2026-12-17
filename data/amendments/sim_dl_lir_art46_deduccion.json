@@ -1,0 +1,19 @@
+{
+  "amendment_id": "SIM-DL-2026-001",
+  "norma_propuesta": "Proyecto de D.L. (Simulación) — Reducción de deducción fija Art. 46° TUO LIR de 7 UIT a 5 UIT",
+  "ley_afectada_id": "lir_tuo",
+  "audit_module": "LexVerify.Audits.LIR_Audit",
+  "fecha_propuesta": "2026-12-16",
+  "descripcion": "Simula una modificatoria legislativa que reduce la deducción fija incondicional de 7 UIT a 5 UIT en el primer párrafo del artículo 46° del TUO de la LIR, verificando qué invariantes de inafectación, acotación y contraejemplos vigentes se rompen en Lean 4.",
+  "patches": [
+    {
+      "article_numero": "46",
+      "inciso_id": "46.1",
+      "texto_anterior": "De las rentas de cuarta y quinta categorías podrán deducirse anualmente, un monto fijo equivalente a siete (7) Unidades Impositivas Tributarias.",
+      "texto_nuevo": "De las rentas de cuarta y quinta categorías podrán deducirse anualmente, un monto fijo equivalente a cinco (5) Unidades Impositivas Tributarias.",
+      "lean_file": "lean/LexVerify/Laws/LIR_TUO/QuintaCategoria.lean",
+      "lean_target_snippet": "def deduccionFija7UIT (uit : UITCentimos) : MontoCentimos :=\n  multiplosUIT 7 uit",
+      "lean_replacement_snippet": "def deduccionFija7UIT (uit : UITCentimos) : MontoCentimos :=\n  multiplosUIT 5 uit"
+    }
+  ]
+}

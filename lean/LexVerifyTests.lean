@@ -1,0 +1,2 @@
+import LexVerifyTests.CoreTests
+import LexVerifyTests.Phase1Tests

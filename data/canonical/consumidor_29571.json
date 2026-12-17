@@ -1,0 +1,129 @@
+{
+  "schema_version": "1.0.0",
+  "metadata": {
+    "id": "consumidor_29571",
+    "codigo_oficial": "Ley N.° 29571 (mod. Ley N.° 31435)",
+    "titulo": "Código de Protección y Defensa del Consumidor",
+    "tipo": "ley",
+    "entidad_emisora": "Congreso de la República",
+    "fecha_publicacion": "2010-09-02",
+    "fecha_vigencia": "2010-10-02",
+    "fecha_corte": "2026-12-16",
+    "fuente_oficial": "SPIJ / INDECOPI / Diario Oficial El Peruano",
+    "fuente_url": "https://www.gob.pe/indecopi",
+    "archivo_raw": "data/raw/consumidor_ley_29571_y_31435.txt"
+  },
+  "titulos": [
+    {
+      "numero": "I",
+      "titulo": "DERECHOS DE LOS CONSUMIDORES Y RELACIÓN DE CONSUMO",
+      "capitulos": [
+        {
+          "numero": "III",
+          "titulo": "Protección de los Intereses Económicos",
+          "articulos": [
+            {
+              "numero": "24",
+              "epigrafe": "Servicio de atención de reclamos",
+              "texto": "Servicio de atención de reclamos",
+              "incisos": [
+                {
+                  "id": "24.24.1",
+                  "label": "24.1",
+                  "texto": "Sin perjuicio del derecho de los consumidores de iniciar las acciones correspondientes ante las autoridades competentes, los proveedores están obligados a atender los reclamos presentados por sus consumidores y dar respuesta a los mismos en un plazo no mayor de quince (15) días hábiles improrrogables.",
+                  "sub_incisos": [],
+                  "modificatorias": []
+                }
+              ],
+              "fecha_vigencia": "2010-10-02",
+              "vigente": true,
+              "modificatorias": [],
+              "lean_symbol": "LexVerify.Laws.Consumidor_29571.plazoRespuestaReclamoHabiles"
+            }
+          ]
+        }
+      ],
+      "articulos_directos": []
+    },
+    {
+      "numero": "V",
+      "titulo": "RESPONSABILIDAD Y SANCIONES",
+      "capitulos": [
+        {
+          "numero": "III",
+          "titulo": "Procedimiento Sancionador en Materia de Protección al Consumidor",
+          "articulos": [
+            {
+              "numero": "110",
+              "epigrafe": "Sanciones administrativas",
+              "texto": "El órgano resolutivo puede sancionar las infracciones administrativas a que se refiere el artículo 108 con amonestación y multas de hasta cuatrocientos cincuenta (450) Unidades Impositivas Tributarias (UIT), las cuales son calificadas de la siguiente manera:",
+              "incisos": [
+                {
+                  "id": "110.1",
+                  "label": "1.",
+                  "texto": "Infracciones leves, con una amonestación o con una multa de hasta cincuenta (50) UIT.",
+                  "sub_incisos": [],
+                  "modificatorias": []
+                },
+                {
+                  "id": "110.2",
+                  "label": "2.",
+                  "texto": "Infracciones graves, con una multa de hasta ciento cincuenta (150) UIT.",
+                  "sub_incisos": [],
+                  "modificatorias": []
+                },
+                {
+                  "id": "110.3",
+                  "label": "3.",
+                  "texto": "Infracciones muy graves, con una multa de hasta cuatrocientos cincuenta (450) UIT.",
+                  "sub_incisos": [],
+                  "modificatorias": []
+                },
+                {
+                  "id": "110.4",
+                  "label": "4.",
+                  "texto": "En el caso de las microempresas, la multa no puede superar el diez por ciento (10%) de las ventas o ingresos brutos percibidos por el infractor, relativos a todas sus actividades económicas, correspondientes al ejercicio inmediato anterior al de la expedición de la resolución de primera instancia, siempre que se haya acreditado dichos ingresos, no se configure reincidencia y el caso no verse sobre la vida, salud o integridad de los consumidores.",
+                  "sub_incisos": [],
+                  "modificatorias": []
+                }
+              ],
+              "fecha_vigencia": "2010-10-02",
+              "vigente": true,
+              "modificatorias": [],
+              "lean_symbol": "LexVerify.Laws.Consumidor_29571.multaMaximaArt110"
+            }
+          ]
+        }
+      ],
+      "articulos_directos": []
+    }
+  ],
+  "disposiciones_complementarias": [
+    {
+      "categoria": "final",
+      "numero": "PRIMERA",
+      "texto": "El presente Código entra en vigencia a los treinta (30) días calendario contados a partir del día siguiente de su publicación en el Diario Oficial El Peruano, siendo de aplicación supletoria las disposiciones de la Ley del Procedimiento Administrativo General.",
+      "fecha_vigencia": "2010-10-02"
+    }
+  ],
+  "historial_modificatorias": [
+    {
+      "norma_modificatoria": "Ley N.° 29571",
+      "articulo_modificatorio": "Texto original",
+      "fecha_publicacion": "2010-09-02",
+      "fecha_vigencia": "2010-10-02",
+      "tipo_cambio": "creacion",
+      "resumen": "Promulga el Código de Protección y Defensa del Consumidor.",
+      "fuente_url": null
+    },
+    {
+      "norma_modificatoria": "Ley N.° 31435",
+      "articulo_modificatorio": "Artículo Único (modifica Art. 24.1)",
+      "fecha_publicacion": "2022-03-22",
+      "fecha_vigencia": "2022-05-21",
+      "tipo_cambio": "modificacion",
+      "resumen": "Reduce el plazo de respuesta de reclamos de 30 días calendario prorrogables a 15 días hábiles improrrogables.",
+      "fuente_url": null
+    }
+  ]
+}

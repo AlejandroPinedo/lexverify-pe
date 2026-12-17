@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=69.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lexverify-pipeline"
+version = "0.1.0"
+description = "Data ingestion, canonical schema normalization, and LLM-assisted Lean 4 verification for Peruvian legislation."
+requires-python = ">=3.12"
+dependencies = [
+  "pydantic>=2.10,<3",
+  "beautifulsoup4>=4.12,<5",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0,<9",
+]
+scraper = [
+  "playwright>=1.50",
+]
+
+[tool.setuptools]
+packages = ["schemas", "ingest", "verifier"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

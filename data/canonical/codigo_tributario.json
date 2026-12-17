@@ -1,0 +1,128 @@
+{
+  "schema_version": "1.0.0",
+  "metadata": {
+    "id": "codigo_tributario",
+    "codigo_oficial": "D.S. N.° 133-2013-EF (TUO del Código Tributario)",
+    "titulo": "Texto Único Ordenado del Código Tributario",
+    "tipo": "tuo",
+    "entidad_emisora": "Ministerio de Economía y Finanzas",
+    "fecha_publicacion": "2013-06-22",
+    "fecha_vigencia": "2013-06-23",
+    "fecha_corte": "2026-12-16",
+    "fuente_oficial": "SUNAT / MEF / Diario Oficial El Peruano",
+    "fuente_url": "https://www.sunat.gob.pe/legislacion/codigo/",
+    "archivo_raw": "data/raw/codigo_tributario_ds_133_2013_ef.txt"
+  },
+  "titulos": [
+    {
+      "numero": "I",
+      "titulo": "LA OBLIGACIÓN TRIBUTARIA",
+      "capitulos": [
+        {
+          "numero": "IV",
+          "titulo": "Prescripción",
+          "articulos": [
+            {
+              "numero": "43",
+              "epigrafe": "Plazos de prescripción",
+              "texto": "La acción de la Administración Tributaria para determinar la obligación tributaria, así como la acción para exigir su pago y aplicar sanciones prescribe a los cuatro (4) años, y a los seis (6) años para quienes no hayan presentado la declaración respectiva. Dichas acciones prescriben a los diez (10) años cuando el Agente de retención o percepción no ha pagado el tributo retenido o percibido.",
+              "incisos": [
+                {
+                  "id": "43.1",
+                  "label": "1.",
+                  "texto": "Cuatro (4) años para determinar la obligación tributaria, exigir su pago y aplicar sanciones respecto de contribuyentes que presentaron la declaración respectiva.",
+                  "sub_incisos": [],
+                  "modificatorias": []
+                },
+                {
+                  "id": "43.2",
+                  "label": "2.",
+                  "texto": "Seis (6) años para determinar la obligación tributaria, exigir su pago y aplicar sanciones respecto de quienes no hayan presentado la declaración respectiva.",
+                  "sub_incisos": [],
+                  "modificatorias": []
+                },
+                {
+                  "id": "43.3",
+                  "label": "3.",
+                  "texto": "Diez (10) años cuando el agente de retención o percepción no ha pagado el tributo retenido o percibido.",
+                  "sub_incisos": [],
+                  "modificatorias": []
+                },
+                {
+                  "id": "43.4",
+                  "label": "4.",
+                  "texto": "Cuatro (4) años para la acción del contribuyente para solicitar o efectuar la compensación, así como para solicitar la devolución de pagos indebidos o en exceso.",
+                  "sub_incisos": [],
+                  "modificatorias": []
+                }
+              ],
+              "fecha_vigencia": "2013-06-23",
+              "vigente": true,
+              "modificatorias": [],
+              "lean_symbol": "LexVerify.Laws.CodigoTributario.plazoPrescripcionSunatAnios"
+            }
+          ]
+        }
+      ],
+      "articulos_directos": []
+    },
+    {
+      "numero": "III",
+      "titulo": "PROCEDIMIENTO CONTENCIOSO TRIBUTARIO",
+      "capitulos": [
+        {
+          "numero": "II",
+          "titulo": "Reclamación",
+          "articulos": [
+            {
+              "numero": "137",
+              "epigrafe": "Requisitos de admisibilidad",
+              "texto": "La reclamación se iniciará de acuerdo a los requisitos y condiciones siguientes: tratándose de Resoluciones de Determinación, Resoluciones de Multa u otros actos reclamables, deberá presentarse en el término improrrogable de veinte (20) días hábiles computados desde el día hábil siguiente a aquél en que se notificó el acto o resolución recurrida.",
+              "incisos": [],
+              "fecha_vigencia": "2013-06-23",
+              "vigente": true,
+              "modificatorias": [],
+              "lean_symbol": "LexVerify.Laws.CodigoTributario.plazoReclamacionHabiles"
+            }
+          ]
+        },
+        {
+          "numero": "III",
+          "titulo": "Apelación y Queja",
+          "articulos": [
+            {
+              "numero": "146",
+              "epigrafe": "Requisitos de la apelación",
+              "texto": "La apelación de la resolución ante el Tribunal Fiscal deberá formularse dentro de los quince (15) días hábiles siguientes a aquél en que se efectuó su notificación. La Administración Tributaria notificará al apelante para que dentro del término de quince (15) días hábiles subsane las omisiones que pudieran existir cuando el recurso de apelación no cumpla con los requisitos para su admisión a trámite.",
+              "incisos": [],
+              "fecha_vigencia": "2013-06-23",
+              "vigente": true,
+              "modificatorias": [],
+              "lean_symbol": "LexVerify.Laws.CodigoTributario.plazoApelacionTFHabiles"
+            }
+          ]
+        }
+      ],
+      "articulos_directos": []
+    }
+  ],
+  "disposiciones_complementarias": [
+    {
+      "categoria": "final",
+      "numero": "PRIMERA",
+      "texto": "En lo no previsto expresamente en el presente Código Tributario o en otras normas tributarias, podrán aplicarse supletoriamente los principios del Derecho Tributario y, en su defecto, los principios generales del Derecho Administrativo.",
+      "fecha_vigencia": "2013-06-23"
+    }
+  ],
+  "historial_modificatorias": [
+    {
+      "norma_modificatoria": "Decreto Supremo N.° 133-2013-EF",
+      "articulo_modificatorio": "Texto íntegro TUO",
+      "fecha_publicacion": "2013-06-22",
+      "fecha_vigencia": "2013-06-23",
+      "tipo_cambio": "creacion",
+      "resumen": "Aprueba el Texto Único Ordenado del Código Tributario.",
+      "fuente_url": null
+    }
+  ]
+}

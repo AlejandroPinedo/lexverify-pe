@@ -1,0 +1,182 @@
+{
+  "schema_version": "1.0.0",
+  "laws": [
+    {
+      "id": "lpag_27444",
+      "codigo_oficial": "D.S. N.° 004-2019-JUS (TUO de la Ley N.° 27444)",
+      "titulo": "Texto Único Ordenado de la Ley N.° 27444, Ley del Procedimiento Administrativo General",
+      "tipo": "tuo",
+      "entidad_emisora": "Ministerio de Justicia y Derechos Humanos",
+      "fecha_publicacion": "2019-01-25",
+      "fecha_vigencia": "2019-01-26",
+      "fecha_corte": "2026-12-16",
+      "fuente_oficial": "SPIJ / Diario Oficial El Peruano",
+      "fuente_url": "https://spij.minjus.gob.pe/",
+      "source_kind": "local_file",
+      "source_format": "curated_json",
+      "source_path": "data/raw/lpag_27444_tuo_2019_y_ley_31603.txt",
+      "output_canonical": "data/canonical/lpag_27444.json",
+      "status": "curated",
+      "expected_articles": ["24", "35", "38", "39", "145", "199", "218", "225"]
+    },
+    {
+      "id": "lir_tuo",
+      "codigo_oficial": "D.S. N.° 179-2004-EF (TUO de la LIR)",
+      "titulo": "Texto Único Ordenado de la Ley del Impuesto a la Renta (Rentas de Quinta Categoría)",
+      "tipo": "tuo",
+      "entidad_emisora": "Ministerio de Economía y Finanzas",
+      "fecha_publicacion": "2004-12-08",
+      "fecha_vigencia": "2005-01-01",
+      "fecha_corte": "2026-12-16",
+      "fuente_oficial": "SUNAT / MEF / Diario Oficial El Peruano",
+      "fuente_url": "https://www.sunat.gob.pe/legislacion/renta/tuo.html",
+      "source_kind": "local_file",
+      "source_format": "curated_json",
+      "source_path": "data/raw/lir_tuo_ds_179_2004_ef_quinta_cat.txt",
+      "output_canonical": "data/canonical/lir_tuo.json",
+      "status": "curated",
+      "expected_articles": ["46", "53", "75"]
+    },
+    {
+      "id": "dl_728_lpcl",
+      "codigo_oficial": "D.S. N.° 003-97-TR (TUO del D.L. N.° 728)",
+      "titulo": "Texto Único Ordenado del Decreto Legislativo N.° 728, Ley de Productividad y Competitividad Laboral",
+      "tipo": "tuo",
+      "entidad_emisora": "Ministerio de Trabajo y Promoción Social",
+      "fecha_publicacion": "1997-03-27",
+      "fecha_vigencia": "1997-03-28",
+      "fecha_corte": "2026-12-16",
+      "fuente_oficial": "SPIJ / Diario Oficial El Peruano",
+      "fuente_url": "https://spij.minjus.gob.pe/",
+      "source_kind": "spij_html",
+      "source_format": "html",
+      "source_path": "data/raw/dl_728_lpcl_ds_003_97_tr.html",
+      "output_canonical": "data/canonical/dl_728_lpcl.json",
+      "status": "auto_ingested",
+      "expected_articles": ["10", "22", "25", "34", "36", "38"],
+      "lean_symbols": {
+        "10": "LexVerify.Laws.DL_728.periodoPruebaMeses",
+        "34": "LexVerify.Laws.DL_728.indemnizacionDespidoArbitrario",
+        "36": "LexVerify.Laws.DL_728.plazoCaducidadNaturales",
+        "38": "LexVerify.Laws.DL_728.indemnizacionDespidoArbitrario"
+      },
+      "historial_modificatorias": [
+        {
+          "norma_modificatoria": "Decreto Supremo N.° 003-97-TR",
+          "articulo_modificatorio": "Texto íntegro TUO",
+          "fecha_publicacion": "1997-03-27",
+          "fecha_vigencia": "1997-03-28",
+          "tipo_cambio": "creacion",
+          "resumen": "Aprueba el Texto Único Ordenado del Decreto Legislativo N.° 728, Ley de Productividad y Competitividad Laboral."
+        }
+      ]
+    },
+    {
+      "id": "rnt_016_2009_mtc",
+      "codigo_oficial": "D.S. N.° 016-2009-MTC (TUO del RNT)",
+      "titulo": "Texto Único Ordenado del Reglamento Nacional de Tránsito — Código de Tránsito",
+      "tipo": "tuo",
+      "entidad_emisora": "Ministerio de Transportes y Comunicaciones",
+      "fecha_publicacion": "2009-04-22",
+      "fecha_vigencia": "2009-07-21",
+      "fecha_corte": "2026-12-16",
+      "fuente_oficial": "SPIJ / SUTRAN / Diario Oficial El Peruano",
+      "fuente_url": "https://www.gob.pe/mtc",
+      "source_kind": "local_file",
+      "source_format": "txt",
+      "source_path": "data/raw/rnt_ds_016_2009_mtc.txt",
+      "output_canonical": "data/canonical/rnt_016_2009_mtc.json",
+      "status": "auto_ingested",
+      "expected_articles": ["296", "311", "313", "336"],
+      "lean_symbols": {
+        "296": "LexVerify.Laws.RNT_MTC.GravedadTransito",
+        "311": "LexVerify.Laws.RNT_MTC.multaBaseCentimos",
+        "313": "LexVerify.Laws.RNT_MTC.evaluarSancionPuntosArt313",
+        "336": "LexVerify.Laws.RNT_MTC.evaluarProntoPagoArt336"
+      },
+      "historial_modificatorias": [
+        {
+          "norma_modificatoria": "Decreto Supremo N.° 016-2009-MTC",
+          "articulo_modificatorio": "Texto íntegro TUO",
+          "fecha_publicacion": "2009-04-22",
+          "fecha_vigencia": "2009-07-21",
+          "tipo_cambio": "creacion",
+          "resumen": "Aprueba el Texto Único Ordenado del Reglamento Nacional de Tránsito — Código de Tránsito."
+        }
+      ]
+    },
+    {
+      "id": "consumidor_29571",
+      "codigo_oficial": "Ley N.° 29571 (mod. Ley N.° 31435)",
+      "titulo": "Código de Protección y Defensa del Consumidor",
+      "tipo": "ley",
+      "entidad_emisora": "Congreso de la República",
+      "fecha_publicacion": "2010-09-02",
+      "fecha_vigencia": "2010-10-02",
+      "fecha_corte": "2026-12-16",
+      "fuente_oficial": "SPIJ / INDECOPI / Diario Oficial El Peruano",
+      "fuente_url": "https://www.gob.pe/indecopi",
+      "source_kind": "local_file",
+      "source_format": "txt",
+      "source_path": "data/raw/consumidor_ley_29571_y_31435.txt",
+      "output_canonical": "data/canonical/consumidor_29571.json",
+      "status": "auto_ingested",
+      "expected_articles": ["24", "110"],
+      "lean_symbols": {
+        "24": "LexVerify.Laws.Consumidor_29571.plazoRespuestaReclamoHabiles",
+        "110": "LexVerify.Laws.Consumidor_29571.multaMaximaArt110"
+      },
+      "historial_modificatorias": [
+        {
+          "norma_modificatoria": "Ley N.° 29571",
+          "articulo_modificatorio": "Texto original",
+          "fecha_publicacion": "2010-09-02",
+          "fecha_vigencia": "2010-10-02",
+          "tipo_cambio": "creacion",
+          "resumen": "Promulga el Código de Protección y Defensa del Consumidor."
+        },
+        {
+          "norma_modificatoria": "Ley N.° 31435",
+          "articulo_modificatorio": "Artículo Único (modifica Art. 24.1)",
+          "fecha_publicacion": "2022-03-22",
+          "fecha_vigencia": "2022-05-21",
+          "tipo_cambio": "modificacion",
+          "resumen": "Reduce el plazo de respuesta de reclamos de 30 días calendario prorrogables a 15 días hábiles improrrogables."
+        }
+      ]
+    },
+    {
+      "id": "codigo_tributario",
+      "codigo_oficial": "D.S. N.° 133-2013-EF (TUO del Código Tributario)",
+      "titulo": "Texto Único Ordenado del Código Tributario",
+      "tipo": "tuo",
+      "entidad_emisora": "Ministerio de Economía y Finanzas",
+      "fecha_publicacion": "2013-06-22",
+      "fecha_vigencia": "2013-06-23",
+      "fecha_corte": "2026-12-16",
+      "fuente_oficial": "SUNAT / MEF / Diario Oficial El Peruano",
+      "fuente_url": "https://www.sunat.gob.pe/legislacion/codigo/",
+      "source_kind": "local_file",
+      "source_format": "txt",
+      "source_path": "data/raw/codigo_tributario_ds_133_2013_ef.txt",
+      "output_canonical": "data/canonical/codigo_tributario.json",
+      "status": "auto_ingested",
+      "expected_articles": ["43", "137", "146"],
+      "lean_symbols": {
+        "43": "LexVerify.Laws.CodigoTributario.plazoPrescripcionSunatAnios",
+        "137": "LexVerify.Laws.CodigoTributario.plazoReclamacionHabiles",
+        "146": "LexVerify.Laws.CodigoTributario.plazoApelacionTFHabiles"
+      },
+      "historial_modificatorias": [
+        {
+          "norma_modificatoria": "Decreto Supremo N.° 133-2013-EF",
+          "articulo_modificatorio": "Texto íntegro TUO",
+          "fecha_publicacion": "2013-06-22",
+          "fecha_vigencia": "2013-06-23",
+          "tipo_cambio": "creacion",
+          "resumen": "Aprueba el Texto Único Ordenado del Código Tributario."
+        }
+      ]
+    }
+  ]
+}

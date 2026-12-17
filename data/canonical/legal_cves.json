@@ -1,0 +1,233 @@
+{
+  "schema_version": "1.0.0",
+  "cves": [
+    {
+      "cve_id": "LEGAL-CVE-2026-0001",
+      "titulo": "Contradicción normativa en la remisión del Art. 225 de la LPAG entre silencio positivo (Art. 35.1.2) y silencio negativo (Art. 38.2)",
+      "severidad": "critica",
+      "categoria": "contradiccion",
+      "ley_id": "lpag_27444",
+      "norma_oficial": "D.S. N.° 004-2019-JUS (TUO de la Ley N.° 27444)",
+      "articulos_afectados": [
+        "Art. 225",
+        "Art. 35 (inc. 35.1.2)",
+        "Art. 38 (inc. 38.1 y 38.2)"
+      ],
+      "invariante_violado": "Exclusividad del régimen de silencio administrativo en recursos administrativos",
+      "descripcion": "El artículo 225 remite conjuntamente al artículo 38 y al numeral 2 del párrafo 35.1 del artículo 35 sin establecer regla de precedencia. Cuando un administrado opta por silencio negativo en primera instancia respecto de un procedimiento que incide en bienes jurídicos protegidos del artículo 38.1 (por ejemplo, medio ambiente o salud pública) e interpone recurso de apelación contra la desestimación ficta, se satisfacen simultáneamente la hipótesis de silencio positivo (Art. 35.1.2) y la de silencio negativo (Art. 38.2).",
+      "contraejemplo": {
+        "recurso": "apelacion",
+        "es_sancionador": false,
+        "opto_silencio_negativo_previo": true,
+        "afecta_interes_publico_art_38_1": true,
+        "es_contra_desestimacion": true,
+        "resultado_art_35_1_2": "positivo",
+        "resultado_art_38_2": "negativo"
+      },
+      "archivo_lean": "lean/LexVerify/Audits/LPAG_Audit.lean",
+      "teorema_lean": "cve_lpag_art225_contradiccion",
+      "comando_verificacion": "cd lean && lake build LexVerify.Audits.LPAG_Audit",
+      "fecha_deteccion": "2026-12-16",
+      "estado": "verificado",
+      "recomendacion_legislativa": "Incorporar en el Art. 225 una regla explícita de prelación o excepción que delimite si prima el interés público del Art. 38.2 o la protección al administrado del Art. 35.1.2."
+    },
+    {
+      "cve_id": "LEGAL-CVE-2026-0002",
+      "titulo": "Vacío de cobertura en la remisión del Art. 225 de la LPAG para recursos fuera del Art. 38.1 sin silencio negativo previo",
+      "severidad": "alta",
+      "categoria": "vacio_legal",
+      "ley_id": "lpag_27444",
+      "norma_oficial": "D.S. N.° 004-2019-JUS (TUO de la Ley N.° 27444)",
+      "articulos_afectados": [
+        "Art. 225",
+        "Art. 35 (inc. 35.1.2)",
+        "Art. 38 (inc. 38.2)"
+      ],
+      "invariante_violado": "Exhaustividad del régimen de silencio administrativo en segunda instancia recursiva",
+      "descripcion": "La remisión cerrada del artículo 225 al artículo 38 y al numeral 35.1.2 no cubre recursos interpuestos contra resoluciones expresas desestimatorias (o contra actos favorables a terceros) cuando no se optó previamente por silencio negativo ni se afectan bienes jurídicos del artículo 38.1, generando indefinición normativa en el cómputo de silencio en la vía recursiva.",
+      "contraejemplo": {
+        "recurso": "reconsideracion",
+        "es_sancionador": false,
+        "opto_silencio_negativo_previo": false,
+        "afecta_interes_publico_art_38_1": false,
+        "es_contra_desestimacion": true,
+        "resultado_evaluacion": "vacioLegal"
+      },
+      "archivo_lean": "lean/LexVerify/Audits/LPAG_Audit.lean",
+      "teorema_lean": "cve_lpag_art225_vacio_legal",
+      "comando_verificacion": "cd lean && lake build LexVerify.Audits.LPAG_Audit",
+      "fecha_deteccion": "2026-12-16",
+      "estado": "verificado",
+      "recomendacion_legislativa": "Ampliar la remisión del Art. 225 para incluir expresamente la regla aplicable (positivo o negativo) cuando el recurso impugna resolución expresa en procedimientos no comprendidos en el Art. 38.1."
+    },
+    {
+      "cve_id": "LEGAL-CVE-2026-0003",
+      "titulo": "Ventana asimétrica de 5 días hábiles entre silencio negativo y silencio positivo tras la reducción del plazo de reconsideración (Ley N.° 31603)",
+      "severidad": "media",
+      "categoria": "error_plazo",
+      "ley_id": "lpag_27444",
+      "norma_oficial": "D.S. N.° 004-2019-JUS (mod. Ley N.° 31603)",
+      "articulos_afectados": [
+        "Art. 24 (inc. 24.1)",
+        "Art. 199 (inc. 199.1 y 199.3)",
+        "Art. 218 (inc. 218.2)"
+      ],
+      "invariante_violado": "Simetría temporal en el vencimiento del silencio administrativo",
+      "descripcion": "El artículo 199.1 suma los 5 días hábiles de notificación del artículo 24.1 al plazo máximo para configurar el silencio positivo, mientras que el silencio negativo (Art. 199.3) se habilita al vencer el plazo base. Tras la Ley N.° 31603, que redujo el plazo de resolución de reconsideración de 30 a 15 días hábiles, entre el día hábil 16 y el día 20 existe una ventana asimétrica donde el silencio negativo ya está habilitado pero el positivo sigue pendiente.",
+      "contraejemplo": {
+        "recurso": "reconsideracion",
+        "plazo_base_habiles": 15,
+        "plazo_notificacion_art_24_1": 5,
+        "dia_habil_evaluado": 16,
+        "estado_silencio_negativo": "habilitadoSilencioNegativo",
+        "estado_silencio_positivo": "pendiente"
+      },
+      "archivo_lean": "lean/LexVerify/Audits/LPAG_Audit.lean",
+      "teorema_lean": "cve_lpag_asimetria_reconsideracion_dia16",
+      "comando_verificacion": "cd lean && lake build LexVerify.Audits.LPAG_Audit",
+      "fecha_deteccion": "2026-12-16",
+      "estado": "verificado",
+      "recomendacion_legislativa": "Clarificar en el Art. 199 si el plazo de notificación del Art. 24.1 también difiere la habilitación del silencio negativo o unificar el cómputo al vencimiento del plazo de resolución."
+    },
+    {
+      "cve_id": "LEGAL-CVE-2026-0004",
+      "titulo": "Descalce estructural de retención en exceso en 5ta categoría: Art. 75° ignora deducción adicional de 3 UIT del Art. 46°",
+      "severidad": "alta",
+      "categoria": "descalce_aritmetico",
+      "ley_id": "lir_tuo",
+      "norma_oficial": "D.S. N.° 179-2004-EF (TUO de la LIR, mod. D.L. N.° 1258 y Ley N.° 30296)",
+      "articulos_afectados": [
+        "Art. 46°",
+        "Art. 53°",
+        "Art. 75°",
+        "D.S. N.° 301-2025-EF (UIT 2026)"
+      ],
+      "invariante_violado": "Consistencia entre la retención anual proyectada en planilla y la obligación tributaria anual real",
+      "descripcion": "El artículo 75° obliga al empleador a calcular las retenciones mensuales de quinta categoría disminuyendo únicamente la deducción fija de 7 UIT (primer párrafo del Art. 46°), sin considerar la deducción adicional de hasta 3 UIT introducida por el D.L. N.° 1258 en el mismo artículo 46°. Formalmente se demuestra que para toda UIT > 0, renta bruta > 7 UIT y gastos deducibles > 0, la retención anual excede estrictamente el impuesto real.",
+      "contraejemplo": {
+        "uit_2026_centimos": 550000,
+        "uit_2026_soles": "S/ 5,500.00",
+        "renta_bruta_anual_centimos": 10000000,
+        "gastos_deducibles_3uit_centimos": 1650000,
+        "retencion_planilla_art75_centimos": 696000,
+        "impuesto_real_art46_53_centimos": 465000,
+        "exceso_retenido_centimos": 231000,
+        "exceso_retenido_soles": "S/ 2,310.00"
+      },
+      "archivo_lean": "lean/LexVerify/Audits/LIR_Audit.lean",
+      "teorema_lean": "cve_lir_contraejemplo_2026",
+      "comando_verificacion": "cd lean && lake build LexVerify.Audits.LIR_Audit",
+      "fecha_deteccion": "2026-12-16",
+      "estado": "verificado",
+      "recomendacion_legislativa": "Habilitar un mecanismo de ajuste semestral o proyección acreditada de gastos del Art. 46° en el Art. 75° para evitar retenciones sistemáticas en exceso y devoluciones diferidas."
+    },
+    {
+      "cve_id": "LEGAL-CVE-2026-0005",
+      "titulo": "Divergencia procesal del Art. 36° del TUO D.L. 728: 30 días naturales equivalen a solo 22 días hábiles judiciales",
+      "severidad": "media",
+      "categoria": "error_plazo",
+      "ley_id": "dl_728_lpcl",
+      "norma_oficial": "D.S. N.° 003-97-TR (TUO del D.L. N.° 728)",
+      "articulos_afectados": [
+        "Art. 36°",
+        "Art. 38°"
+      ],
+      "invariante_violado": "Homogeneidad procesal de plazos impugnatorios en días hábiles",
+      "descripcion": "Mientras la LPAG y el Código Tributario computan los plazos impugnatorios en días hábiles, el artículo 36° del TUO del D.L. 728 fija un plazo de caducidad de treinta (30) días naturales para demandar nulidad de despido, despido arbitrario u hostilidad. Se demuestra formalmente que 30 días naturales contienen exactamente 22 días hábiles semanales (aun sin contar feriados nacionales), recortando en al menos 8 días hábiles el margen efectivo de acceso a la justicia.",
+      "contraejemplo": {
+        "plazo_caducidad_art36_naturales": 30,
+        "dias_habiles_efectivos_minimos": 22,
+        "reduccion_en_dias_habiles": 8
+      },
+      "archivo_lean": "lean/LexVerify/Audits/DL_728_Audit.lean",
+      "teorema_lean": "cve_dl728_art36_divergencia_naturales_vs_habiles",
+      "comando_verificacion": "cd lean && lake build LexVerify.Audits.DL_728_Audit",
+      "fecha_deteccion": "2026-12-16",
+      "estado": "verificado",
+      "recomendacion_legislativa": "Uniformizar el cómputo del Art. 36° a días hábiles judiciales (conforme al criterio del Pleno Jurisdiccional Laboral) para evitar caducidades prematuras."
+    },
+    {
+      "cve_id": "LEGAL-CVE-2026-0006",
+      "titulo": "Vacío en día 0 y salto abrupto (cliff) de +S/ 880.00 en pronto pago de papeletas del Art. 336° del RNT",
+      "severidad": "alta",
+      "categoria": "vacio_legal",
+      "ley_id": "rnt_016_2009_mtc",
+      "norma_oficial": "D.S. N.° 016-2009-MTC (TUO del Reglamento Nacional de Tránsito)",
+      "articulos_afectados": [
+        "Art. 311° (inc. 1.1)",
+        "Art. 336° (inc. 1.1 y 1.2)"
+      ],
+      "invariante_violado": "Cobertura desde la fecha de notificación y continuidad gradual del beneficio de pronto pago",
+      "descripcion": "El artículo 336° inciso 1.1 fija el descuento del 17% dentro de los 5 días hábiles 'contados a partir del día siguiente de su notificación', dejando literalmente descubierto el día 0 (mismo día de la imposición). Asimismo, al pasar del día hábil 5 al día 6, el monto sube abruptamente del 17% al 33% sin escalonamiento: en una infracción Muy Grave de 100% UIT 2026 (S/ 5,500.00), la multa salta de S/ 935.00 a S/ 1,815.00 en 24 horas (+S/ 880.00).",
+      "contraejemplo": {
+        "uit_2026_soles": "S/ 5,500.00",
+        "dia_0_resultado": "vacioLegal",
+        "multa_dia_5_17pct_centimos": 93500,
+        "multa_dia_6_33pct_centimos": 181500,
+        "salto_nocturno_centimos": 88000,
+        "salto_nocturno_soles": "S/ 880.00"
+      },
+      "archivo_lean": "lean/LexVerify/Audits/RNT_Audit.lean",
+      "teorema_lean": "cve_rnt_art336_salto_y_dia_cero",
+      "comando_verificacion": "cd lean && lake build LexVerify.Audits.RNT_Audit",
+      "fecha_deteccion": "2026-12-16",
+      "estado": "verificado",
+      "recomendacion_legislativa": "Incluir expresamente el día mismo de la notificación en el Art. 336° inc. 1.1 y evaluar una transición gradual por tramos."
+    },
+    {
+      "cve_id": "LEGAL-CVE-2026-0007",
+      "titulo": "Acantilado sancionador (30x) en el Art. 110° del Código del Consumidor al superar el umbral de 150 UIT de microempresa",
+      "severidad": "critica",
+      "categoria": "descalce_aritmetico",
+      "ley_id": "consumidor_29571",
+      "norma_oficial": "Ley N.° 29571 (Código de Protección y Defensa del Consumidor)",
+      "articulos_afectados": [
+        "Art. 110° (inc. 3 y 4)"
+      ],
+      "invariante_violado": "Continuidad y proporcionalidad de topes sancionadores respecto de ingresos brutos",
+      "descripcion": "El inciso 4 del artículo 110° limita la multa al 10% de las ventas anuales para microempresas (ingresos ≤ 150 UIT), pero no prevé atenuación progresiva para pequeñas empresas inmediatamente por encima del umbral. Con UIT 2026 = S/ 5,500.00, pasar de S/ 825,000.00 (150 UIT) a S/ 825,001.00 (+S/ 1.00 de facturación anual) multiplica por 30 el tope máximo de multa por infracción muy grave: de S/ 82,500.00 a S/ 2,475,000.00 (450 UIT).",
+      "contraejemplo": {
+        "uit_2026_centimos": 550000,
+        "ingresos_150_uit_centimos": 82500000,
+        "ingresos_mas_1_sol_centimos": 82500100,
+        "multa_tope_micro_centimos": 8250000,
+        "multa_tope_no_micro_centimos": 247500000,
+        "factor_salto": 30
+      },
+      "archivo_lean": "lean/LexVerify/Audits/Consumidor_Audit.lean",
+      "teorema_lean": "cve_consumidor_art110_acantilado_microempresa_2026",
+      "comando_verificacion": "cd lean && lake build LexVerify.Audits.Consumidor_Audit",
+      "fecha_deteccion": "2026-12-16",
+      "estado": "verificado",
+      "recomendacion_legislativa": "Introducir una escala gradual de tope porcentual sobre ingresos para empresas entre 150 UIT y 1,700 UIT evitando discontinuidades de 30x."
+    },
+    {
+      "cve_id": "LEGAL-CVE-2026-0008",
+      "titulo": "Asimetría temporal de prescripción en el Art. 43° del Código Tributario (4 años contribuyente vs 6/10 años SUNAT)",
+      "severidad": "alta",
+      "categoria": "error_plazo",
+      "ley_id": "codigo_tributario",
+      "norma_oficial": "D.S. N.° 133-2013-EF (TUO del Código Tributario)",
+      "articulos_afectados": [
+        "Art. 43° (inc. 1, 2, 3 y 4)"
+      ],
+      "invariante_violado": "Simetría en los plazos de prescripción entre Administración Tributaria y contribuyente",
+      "descripcion": "El artículo 43° fija un plazo único de 4 años para que el contribuyente solicite compensación o devolución de pagos indebidos o en exceso (inc. 4), pero extiende a 6 años (sin declaración, inc. 2) y 10 años (retención no pagada, inc. 3) la acción de la Administración. Al año 5, la pretensión restitutoria del contribuyente está prescrita mientras la facultad fiscalizadora sigue vigente.",
+      "contraejemplo": {
+        "anio_evaluado": 5,
+        "plazo_devolucion_contribuyente": 4,
+        "prescrito_contribuyente": true,
+        "plazo_sunat_sin_ddjj": 6,
+        "prescrito_sunat_sin_ddjj": false,
+        "plazo_sunat_agente": 10,
+        "prescrito_sunat_agente": false
+      },
+      "archivo_lean": "lean/LexVerify/Audits/CodigoTributario_Audit.lean",
+      "teorema_lean": "cve_ct_art43_asimetria_prescripcion",
+      "comando_verificacion": "cd lean && lake build LexVerify.Audits.CodigoTributario_Audit",
+      "fecha_deteccion": "2026-12-16",
+      "estado": "verificado",
+      "recomendacion_legislativa": "Habilitar la compensación o devolución conexa como defensa del contribuyente mientras siga abierta la acción de determinación para el mismo período."
+    }
+  ]
+}

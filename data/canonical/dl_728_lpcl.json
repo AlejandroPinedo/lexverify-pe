@@ -1,0 +1,160 @@
+{
+  "schema_version": "1.0.0",
+  "metadata": {
+    "id": "dl_728_lpcl",
+    "codigo_oficial": "D.S. N.° 003-97-TR (TUO del D.L. N.° 728)",
+    "titulo": "Texto Único Ordenado del Decreto Legislativo N.° 728, Ley de Productividad y Competitividad Laboral",
+    "tipo": "tuo",
+    "entidad_emisora": "Ministerio de Trabajo y Promoción Social",
+    "fecha_publicacion": "1997-03-27",
+    "fecha_vigencia": "1997-03-28",
+    "fecha_corte": "2026-12-16",
+    "fuente_oficial": "SPIJ / Diario Oficial El Peruano",
+    "fuente_url": "https://spij.minjus.gob.pe/",
+    "archivo_raw": "data/raw/dl_728_lpcl_ds_003_97_tr.html"
+  },
+  "titulos": [
+    {
+      "numero": "I",
+      "titulo": "DEL CONTRATO DE TRABAJO",
+      "capitulos": [
+        {
+          "numero": "II",
+          "titulo": "Del Período de Prueba",
+          "articulos": [
+            {
+              "numero": "10",
+              "epigrafe": "Período de prueba",
+              "texto": "El período de prueba es de tres meses, a cuyo término el trabajador alcanza derecho a la protección contra el despido arbitrario. Las partes pueden pactar un término mayor en caso las labores requieran de un período de capacitación o adaptación o que por su naturaleza o grado de responsabilidad tal prolongación pueda resultar justificada. La ampliación del período de prueba debe constar por escrito y no podrá exceder, en conjunto con el período inicial, de:",
+              "incisos": [
+                {
+                  "id": "10.a",
+                  "label": "a)",
+                  "texto": "Seis meses en el caso de trabajadores calificados o de confianza;",
+                  "sub_incisos": [],
+                  "modificatorias": []
+                },
+                {
+                  "id": "10.b",
+                  "label": "b)",
+                  "texto": "Un año en el caso de personal de dirección.",
+                  "sub_incisos": [],
+                  "modificatorias": []
+                }
+              ],
+              "fecha_vigencia": "1997-03-28",
+              "vigente": true,
+              "modificatorias": [],
+              "lean_symbol": "LexVerify.Laws.DL_728.periodoPruebaMeses"
+            }
+          ]
+        },
+        {
+          "numero": "IV",
+          "titulo": "De la Extinción",
+          "articulos": [
+            {
+              "numero": "22",
+              "epigrafe": "Causa justa de despido",
+              "texto": "Para el despido de un trabajador sujeto a régimen de la actividad privada, que labore cuatro o más horas diarias para un mismo empleador, es indispensable la existencia de causa justa contemplada en la ley y debidamente comprobada. La causa justa puede estar relacionada con la capacidad o con la conducta del trabajador.",
+              "incisos": [],
+              "fecha_vigencia": "1997-03-28",
+              "vigente": true,
+              "modificatorias": [],
+              "lean_symbol": null
+            },
+            {
+              "numero": "25",
+              "epigrafe": "Falta grave",
+              "texto": "Falta grave es la infracción por el trabajador de los deberes esenciales que emanan del contrato, de tal índole, que haga irrazonable la subsistencia de la relación. Son faltas graves:",
+              "incisos": [
+                {
+                  "id": "25.a",
+                  "label": "a)",
+                  "texto": "El incumplimiento de las obligaciones de trabajo que supone el quebrantamiento de la buena fe laboral, la reiterada resistencia a las órdenes relacionadas con las labores, la reiterada paralización intempestiva de labores y la inobservancia del Reglamento Interno de Trabajo o del Reglamento de Seguridad e Higiene Industrial.",
+                  "sub_incisos": [],
+                  "modificatorias": []
+                },
+                {
+                  "id": "25.b",
+                  "label": "b)",
+                  "texto": "La disminución deliberada y reiterada en el rendimiento de las labores o del volumen o de la calidad de producción, verificada fehacientemente o con el concurso de los servicios inspectivos del Ministerio de Trabajo y Promoción del Empleo.",
+                  "sub_incisos": [],
+                  "modificatorias": []
+                },
+                {
+                  "id": "25.c",
+                  "label": "c)",
+                  "texto": "La apropiación consumada o frustrada de bienes o servicios del empleador o que se encuentran bajo su custodia, así como la retención o utilización indebidas de los mismos, en beneficio propio o de terceros, con prescindencia de su valor.",
+                  "sub_incisos": [],
+                  "modificatorias": []
+                },
+                {
+                  "id": "25.h",
+                  "label": "h)",
+                  "texto": "El abandono de trabajo por más de tres días consecutivos, las ausencias injustificadas por más de cinco días en un período de treinta días calendario o más de quince días en un período de ciento ochenta días calendario.",
+                  "sub_incisos": [],
+                  "modificatorias": []
+                }
+              ],
+              "fecha_vigencia": "1997-03-28",
+              "vigente": true,
+              "modificatorias": [],
+              "lean_symbol": null
+            },
+            {
+              "numero": "34",
+              "epigrafe": "Despido arbitrario",
+              "texto": "El despido del trabajador fundado en causas relacionadas con su conducta o su capacidad no da lugar a indemnización. Si el despido es arbitrario por no haberse expresado causa o no poderse demostrar ésta en juicio, el trabajador tiene derecho al pago de la indemnización establecida en el Artículo 38, como única reparación por el daño sufrido.",
+              "incisos": [],
+              "fecha_vigencia": "1997-03-28",
+              "vigente": true,
+              "modificatorias": [],
+              "lean_symbol": "LexVerify.Laws.DL_728.indemnizacionDespidoArbitrario"
+            },
+            {
+              "numero": "36",
+              "epigrafe": "Plazo de caducidad",
+              "texto": "El plazo para accionar judicialmente en los casos de nulidad de despido, despido arbitrario y hostilidad caduca a los treinta días naturales de producido el hecho.",
+              "incisos": [],
+              "fecha_vigencia": "1997-03-28",
+              "vigente": true,
+              "modificatorias": [],
+              "lean_symbol": "LexVerify.Laws.DL_728.plazoCaducidadNaturales"
+            },
+            {
+              "numero": "38",
+              "epigrafe": "Indemnización por despido arbitrario",
+              "texto": "La indemnización por despido arbitrario es equivalente a una remuneración y media ordinaria mensual por cada año completo de servicios con un máximo de doce (12) remuneraciones. Las fracciones de año se abonan por dozavos y treintavos, según corresponda. Su abono procede superado el período de prueba.",
+              "incisos": [],
+              "fecha_vigencia": "1997-03-28",
+              "vigente": true,
+              "modificatorias": [],
+              "lean_symbol": "LexVerify.Laws.DL_728.indemnizacionDespidoArbitrario"
+            }
+          ]
+        }
+      ],
+      "articulos_directos": []
+    }
+  ],
+  "disposiciones_complementarias": [
+    {
+      "categoria": "final",
+      "numero": "PRIMERA",
+      "texto": "El presente Texto Único Ordenado entra en vigencia a partir del día siguiente de su publicación en el Diario Oficial El Peruano y sistematiza las normas de la Ley de Productividad y Competitividad Laboral.",
+      "fecha_vigencia": "1997-03-28"
+    }
+  ],
+  "historial_modificatorias": [
+    {
+      "norma_modificatoria": "Decreto Supremo N.° 003-97-TR",
+      "articulo_modificatorio": "Texto íntegro TUO",
+      "fecha_publicacion": "1997-03-27",
+      "fecha_vigencia": "1997-03-28",
+      "tipo_cambio": "creacion",
+      "resumen": "Aprueba el Texto Único Ordenado del Decreto Legislativo N.° 728, Ley de Productividad y Competitividad Laboral.",
+      "fuente_url": null
+    }
+  ]
+}

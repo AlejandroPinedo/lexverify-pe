@@ -1,0 +1,168 @@
+{
+  "schema_version": "1.0.0",
+  "metadata": {
+    "id": "lir_tuo",
+    "codigo_oficial": "D.S. N.° 179-2004-EF (TUO de la LIR)",
+    "titulo": "Texto Único Ordenado de la Ley del Impuesto a la Renta (Rentas de Quinta Categoría)",
+    "tipo": "tuo",
+    "entidad_emisora": "Ministerio de Economía y Finanzas",
+    "fecha_publicacion": "2004-12-08",
+    "fecha_vigencia": "2005-01-01",
+    "fecha_corte": "2026-12-16",
+    "fuente_oficial": "SUNAT / MEF / Diario Oficial El Peruano",
+    "fuente_url": "https://www.sunat.gob.pe/legislacion/renta/tuo.html",
+    "archivo_raw": "data/raw/lir_tuo_ds_179_2004_ef_quinta_cat.txt"
+  },
+  "titulos": [
+    {
+      "numero": "VI",
+      "titulo": "De la Renta Neta (Capítulo VI)",
+      "articulos_directos": [
+        {
+          "numero": "46",
+          "epigrafe": "Deducciones de rentas de cuarta y quinta categorías",
+          "texto": "Establece la deducción fija anual de siete (7) UIT sobre las rentas de cuarta y quinta categorías y la deducción adicional de gastos personales sustentados de hasta tres (3) UIT por ejercicio gravable.",
+          "fecha_vigencia": "2017-01-01",
+          "vigente": true,
+          "lean_symbol": "LexVerify.Laws.LIR_TUO.deduccionTotalArt46",
+          "modificatorias": [
+            {
+              "norma_modificatoria": "Decreto Legislativo N.° 1258",
+              "articulo_modificatorio": "Artículo 3",
+              "fecha_publicacion": "2016-12-08",
+              "fecha_vigencia": "2017-01-01",
+              "tipo_cambio": "modificacion",
+              "resumen": "Incorpora la deducción adicional de hasta 3 UIT por gastos personales sustentados con comprobantes."
+            }
+          ],
+          "incisos": [
+            {
+              "id": "46.1",
+              "label": "Primer párrafo",
+              "texto": "De las rentas de cuarta y quinta categorías podrán deducirse anualmente, un monto fijo equivalente a siete (7) Unidades Impositivas Tributarias."
+            },
+            {
+              "id": "46.2",
+              "label": "Segundo a penúltimo párrafo",
+              "texto": "Adicionalmente, se podrán deducir como gasto determinados importes pagados en el ejercicio gravable hasta un máximo conjunto de tres (3) UIT por ejercicio."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "numero": "VIII",
+      "titulo": "De las Tasas del Impuesto (Capítulo VIII)",
+      "articulos_directos": [
+        {
+          "numero": "53",
+          "epigrafe": "Escala progresiva acumulativa para rentas del trabajo",
+          "texto": "Determina el impuesto anual de personas naturales domiciliadas aplicando una escala progresiva acumulativa por tramos en UIT: hasta 5 UIT (8%), más de 5 hasta 20 UIT (14%), más de 20 hasta 35 UIT (17%), más de 35 hasta 45 UIT (20%), y más de 45 UIT (30%).",
+          "fecha_vigencia": "2015-01-01",
+          "vigente": true,
+          "lean_symbol": "LexVerify.Laws.LIR_TUO.impuestoEscalaArt53X100",
+          "modificatorias": [
+            {
+              "norma_modificatoria": "Ley N.° 30296",
+              "articulo_modificatorio": "Artículo 1",
+              "fecha_publicacion": "2014-12-31",
+              "fecha_vigencia": "2015-01-01",
+              "tipo_cambio": "modificacion",
+              "resumen": "Introduce la escala progresiva acumulativa de 5 tramos (8%, 14%, 17%, 20%, 30%) desde el ejercicio 2015."
+            }
+          ],
+          "incisos": [
+            {
+              "id": "53.tramo1",
+              "label": "Tramo 1",
+              "texto": "Hasta 5 UIT: tasa de 8%."
+            },
+            {
+              "id": "53.tramo2",
+              "label": "Tramo 2",
+              "texto": "Más de 5 UIT hasta 20 UIT: tasa de 14%."
+            },
+            {
+              "id": "53.tramo3",
+              "label": "Tramo 3",
+              "texto": "Más de 20 UIT hasta 35 UIT: tasa de 17%."
+            },
+            {
+              "id": "53.tramo4",
+              "label": "Tramo 4",
+              "texto": "Más de 35 UIT hasta 45 UIT: tasa de 20%."
+            },
+            {
+              "id": "53.tramo5",
+              "label": "Tramo 5",
+              "texto": "Más de 45 UIT: tasa de 30%."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "numero": "X",
+      "titulo": "De los Responsables de la Retención del Impuesto (Capítulo X)",
+      "articulos_directos": [
+        {
+          "numero": "75",
+          "epigrafe": "Retenciones mensuales por rentas de quinta categoría",
+          "texto": "Las entidades o empleadores que paguen rentas de quinta categoría retienen mensualmente un dozavo del impuesto proyectado anual aplicando únicamente la deducción del monto fijo (7 UIT) a que se refiere el primer párrafo del artículo 46°.",
+          "fecha_vigencia": "2005-01-01",
+          "vigente": true,
+          "lean_symbol": "LexVerify.Laws.LIR_TUO.retencionAnualArt75X100",
+          "incisos": [
+            {
+              "id": "75.1",
+              "label": "Primer párrafo",
+              "texto": "El empleador disminuye la remuneración anual proyectada únicamente en el importe fijo del primer párrafo del artículo 46° (7 UIT), sin descontar la deducción adicional de hasta 3 UIT."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "disposiciones_complementarias": [
+    {
+      "categoria": "final",
+      "numero": "D.S. N.° 301-2025-EF (Art. 1)",
+      "texto": "Fija el valor de la Unidad Impositiva Tributaria (UIT) para el ejercicio gravable 2026 en S/ 5,500.00 (550,000 céntimos).",
+      "fecha_vigencia": "2026-01-01"
+    }
+  ],
+  "historial_modificatorias": [
+    {
+      "norma_modificatoria": "Decreto Supremo N.° 179-2004-EF",
+      "articulo_modificatorio": "Texto íntegro TUO",
+      "fecha_publicacion": "2004-12-08",
+      "fecha_vigencia": "2005-01-01",
+      "tipo_cambio": "creacion",
+      "resumen": "Aprueba el Texto Único Ordenado de la Ley del Impuesto a la Renta."
+    },
+    {
+      "norma_modificatoria": "Ley N.° 30296",
+      "articulo_modificatorio": "Artículo 1",
+      "fecha_publicacion": "2014-12-31",
+      "fecha_vigencia": "2015-01-01",
+      "tipo_cambio": "modificacion",
+      "resumen": "Modifica el artículo 53° fijando los tramos de 8%, 14%, 17%, 20% y 30%."
+    },
+    {
+      "norma_modificatoria": "Decreto Legislativo N.° 1258",
+      "articulo_modificatorio": "Artículo 3",
+      "fecha_publicacion": "2016-12-08",
+      "fecha_vigencia": "2017-01-01",
+      "tipo_cambio": "modificacion",
+      "resumen": "Modifica el artículo 46° agregando la deducción adicional de hasta 3 UIT por gastos personales."
+    },
+    {
+      "norma_modificatoria": "Decreto Supremo N.° 301-2025-EF",
+      "articulo_modificatorio": "Artículo 1",
+      "fecha_publicacion": "2025-12-17",
+      "fecha_vigencia": "2026-01-01",
+      "tipo_cambio": "modificacion",
+      "resumen": "Aprueba la UIT 2026 en S/ 5,500.00."
+    }
+  ]
+}

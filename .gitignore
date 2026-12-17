@@ -1,0 +1,18 @@
+# Lean 4 / Lake
+lean/.lake/
+
+# Python
+pipeline/.venv/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+
+# Frontend (Phase 4)
+web/node_modules/
+web/dist/
+
+# OS / Environment
+.DS_Store
+.env
