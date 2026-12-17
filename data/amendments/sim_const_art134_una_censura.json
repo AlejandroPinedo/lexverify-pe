@@ -1,0 +1,19 @@
+{
+  "amendment_id": "SIM-CONST-2026-003",
+  "norma_propuesta": "Proyecto de Reforma Constitucional (Simulación) — Disolución del Congreso tras 1 sola censura (Art. 134°)",
+  "ley_afectada_id": "constitucion_1993",
+  "audit_module": "LexVerify.Audits.Constitucion_Audit",
+  "fecha_propuesta": "2026-12-16",
+  "descripcion": "Simula una reforma del artículo 134° que reduce el umbral de disolución parlamentaria de 2 Consejos de Ministros censurados a 1 solo, verificando qué invariantes constitucionales de contención se rompen.",
+  "patches": [
+    {
+      "article_numero": "134",
+      "inciso_id": null,
+      "texto_anterior": "El Presidente de la República puede disolver el Congreso cuando éste haya censurado o negado confianza a dos (2) Consejos de Ministros.",
+      "texto_nuevo": "El Presidente de la República puede disolver el Congreso cuando éste haya censurado o negado confianza a un (1) Consejo de Ministros.",
+      "lean_file": "lean/LexVerify/Laws/Constitucion_1993/EquilibrioPoderes.lean",
+      "lean_target_snippet": "  decide (s.anioMandato < 5) &&\n  decide (2 ≤ s.gabinetesCensurados)",
+      "lean_replacement_snippet": "  decide (s.anioMandato < 5) &&\n  decide (1 ≤ s.gabinetesCensurados)"
+    }
+  ]
+}

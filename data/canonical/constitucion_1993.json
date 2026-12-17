@@ -1,0 +1,96 @@
+{
+  "schema_version": "1.0.0",
+  "metadata": {
+    "id": "constitucion_1993",
+    "codigo_oficial": "Constitución Política del Perú (1993)",
+    "titulo": "Constitución Política del Perú — Equilibrio Ejecutivo-Legislativo",
+    "tipo": "otro",
+    "entidad_emisora": "Congreso Constituyente Democrático",
+    "fecha_publicacion": "1993-12-30",
+    "fecha_vigencia": "1993-12-31",
+    "fecha_corte": "2026-12-16",
+    "fuente_oficial": "SPIJ / Congreso de la República / El Peruano",
+    "fuente_url": "https://www.congreso.gob.pe/",
+    "archivo_raw": "data/raw/constitucion_1993_equilibrio_poderes.txt"
+  },
+  "titulos": [
+    {
+      "numero": "IV",
+      "titulo": "DE LA ESTRUCTURA DEL ESTADO",
+      "capitulos": [
+        {
+          "numero": "IV",
+          "titulo": "Poder Ejecutivo",
+          "articulos": [
+            {
+              "numero": "113",
+              "epigrafe": "Vacancia de la Presidencia de la República",
+              "texto": "Regula las causales de vacancia presidencial (incluyendo permanente incapacidad moral o física declarada por el Congreso). Conforme al artículo 89-A del Reglamento del Congreso, la aprobación de la vacancia requiere votación calificada de dos tercios del número legal de miembros (87 de 130 congresistas).",
+              "incisos": [],
+              "fecha_vigencia": "1993-12-31",
+              "vigente": true,
+              "modificatorias": [],
+              "lean_symbol": "LexVerify.Laws.Constitucion_1993.puedeVacarPresidenteArt113"
+            }
+          ]
+        },
+        {
+          "numero": "VI",
+          "titulo": "De las Relaciones con el Poder Legislativo",
+          "articulos": [
+            {
+              "numero": "132",
+              "epigrafe": "Voto de censura o rechazo de cuestión de confianza",
+              "texto": "El Congreso hace efectiva la responsabilidad política del Consejo de Ministros o de los ministros mediante el voto de censura o el rechazo de la cuestión de confianza, aprobado por más de la mitad del número legal de miembros del Congreso (66 de 130 congresistas).",
+              "incisos": [],
+              "fecha_vigencia": "1993-12-31",
+              "vigente": true,
+              "modificatorias": [],
+              "lean_symbol": "LexVerify.Laws.Constitucion_1993.puedeCensurarGabineteArt132"
+            },
+            {
+              "numero": "133",
+              "epigrafe": "Crisis total del gabinete",
+              "texto": "Si la cuestión de confianza es rehusada o el Presidente del Consejo de Ministros es censurado, se produce la crisis total del gabinete.",
+              "incisos": [],
+              "fecha_vigencia": "1993-12-31",
+              "vigente": true,
+              "modificatorias": [],
+              "lean_symbol": "LexVerify.Laws.Constitucion_1993.aplicarCensura"
+            },
+            {
+              "numero": "134",
+              "epigrafe": "Disolución del Congreso",
+              "texto": "El Presidente de la República puede disolver el Congreso cuando éste haya censurado o negado confianza a dos (2) Consejos de Ministros. No procede la disolución durante el último año del mandato parlamentario (año 5) ni bajo estado de sitio.",
+              "incisos": [],
+              "fecha_vigencia": "1993-12-31",
+              "vigente": true,
+              "modificatorias": [],
+              "lean_symbol": "LexVerify.Laws.Constitucion_1993.puedeDisolverCongresoArt134"
+            }
+          ]
+        }
+      ],
+      "articulos_directos": []
+    }
+  ],
+  "disposiciones_complementarias": [
+    {
+      "categoria": "final",
+      "numero": "PRIMERA",
+      "texto": "El equilibrio entre la facultad de disolución presidencial (Art. 134°) y las facultades parlamentarias de censura (Art. 132°) y vacancia (Art. 113°) rige durante todo el período constitucional de cinco años.",
+      "fecha_vigencia": "1993-12-31"
+    }
+  ],
+  "historial_modificatorias": [
+    {
+      "norma_modificatoria": "Constitución Política del Perú de 1993",
+      "articulo_modificatorio": "Arts. 113°, 132°, 133° y 134°",
+      "fecha_publicacion": "1993-12-30",
+      "fecha_vigencia": "1993-12-31",
+      "tipo_cambio": "creacion",
+      "resumen": "Establece el régimen de vacancia presidencial, censura ministerial y disolución del Congreso.",
+      "fuente_url": null
+    }
+  ]
+}

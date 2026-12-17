@@ -5,4 +5,7 @@ import LexVerify.Laws.DL_728
 import LexVerify.Laws.RNT_MTC
 import LexVerify.Laws.Consumidor_29571
 import LexVerify.Laws.CodigoTributario
+import LexVerify.Laws.MYPE_013_2013
+import LexVerify.Laws.Constitucion_1993
+import LexVerify.Laws.Contrataciones_32069
 import LexVerify.Audits

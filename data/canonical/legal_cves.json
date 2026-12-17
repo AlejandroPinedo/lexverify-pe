@@ -228,6 +228,120 @@
       "fecha_deteccion": "2026-12-16",
       "estado": "verificado",
       "recomendacion_legislativa": "Habilitar la compensación o devolución conexa como defensa del contribuyente mientras siga abierta la acción de determinación para el mismo período."
+    },
+    {
+      "cve_id": "LEGAL-CVE-2026-0009",
+      "titulo": "Acantilado laboral Cross-Law (MYPE vs D.L. 728): S/ 1.00 de ventas duplica tasa de indemnización y triplica tope máximo",
+      "severidad": "critica",
+      "categoria": "descalce_aritmetico",
+      "ley_id": "mype_013_2013",
+      "norma_oficial": "D.S. N.° 013-2013-PRODUCE (TUO MYPE) vs D.S. N.° 003-97-TR (D.L. 728)",
+      "articulos_afectados": [
+        "Art. 5° (D.S. 013-2013-PRODUCE)",
+        "Art. 56° (D.S. 013-2013-PRODUCE)",
+        "Art. 38° (D.S. 003-97-TR)"
+      ],
+      "invariante_violado": "Transición gradual de costos laborales entre regímenes empresariales contiguos",
+      "descripcion": "El artículo 5° del TUO MYPE fija cortes rígidos en 150 UIT y 1,700 UIT de ventas anuales. Con UIT 2026 (S/ 5,500), superar 150 UIT por S/ 1.00 (S/ 825,000 → S/ 825,001) duplica la indemnización anual de 10 a 20 días/año; superar 1,700 UIT por S/ 1.00 (S/ 9,350,000 → S/ 9,350,001) triplica el tope indemnizatorio de 120 a 360 días (12 sueldos del D.L. 728), generando incentivos legales al enanismo y fraccionamiento empresarial.",
+      "contraejemplo": {
+        "uit_2026_soles": "S/ 5,500.00",
+        "umbral_150_uit_centimos": 82500000,
+        "salto_150_uit_tasa_diaria": "10 -> 20 días/año (2x)",
+        "umbral_1700_uit_centimos": 935000000,
+        "salto_1700_uit_tope_dias": "120 -> 360 días (3x)"
+      },
+      "archivo_lean": "lean/LexVerify/Audits/MYPE_vs_DL728_Audit.lean",
+      "teorema_lean": "cve_mype_vs_dl728_acantilado_laboral_2026",
+      "comando_verificacion": "cd lean && lake build LexVerify.Audits.MYPE_vs_DL728_Audit",
+      "fecha_deteccion": "2026-12-16",
+      "estado": "verificado",
+      "recomendacion_legislativa": "Diseñar tramos progresivos de transición laboral entre 150 UIT y 1,700 UIT sin saltos discretos del 200% y 300%."
+    },
+    {
+      "cve_id": "LEGAL-CVE-2026-0010",
+      "titulo": "Asimetría de equilibrio de poderes en el Año 5 constitucional (Art. 134° vs Arts. 113° y 132°)",
+      "severidad": "alta",
+      "categoria": "contradiccion",
+      "ley_id": "constitucion_1993",
+      "norma_oficial": "Constitución Política del Perú (1993)",
+      "articulos_afectados": [
+        "Art. 113°",
+        "Art. 132°",
+        "Art. 134°"
+      ],
+      "invariante_violado": "Simetría de frenos y contrapesos entre Poder Ejecutivo y Poder Legislativo durante todo el mandato",
+      "descripcion": "En la máquina de estados constitucional, el artículo 134° prohíbe al Presidente disolver el Congreso durante el quinto año de mandato aunque el Parlamento haya censurado o negado la confianza a dos Consejos de Ministros. Simultáneamente, el Congreso conserva plenas facultades de censura ministerial (66 votos, Art. 132°) y vacancia presidencial (87 votos, Art. 113°), rompiendo el contrapeso mutuo.",
+      "contraejemplo": {
+        "anio_mandato": 5,
+        "en_estado_de_sitio": false,
+        "gabinetes_censurados": 2,
+        "puede_disolver_congreso": false,
+        "puede_censurar_gabinete_66": true,
+        "puede_vacar_presidente_87": true
+      },
+      "archivo_lean": "lean/LexVerify/Audits/Constitucion_Audit.lean",
+      "teorema_lean": "cve_constitucion_art134_asimetria_anio5",
+      "comando_verificacion": "cd lean && lake build LexVerify.Audits.Constitucion_Audit",
+      "fecha_deteccion": "2026-12-16",
+      "estado": "verificado",
+      "recomendacion_legislativa": "Evaluar reglas constitucionales de equilibrio en el último año de mandato (p. ej. límites recíprocos a censuras reiteradas o vacancia sin renovación)."
+    },
+    {
+      "cve_id": "LEGAL-CVE-2026-0011",
+      "titulo": "Discontinuidad recursiva en el umbral de 8 UIT de la Ley N.° 32069 (contratos menores sin apelación precontractual)",
+      "severidad": "media",
+      "categoria": "vacio_legal",
+      "ley_id": "contrataciones_32069",
+      "norma_oficial": "Ley N.° 32069 (Ley General de Contrataciones Públicas)",
+      "articulos_afectados": [
+        "Art. 34°",
+        "Art. 72°"
+      ],
+      "invariante_violado": "Tutela impugnatoria proporcional al valor económico del contrato público",
+      "descripcion": "Con UIT 2026 = S/ 5,500.00 (8 UIT = S/ 44,000.00), los contratos de hasta S/ 44,000.00 califican como contratos menores (Art. 34°) y están excluidos del recurso de apelación precontractual (Art. 72°). Incrementar el valor referencial en S/ 1.00 (S/ 44,001.00) activa de forma binaria el procedimiento competitivo y la vía de apelación.",
+      "contraejemplo": {
+        "uit_2026_soles": "S/ 5,500.00",
+        "contrato_8_uit_centimos": 4400000,
+        "apelacion_en_8_uit": false,
+        "contrato_8_uit_mas_1_sol_centimos": 4400100,
+        "apelacion_en_8_uit_mas_1_sol": true
+      },
+      "archivo_lean": "lean/LexVerify/Audits/Contrataciones_Audit.lean",
+      "teorema_lean": "cve_contrataciones_32069_umbral_8uit_2026",
+      "comando_verificacion": "cd lean && lake build LexVerify.Audits.Contrataciones_Audit",
+      "fecha_deteccion": "2026-12-16",
+      "estado": "verificado",
+      "recomendacion_legislativa": "Establecer una vía de revisión administrativa sumaria en PLADICOP para contratos menores entre 4 y 8 UIT."
+    },
+    {
+      "cve_id": "LEGAL-CVE-2026-0012",
+      "titulo": "Fragmentación Cross-Law de plazos ciudadanos de defensa (15, 20, 22 hábiles / 30 naturales y 30 hábiles)",
+      "severidad": "media",
+      "categoria": "error_plazo",
+      "ley_id": "cross_law",
+      "norma_oficial": "LPAG (D.S. 004-2019-JUS) · Código Tributario · D.L. 728 · Consumo (Ley 31435)",
+      "articulos_afectados": [
+        "Art. 218.2 LPAG (15 días hábiles)",
+        "Art. 24.1 Ley 29571 / Ley 31435 (15 días hábiles)",
+        "Art. 146° Código Tributario (15 días hábiles)",
+        "Art. 137° Código Tributario (20 días hábiles)",
+        "Art. 36° TUO D.L. 728 (30 días naturales = 22 hábiles)"
+      ],
+      "invariante_violado": "Predictibilidad y unificación de plazos de impugnación en el ordenamiento peruano",
+      "descripcion": "Comparando formalmente cuatro regímenes vigentes en Lean 4, el ciudadano enfrenta cuatro métricas incompatibles para ejercer defensa o reclamo: 15 días hábiles (recursos LPAG, apelación tributaria, respuesta reclamos Consumo), 20 días hábiles (reclamación SUNAT), 30 días naturales equivalentes a 22 días hábiles (caducidad laboral D.L. 728) y 30 días hábiles (apelación LPAG).",
+      "contraejemplo": {
+        "lpag_recursos_y_consumo_habiles": 15,
+        "ct_reclamacion_habiles": 20,
+        "dl728_caducidad_habiles_equiv": 22,
+        "dl728_caducidad_naturales": 30,
+        "lpag_apelacion_resolucion_habiles": 30
+      },
+      "archivo_lean": "lean/LexVerify/Audits/CrossLaw_Audit.lean",
+      "teorema_lean": "cve_crosslaw_fragmentacion_plazos_impugnacion",
+      "comando_verificacion": "cd lean && lake build LexVerify.Audits.CrossLaw_Audit",
+      "fecha_deteccion": "2026-12-16",
+      "estado": "verificado",
+      "recomendacion_legislativa": "Estandarizar los plazos de impugnación y caducidad en días hábiles uniformes mediante una ley marco de simplificación procesal."
     }
   ]
 }

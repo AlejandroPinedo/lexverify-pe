@@ -4,3 +4,7 @@ import LexVerify.Audits.DL_728_Audit
 import LexVerify.Audits.RNT_Audit
 import LexVerify.Audits.Consumidor_Audit
 import LexVerify.Audits.CodigoTributario_Audit
+import LexVerify.Audits.MYPE_vs_DL728_Audit
+import LexVerify.Audits.Constitucion_Audit
+import LexVerify.Audits.Contrataciones_Audit
+import LexVerify.Audits.CrossLaw_Audit

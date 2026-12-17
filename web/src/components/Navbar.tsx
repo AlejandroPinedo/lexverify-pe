@@ -1,6 +1,6 @@
-import { BookOpen, Columns2, Scale, ShieldAlert } from "lucide-react";
+import { BookOpen, Columns2, GitCompareArrows, Scale, ShieldAlert } from "lucide-react";
 
-export type AppTab = "catalog" | "viewer" | "cves";
+export type AppTab = "catalog" | "viewer" | "cves" | "regressions";
 
 interface NavbarProps {
   activeTab: AppTab;
@@ -8,6 +8,7 @@ interface NavbarProps {
   toolchain: string;
   sorryCount: number;
   cveCount: number;
+  amendmentCount: number;
 }
 
 export function Navbar({
@@ -16,16 +17,31 @@ export function Navbar({
   toolchain,
   sorryCount,
   cveCount,
+  amendmentCount,
 }: NavbarProps) {
   const navItems: Array<{
     id: AppTab;
     label: string;
     icon: typeof BookOpen;
     badge?: number;
+    badgeTone?: "red" | "amber";
   }> = [
     { id: "catalog", label: "Catálogo de Leyes", icon: BookOpen },
     { id: "viewer", label: "Visor Legal ↔ Lean 4", icon: Columns2 },
-    { id: "cves", label: "Explorador Legal CVEs", icon: ShieldAlert, badge: cveCount },
+    {
+      id: "cves",
+      label: "Legal CVEs",
+      icon: ShieldAlert,
+      badge: cveCount,
+      badgeTone: "red",
+    },
+    {
+      id: "regressions",
+      label: "Regresiones CI",
+      icon: GitCompareArrows,
+      badge: amendmentCount,
+      badgeTone: "amber",
+    },
   ];
 
   return (
@@ -54,7 +70,7 @@ export function Navbar({
           </div>
         </button>
 
-        <nav className="flex items-center gap-1 rounded-lg border border-[#E5E2DA] bg-white p-1">
+        <nav className="flex flex-wrap items-center gap-1 rounded-lg border border-[#E5E2DA] bg-white p-1">
           {navItems.map((item) => {
             const Icon = item.icon;
             const active = activeTab === item.id;
@@ -63,7 +79,7 @@ export function Navbar({
                 key={item.id}
                 type="button"
                 onClick={() => onSelectTab(item.id)}
-                className={`flex items-center gap-2 rounded-md px-3 py-1.5 text-sm font-medium transition-colors ${
+                className={`flex items-center gap-1.5 rounded-md px-3 py-1.5 text-sm font-medium transition-colors ${
                   active
                     ? "bg-[#0F172A] text-white"
                     : "text-[#4B5563] hover:bg-[#F3F1EB] hover:text-[#111827]"
@@ -74,9 +90,13 @@ export function Navbar({
                 {typeof item.badge === "number" && (
                   <span
                     className={`rounded-full px-1.5 py-0.5 font-mono text-[11px] font-semibold ${
-                      active
-                        ? "bg-[#991B1B] text-white"
-                        : "bg-[#991B1B]/10 text-[#991B1B]"
+                      item.badgeTone === "red"
+                        ? active
+                          ? "bg-[#991B1B] text-white"
+                          : "bg-[#991B1B]/10 text-[#991B1B]"
+                        : active
+                          ? "bg-amber-600 text-white"
+                          : "bg-amber-500/15 text-amber-800"
                     }`}
                   >
                     {item.badge}

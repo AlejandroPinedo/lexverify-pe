@@ -1,77 +1,67 @@
 # LexVerify-PE
 
+[![LexVerify-PE CI](https://github.com/AlejandroPinedo/lexverify-pe/actions/workflows/ci.yml/badge.svg)](https://github.com/AlejandroPinedo/lexverify-pe/actions/workflows/ci.yml)
+[![GitHub Pages](https://github.com/AlejandroPinedo/lexverify-pe/actions/workflows/pages.yml/badge.svg)](https://alejandropinedo.github.io/lexverify-pe/)
+
 **Code Review y Verificación Formal de Leyes Peruanas con Lean 4.**
 
-LexVerify-PE modela normas vigentes del ordenamiento jurídico peruano como código verificable en Lean 4, demuestra propiedades esperadas (invariantes legales) y documenta inconsistencias reproducibles (*Legal CVEs*) con artículos citados, contraejemplo concreto y prueba compilable.
+LexVerify-PE modela normas vigentes del ordenamiento jurídico peruano como código verificable en Lean 4 (`0 sorry`, sin `Mathlib` pesado), demuestra invariantes legales y documenta inconsistencias reproducibles (**Legal CVEs**) con artículos citados, contraejemplo concreto, prueba compilable y simuladores interactivos en la web.
 
-## Principios de Ingeniería
+> **Explorer Público (GitHub Pages):** https://alejandropinedo.github.io/lexverify-pe/
 
-1. **Cero alucinaciones normativas:** Toda definición, tipo o axioma en Lean 4 incluye trazabilidad exacta (`ley`, `articulo`, `inciso`, `fecha_vigencia`, `fuente`).
-2. **El compilador es la fuente de verdad:** Ninguna fase termina si `lake build` falla. Prohibido `sorry` fuera de `lean/LexVerify/Conjectures/`.
-3. **Arquitectura modular y compilación rápida:** Se evita `Mathlib` completo cuando `Std` y tácticas nativas (`omega`, `decide`, `simp`) bastan.
-4. **Ejecución por fases con Gate Checks:** Desarrollo incremental verificado fase a fase.
+## Arquitectura
 
-## Estructura del Monorepo
-
-```text
-lexverify-pe/
-├── lean/                    # Workspace Lean 4 (lakefile.lean, lean-toolchain)
-│   ├── LexVerify/
-│   │   ├── Core/            # Primitivas comunes (NormRef, MontoCentimos, PlazoDias)
-│   │   ├── Laws/            # Módulos por norma (Fase 1+)
-│   │   ├── Audits/          # Teoremas de invariantes y Legal CVEs (Fase 1+)
-│   │   └── Conjectures/     # Borradores abiertos con sorry explícito
-│   └── LexVerifyTests/      # Tests compilables en Lean 4
-├── pipeline/                # Ingesta, parseo y formalización asistida (Python 3.12)
-│   ├── schemas/             # Esquema JSON canónico
-│   ├── ingest/              # Conectores/parsers oficiales
-│   ├── verifier/            # Loop LLM -> Lean 4 -> lake build
-│   └── tests/               # Suite pytest
-├── data/
-│   ├── raw/                 # Textos legales originales versionados
-│   └── canonical/           # Normas estructuradas en JSON
-├── reports/                 # Legal CVEs en Markdown
-├── web/                     # Frontend React + TypeScript + Tailwind (Fase 4)
-├── Dockerfile
-└── .github/workflows/ci.yml
+```mermaid
+flowchart LR
+  A["Fuentes Oficiales (SPIJ / El Peruano / SUNAT)"] --> B["pipeline/ingest (Pydantic + BS4)"]
+  B --> C["data/canonical/*.json (Esquema Canónico)"]
+  C --> D["lean/LexVerify/Laws & Audits (Lean 4.37.0)"]
+  D --> E["lake build (0 sorry)"]
+  E --> F["reports/LEGAL-CVE-*.md & Regresiones"]
+  E --> G["web/ (React + TS + Tailwind Explorer)"]
 ```
+
+## Normas Auditadas (9 Leyes en Lean 4)
+
+| ID | Norma Oficial | Módulo Lean 4 | Estado |
+| :--- | :--- | :--- | :--- |
+| `lpag_27444` | D.S. N.° 004-2019-JUS + Ley N.° 31603 (TUO LPAG) | `LexVerify.Laws.LPAG_27444` | Formalizada y Auditada |
+| `lir_tuo` | D.S. N.° 179-2004-EF + D.L. 1258 + D.S. 301-2025-EF (5ta Cat.) | `LexVerify.Laws.LIR_TUO` | Formalizada y Auditada |
+| `dl_728_lpcl` | D.S. N.° 003-97-TR (TUO D.L. 728 — LPCL) | `LexVerify.Laws.DL_728` | Formalizada y Auditada |
+| `rnt_016_2009_mtc` | D.S. N.° 016-2009-MTC (TUO Reglamento Nacional de Tránsito) | `LexVerify.Laws.RNT_MTC` | Formalizada y Auditada |
+| `consumidor_29571` | Ley N.° 29571 + Ley N.° 31435 (Código del Consumidor) | `LexVerify.Laws.Consumidor_29571` | Formalizada y Auditada |
+| `codigo_tributario` | D.S. N.° 133-2013-EF (TUO Código Tributario) | `LexVerify.Laws.CodigoTributario` | Formalizada y Auditada |
+| `mype_013_2013` | D.S. N.° 013-2013-PRODUCE (TUO Ley MYPE) | `LexVerify.Laws.MYPE_013_2013` | Formalizada y Auditada |
+| `constitucion_1993` | Constitución Política del Perú (Arts. 113°, 132°–134°) | `LexVerify.Laws.Constitucion_1993` | Formalizada y Auditada |
+| `contrataciones_32069` | Ley N.° 32069 (Ley General de Contrataciones Públicas) | `LexVerify.Laws.Contrataciones_32069` | Formalizada y Auditada |
+
+## Catálogo de Legal CVEs Verificados (12)
+
+Ver el índice completo en [reports/README.md](./reports/README.md):
+* `LEGAL-CVE-2026-0001`..`0003`: Colisión y vacío en Art. 225 LPAG + ventana asimétrica post Ley N.° 31603.
+* `LEGAL-CVE-2026-0004`: Descalce de retención en exceso en 5ta categoría (Art. 75° vs Art. 46° TUO LIR, S/ 2,310.00 en 2026).
+* `LEGAL-CVE-2026-0005`: Divergencia de caducidad laboral Art. 36° D.L. 728 (30 días naturales = 22 días hábiles).
+* `LEGAL-CVE-2026-0006`: Vacío de día 0 y salto abrupto (+S/ 880.00) en pronto pago Art. 336° RNT.
+* `LEGAL-CVE-2026-0007`: Acantilado sancionador de 30x en Art. 110° del Código del Consumidor al cruzar 150 UIT.
+* `LEGAL-CVE-2026-0008`: Asimetría de prescripción Art. 43° Código Tributario (4 años contribuyente vs 6/10 años SUNAT).
+* `LEGAL-CVE-2026-0009`: Acantilado Cross-Law MYPE vs D.L. 728 en 150 UIT (2x) y 1,700 UIT (3x tope).
+* `LEGAL-CVE-2026-0010`: Asimetría constitucional Año 5 (Art. 134° bloquea disolución mientras subsisten censura y vacancia).
+* `LEGAL-CVE-2026-0011`: Discontinuidad de apelación precontractual en el umbral de 8 UIT (Ley N.° 32069).
+* `LEGAL-CVE-2026-0012`: Fragmentación Cross-Law de plazos de impugnación (15 / 20 / 22 / 30 días).
 
 ## Configuración Local
 
-### 1. Lean 4 (`elan` y `lake`)
-
 ```bash
-curl https://elan.lean-lang.org/elan-init.sh -sSf | sh -s -- -y --default-toolchain leanprover/lean4:stable
-export PATH="$HOME/.elan/bin:$PATH"
+# 1. Lean 4
 cd lean && lake build
-```
 
-### 2. Pipeline Python 3.12
-
-```bash
+# 2. Pipeline Python 3.12 (ingesta, tests, reportes y monitor)
 uv venv --python 3.12 pipeline/.venv
 uv pip install --python pipeline/.venv/bin/python -e "pipeline[dev]"
 cd pipeline && .venv/bin/pytest -v
+
+# 3. Plataforma Web
+cd web && npm install && npm run dev
 ```
 
-### 3. Plataforma Web Pública (`web/`)
-
-```bash
-cd pipeline && .venv/bin/python -m verifier.export_web_data
-cd ../web && npm install && npm run dev
-```
-
-### 4. Docker (CI / Reproducibilidad)
-
-```bash
-docker build -t lexverify-pe .
-docker run --rm lexverify-pe
-```
-
-## Estado Actual
-
-- **Fase 0 (Bootstrap del Entorno y Scaffolding):** Completada.
-- **Fase 1 (MVP Vertical Slice — LPAG 27444 y TUO LIR 5ta Cat.):** Completada.
-- **Fase 2 (Ingesta Automatizada y Escalado Multi-Ley):** Completada.
-- **Fase 3 (Pipeline Agéntico y Detección de Regresiones):** Completada.
-- **Fase 4 (Plataforma Web Pública — Explorer de Legal CVEs):** Completada.
+Para contribuir nuevas normas o Legal CVEs, revisa [CONTRIBUTING.md](./CONTRIBUTING.md).

@@ -3,6 +3,7 @@ import bundleJson from "./data/lexverify-bundle.json";
 import { CatalogView } from "./components/CatalogView";
 import { CveExplorerView } from "./components/CveExplorerView";
 import { Navbar, type AppTab } from "./components/Navbar";
+import { RegressionsView } from "./components/RegressionsView";
 import { SideBySideViewer } from "./components/SideBySideViewer";
 import type { LexVerifyBundle } from "./types/lexverify";
 
@@ -40,6 +41,7 @@ export function App() {
         toolchain={bundle.summary.lean_toolchain}
         sorryCount={bundle.summary.sorry_count}
         cveCount={bundle.summary.total_cves}
+        amendmentCount={bundle.amendments.length}
       />
 
       <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
@@ -62,11 +64,16 @@ export function App() {
         {activeTab === "cves" && (
           <CveExplorerView
             cves={bundle.cves}
+            laws={bundle.laws}
             selectedCveId={selectedCveId}
             onSelectCveId={setSelectedCveId}
             lawFilter={cveLawFilter}
             onChangeLawFilter={setCveLawFilter}
           />
+        )}
+
+        {activeTab === "regressions" && (
+          <RegressionsView amendments={bundle.amendments} />
         )}
       </main>
 

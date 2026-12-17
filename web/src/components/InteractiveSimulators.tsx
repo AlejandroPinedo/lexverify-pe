@@ -3,10 +3,13 @@ import { AlertTriangle, CheckCircle2, RotateCcw } from "lucide-react";
 import {
   calculateLirQuinta,
   evaluateCodigoTributarioArt43,
+  evaluateConstitucionEstado,
   evaluateConsumidorArt110,
+  evaluateContrataciones32069,
   evaluateDl728,
   evaluateLpagArt225,
   evaluateLpagSilenceTimeline,
+  evaluateMypeVsDl728,
   evaluateRntArt336,
   type ConsumidorGravedad,
   type RntGravedad,
@@ -56,6 +59,19 @@ export function InteractiveSimulators({ activeCveId }: SimulatorProps) {
   // Código Tributario Art. 43 state
   const [anioPrescripcion, setAnioPrescripcion] = useState(5);
 
+  // MYPE vs DL 728 state
+  const [ventasMypeSoles, setVentasMypeSoles] = useState(825001);
+  const [aniosMype, setAniosMype] = useState(10);
+
+  // Constitución Art. 134 state
+  const [constAnio, setConstAnio] = useState(5);
+  const [constSitio, setConstSitio] = useState(false);
+  const [constCensuras, setConstCensuras] = useState(2);
+  const [constVotos, setConstVotos] = useState(87);
+
+  // Contrataciones 32069 state
+  const [montoContratoSoles, setMontoContratoSoles] = useState(44000);
+
   useEffect(() => {
     if (activeCveId === "LEGAL-CVE-2026-0001") {
       setRecurso225("apelacion");
@@ -87,6 +103,16 @@ export function InteractiveSimulators({ activeCveId }: SimulatorProps) {
       setConsGravedad("muyGrave");
     } else if (activeCveId === "LEGAL-CVE-2026-0008") {
       setAnioPrescripcion(5);
+    } else if (activeCveId === "LEGAL-CVE-2026-0009") {
+      setVentasMypeSoles(825001);
+      setAniosMype(10);
+    } else if (activeCveId === "LEGAL-CVE-2026-0010") {
+      setConstAnio(5);
+      setConstSitio(false);
+      setConstCensuras(2);
+      setConstVotos(87);
+    } else if (activeCveId === "LEGAL-CVE-2026-0011") {
+      setMontoContratoSoles(44000);
     }
   }, [activeCveId]);
 
@@ -603,6 +629,267 @@ export function InteractiveSimulators({ activeCveId }: SimulatorProps) {
             Ventana Asimétrica (Año {ct.anio} — LEGAL-CVE-2026-0008): la solicitud de devolución del contribuyente ya prescribió, pero SUNAT aún conserva facultades vigentes.
           </div>
         )}
+      </div>
+    );
+  }
+
+  if (activeCveId === "LEGAL-CVE-2026-0009") {
+    const mype = evaluateMypeVsDl728(5500, ventasMypeSoles, aniosMype);
+    return (
+      <div className="space-y-4 rounded-xl border border-[#E5E2DA] bg-[#F8F7F4] p-5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 className="text-sm font-bold text-[#111827]">
+              Simulador Cross-Law — TUO MYPE (D.S. 013-2013-PRODUCE) vs D.L. 728
+            </h3>
+            <p className="text-xs text-[#6B7280]">
+              UIT 2026 = S/ 5,500.00 · Cortes en 150 UIT (S/ 825,000) y 1,700 UIT (S/ 9,350,000).
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-1.5">
+            <button
+              type="button"
+              onClick={() => setVentasMypeSoles(825000)}
+              className="rounded border border-[#065F46]/30 bg-white px-2 py-1 text-xs font-medium text-[#065F46]"
+            >
+              150 UIT (Micro)
+            </button>
+            <button
+              type="button"
+              onClick={() => setVentasMypeSoles(825001)}
+              className="rounded border border-[#991B1B]/30 bg-white px-2 py-1 text-xs font-medium text-[#991B1B]"
+            >
+              +S/ 1 → Pequeña (2x)
+            </button>
+            <button
+              type="button"
+              onClick={() => setVentasMypeSoles(9350001)}
+              className="rounded border border-[#991B1B]/30 bg-white px-2 py-1 text-xs font-medium text-[#991B1B]"
+            >
+              &gt;1,700 UIT → D.L. 728 (3x tope)
+            </button>
+          </div>
+        </div>
+        <div className="grid gap-3 sm:grid-cols-2">
+          <div className="rounded-lg border border-[#E5E2DA] bg-white p-3 text-xs">
+            <div className="flex justify-between">
+              <span>Ventas Anuales</span>
+              <span className="font-mono font-bold">{PEN_FORMAT.format(ventasMypeSoles)}</span>
+            </div>
+            <input
+              type="range"
+              min={500000}
+              max={10500000}
+              step={1}
+              value={ventasMypeSoles}
+              onChange={(e) => setVentasMypeSoles(Number(e.target.value))}
+              className="mt-2 w-full accent-[#0F172A]"
+            />
+          </div>
+          <div className="rounded-lg border border-[#E5E2DA] bg-white p-3 text-xs">
+            <div className="flex justify-between">
+              <span>Años completos de servicio</span>
+              <span className="font-mono font-bold">{aniosMype} años</span>
+            </div>
+            <input
+              type="range"
+              min={1}
+              max={12}
+              value={aniosMype}
+              onChange={(e) => setAniosMype(Number(e.target.value))}
+              className="mt-2 w-full accent-[#0F172A]"
+            />
+          </div>
+        </div>
+        <div className="grid gap-3 sm:grid-cols-3 text-xs">
+          <div className="rounded-lg border border-[#E5E2DA] bg-white p-3">
+            <p className="text-[#6B7280]">Régimen aplicable</p>
+            <p className="mt-1 font-mono font-bold text-[#111827]">{mype.regimen}</p>
+          </div>
+          <div className="rounded-lg border border-[#E5E2DA] bg-white p-3">
+            <p className="text-[#6B7280]">Tasa / Tope Legal</p>
+            <p className="mt-1 font-mono font-bold text-[#991B1B]">
+              {mype.tasaDiariaPorAnio} días/año · tope {mype.topeDias} días
+            </p>
+          </div>
+          <div className="rounded-lg border border-[#E5E2DA] bg-white p-3">
+            <p className="text-[#6B7280]">Indemnización resultante</p>
+            <p className="mt-1 font-mono font-bold text-[#065F46]">
+              {mype.indemnizacionDias} remuneraciones diarias
+            </p>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (activeCveId === "LEGAL-CVE-2026-0010") {
+    const c = evaluateConstitucionEstado(constAnio, constSitio, constCensuras, constVotos);
+    return (
+      <div className="space-y-4 rounded-xl border border-[#E5E2DA] bg-[#F8F7F4] p-5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 className="text-sm font-bold text-[#111827]">
+              Simulador Constitucional — Equilibrio de Poderes (Arts. 113°, 132°–134°)
+            </h3>
+            <p className="text-xs text-[#6B7280]">
+              Máquina de estados formal sobre 130 congresistas.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => { setConstAnio(5); setConstSitio(false); setConstCensuras(2); setConstVotos(87); }}
+            className="rounded border border-[#991B1B]/30 bg-white px-2.5 py-1 text-xs font-medium text-[#991B1B]"
+          >
+            Testigo Año 5 (CVE-0010)
+          </button>
+        </div>
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 text-xs">
+          <div className="rounded-lg border border-[#E5E2DA] bg-white p-3">
+            <div className="flex justify-between">
+              <span>Año Mandato</span>
+              <span className="font-mono font-bold">Año {constAnio}</span>
+            </div>
+            <input type="range" min={1} max={5} value={constAnio} onChange={(e) => setConstAnio(Number(e.target.value))} className="mt-2 w-full accent-[#0F172A]" />
+          </div>
+          <div className="rounded-lg border border-[#E5E2DA] bg-white p-3">
+            <div className="flex justify-between">
+              <span>Gabinetes censurados</span>
+              <span className="font-mono font-bold">{constCensuras}</span>
+            </div>
+            <input type="range" min={0} max={4} value={constCensuras} onChange={(e) => setConstCensuras(Number(e.target.value))} className="mt-2 w-full accent-[#0F172A]" />
+          </div>
+          <div className="rounded-lg border border-[#E5E2DA] bg-white p-3">
+            <div className="flex justify-between">
+              <span>Votos Congreso</span>
+              <span className="font-mono font-bold">{constVotos}/130</span>
+            </div>
+            <input type="range" min={40} max={130} value={constVotos} onChange={(e) => setConstVotos(Number(e.target.value))} className="mt-2 w-full accent-[#0F172A]" />
+          </div>
+          <label className="flex cursor-pointer items-center justify-between rounded-lg border border-[#E5E2DA] bg-white p-3">
+            <span>Estado de sitio</span>
+            <input type="checkbox" checked={constSitio} onChange={(e) => setConstSitio(e.target.checked)} className="h-4 w-4 accent-[#0F172A]" />
+          </label>
+        </div>
+        <div className="grid gap-3 sm:grid-cols-3 text-xs">
+          <div className="rounded-lg border border-[#E5E2DA] bg-white p-3">
+            <p className="text-[#6B7280]">Disolver Congreso (Art. 134°)</p>
+            <p className={`mt-1 font-mono font-bold ${c.puedeDisolverCongreso ? "text-[#065F46]" : "text-[#991B1B]"}`}>
+              {c.puedeDisolverCongreso ? "HABILITADO" : "BLOQUEADO"}
+            </p>
+          </div>
+          <div className="rounded-lg border border-[#E5E2DA] bg-white p-3">
+            <p className="text-[#6B7280]">Censura Gabinete (≥ 66, Art. 132°)</p>
+            <p className="mt-1 font-mono font-bold text-[#111827]">
+              {c.puedeCensurarGabinete ? "HABILITADO" : "NO ALCANZA"}
+            </p>
+          </div>
+          <div className="rounded-lg border border-[#E5E2DA] bg-white p-3">
+            <p className="text-[#6B7280]">Vacancia Presidencial (≥ 87, Art. 113°)</p>
+            <p className="mt-1 font-mono font-bold text-[#111827]">
+              {c.puedeVacarPresidente ? "HABILITADO" : "NO ALCANZA"}
+            </p>
+          </div>
+        </div>
+        {c.asimetriaAnio5 && (
+          <div className="rounded-lg border border-[#991B1B]/40 bg-red-50 p-3 text-xs font-medium text-red-950">
+            Asimetría Año 5 Detectada (LEGAL-CVE-2026-0010): el Ejecutivo no puede disolver aun con {constCensuras} censuras, mientras el Congreso conserva censura y vacancia.
+          </div>
+        )}
+      </div>
+    );
+  }
+
+  if (activeCveId === "LEGAL-CVE-2026-0011") {
+    const ct32069 = evaluateContrataciones32069(5500, montoContratoSoles);
+    return (
+      <div className="space-y-4 rounded-xl border border-[#E5E2DA] bg-[#F8F7F4] p-5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 className="text-sm font-bold text-[#111827]">
+              Simulador — Ley N.° 32069 (Umbral 8 UIT y Tope Penalidad 10%)
+            </h3>
+            <p className="text-xs text-[#6B7280]">
+              UIT 2026 = S/ 5,500.00 · Umbral 8 UIT = S/ 44,000.00.
+            </p>
+          </div>
+          <div className="flex gap-1.5">
+            <button type="button" onClick={() => setMontoContratoSoles(44000)} className="rounded border border-[#991B1B]/30 bg-white px-2.5 py-1 text-xs font-medium text-[#991B1B]">
+              S/ 44,000 (Sin Apelación)
+            </button>
+            <button type="button" onClick={() => setMontoContratoSoles(44001)} className="rounded border border-[#065F46]/30 bg-white px-2.5 py-1 text-xs font-medium text-[#065F46]">
+              S/ 44,001 (+S/ 1 → Apelación)
+            </button>
+          </div>
+        </div>
+        <div className="rounded-lg border border-[#E5E2DA] bg-white p-3 text-xs">
+          <div className="flex justify-between">
+            <span>Monto del Contrato</span>
+            <span className="font-mono font-bold">{PEN_FORMAT.format(montoContratoSoles)}</span>
+          </div>
+          <input type="range" min={10000} max={120000} step={1} value={montoContratoSoles} onChange={(e) => setMontoContratoSoles(Number(e.target.value))} className="mt-2 w-full accent-[#0F172A]" />
+        </div>
+        <div className="grid gap-3 sm:grid-cols-3 text-xs">
+          <div className="rounded-lg border border-[#E5E2DA] bg-white p-3">
+            <p className="text-[#6B7280]">Modalidad (Art. 34°)</p>
+            <p className="mt-1 font-mono font-bold text-[#111827]">
+              {ct32069.esContratoMenor ? "Contrato Menor (≤ 8 UIT)" : "Selección Competitiva (> 8 UIT)"}
+            </p>
+          </div>
+          <div className="rounded-lg border border-[#E5E2DA] bg-white p-3">
+            <p className="text-[#6B7280]">Apelación Precontractual (Art. 72°)</p>
+            <p className={`mt-1 font-mono font-bold ${ct32069.procedeApelacion ? "text-[#065F46]" : "text-[#991B1B]"}`}>
+              {ct32069.procedeApelacion ? "PROCEDE" : "IMPROCEDENTE"}
+            </p>
+          </div>
+          <div className="rounded-lg border border-[#E5E2DA] bg-white p-3">
+            <p className="text-[#6B7280]">Tope Penalidad 10% (Art. 73°)</p>
+            <p className="mt-1 font-mono font-bold text-[#111827]">
+              {PEN_FORMAT.format(ct32069.topePenalidad10PctSoles)}
+            </p>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (activeCveId === "LEGAL-CVE-2026-0012") {
+    const items = [
+      { label: "LPAG — Reconsideración / Interposición (Art. 218.2)", days: 15, unit: "días hábiles" },
+      { label: "Consumo — Respuesta Reclamos (Ley 31435)", days: 15, unit: "días hábiles" },
+      { label: "Código Tributario — Apelación TF (Art. 146°)", days: 15, unit: "días hábiles" },
+      { label: "Código Tributario — Reclamación SUNAT (Art. 137°)", days: 20, unit: "días hábiles" },
+      { label: "D.L. 728 — Caducidad Laboral (30 naturales equiv.)", days: 22, unit: "días hábiles equiv." },
+      { label: "LPAG — Resolución Apelación (Art. 218.2)", days: 30, unit: "días hábiles" },
+    ];
+    return (
+      <div className="space-y-3 rounded-xl border border-[#E5E2DA] bg-[#F8F7F4] p-5">
+        <div>
+          <h3 className="text-sm font-bold text-[#111827]">
+            Comparador Cross-Law — Fragmentación de Plazos en el Ordenamiento Peruano
+          </h3>
+          <p className="text-xs text-[#6B7280]">
+            Demostración de <code className="font-mono">cve_crosslaw_fragmentacion_plazos_impugnacion</code>.
+          </p>
+        </div>
+        <div className="space-y-2">
+          {items.map((row) => (
+            <div key={row.label} className="rounded-lg border border-[#E5E2DA] bg-white p-3 text-xs">
+              <div className="flex justify-between font-medium text-[#111827]">
+                <span>{row.label}</span>
+                <span className="font-mono font-bold text-[#991B1B]">
+                  {row.days} {row.unit}
+                </span>
+              </div>
+              <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-[#F3F1EB]">
+                <div
+                  className="h-full rounded-full bg-[#0F172A]"
+                  style={{ width: `${Math.round((row.days / 30) * 100)}%` }}
+                />
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
     );
   }

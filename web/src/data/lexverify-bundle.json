@@ -2,12 +2,12 @@
   "schema_version": "1.0.0",
   "summary": {
     "lean_toolchain": "leanprover/lean4:v4.37.0",
-    "total_laws": 6,
-    "formalized_laws": 6,
-    "auto_ingested_laws": 4,
-    "total_articles": 26,
-    "total_cves": 8,
-    "total_theorems": 35,
+    "total_laws": 9,
+    "formalized_laws": 9,
+    "auto_ingested_laws": 7,
+    "total_articles": 35,
+    "total_cves": 12,
+    "total_theorems": 47,
     "sorry_count": 0
   },
   "laws": [
@@ -331,6 +331,13 @@
           "content": "import LexVerify.Laws.LPAG_27444\n\nnamespace LexVerify.Audits.LPAG\n\nopen LexVerify.Core\nopen LexVerify.Laws.LPAG_27444\n\n-- ============================================================================\n-- Invariantes Positivos Verificados (LPAG - D.S. N.° 004-2019-JUS)\n-- ============================================================================\n\n/-- En primera instancia, la regla general (Art. 35.1.1) y la excepción (Art. 38.1) son excluyentes. -/\ntheorem primera_instancia_sin_contradiccion (afectaArt38_1 : Bool) :\n    evaluarSilencioPrimeraInstancia afectaArt38_1 = .positivo ↔ afectaArt38_1 = false := by\n  cases afectaArt38_1 <;> simp [evaluarSilencioPrimeraInstancia]\n\n/-- En procedimientos sancionadores (Art. 199.6), el régimen de silencio en recursos es exhaustivo y excluyente. -/\ntheorem sancionador_art199_6_exhaustivo_y_excluyente (c : CasoRecurso)\n    (hSanc : c.esSancionador = true) :\n    aplicaNegativoArt199_6 c = true ↔ aplicaPositivoArt199_6 c = false := by\n  simp [aplicaNegativoArt199_6, aplicaPositivoArt199_6, hSanc]\n\n/-- La Ley N.° 31603 redujo el plazo de resolución de reconsideración estrictamente por debajo del de apelación. -/\ntheorem reconsideracion_ley31603_menor_que_apelacion :\n    plazoResolucionRecurso .reconsideracion < plazoResolucionRecurso .apelacion := by\n  decide\n\n-- ============================================================================\n-- Legal CVEs Demostrados con Contraejemplo Concreto\n-- ============================================================================\n\n/--\nTestigo concreto para LEGAL-CVE-2026-0001:\nRecurso de apelación contra la denegatoria ficta (opción por silencio negativo)\nde un procedimiento que incide en bienes jurídicos protegidos del Art. 38.1\n(p. ej. medio ambiente o salud pública).\n-/\ndef casoColisionArt225 : CasoRecurso :=\n  { recurso := .apelacion\n  , esSancionador := false\n  , optoSilencioNegativoPrevio := true\n  , afectaInteresPublicoArt38_1 := true\n  , esContraDesestimacion := true\n  }\n\n/--\nLEGAL-CVE-2026-0001: Contradicción normativa en la remisión del Art. 225.\nDispara simultáneamente silencio positivo (Art. 35.1.2) y silencio negativo (Art. 38.2)\nsin regla legal de precedencia en el propio Art. 225.\n-/\ntheorem cve_lpag_art225_contradiccion :\n    aplicaPositivoArt35_1_2 casoColisionArt225 = true ∧\n    aplicaNegativoArt38_2 casoColisionArt225 = true ∧\n    ∃ msg, evaluarSilencioRecursoArt225 casoColisionArt225 = .contradiccion msg := by\n  refine ⟨by decide, by decide, ?_⟩\n  exact ⟨_, rfl⟩\n\n/--\nTestigo concreto para LEGAL-CVE-2026-0002:\nRecurso interpuesto contra una resolución expresa estimatoria (favorable a un\ntercero) que NO afecta los bienes jurídicos del Art. 38.1, o recurso contra\nresolución expresa desestimatoria sin opción previa de silencio negativo y sin\nafectación al Art. 38.1.\n-/\ndef casoVacioArt225 : CasoRecurso :=\n  { recurso := .reconsideracion\n  , esSancionador := false\n  , optoSilencioNegativoPrevio := false\n  , afectaInteresPublicoArt38_1 := false\n  , esContraDesestimacion := true\n  }\n\n/--\nLEGAL-CVE-2026-0002: Vacío legal de cobertura en el Art. 225.\nLa remisión exclusiva al Art. 38 y al Art. 35.1.2 deja sin regla de silencio\nadministrativo a recursos ordinarios contra resoluciones expresas fuera del Art. 38.1.\n-/\ntheorem cve_lpag_art225_vacio_legal :\n    aplicaPositivoArt35_1_2 casoVacioArt225 = false ∧\n    aplicaNegativoArt38_2 casoVacioArt225 = false ∧\n    ∃ msg, evaluarSilencioRecursoArt225 casoVacioArt225 = .vacioLegal msg := by\n  refine ⟨by decide, by decide, ?_⟩\n  exact ⟨_, rfl⟩\n\n/--\nLEGAL-CVE-2026-0003 (Teorema general): Ventana asimétrica de 5 días hábiles\nentre el silencio negativo (Art. 199.3, vence en `plazoBase`) y el silencio\npositivo (Art. 199.1 + Art. 24.1, vence en `plazoBase + 5`).\n-/\ntheorem cve_lpag_asimetria_plazo_silencio (plazoBase d : Nat)\n    (h1 : plazoBase < d)\n    (h2 : d ≤ plazoBase + plazoNotificacionHabiles) :\n    estadoSilencioEnDia .negativo plazoBase d = .habilitadoSilencioNegativo ∧\n    estadoSilencioEnDia .positivo plazoBase d = .pendiente := by\n  simp only [estadoSilencioEnDia, plazoVencido, plazoEfectivoSilencioNegativo,\n    plazoEfectivoSilencioPositivo]\n  have hPos : ¬ (plazoBase + plazoNotificacionHabiles < d) := by omega\n  simp [h1, hPos]\n\n/--\nTestigo concreto para LEGAL-CVE-2026-0003 tras la Ley N.° 31603:\nEn un recurso de reconsideración (plazo = 15 días hábiles), al día hábil 16\nel silencio negativo ya se encuentra habilitado pero el positivo sigue pendiente\nhasta el día 21 (15 + 5 días de notificación del Art. 24.1).\n-/\ntheorem cve_lpag_asimetria_reconsideracion_dia16 :\n    estadoSilencioEnDia .negativo (plazoResolucionRecurso .reconsideracion) 16 =\n      .habilitadoSilencioNegativo ∧\n    estadoSilencioEnDia .positivo (plazoResolucionRecurso .reconsideracion) 16 =\n      .pendiente := by\n  decide\n\nend LexVerify.Audits.LPAG"
         },
         {
+          "path": "lean/LexVerify/Audits/CrossLaw_Audit.lean",
+          "role": "audit",
+          "lines": 34,
+          "theorem_count": 1,
+          "content": "import LexVerify.Laws.LPAG_27444\nimport LexVerify.Laws.CodigoTributario\nimport LexVerify.Laws.DL_728\nimport LexVerify.Laws.Consumidor_29571\n\nnamespace LexVerify.Audits.CrossLaw\n\nopen LexVerify.Laws.LPAG_27444\nopen LexVerify.Laws.CodigoTributario\nopen LexVerify.Laws.DL_728\nopen LexVerify.Laws.Consumidor_29571\n\n-- ============================================================================\n-- Auditoría Sistémica Cross-Law (Coherencia entre 4 Regímenes Peruanos)\n-- ============================================================================\n\n/--\nLEGAL-CVE-2026-0012: Fragmentación heterogénea de plazos impugnatorios y de respuesta\nentre cuatro regímenes legales peruanos (LPAG, Código Tributario, D.L. 728 y Consumo):\n- 15 días hábiles: Recursos LPAG (Art. 218.2), Apelación Tributaria (Art. 146°),\n  y Respuesta a Reclamos de Consumo (Ley 31435, Art. 24.1).\n- 20 días hábiles: Reclamación Tributaria ante SUNAT (Art. 137°).\n- 22 días hábiles semanales equivalentes: Caducidad Laboral D.L. 728 (30 días naturales, Art. 36°).\n- 30 días hábiles: Apelación LPAG (Art. 218.2).\n-/\ntheorem cve_crosslaw_fragmentacion_plazos_impugnacion :\n    plazoApelacionTFHabiles = plazoInterposicionRecursoHabiles ∧\n    plazoInterposicionRecursoHabiles = plazoRespuestaReclamoHabiles ∧\n    plazoInterposicionRecursoHabiles < plazoReclamacionHabiles ∧\n    plazoReclamacionHabiles < diasHabilesEnPeriodo plazoCaducidadNaturales ∧\n    diasHabilesEnPeriodo plazoCaducidadNaturales < plazoResolucionRecurso .apelacion := by\n  decide\n\nend LexVerify.Audits.CrossLaw"
+        },
+        {
           "path": "lean/LexVerify/Core/Plazos.lean",
           "role": "core",
           "lines": 55,
@@ -404,7 +411,7 @@
       "stats": {
         "articles": 8,
         "incisos": 12,
-        "theorems": 7,
+        "theorems": 8,
         "cves": 3
       }
     },
@@ -1522,6 +1529,460 @@
         "theorems": 4,
         "cves": 1
       }
+    },
+    {
+      "id": "mype_013_2013",
+      "registry_status": "auto_ingested",
+      "verification_status": "formalizado_auditado",
+      "source_format": "txt",
+      "canonical": {
+        "schema_version": "1.0.0",
+        "metadata": {
+          "id": "mype_013_2013",
+          "codigo_oficial": "D.S. N.° 013-2013-PRODUCE (TUO Ley MYPE)",
+          "titulo": "Texto Único Ordenado de la Ley de Impulso al Desarrollo Productivo y al Crecimiento Empresarial",
+          "tipo": "tuo",
+          "entidad_emisora": "Ministerio de la Producción",
+          "fecha_publicacion": "2013-12-28",
+          "fecha_vigencia": "2013-12-29",
+          "fecha_corte": "2026-12-16",
+          "fuente_oficial": "SPIJ / PRODUCE / Diario Oficial El Peruano",
+          "fuente_url": "https://www.gob.pe/produce",
+          "archivo_raw": "data/raw/mype_ds_013_2013_produce.txt"
+        },
+        "titulos": [
+          {
+            "numero": "I",
+            "titulo": "DISPOSICIONES GENERALES",
+            "capitulos": [],
+            "articulos_directos": [
+              {
+                "numero": "5",
+                "epigrafe": "Características de las MYPE",
+                "texto": "Las micro y pequeñas empresas se clasifican según su nivel de ventas anuales en Unidades Impositivas Tributarias (UIT):",
+                "incisos": [
+                  {
+                    "id": "5.1",
+                    "label": "1.",
+                    "texto": "Microempresa: ventas anuales hasta el monto máximo de ciento cincuenta (150) Unidades Impositivas Tributarias (UIT).",
+                    "sub_incisos": [],
+                    "modificatorias": []
+                  },
+                  {
+                    "id": "5.2",
+                    "label": "2.",
+                    "texto": "Pequeña empresa: ventas anuales superiores a ciento cincuenta (150) UIT y hasta el monto máximo de mil setecientas (1,700) Unidades Impositivas Tributarias (UIT).",
+                    "sub_incisos": [],
+                    "modificatorias": []
+                  }
+                ],
+                "fecha_vigencia": "2013-12-29",
+                "vigente": true,
+                "modificatorias": [],
+                "lean_symbol": "LexVerify.Laws.MYPE_013_2013.clasificarEmpresaArt5"
+              }
+            ]
+          },
+          {
+            "numero": "VI",
+            "titulo": "RÉGIMEN LABORAL DE LA MICRO Y PEQUEÑA EMPRESA",
+            "capitulos": [],
+            "articulos_directos": [
+              {
+                "numero": "56",
+                "epigrafe": "Indemnización por despido injustificado",
+                "texto": "El importe de la indemnización por despido injustificado en el régimen laboral especial MYPE se calcula por año completo de servicios (y fracciones por dozavos) conforme a las siguientes reglas:",
+                "incisos": [
+                  {
+                    "id": "56.1",
+                    "label": "1.",
+                    "texto": "Microempresa: diez (10) remuneraciones diarias por cada año completo de servicios con un tope máximo de noventa (90) remuneraciones diarias.",
+                    "sub_incisos": [],
+                    "modificatorias": []
+                  },
+                  {
+                    "id": "56.2",
+                    "label": "2.",
+                    "texto": "Pequeña empresa: veinte (20) remuneraciones diarias por cada año completo de servicios con un tope máximo de ciento veinte (120) remuneraciones diarias.",
+                    "sub_incisos": [],
+                    "modificatorias": []
+                  }
+                ],
+                "fecha_vigencia": "2013-12-29",
+                "vigente": true,
+                "modificatorias": [],
+                "lean_symbol": "LexVerify.Laws.MYPE_013_2013.indemnizacionDespidoDias"
+              }
+            ]
+          }
+        ],
+        "disposiciones_complementarias": [
+          {
+            "categoria": "final",
+            "numero": "PRIMERA",
+            "texto": "El régimen laboral especial MYPE coexiste con el régimen laboral general del Decreto Legislativo N.° 728 aplicable a empresas que superan las 1,700 UIT de ventas anuales.",
+            "fecha_vigencia": "2013-12-29"
+          }
+        ],
+        "historial_modificatorias": [
+          {
+            "norma_modificatoria": "Decreto Supremo N.° 013-2013-PRODUCE",
+            "articulo_modificatorio": "Texto íntegro TUO",
+            "fecha_publicacion": "2013-12-28",
+            "fecha_vigencia": "2013-12-29",
+            "tipo_cambio": "creacion",
+            "resumen": "Aprueba el TUO de la Ley MYPE fijando umbrales de 150 y 1,700 UIT y régimen laboral especial.",
+            "fuente_url": null
+          }
+        ]
+      },
+      "lean_files": [
+        {
+          "path": "lean/LexVerify/Laws/MYPE_013_2013/RegimenLaboral.lean",
+          "role": "law",
+          "lines": 71,
+          "theorem_count": 0,
+          "content": "import LexVerify.Core\n\nnamespace LexVerify.Laws.MYPE_013_2013\n\nopen LexVerify.Core\n\n/-- Trazabilidad: D.S. N.° 013-2013-PRODUCE (TUO Ley MYPE), Art. 5°. -/\ndef refArt5_MYPE : NormRef :=\n  { ley := \"D.S. N.° 013-2013-PRODUCE (TUO Ley MYPE)\"\n  , articulo := \"Art. 5°\"\n  , inciso := some \"1 y 2\"\n  , fechaVigencia := \"2013-12-29\"\n  , fuente := \"SPIJ / PRODUCE / El Peruano\"\n  }\n\n/-- Trazabilidad: D.S. N.° 013-2013-PRODUCE (TUO Ley MYPE), Art. 56°. -/\ndef refArt56_MYPE : NormRef :=\n  { ley := \"D.S. N.° 013-2013-PRODUCE (TUO Ley MYPE)\"\n  , articulo := \"Art. 56°\"\n  , inciso := some \"1 y 2\"\n  , fechaVigencia := \"2013-12-29\"\n  , fuente := \"SPIJ / PRODUCE / El Peruano\"\n  }\n\n/-- Clasificación empresarial peruana (MYPE Art. 5° vs Régimen General D.L. 728). -/\ninductive RegimenEmpresarial where\n  | microempresa\n  | pequenaEmpresa\n  | regimenGeneral\n  deriving Repr, DecidableEq\n\n/--\nClasifica la empresa según ventas anuales en UIT (Art. 5° D.S. 013-2013-PRODUCE):\n- Microempresa: ≤ 150 UIT\n- Pequeña empresa: > 150 UIT hasta 1,700 UIT\n- Régimen General: > 1,700 UIT\nTrazabilidad: ley = D.S. N.° 013-2013-PRODUCE, articulo = Art. 5°, inciso = 1 y 2,\nfecha_vigencia = 2013-12-29, fuente = SPIJ / PRODUCE.\n-/\ndef clasificarEmpresaArt5 (uit ventasAnuales : MontoCentimos) : RegimenEmpresarial :=\n  if ventasAnuales ≤ multiplosUIT 150 uit then .microempresa\n  else if ventasAnuales ≤ multiplosUIT 1700 uit then .pequenaEmpresa\n  else .regimenGeneral\n\n/--\nRemuneraciones diarias de indemnización por año completo de servicios:\n- Microempresa (Art. 56°): 10 días/año\n- Pequeña empresa (Art. 56°): 20 días/año\n- Régimen General (D.L. 728 Art. 38°, 1.5 meses = 45 días/año)\n-/\ndef indemnizacionDiariaPorAnio : RegimenEmpresarial → Nat\n  | .microempresa => 10\n  | .pequenaEmpresa => 20\n  | .regimenGeneral => 45\n\n/--\nTope máximo de indemnización expresado en remuneraciones diarias:\n- Microempresa (Art. 56°): 90 días\n- Pequeña empresa (Art. 56°): 120 días\n- Régimen General (D.L. 728 Art. 38°, 12 meses = 360 días)\n-/\ndef topeIndemnizacionDias : RegimenEmpresarial → Nat\n  | .microempresa => 90\n  | .pequenaEmpresa => 120\n  | .regimenGeneral => 360\n\n/-- Indemnización por despido injustificado expresada en días de remuneración. -/\ndef indemnizacionDespidoDias (r : RegimenEmpresarial) (aniosCompletos : Nat) : Nat :=\n  min (indemnizacionDiariaPorAnio r * aniosCompletos) (topeIndemnizacionDias r)\n\nend LexVerify.Laws.MYPE_013_2013"
+        },
+        {
+          "path": "lean/LexVerify/Audits/MYPE_vs_DL728_Audit.lean",
+          "role": "audit",
+          "lines": 55,
+          "theorem_count": 4,
+          "content": "import LexVerify.Laws.MYPE_013_2013\nimport LexVerify.Laws.DL_728\n\nnamespace LexVerify.Audits.MYPE_vs_DL728\n\nopen LexVerify.Core\nopen LexVerify.Laws.MYPE_013_2013\nopen LexVerify.Laws.DL_728\n\n-- ============================================================================\n-- Invariantes Positivos Cross-Law (TUO MYPE D.S. 013-2013-PRODUCE vs D.L. 728)\n-- ============================================================================\n\n/-- Toda indemnización en régimen MYPE/General respeta su tope legal en días. -/\ntheorem indemnizacion_mype_acotada (r : RegimenEmpresarial) (anios : Nat) :\n    indemnizacionDespidoDias r anios ≤ topeIndemnizacionDias r := by\n  unfold indemnizacionDespidoDias\n  omega\n\n/-- Los topes de indemnización crecen estrictamente: Micro (90) < Pequeña (120) < General (360). -/\ntheorem escala_topes_creciente :\n    topeIndemnizacionDias .microempresa < topeIndemnizacionDias .pequenaEmpresa ∧\n    topeIndemnizacionDias .pequenaEmpresa < topeIndemnizacionDias .regimenGeneral := by\n  decide\n\n/-- Concordancia exacta entre el tope del Régimen General (360 días) y 12 meses del Art. 38° D.L. 728. -/\ntheorem concordancia_regimen_general_dl728 :\n    topeIndemnizacionDias .regimenGeneral = 12 * 30 := by\n  decide\n\n-- ============================================================================\n-- Legal CVE Demostrado con Contraejemplo Concreto (Cross-Law)\n-- ============================================================================\n\n/--\nLEGAL-CVE-2026-0009: Acantilado laboral (cliff) al cruzar los umbrales de 150 UIT y\n1,700 UIT entre el D.S. N.° 013-2013-PRODUCE (MYPE) y el D.S. N.° 003-97-TR (D.L. 728).\nCon UIT 2026 = S/ 5,500.00 (550,000 céntimos):\n1. Pasar de S/ 825,000.00 (150 UIT) a S/ 825,001.00 (+S/ 1.00) duplica la tasa anual\n   de indemnización por despido de 10 a 20 remuneraciones diarias por año.\n2. Pasar de S/ 9,350,000.00 (1,700 UIT) a S/ 9,350,001.00 (+S/ 1.00) triplica el tope\n   máximo de indemnización de 120 a 360 remuneraciones diarias (12 sueldos mensuales).\n-/\ntheorem cve_mype_vs_dl728_acantilado_laboral_2026 :\n    clasificarEmpresaArt5 uit2026 82500000 = .microempresa ∧\n    clasificarEmpresaArt5 uit2026 82500100 = .pequenaEmpresa ∧\n    indemnizacionDiariaPorAnio (clasificarEmpresaArt5 uit2026 82500100) =\n      2 * indemnizacionDiariaPorAnio (clasificarEmpresaArt5 uit2026 82500000) ∧\n    clasificarEmpresaArt5 uit2026 935000000 = .pequenaEmpresa ∧\n    clasificarEmpresaArt5 uit2026 935000100 = .regimenGeneral ∧\n    topeIndemnizacionDias (clasificarEmpresaArt5 uit2026 935000100) =\n      3 * topeIndemnizacionDias (clasificarEmpresaArt5 uit2026 935000000) := by\n  decide\n\nend LexVerify.Audits.MYPE_vs_DL728"
+        },
+        {
+          "path": "lean/LexVerify/Core/UIT.lean",
+          "role": "core",
+          "lines": 41,
+          "theorem_count": 0,
+          "content": "import LexVerify.Core.Basic\n\nnamespace LexVerify.Core\n\n/-- Unidad Impositiva Tributaria (UIT) expressed in céntimos (S/ 1.00 = 100 céntimos). -/\nabbrev UITCentimos := MontoCentimos\n\n/--\nUIT vigente para el ejercicio 2025: S/ 5,350.00 = 535,000 céntimos.\nTrazabilidad: D.S. N.° 260-2024-EF, Art. 1, vigente desde 2025-01-01 (El Peruano).\n-/\ndef uit2025 : UITCentimos := 535000\n\n/--\nUIT vigente para el ejercicio 2026: S/ 5,500.00 = 550,000 céntimos.\nTrazabilidad: D.S. N.° 301-2025-EF, Art. 1, publicado 2025-12-17, vigente desde 2026-01-01 (El Peruano).\n-/\ndef uit2026 : UITCentimos := 550000\n\n/-- Compute an integer multiple of a UIT value in céntimos. -/\ndef multiplosUIT (n : Nat) (uit : UITCentimos) : MontoCentimos :=\n  n * uit\n\n/-- Convert scaled hundredths of céntimos (percentage points * céntimos) back to céntimos. -/\ndef desdeX100 (valorX100 : Nat) : MontoCentimos :=\n  valorX100 / 100\n\ntheorem multiplosUIT_mono (n : Nat) (uit₁ uit₂ : UITCentimos) (h : uit₁ ≤ uit₂) :\n    multiplosUIT n uit₁ ≤ multiplosUIT n uit₂ := by\n  simp only [multiplosUIT]\n  exact Nat.mul_le_mul_left n h\n\ntheorem multiplosUIT_add (a b : Nat) (uit : UITCentimos) :\n    multiplosUIT a uit + multiplosUIT b uit = multiplosUIT (a + b) uit := by\n  simp only [multiplosUIT]\n  exact (Nat.add_mul a b uit).symm\n\ntheorem uit2026_gt_uit2025 : uit2025 < uit2026 := by\n  decide\n\nend LexVerify.Core"
+        }
+      ],
+      "article_traceability": {
+        "5": {
+          "lean_file": "lean/LexVerify/Laws/MYPE_013_2013/RegimenLaboral.lean",
+          "symbol": "LexVerify.Laws.MYPE_013_2013.clasificarEmpresaArt5",
+          "leaf_symbol": "clasificarEmpresaArt5",
+          "start_line": 32,
+          "end_line": 43
+        },
+        "56": {
+          "lean_file": "lean/LexVerify/Laws/MYPE_013_2013/RegimenLaboral.lean",
+          "symbol": "LexVerify.Laws.MYPE_013_2013.indemnizacionDespidoDias",
+          "leaf_symbol": "indemnizacionDespidoDias",
+          "start_line": 67,
+          "end_line": 69
+        }
+      },
+      "cve_ids": [
+        "LEGAL-CVE-2026-0009"
+      ],
+      "stats": {
+        "articles": 2,
+        "incisos": 4,
+        "theorems": 4,
+        "cves": 1
+      }
+    },
+    {
+      "id": "constitucion_1993",
+      "registry_status": "auto_ingested",
+      "verification_status": "formalizado_auditado",
+      "source_format": "txt",
+      "canonical": {
+        "schema_version": "1.0.0",
+        "metadata": {
+          "id": "constitucion_1993",
+          "codigo_oficial": "Constitución Política del Perú (1993)",
+          "titulo": "Constitución Política del Perú — Equilibrio Ejecutivo-Legislativo",
+          "tipo": "otro",
+          "entidad_emisora": "Congreso Constituyente Democrático",
+          "fecha_publicacion": "1993-12-30",
+          "fecha_vigencia": "1993-12-31",
+          "fecha_corte": "2026-12-16",
+          "fuente_oficial": "SPIJ / Congreso de la República / El Peruano",
+          "fuente_url": "https://www.congreso.gob.pe/",
+          "archivo_raw": "data/raw/constitucion_1993_equilibrio_poderes.txt"
+        },
+        "titulos": [
+          {
+            "numero": "IV",
+            "titulo": "DE LA ESTRUCTURA DEL ESTADO",
+            "capitulos": [
+              {
+                "numero": "IV",
+                "titulo": "Poder Ejecutivo",
+                "articulos": [
+                  {
+                    "numero": "113",
+                    "epigrafe": "Vacancia de la Presidencia de la República",
+                    "texto": "Regula las causales de vacancia presidencial (incluyendo permanente incapacidad moral o física declarada por el Congreso). Conforme al artículo 89-A del Reglamento del Congreso, la aprobación de la vacancia requiere votación calificada de dos tercios del número legal de miembros (87 de 130 congresistas).",
+                    "incisos": [],
+                    "fecha_vigencia": "1993-12-31",
+                    "vigente": true,
+                    "modificatorias": [],
+                    "lean_symbol": "LexVerify.Laws.Constitucion_1993.puedeVacarPresidenteArt113"
+                  }
+                ]
+              },
+              {
+                "numero": "VI",
+                "titulo": "De las Relaciones con el Poder Legislativo",
+                "articulos": [
+                  {
+                    "numero": "132",
+                    "epigrafe": "Voto de censura o rechazo de cuestión de confianza",
+                    "texto": "El Congreso hace efectiva la responsabilidad política del Consejo de Ministros o de los ministros mediante el voto de censura o el rechazo de la cuestión de confianza, aprobado por más de la mitad del número legal de miembros del Congreso (66 de 130 congresistas).",
+                    "incisos": [],
+                    "fecha_vigencia": "1993-12-31",
+                    "vigente": true,
+                    "modificatorias": [],
+                    "lean_symbol": "LexVerify.Laws.Constitucion_1993.puedeCensurarGabineteArt132"
+                  },
+                  {
+                    "numero": "133",
+                    "epigrafe": "Crisis total del gabinete",
+                    "texto": "Si la cuestión de confianza es rehusada o el Presidente del Consejo de Ministros es censurado, se produce la crisis total del gabinete.",
+                    "incisos": [],
+                    "fecha_vigencia": "1993-12-31",
+                    "vigente": true,
+                    "modificatorias": [],
+                    "lean_symbol": "LexVerify.Laws.Constitucion_1993.aplicarCensura"
+                  },
+                  {
+                    "numero": "134",
+                    "epigrafe": "Disolución del Congreso",
+                    "texto": "El Presidente de la República puede disolver el Congreso cuando éste haya censurado o negado confianza a dos (2) Consejos de Ministros. No procede la disolución durante el último año del mandato parlamentario (año 5) ni bajo estado de sitio.",
+                    "incisos": [],
+                    "fecha_vigencia": "1993-12-31",
+                    "vigente": true,
+                    "modificatorias": [],
+                    "lean_symbol": "LexVerify.Laws.Constitucion_1993.puedeDisolverCongresoArt134"
+                  }
+                ]
+              }
+            ],
+            "articulos_directos": []
+          }
+        ],
+        "disposiciones_complementarias": [
+          {
+            "categoria": "final",
+            "numero": "PRIMERA",
+            "texto": "El equilibrio entre la facultad de disolución presidencial (Art. 134°) y las facultades parlamentarias de censura (Art. 132°) y vacancia (Art. 113°) rige durante todo el período constitucional de cinco años.",
+            "fecha_vigencia": "1993-12-31"
+          }
+        ],
+        "historial_modificatorias": [
+          {
+            "norma_modificatoria": "Constitución Política del Perú de 1993",
+            "articulo_modificatorio": "Arts. 113°, 132°, 133° y 134°",
+            "fecha_publicacion": "1993-12-30",
+            "fecha_vigencia": "1993-12-31",
+            "tipo_cambio": "creacion",
+            "resumen": "Establece el régimen de vacancia presidencial, censura ministerial y disolución del Congreso.",
+            "fuente_url": null
+          }
+        ]
+      },
+      "lean_files": [
+        {
+          "path": "lean/LexVerify/Laws/Constitucion_1993/EquilibrioPoderes.lean",
+          "role": "law",
+          "lines": 81,
+          "theorem_count": 0,
+          "content": "import LexVerify.Core\n\nnamespace LexVerify.Laws.Constitucion_1993\n\nopen LexVerify.Core\n\n/-- Trazabilidad: Constitución Política del Perú (1993), Art. 113° y Art. 89-A Regl. Congreso. -/\ndef refArt113_Const : NormRef :=\n  { ley := \"Constitución Política del Perú (1993)\"\n  , articulo := \"Art. 113°\"\n  , inciso := none\n  , fechaVigencia := \"1993-12-31\"\n  , fuente := \"SPIJ / Congreso / El Peruano\"\n  }\n\n/-- Trazabilidad: Constitución Política del Perú (1993), Art. 132° y Art. 133°. -/\ndef refArt132_Const : NormRef :=\n  { ley := \"Constitución Política del Perú (1993)\"\n  , articulo := \"Arts. 132° y 133°\"\n  , inciso := none\n  , fechaVigencia := \"1993-12-31\"\n  , fuente := \"SPIJ / Congreso / El Peruano\"\n  }\n\n/-- Trazabilidad: Constitución Política del Perú (1993), Art. 134°. -/\ndef refArt134_Const : NormRef :=\n  { ley := \"Constitución Política del Perú (1993)\"\n  , articulo := \"Art. 134°\"\n  , inciso := none\n  , fechaVigencia := \"1993-12-31\"\n  , fuente := \"SPIJ / Congreso / El Peruano\"\n  }\n\n/-- Número legal de congresistas (130) para el cómputo de quórums constitucionales. -/\ndef numeroLegalCongresistas : Nat := 130\n\n/-- Mayoría absoluta requerida para censura o rechazo de confianza (Art. 132°): 66 votos. -/\ndef votosMayoriaAbsolutaCensura : Nat := 66\n\n/-- Dos tercios requeridos para vacancia presidencial (Art. 89-A Regl. Congreso): 87 votos. -/\ndef votosVacanciaPresidencial : Nat := 87\n\n/-- Máquina de estados formal del equilibrio Ejecutivo-Legislativo (Arts. 113°, 132°–134°). -/\nstructure EstadoConstitucional where\n  anioMandato : Nat\n  enEstadoDeSitio : Bool\n  gabinetesCensurados : Nat\n  congresoDisuelto : Bool\n  presidenteVacado : Bool\n  deriving Repr, DecidableEq\n\n/--\nVerifica si el Presidente está habilitado para disolver el Congreso según el Art. 134°:\n- Al menos 2 Consejos de Ministros censurados/negados\n- No encontrarse en el último año del mandato parlamentario (`anioMandato < 5`)\n- No encontrarse bajo estado de sitio\n-/\ndef puedeDisolverCongresoArt134 (s : EstadoConstitucional) : Bool :=\n  !s.congresoDisuelto &&\n  !s.presidenteVacado &&\n  !s.enEstadoDeSitio &&\n  decide (s.anioMandato < 5) &&\n  decide (2 ≤ s.gabinetesCensurados)\n\n/-- Verifica si el Congreso puede censurar al gabinete conforme al Art. 132° (≥ 66 votos). -/\ndef puedeCensurarGabineteArt132 (s : EstadoConstitucional) (votos : Nat) : Bool :=\n  !s.congresoDisuelto &&\n  !s.presidenteVacado &&\n  decide (votosMayoriaAbsolutaCensura ≤ votos)\n\n/-- Verifica si el Congreso puede declarar la vacancia presidencial conforme al Art. 113° (≥ 87 votos). -/\ndef puedeVacarPresidenteArt113 (s : EstadoConstitucional) (votos : Nat) : Bool :=\n  !s.congresoDisuelto &&\n  !s.presidenteVacado &&\n  decide (votosVacanciaPresidencial ≤ votos)\n\n/-- Transición de estado tras censura o rechazo de cuestión de confianza (Art. 133°). -/\ndef aplicarCensura (s : EstadoConstitucional) : EstadoConstitucional :=\n  { s with gabinetesCensurados := s.gabinetesCensurados + 1 }\n\nend LexVerify.Laws.Constitucion_1993"
+        },
+        {
+          "path": "lean/LexVerify/Audits/Constitucion_Audit.lean",
+          "role": "audit",
+          "lines": 60,
+          "theorem_count": 4,
+          "content": "import LexVerify.Laws.Constitucion_1993\n\nnamespace LexVerify.Audits.Constitucion\n\nopen LexVerify.Laws.Constitucion_1993\n\n-- ============================================================================\n-- Invariantes Positivos de Seguridad (Constitución 1993, Arts. 113°, 132°–134°)\n-- ============================================================================\n\n/-- Bajo estado de sitio el Congreso no puede ser disuelto en ningún supuesto (Art. 134°). -/\ntheorem no_disolucion_en_estado_sitio (s : EstadoConstitucional)\n    (hSitio : s.enEstadoDeSitio = true) :\n    puedeDisolverCongresoArt134 s = false := by\n  simp [puedeDisolverCongresoArt134, hSitio]\n\n/-- Con solo una censura o cuestión de confianza negada no procede la disolución (Art. 134°). -/\ntheorem no_disolucion_con_una_censura (s : EstadoConstitucional)\n    (hCens : s.gabinetesCensurados = 1) :\n    puedeDisolverCongresoArt134 s = false := by\n  simp [puedeDisolverCongresoArt134, hCens]\n\n/-- En los años 1 a 4, tras 2 censuras y fuera de estado de sitio, procede la disolución. -/\ntheorem disolucion_habilitada_en_anio_4_tras_2_censuras :\n    let s0 : EstadoConstitucional :=\n      { anioMandato := 4\n      , enEstadoDeSitio := false\n      , gabinetesCensurados := 0\n      , congresoDisuelto := false\n      , presidenteVacado := false\n      }\n    puedeDisolverCongresoArt134 (aplicarCensura (aplicarCensura s0)) = true := by\n  decide\n\n-- ============================================================================\n-- Legal CVE Demostrado con Contraejemplo Concreto\n-- ============================================================================\n\n/-- Testigo concreto: Año 5 del mandato con 2 gabinetes censurados, sin estado de sitio. -/\ndef estadoAnio5DosCensuras : EstadoConstitucional :=\n  { anioMandato := 5\n  , enEstadoDeSitio := false\n  , gabinetesCensurados := 2\n  , congresoDisuelto := false\n  , presidenteVacado := false\n  }\n\n/--\nLEGAL-CVE-2026-0010: Asimetría constitucional de contrapesos en el último año (Art. 134°).\nDurante el año 5, aun tras censurar a dos Consejos de Ministros, el Presidente pierde\nla facultad de disolución del Congreso, mientras el Congreso conserva intactas sus\nfacultades de censura (66 votos, Art. 132°) y vacancia presidencial (87 votos, Art. 113°).\n-/\ntheorem cve_constitucion_art134_asimetria_anio5 :\n    puedeDisolverCongresoArt134 estadoAnio5DosCensuras = false ∧\n    puedeCensurarGabineteArt132 estadoAnio5DosCensuras 66 = true ∧\n    puedeVacarPresidenteArt113 estadoAnio5DosCensuras 87 = true := by\n  decide\n\nend LexVerify.Audits.Constitucion"
+        }
+      ],
+      "article_traceability": {
+        "113": {
+          "lean_file": "lean/LexVerify/Laws/Constitucion_1993/EquilibrioPoderes.lean",
+          "symbol": "LexVerify.Laws.Constitucion_1993.puedeVacarPresidenteArt113",
+          "leaf_symbol": "puedeVacarPresidenteArt113",
+          "start_line": 71,
+          "end_line": 75
+        },
+        "132": {
+          "lean_file": "lean/LexVerify/Laws/Constitucion_1993/EquilibrioPoderes.lean",
+          "symbol": "LexVerify.Laws.Constitucion_1993.puedeCensurarGabineteArt132",
+          "leaf_symbol": "puedeCensurarGabineteArt132",
+          "start_line": 65,
+          "end_line": 69
+        },
+        "133": {
+          "lean_file": "lean/LexVerify/Laws/Constitucion_1993/EquilibrioPoderes.lean",
+          "symbol": "LexVerify.Laws.Constitucion_1993.aplicarCensura",
+          "leaf_symbol": "aplicarCensura",
+          "start_line": 77,
+          "end_line": 79
+        },
+        "134": {
+          "lean_file": "lean/LexVerify/Laws/Constitucion_1993/EquilibrioPoderes.lean",
+          "symbol": "LexVerify.Laws.Constitucion_1993.puedeDisolverCongresoArt134",
+          "leaf_symbol": "puedeDisolverCongresoArt134",
+          "start_line": 52,
+          "end_line": 63
+        }
+      },
+      "cve_ids": [
+        "LEGAL-CVE-2026-0010"
+      ],
+      "stats": {
+        "articles": 4,
+        "incisos": 0,
+        "theorems": 4,
+        "cves": 1
+      }
+    },
+    {
+      "id": "contrataciones_32069",
+      "registry_status": "auto_ingested",
+      "verification_status": "formalizado_auditado",
+      "source_format": "txt",
+      "canonical": {
+        "schema_version": "1.0.0",
+        "metadata": {
+          "id": "contrataciones_32069",
+          "codigo_oficial": "Ley N.° 32069 (Ley General de Contrataciones Públicas)",
+          "titulo": "Ley General de Contrataciones Públicas",
+          "tipo": "ley",
+          "entidad_emisora": "Congreso de la República",
+          "fecha_publicacion": "2024-06-24",
+          "fecha_vigencia": "2025-04-22",
+          "fecha_corte": "2026-12-16",
+          "fuente_oficial": "SPIJ / OECE / Diario Oficial El Peruano",
+          "fuente_url": "https://www.gob.pe/osce",
+          "archivo_raw": "data/raw/contrataciones_ley_32069.txt"
+        },
+        "titulos": [
+          {
+            "numero": "III",
+            "titulo": "CONTRATOS MENORES Y PROCEDIMIENTOS",
+            "capitulos": [],
+            "articulos_directos": [
+              {
+                "numero": "34",
+                "epigrafe": "Contratos menores",
+                "texto": "Los contratos menores son aquellos cuyos montos resultan iguales o inferiores a ocho (8) Unidades Impositivas Tributarias (UIT) vigentes al momento de la contratación, no requieren procedimiento de selección competitivo y están sujetos a supervisión del OECE y prohibición de fraccionamiento.",
+                "incisos": [],
+                "fecha_vigencia": "2025-04-22",
+                "vigente": true,
+                "modificatorias": [],
+                "lean_symbol": "LexVerify.Laws.Contrataciones_32069.esContratoMenorArt34"
+              }
+            ]
+          },
+          {
+            "numero": "V",
+            "titulo": "SOLUCIÓN DE CONTROVERSIAS Y PENALIDADES",
+            "capitulos": [],
+            "articulos_directos": [
+              {
+                "numero": "72",
+                "epigrafe": "Recurso de apelación precontractual",
+                "texto": "El recurso de apelación constituye el mecanismo exclusivo para impugnar actos dictados durante procedimientos de selección competitivos previos al perfeccionamiento del contrato. Los actos derivados de contratos menores (iguales o inferiores a 8 UIT) quedan excluidos del recurso de apelación precontractual.",
+                "incisos": [],
+                "fecha_vigencia": "2025-04-22",
+                "vigente": true,
+                "modificatorias": [],
+                "lean_symbol": "LexVerify.Laws.Contrataciones_32069.procedeApelacionPrecontractualArt72"
+              },
+              {
+                "numero": "73",
+                "epigrafe": "Plazos de impugnación y límite acumulado de penalidades",
+                "texto": "Los plazos procedimentales del recurso de apelación se computan en días hábiles conforme a la ley y su reglamento. La suma acumulada de penalidades por mora u otras penalidades contractuales no puede exceder el diez por ciento (10%) del monto vigente del contrato.",
+                "incisos": [],
+                "fecha_vigencia": "2025-04-22",
+                "vigente": true,
+                "modificatorias": [],
+                "lean_symbol": "LexVerify.Laws.Contrataciones_32069.topePenalidadCentimos"
+              }
+            ]
+          }
+        ],
+        "disposiciones_complementarias": [
+          {
+            "categoria": "final",
+            "numero": "PRIMERA",
+            "texto": "La Ley N.° 32069 sustituye el régimen previo de la Ley N.° 30225 incorporando los contratos menores dentro del ámbito de supervisión de la contratación pública.",
+            "fecha_vigencia": "2025-04-22"
+          }
+        ],
+        "historial_modificatorias": [
+          {
+            "norma_modificatoria": "Ley N.° 32069",
+            "articulo_modificatorio": "Texto íntegro",
+            "fecha_publicacion": "2024-06-24",
+            "fecha_vigencia": "2025-04-22",
+            "tipo_cambio": "creacion",
+            "resumen": "Regula contratos menores hasta 8 UIT, exclusión de apelación precontractual y tope de penalidad de 10%.",
+            "fuente_url": null
+          }
+        ]
+      },
+      "lean_files": [
+        {
+          "path": "lean/LexVerify/Laws/Contrataciones_32069/ContratosMenores.lean",
+          "role": "law",
+          "lines": 49,
+          "theorem_count": 0,
+          "content": "import LexVerify.Core\n\nnamespace LexVerify.Laws.Contrataciones_32069\n\nopen LexVerify.Core\n\n/-- Trazabilidad: Ley N.° 32069 (Ley General de Contrataciones Públicas), Art. 34°. -/\ndef refArt34_Ley32069 : NormRef :=\n  { ley := \"Ley N.° 32069\"\n  , articulo := \"Art. 34°\"\n  , inciso := none\n  , fechaVigencia := \"2025-04-22\"\n  , fuente := \"SPIJ / OECE / El Peruano\"\n  }\n\n/-- Trazabilidad: Ley N.° 32069, Art. 72° (exclusión de apelación en contratos menores). -/\ndef refArt72_Ley32069 : NormRef :=\n  { ley := \"Ley N.° 32069\"\n  , articulo := \"Art. 72°\"\n  , inciso := none\n  , fechaVigencia := \"2025-04-22\"\n  , fuente := \"SPIJ / OECE / El Peruano\"\n  }\n\n/-- Trazabilidad: Ley N.° 32069, Art. 73° (plazos hábiles y tope de penalidad 10%). -/\ndef refArt73_Ley32069 : NormRef :=\n  { ley := \"Ley N.° 32069\"\n  , articulo := \"Art. 73°\"\n  , inciso := none\n  , fechaVigencia := \"2025-04-22\"\n  , fuente := \"SPIJ / OECE / El Peruano\"\n  }\n\n/-- Umbral legal de contratos menores: 8 UIT (Art. 34°). -/\ndef umbralContratoMenorUIT : Nat := 8\n\n/-- Determina si la contratación califica como contrato menor (≤ 8 UIT, Art. 34°). -/\ndef esContratoMenorArt34 (uit montoContrato : MontoCentimos) : Bool :=\n  decide (montoContrato ≤ multiplosUIT umbralContratoMenorUIT uit)\n\n/-- Procede recurso de apelación precontractual únicamente cuando supera 8 UIT (Art. 72°). -/\ndef procedeApelacionPrecontractualArt72 (uit montoContrato : MontoCentimos) : Bool :=\n  !esContratoMenorArt34 uit montoContrato\n\n/-- Límite máximo de penalidades acumuladas: 10% del monto vigente del contrato. -/\ndef topePenalidadCentimos (montoContrato : MontoCentimos) : MontoCentimos :=\n  montoContrato / 10\n\nend LexVerify.Laws.Contrataciones_32069"
+        },
+        {
+          "path": "lean/LexVerify/Audits/Contrataciones_Audit.lean",
+          "role": "audit",
+          "lines": 47,
+          "theorem_count": 3,
+          "content": "import LexVerify.Laws.Contrataciones_32069\n\nnamespace LexVerify.Audits.Contrataciones\n\nopen LexVerify.Core\nopen LexVerify.Laws.Contrataciones_32069\n\n-- ============================================================================\n-- Invariantes Positivos Verificados (Ley N.° 32069)\n-- ============================================================================\n\n/-- Las penalidades acumuladas nunca exceden el 10% del monto vigente del contrato. -/\ntheorem penalidad_no_excede_10_pct (monto : Nat) :\n    10 * topePenalidadCentimos monto ≤ monto := by\n  unfold topePenalidadCentimos\n  dsimp only [MontoCentimos]\n  omega\n\n/-- Todo contrato menor (≤ 8 UIT) carece de recurso de apelación precontractual (Art. 72°). -/\ntheorem contrato_menor_sin_apelacion_precontractual (uit monto : Nat)\n    (h : monto ≤ 8 * uit) :\n    procedeApelacionPrecontractualArt72 uit monto = false := by\n  unfold procedeApelacionPrecontractualArt72 esContratoMenorArt34\n    multiplosUIT umbralContratoMenorUIT\n  dsimp only [MontoCentimos, UITCentimos]\n  have hDec : decide (monto ≤ 8 * uit) = true := decide_eq_true h\n  simp [hDec]\n\n-- ============================================================================\n-- Legal CVE Demostrado con Contraejemplo Concreto\n-- ============================================================================\n\n/--\nLEGAL-CVE-2026-0011: Discontinuidad recursiva en el umbral de 8 UIT (Art. 34° vs Art. 72°).\nCon UIT 2026 = S/ 5,500.00 (8 UIT = S/ 44,000.00 = 4,400,000 céntimos):\n- Un contrato de S/ 44,000.00 es contrato menor y no admite apelación precontractual.\n- Un incremento de S/ 1.00 (S/ 44,001.00 = 4,400,100 céntimos) habilita el recurso\n  de apelación ante el Tribunal de Contrataciones Públicas.\n-/\ntheorem cve_contrataciones_32069_umbral_8uit_2026 :\n    esContratoMenorArt34 uit2026 4400000 = true ∧\n    procedeApelacionPrecontractualArt72 uit2026 4400000 = false ∧\n    esContratoMenorArt34 uit2026 4400100 = false ∧\n    procedeApelacionPrecontractualArt72 uit2026 4400100 = true := by\n  decide\n\nend LexVerify.Audits.Contrataciones"
+        },
+        {
+          "path": "lean/LexVerify/Core/UIT.lean",
+          "role": "core",
+          "lines": 41,
+          "theorem_count": 0,
+          "content": "import LexVerify.Core.Basic\n\nnamespace LexVerify.Core\n\n/-- Unidad Impositiva Tributaria (UIT) expressed in céntimos (S/ 1.00 = 100 céntimos). -/\nabbrev UITCentimos := MontoCentimos\n\n/--\nUIT vigente para el ejercicio 2025: S/ 5,350.00 = 535,000 céntimos.\nTrazabilidad: D.S. N.° 260-2024-EF, Art. 1, vigente desde 2025-01-01 (El Peruano).\n-/\ndef uit2025 : UITCentimos := 535000\n\n/--\nUIT vigente para el ejercicio 2026: S/ 5,500.00 = 550,000 céntimos.\nTrazabilidad: D.S. N.° 301-2025-EF, Art. 1, publicado 2025-12-17, vigente desde 2026-01-01 (El Peruano).\n-/\ndef uit2026 : UITCentimos := 550000\n\n/-- Compute an integer multiple of a UIT value in céntimos. -/\ndef multiplosUIT (n : Nat) (uit : UITCentimos) : MontoCentimos :=\n  n * uit\n\n/-- Convert scaled hundredths of céntimos (percentage points * céntimos) back to céntimos. -/\ndef desdeX100 (valorX100 : Nat) : MontoCentimos :=\n  valorX100 / 100\n\ntheorem multiplosUIT_mono (n : Nat) (uit₁ uit₂ : UITCentimos) (h : uit₁ ≤ uit₂) :\n    multiplosUIT n uit₁ ≤ multiplosUIT n uit₂ := by\n  simp only [multiplosUIT]\n  exact Nat.mul_le_mul_left n h\n\ntheorem multiplosUIT_add (a b : Nat) (uit : UITCentimos) :\n    multiplosUIT a uit + multiplosUIT b uit = multiplosUIT (a + b) uit := by\n  simp only [multiplosUIT]\n  exact (Nat.add_mul a b uit).symm\n\ntheorem uit2026_gt_uit2025 : uit2025 < uit2026 := by\n  decide\n\nend LexVerify.Core"
+        }
+      ],
+      "article_traceability": {
+        "34": {
+          "lean_file": "lean/LexVerify/Laws/Contrataciones_32069/ContratosMenores.lean",
+          "symbol": "LexVerify.Laws.Contrataciones_32069.esContratoMenorArt34",
+          "leaf_symbol": "esContratoMenorArt34",
+          "start_line": 37,
+          "end_line": 39
+        },
+        "72": {
+          "lean_file": "lean/LexVerify/Laws/Contrataciones_32069/ContratosMenores.lean",
+          "symbol": "LexVerify.Laws.Contrataciones_32069.procedeApelacionPrecontractualArt72",
+          "leaf_symbol": "procedeApelacionPrecontractualArt72",
+          "start_line": 41,
+          "end_line": 43
+        },
+        "73": {
+          "lean_file": "lean/LexVerify/Laws/Contrataciones_32069/ContratosMenores.lean",
+          "symbol": "LexVerify.Laws.Contrataciones_32069.topePenalidadCentimos",
+          "leaf_symbol": "topePenalidadCentimos",
+          "start_line": 45,
+          "end_line": 47
+        }
+      },
+      "cve_ids": [
+        "LEGAL-CVE-2026-0011"
+      ],
+      "stats": {
+        "articles": 3,
+        "incisos": 0,
+        "theorems": 3,
+        "cves": 1
+      }
     }
   ],
   "cves": [
@@ -1816,9 +2277,177 @@
         "code": "/--\nLEGAL-CVE-2026-0008: Asimetría estructural de prescripción en el Art. 43°.\nAl año 5, la acción del contribuyente para solicitar devolución o compensación\nde pagos indebidos o en exceso (4 años, inc. 4) ya prescribió, mientras la\nAdministración Tributaria conserva facultad vigente de cobro y sanción en los\nsupuestos de 6 años (sin declaración, inc. 2) y 10 años (retención no pagada, inc. 3).\n-/\ntheorem cve_ct_art43_asimetria_prescripcion :\n    prescritoEnAnio 5 plazoPrescripcionDevolucionAnios = true ∧\n    prescritoEnAnio 5 (plazoPrescripcionSunatAnios false false) = false ∧\n    prescritoEnAnio 5 (plazoPrescripcionSunatAnios true true) = false := by\n  decide"
       },
       "markdown_report": "# LEGAL-CVE-2026-0008: Asimetría temporal de prescripción en el Art. 43° del Código Tributario (4 años contribuyente vs 6/10 años SUNAT)\n\n| Campo | Valor |\n| :--- | :--- |\n| **ID** | `LEGAL-CVE-2026-0008` |\n| **Estado** | `verificado` |\n| **Severidad** | Alta (`alta`) |\n| **Categoría** | `error_plazo` |\n| **Norma Oficial** | D.S. N.° 133-2013-EF (TUO del Código Tributario) |\n| **Fecha de Detección** | `2026-12-16` |\n\n## Artículos Afectados\n\n- Art. 43° (inc. 1, 2, 3 y 4)\n\n## Invariante Violado\n\nSimetría en los plazos de prescripción entre Administración Tributaria y contribuyente\n\n## Descripción del Hallazgo\n\nEl artículo 43° fija un plazo único de 4 años para que el contribuyente solicite compensación o devolución de pagos indebidos o en exceso (inc. 4), pero extiende a 6 años (sin declaración, inc. 2) y 10 años (retención no pagada, inc. 3) la acción de la Administración. Al año 5, la pretensión restitutoria del contribuyente está prescrita mientras la facultad fiscalizadora sigue vigente.\n\n## Contraejemplo Verificado\n\n| Parámetro / Resultado | Valor |\n| :--- | :--- |\n| `anio_evaluado` | `5` |\n| `plazo_devolucion_contribuyente` | `4` |\n| `prescrito_contribuyente` | `True` |\n| `plazo_sunat_sin_ddjj` | `6` |\n| `prescrito_sunat_sin_ddjj` | `False` |\n| `plazo_sunat_agente` | `10` |\n| `prescrito_sunat_agente` | `False` |\n\n## Prueba Formal en Lean 4\n\n- **Archivo:** `lean/LexVerify/Audits/CodigoTributario_Audit.lean`\n- **Teorema:** `cve_ct_art43_asimetria_prescripcion`\n- **Reproducibilidad:**\n\n```bash\ncd lean && lake build LexVerify.Audits.CodigoTributario_Audit\n```\n\n## Recomendación Legislativa\n\nHabilitar la compensación o devolución conexa como defensa del contribuyente mientras siga abierta la acción de determinación para el mismo período.\n"
+    },
+    {
+      "cve_id": "LEGAL-CVE-2026-0009",
+      "titulo": "Acantilado laboral Cross-Law (MYPE vs D.L. 728): S/ 1.00 de ventas duplica tasa de indemnización y triplica tope máximo",
+      "severidad": "critica",
+      "categoria": "descalce_aritmetico",
+      "ley_id": "mype_013_2013",
+      "norma_oficial": "D.S. N.° 013-2013-PRODUCE (TUO MYPE) vs D.S. N.° 003-97-TR (D.L. 728)",
+      "articulos_afectados": [
+        "Art. 5° (D.S. 013-2013-PRODUCE)",
+        "Art. 56° (D.S. 013-2013-PRODUCE)",
+        "Art. 38° (D.S. 003-97-TR)"
+      ],
+      "invariante_violado": "Transición gradual de costos laborales entre regímenes empresariales contiguos",
+      "descripcion": "El artículo 5° del TUO MYPE fija cortes rígidos en 150 UIT y 1,700 UIT de ventas anuales. Con UIT 2026 (S/ 5,500), superar 150 UIT por S/ 1.00 (S/ 825,000 → S/ 825,001) duplica la indemnización anual de 10 a 20 días/año; superar 1,700 UIT por S/ 1.00 (S/ 9,350,000 → S/ 9,350,001) triplica el tope indemnizatorio de 120 a 360 días (12 sueldos del D.L. 728), generando incentivos legales al enanismo y fraccionamiento empresarial.",
+      "contraejemplo": {
+        "uit_2026_soles": "S/ 5,500.00",
+        "umbral_150_uit_centimos": 82500000,
+        "salto_150_uit_tasa_diaria": "10 -> 20 días/año (2x)",
+        "umbral_1700_uit_centimos": 935000000,
+        "salto_1700_uit_tope_dias": "120 -> 360 días (3x)"
+      },
+      "archivo_lean": "lean/LexVerify/Audits/MYPE_vs_DL728_Audit.lean",
+      "teorema_lean": "cve_mype_vs_dl728_acantilado_laboral_2026",
+      "comando_verificacion": "cd lean && lake build LexVerify.Audits.MYPE_vs_DL728_Audit",
+      "fecha_deteccion": "2026-12-16",
+      "estado": "verificado",
+      "recomendacion_legislativa": "Diseñar tramos progresivos de transición laboral entre 150 UIT y 1,700 UIT sin saltos discretos del 200% y 300%.",
+      "lean_proof_excerpt": {
+        "file": "lean/LexVerify/Audits/MYPE_vs_DL728_Audit.lean",
+        "theorem_name": "cve_mype_vs_dl728_acantilado_laboral_2026",
+        "start_line": 35,
+        "end_line": 53,
+        "code": "/--\nLEGAL-CVE-2026-0009: Acantilado laboral (cliff) al cruzar los umbrales de 150 UIT y\n1,700 UIT entre el D.S. N.° 013-2013-PRODUCE (MYPE) y el D.S. N.° 003-97-TR (D.L. 728).\nCon UIT 2026 = S/ 5,500.00 (550,000 céntimos):\n1. Pasar de S/ 825,000.00 (150 UIT) a S/ 825,001.00 (+S/ 1.00) duplica la tasa anual\n   de indemnización por despido de 10 a 20 remuneraciones diarias por año.\n2. Pasar de S/ 9,350,000.00 (1,700 UIT) a S/ 9,350,001.00 (+S/ 1.00) triplica el tope\n   máximo de indemnización de 120 a 360 remuneraciones diarias (12 sueldos mensuales).\n-/\ntheorem cve_mype_vs_dl728_acantilado_laboral_2026 :\n    clasificarEmpresaArt5 uit2026 82500000 = .microempresa ∧\n    clasificarEmpresaArt5 uit2026 82500100 = .pequenaEmpresa ∧\n    indemnizacionDiariaPorAnio (clasificarEmpresaArt5 uit2026 82500100) =\n      2 * indemnizacionDiariaPorAnio (clasificarEmpresaArt5 uit2026 82500000) ∧\n    clasificarEmpresaArt5 uit2026 935000000 = .pequenaEmpresa ∧\n    clasificarEmpresaArt5 uit2026 935000100 = .regimenGeneral ∧\n    topeIndemnizacionDias (clasificarEmpresaArt5 uit2026 935000100) =\n      3 * topeIndemnizacionDias (clasificarEmpresaArt5 uit2026 935000000) := by\n  decide"
+      },
+      "markdown_report": "# LEGAL-CVE-2026-0009: Acantilado laboral Cross-Law (MYPE vs D.L. 728): S/ 1.00 de ventas duplica tasa de indemnización y triplica tope máximo\n\n| Campo | Valor |\n| :--- | :--- |\n| **ID** | `LEGAL-CVE-2026-0009` |\n| **Estado** | `verificado` |\n| **Severidad** | Crítica (`critica`) |\n| **Categoría** | `descalce_aritmetico` |\n| **Norma Oficial** | D.S. N.° 013-2013-PRODUCE (TUO MYPE) vs D.S. N.° 003-97-TR (D.L. 728) |\n| **Fecha de Detección** | `2026-12-16` |\n\n## Artículos Afectados\n\n- Art. 5° (D.S. 013-2013-PRODUCE)\n- Art. 56° (D.S. 013-2013-PRODUCE)\n- Art. 38° (D.S. 003-97-TR)\n\n## Invariante Violado\n\nTransición gradual de costos laborales entre regímenes empresariales contiguos\n\n## Descripción del Hallazgo\n\nEl artículo 5° del TUO MYPE fija cortes rígidos en 150 UIT y 1,700 UIT de ventas anuales. Con UIT 2026 (S/ 5,500), superar 150 UIT por S/ 1.00 (S/ 825,000 → S/ 825,001) duplica la indemnización anual de 10 a 20 días/año; superar 1,700 UIT por S/ 1.00 (S/ 9,350,000 → S/ 9,350,001) triplica el tope indemnizatorio de 120 a 360 días (12 sueldos del D.L. 728), generando incentivos legales al enanismo y fraccionamiento empresarial.\n\n## Contraejemplo Verificado\n\n| Parámetro / Resultado | Valor |\n| :--- | :--- |\n| `uit_2026_soles` | `S/ 5,500.00` |\n| `umbral_150_uit_centimos` | `82500000` |\n| `salto_150_uit_tasa_diaria` | `10 -> 20 días/año (2x)` |\n| `umbral_1700_uit_centimos` | `935000000` |\n| `salto_1700_uit_tope_dias` | `120 -> 360 días (3x)` |\n\n## Prueba Formal en Lean 4\n\n- **Archivo:** `lean/LexVerify/Audits/MYPE_vs_DL728_Audit.lean`\n- **Teorema:** `cve_mype_vs_dl728_acantilado_laboral_2026`\n- **Reproducibilidad:**\n\n```bash\ncd lean && lake build LexVerify.Audits.MYPE_vs_DL728_Audit\n```\n\n## Recomendación Legislativa\n\nDiseñar tramos progresivos de transición laboral entre 150 UIT y 1,700 UIT sin saltos discretos del 200% y 300%.\n"
+    },
+    {
+      "cve_id": "LEGAL-CVE-2026-0010",
+      "titulo": "Asimetría de equilibrio de poderes en el Año 5 constitucional (Art. 134° vs Arts. 113° y 132°)",
+      "severidad": "alta",
+      "categoria": "contradiccion",
+      "ley_id": "constitucion_1993",
+      "norma_oficial": "Constitución Política del Perú (1993)",
+      "articulos_afectados": [
+        "Art. 113°",
+        "Art. 132°",
+        "Art. 134°"
+      ],
+      "invariante_violado": "Simetría de frenos y contrapesos entre Poder Ejecutivo y Poder Legislativo durante todo el mandato",
+      "descripcion": "En la máquina de estados constitucional, el artículo 134° prohíbe al Presidente disolver el Congreso durante el quinto año de mandato aunque el Parlamento haya censurado o negado la confianza a dos Consejos de Ministros. Simultáneamente, el Congreso conserva plenas facultades de censura ministerial (66 votos, Art. 132°) y vacancia presidencial (87 votos, Art. 113°), rompiendo el contrapeso mutuo.",
+      "contraejemplo": {
+        "anio_mandato": 5,
+        "en_estado_de_sitio": false,
+        "gabinetes_censurados": 2,
+        "puede_disolver_congreso": false,
+        "puede_censurar_gabinete_66": true,
+        "puede_vacar_presidente_87": true
+      },
+      "archivo_lean": "lean/LexVerify/Audits/Constitucion_Audit.lean",
+      "teorema_lean": "cve_constitucion_art134_asimetria_anio5",
+      "comando_verificacion": "cd lean && lake build LexVerify.Audits.Constitucion_Audit",
+      "fecha_deteccion": "2026-12-16",
+      "estado": "verificado",
+      "recomendacion_legislativa": "Evaluar reglas constitucionales de equilibrio en el último año de mandato (p. ej. límites recíprocos a censuras reiteradas o vacancia sin renovación).",
+      "lean_proof_excerpt": {
+        "file": "lean/LexVerify/Audits/Constitucion_Audit.lean",
+        "theorem_name": "cve_constitucion_art134_asimetria_anio5",
+        "start_line": 48,
+        "end_line": 58,
+        "code": "/--\nLEGAL-CVE-2026-0010: Asimetría constitucional de contrapesos en el último año (Art. 134°).\nDurante el año 5, aun tras censurar a dos Consejos de Ministros, el Presidente pierde\nla facultad de disolución del Congreso, mientras el Congreso conserva intactas sus\nfacultades de censura (66 votos, Art. 132°) y vacancia presidencial (87 votos, Art. 113°).\n-/\ntheorem cve_constitucion_art134_asimetria_anio5 :\n    puedeDisolverCongresoArt134 estadoAnio5DosCensuras = false ∧\n    puedeCensurarGabineteArt132 estadoAnio5DosCensuras 66 = true ∧\n    puedeVacarPresidenteArt113 estadoAnio5DosCensuras 87 = true := by\n  decide"
+      },
+      "markdown_report": "# LEGAL-CVE-2026-0010: Asimetría de equilibrio de poderes en el Año 5 constitucional (Art. 134° vs Arts. 113° y 132°)\n\n| Campo | Valor |\n| :--- | :--- |\n| **ID** | `LEGAL-CVE-2026-0010` |\n| **Estado** | `verificado` |\n| **Severidad** | Alta (`alta`) |\n| **Categoría** | `contradiccion` |\n| **Norma Oficial** | Constitución Política del Perú (1993) |\n| **Fecha de Detección** | `2026-12-16` |\n\n## Artículos Afectados\n\n- Art. 113°\n- Art. 132°\n- Art. 134°\n\n## Invariante Violado\n\nSimetría de frenos y contrapesos entre Poder Ejecutivo y Poder Legislativo durante todo el mandato\n\n## Descripción del Hallazgo\n\nEn la máquina de estados constitucional, el artículo 134° prohíbe al Presidente disolver el Congreso durante el quinto año de mandato aunque el Parlamento haya censurado o negado la confianza a dos Consejos de Ministros. Simultáneamente, el Congreso conserva plenas facultades de censura ministerial (66 votos, Art. 132°) y vacancia presidencial (87 votos, Art. 113°), rompiendo el contrapeso mutuo.\n\n## Contraejemplo Verificado\n\n| Parámetro / Resultado | Valor |\n| :--- | :--- |\n| `anio_mandato` | `5` |\n| `en_estado_de_sitio` | `False` |\n| `gabinetes_censurados` | `2` |\n| `puede_disolver_congreso` | `False` |\n| `puede_censurar_gabinete_66` | `True` |\n| `puede_vacar_presidente_87` | `True` |\n\n## Prueba Formal en Lean 4\n\n- **Archivo:** `lean/LexVerify/Audits/Constitucion_Audit.lean`\n- **Teorema:** `cve_constitucion_art134_asimetria_anio5`\n- **Reproducibilidad:**\n\n```bash\ncd lean && lake build LexVerify.Audits.Constitucion_Audit\n```\n\n## Recomendación Legislativa\n\nEvaluar reglas constitucionales de equilibrio en el último año de mandato (p. ej. límites recíprocos a censuras reiteradas o vacancia sin renovación).\n"
+    },
+    {
+      "cve_id": "LEGAL-CVE-2026-0011",
+      "titulo": "Discontinuidad recursiva en el umbral de 8 UIT de la Ley N.° 32069 (contratos menores sin apelación precontractual)",
+      "severidad": "media",
+      "categoria": "vacio_legal",
+      "ley_id": "contrataciones_32069",
+      "norma_oficial": "Ley N.° 32069 (Ley General de Contrataciones Públicas)",
+      "articulos_afectados": [
+        "Art. 34°",
+        "Art. 72°"
+      ],
+      "invariante_violado": "Tutela impugnatoria proporcional al valor económico del contrato público",
+      "descripcion": "Con UIT 2026 = S/ 5,500.00 (8 UIT = S/ 44,000.00), los contratos de hasta S/ 44,000.00 califican como contratos menores (Art. 34°) y están excluidos del recurso de apelación precontractual (Art. 72°). Incrementar el valor referencial en S/ 1.00 (S/ 44,001.00) activa de forma binaria el procedimiento competitivo y la vía de apelación.",
+      "contraejemplo": {
+        "uit_2026_soles": "S/ 5,500.00",
+        "contrato_8_uit_centimos": 4400000,
+        "apelacion_en_8_uit": false,
+        "contrato_8_uit_mas_1_sol_centimos": 4400100,
+        "apelacion_en_8_uit_mas_1_sol": true
+      },
+      "archivo_lean": "lean/LexVerify/Audits/Contrataciones_Audit.lean",
+      "teorema_lean": "cve_contrataciones_32069_umbral_8uit_2026",
+      "comando_verificacion": "cd lean && lake build LexVerify.Audits.Contrataciones_Audit",
+      "fecha_deteccion": "2026-12-16",
+      "estado": "verificado",
+      "recomendacion_legislativa": "Establecer una vía de revisión administrativa sumaria en PLADICOP para contratos menores entre 4 y 8 UIT.",
+      "lean_proof_excerpt": {
+        "file": "lean/LexVerify/Audits/Contrataciones_Audit.lean",
+        "theorem_name": "cve_contrataciones_32069_umbral_8uit_2026",
+        "start_line": 33,
+        "end_line": 45,
+        "code": "/--\nLEGAL-CVE-2026-0011: Discontinuidad recursiva en el umbral de 8 UIT (Art. 34° vs Art. 72°).\nCon UIT 2026 = S/ 5,500.00 (8 UIT = S/ 44,000.00 = 4,400,000 céntimos):\n- Un contrato de S/ 44,000.00 es contrato menor y no admite apelación precontractual.\n- Un incremento de S/ 1.00 (S/ 44,001.00 = 4,400,100 céntimos) habilita el recurso\n  de apelación ante el Tribunal de Contrataciones Públicas.\n-/\ntheorem cve_contrataciones_32069_umbral_8uit_2026 :\n    esContratoMenorArt34 uit2026 4400000 = true ∧\n    procedeApelacionPrecontractualArt72 uit2026 4400000 = false ∧\n    esContratoMenorArt34 uit2026 4400100 = false ∧\n    procedeApelacionPrecontractualArt72 uit2026 4400100 = true := by\n  decide"
+      },
+      "markdown_report": "# LEGAL-CVE-2026-0011: Discontinuidad recursiva en el umbral de 8 UIT de la Ley N.° 32069 (contratos menores sin apelación precontractual)\n\n| Campo | Valor |\n| :--- | :--- |\n| **ID** | `LEGAL-CVE-2026-0011` |\n| **Estado** | `verificado` |\n| **Severidad** | Media (`media`) |\n| **Categoría** | `vacio_legal` |\n| **Norma Oficial** | Ley N.° 32069 (Ley General de Contrataciones Públicas) |\n| **Fecha de Detección** | `2026-12-16` |\n\n## Artículos Afectados\n\n- Art. 34°\n- Art. 72°\n\n## Invariante Violado\n\nTutela impugnatoria proporcional al valor económico del contrato público\n\n## Descripción del Hallazgo\n\nCon UIT 2026 = S/ 5,500.00 (8 UIT = S/ 44,000.00), los contratos de hasta S/ 44,000.00 califican como contratos menores (Art. 34°) y están excluidos del recurso de apelación precontractual (Art. 72°). Incrementar el valor referencial en S/ 1.00 (S/ 44,001.00) activa de forma binaria el procedimiento competitivo y la vía de apelación.\n\n## Contraejemplo Verificado\n\n| Parámetro / Resultado | Valor |\n| :--- | :--- |\n| `uit_2026_soles` | `S/ 5,500.00` |\n| `contrato_8_uit_centimos` | `4400000` |\n| `apelacion_en_8_uit` | `False` |\n| `contrato_8_uit_mas_1_sol_centimos` | `4400100` |\n| `apelacion_en_8_uit_mas_1_sol` | `True` |\n\n## Prueba Formal en Lean 4\n\n- **Archivo:** `lean/LexVerify/Audits/Contrataciones_Audit.lean`\n- **Teorema:** `cve_contrataciones_32069_umbral_8uit_2026`\n- **Reproducibilidad:**\n\n```bash\ncd lean && lake build LexVerify.Audits.Contrataciones_Audit\n```\n\n## Recomendación Legislativa\n\nEstablecer una vía de revisión administrativa sumaria en PLADICOP para contratos menores entre 4 y 8 UIT.\n"
+    },
+    {
+      "cve_id": "LEGAL-CVE-2026-0012",
+      "titulo": "Fragmentación Cross-Law de plazos ciudadanos de defensa (15, 20, 22 hábiles / 30 naturales y 30 hábiles)",
+      "severidad": "media",
+      "categoria": "error_plazo",
+      "ley_id": "cross_law",
+      "norma_oficial": "LPAG (D.S. 004-2019-JUS) · Código Tributario · D.L. 728 · Consumo (Ley 31435)",
+      "articulos_afectados": [
+        "Art. 218.2 LPAG (15 días hábiles)",
+        "Art. 24.1 Ley 29571 / Ley 31435 (15 días hábiles)",
+        "Art. 146° Código Tributario (15 días hábiles)",
+        "Art. 137° Código Tributario (20 días hábiles)",
+        "Art. 36° TUO D.L. 728 (30 días naturales = 22 hábiles)"
+      ],
+      "invariante_violado": "Predictibilidad y unificación de plazos de impugnación en el ordenamiento peruano",
+      "descripcion": "Comparando formalmente cuatro regímenes vigentes en Lean 4, el ciudadano enfrenta cuatro métricas incompatibles para ejercer defensa o reclamo: 15 días hábiles (recursos LPAG, apelación tributaria, respuesta reclamos Consumo), 20 días hábiles (reclamación SUNAT), 30 días naturales equivalentes a 22 días hábiles (caducidad laboral D.L. 728) y 30 días hábiles (apelación LPAG).",
+      "contraejemplo": {
+        "lpag_recursos_y_consumo_habiles": 15,
+        "ct_reclamacion_habiles": 20,
+        "dl728_caducidad_habiles_equiv": 22,
+        "dl728_caducidad_naturales": 30,
+        "lpag_apelacion_resolucion_habiles": 30
+      },
+      "archivo_lean": "lean/LexVerify/Audits/CrossLaw_Audit.lean",
+      "teorema_lean": "cve_crosslaw_fragmentacion_plazos_impugnacion",
+      "comando_verificacion": "cd lean && lake build LexVerify.Audits.CrossLaw_Audit",
+      "fecha_deteccion": "2026-12-16",
+      "estado": "verificado",
+      "recomendacion_legislativa": "Estandarizar los plazos de impugnación y caducidad en días hábiles uniformes mediante una ley marco de simplificación procesal.",
+      "lean_proof_excerpt": {
+        "file": "lean/LexVerify/Audits/CrossLaw_Audit.lean",
+        "theorem_name": "cve_crosslaw_fragmentacion_plazos_impugnacion",
+        "start_line": 17,
+        "end_line": 32,
+        "code": "/--\nLEGAL-CVE-2026-0012: Fragmentación heterogénea de plazos impugnatorios y de respuesta\nentre cuatro regímenes legales peruanos (LPAG, Código Tributario, D.L. 728 y Consumo):\n- 15 días hábiles: Recursos LPAG (Art. 218.2), Apelación Tributaria (Art. 146°),\n  y Respuesta a Reclamos de Consumo (Ley 31435, Art. 24.1).\n- 20 días hábiles: Reclamación Tributaria ante SUNAT (Art. 137°).\n- 22 días hábiles semanales equivalentes: Caducidad Laboral D.L. 728 (30 días naturales, Art. 36°).\n- 30 días hábiles: Apelación LPAG (Art. 218.2).\n-/\ntheorem cve_crosslaw_fragmentacion_plazos_impugnacion :\n    plazoApelacionTFHabiles = plazoInterposicionRecursoHabiles ∧\n    plazoInterposicionRecursoHabiles = plazoRespuestaReclamoHabiles ∧\n    plazoInterposicionRecursoHabiles < plazoReclamacionHabiles ∧\n    plazoReclamacionHabiles < diasHabilesEnPeriodo plazoCaducidadNaturales ∧\n    diasHabilesEnPeriodo plazoCaducidadNaturales < plazoResolucionRecurso .apelacion := by\n  decide"
+      },
+      "markdown_report": "# LEGAL-CVE-2026-0012: Fragmentación Cross-Law de plazos ciudadanos de defensa (15, 20, 22 hábiles / 30 naturales y 30 hábiles)\n\n| Campo | Valor |\n| :--- | :--- |\n| **ID** | `LEGAL-CVE-2026-0012` |\n| **Estado** | `verificado` |\n| **Severidad** | Media (`media`) |\n| **Categoría** | `error_plazo` |\n| **Norma Oficial** | LPAG (D.S. 004-2019-JUS) · Código Tributario · D.L. 728 · Consumo (Ley 31435) |\n| **Fecha de Detección** | `2026-12-16` |\n\n## Artículos Afectados\n\n- Art. 218.2 LPAG (15 días hábiles)\n- Art. 24.1 Ley 29571 / Ley 31435 (15 días hábiles)\n- Art. 146° Código Tributario (15 días hábiles)\n- Art. 137° Código Tributario (20 días hábiles)\n- Art. 36° TUO D.L. 728 (30 días naturales = 22 hábiles)\n\n## Invariante Violado\n\nPredictibilidad y unificación de plazos de impugnación en el ordenamiento peruano\n\n## Descripción del Hallazgo\n\nComparando formalmente cuatro regímenes vigentes en Lean 4, el ciudadano enfrenta cuatro métricas incompatibles para ejercer defensa o reclamo: 15 días hábiles (recursos LPAG, apelación tributaria, respuesta reclamos Consumo), 20 días hábiles (reclamación SUNAT), 30 días naturales equivalentes a 22 días hábiles (caducidad laboral D.L. 728) y 30 días hábiles (apelación LPAG).\n\n## Contraejemplo Verificado\n\n| Parámetro / Resultado | Valor |\n| :--- | :--- |\n| `lpag_recursos_y_consumo_habiles` | `15` |\n| `ct_reclamacion_habiles` | `20` |\n| `dl728_caducidad_habiles_equiv` | `22` |\n| `dl728_caducidad_naturales` | `30` |\n| `lpag_apelacion_resolucion_habiles` | `30` |\n\n## Prueba Formal en Lean 4\n\n- **Archivo:** `lean/LexVerify/Audits/CrossLaw_Audit.lean`\n- **Teorema:** `cve_crosslaw_fragmentacion_plazos_impugnacion`\n- **Reproducibilidad:**\n\n```bash\ncd lean && lake build LexVerify.Audits.CrossLaw_Audit\n```\n\n## Recomendación Legislativa\n\nEstandarizar los plazos de impugnación y caducidad en días hábiles uniformes mediante una ley marco de simplificación procesal.\n"
     }
   ],
   "amendments": [
+    {
+      "proposal": {
+        "amendment_id": "SIM-CONST-2026-003",
+        "norma_propuesta": "Proyecto de Reforma Constitucional (Simulación) — Disolución del Congreso tras 1 sola censura (Art. 134°)",
+        "ley_afectada_id": "constitucion_1993",
+        "audit_module": "LexVerify.Audits.Constitucion_Audit",
+        "fecha_propuesta": "2026-12-16",
+        "descripcion": "Simula una reforma del artículo 134° que reduce el umbral de disolución parlamentaria de 2 Consejos de Ministros censurados a 1 solo, verificando qué invariantes constitucionales de contención se rompen.",
+        "patches": [
+          {
+            "article_numero": "134",
+            "inciso_id": null,
+            "texto_anterior": "El Presidente de la República puede disolver el Congreso cuando éste haya censurado o negado confianza a dos (2) Consejos de Ministros.",
+            "texto_nuevo": "El Presidente de la República puede disolver el Congreso cuando éste haya censurado o negado confianza a un (1) Consejo de Ministros.",
+            "lean_file": "lean/LexVerify/Laws/Constitucion_1993/EquilibrioPoderes.lean",
+            "lean_target_snippet": "  decide (s.anioMandato < 5) &&\n  decide (2 ≤ s.gabinetesCensurados)",
+            "lean_replacement_snippet": "  decide (s.anioMandato < 5) &&\n  decide (1 ≤ s.gabinetesCensurados)"
+          }
+        ]
+      },
+      "report_markdown": "# Reporte de Regresión Normativa: SIM-CONST-2026-003\n\n| Campo | Valor |\n| :--- | :--- |\n| **ID Modificatoria** | `SIM-CONST-2026-003` |\n| **Norma Propuesta** | Proyecto de Reforma Constitucional (Simulación) — Disolución del Congreso tras 1 sola censura (Art. 134°) |\n| **Ley Afectada** | `constitucion_1993` |\n| **Módulo Auditado** | `LexVerify.Audits.Constitucion_Audit` |\n| **Baseline (`lake build`)** | `True` |\n| **Post-Modificatoria** | `False` |\n| **Estado** | **REGRESIÓN DETECTADA** |\n\n## Teoremas e Invariantes Rotos\n\n| Teorema Roto | Archivo Lean | Línea | Error del Compilador |\n| :--- | :--- | ---: | :--- |\n| `no_disolucion_con_una_censura` | `LexVerify/Audits/Constitucion_Audit.lean` | 20 | `unsolved goals` |\n\n## Diff del Texto Legal\n\n```diff\n--- a/Art. 134\n+++ b/Art. 134\n@@ -1 +1 @@\n-El Presidente de la República puede disolver el Congreso cuando éste haya censurado o negado confianza a dos (2) Consejos de Ministros.\n+El Presidente de la República puede disolver el Congreso cuando éste haya censurado o negado confianza a un (1) Consejo de Ministros.\n```\n\n## Diff en Formalización Lean 4\n\n```diff\n--- a/lean/LexVerify/Laws/Constitucion_1993/EquilibrioPoderes.lean\n+++ b/lean/LexVerify/Laws/Constitucion_1993/EquilibrioPoderes.lean\n@@ -1,2 +1,2 @@\n   decide (s.anioMandato < 5) &&\n-  decide (2 ≤ s.gabinetesCensurados)\n+  decide (1 ≤ s.gabinetesCensurados)\n```\n\n## Salida del Compilador (`lake build`)\n\n```text\n✔ [3/18] Built LexVerify.Core.Basic (395ms)\n✔ [5/18] Built LexVerify.Core.Plazos (401ms)\n✔ [7/18] Built LexVerify.Core.Silencio (435ms)\n✔ [9/18] Built LexVerify.Core.UIT (296ms)\n✔ [11/18] Built LexVerify.Core (257ms)\n✔ [13/18] Built LexVerify.Laws.Constitucion_1993.EquilibrioPoderes (300ms)\n✔ [15/18] Built LexVerify.Laws.Constitucion_1993 (253ms)\n✖ [17/18] Building LexVerify.Audits.Constitucion_Audit (269ms)\ntrace: .> LEAN_PATH=/private/var/folders/y9/l517gtzj3n3_m2f5kz_mf56r0000gp/T/lexverify-shadow-j53knwha/lean/.lake/build/lib/lean /Users/herivera/.elan/toolchains/leanprover--lean4---v4.37.0/bin/lean /private/var/folders/y9/l517gtzj3n3_m2f5kz_mf56r0000gp/T/lexverify-shadow-j53knwha/lean/LexVerify/Audits/Constitucion_Audit.lean -o /private/var/folders/y9/l517gtzj3n3_m2f5kz_mf56r0000gp/T/lexverify-shadow-j53knwha/lean/.lake/build/lib/lean/LexVerify/Audits/Constitucion_Audit.olean -i /private/var/folders/y9/l517gtzj3n3_m2f5kz_mf56r0000gp/T/lexverify-shadow-j53knwha/lean/.lake/build/lib/lean/LexVerify/Audits/Constitucion_Audit.ilean -c /private/var/folders/y9/l517gtzj3n3_m2f5kz_mf56r0000gp/T/lexverify-shadow-j53knwha/lean/.lake/build/ir/LexVerify/Audits/Constitucion_Audit.c --setup /private/var/folders/y9/l517gtzj3n3_m2f5kz_mf56r0000gp/T/lexverify-shadow-j53knwha/lean/.lake/build/ir/LexVerify/Audits/Constitucion_Audit.setup.json --json\nerror: LexVerify/Audits/Constitucion_Audit.lean:20:45: unsolved goals\ns : EstadoConstitucional\nhCens : s.gabinetesCensurados = 1\n⊢ s.congresoDisuelto = false → s.presidenteVacado = false → s.enEstadoDeSitio = false → 5 ≤ s.anioMandato\nSome required targets logged failures:\n- LexVerify.Audits.Constitucion_Audit\nerror: build failed\n```\n"
+    },
     {
       "proposal": {
         "amendment_id": "SIM-DL-2026-001",
@@ -1861,7 +2490,7 @@
           }
         ]
       },
-      "report_markdown": null
+      "report_markdown": "# Reporte de Regresión Normativa: SIM-LEY-2026-002\n\n| Campo | Valor |\n| :--- | :--- |\n| **ID Modificatoria** | `SIM-LEY-2026-002` |\n| **Norma Propuesta** | Proyecto de Ley (Simulación) — Reversión del plazo de reconsideración Art. 218.2 LPAG de 15 a 30 días hábiles |\n| **Ley Afectada** | `lpag_27444` |\n| **Módulo Auditado** | `LexVerify.Audits.LPAG_Audit` |\n| **Baseline (`lake build`)** | `True` |\n| **Post-Modificatoria** | `False` |\n| **Estado** | **REGRESIÓN DETECTADA** |\n\n## Teoremas e Invariantes Rotos\n\n| Teorema Roto | Archivo Lean | Línea | Error del Compilador |\n| :--- | :--- | ---: | :--- |\n| `reconsideracion_ley31603_menor_que_apelacion` | `LexVerify/Audits/LPAG_Audit.lean` | 26 | `Tactic `decide` proved that the proposition` |\n| `cve_lpag_asimetria_reconsideracion_dia16` | `LexVerify/Audits/LPAG_Audit.lean` | 111 | `Tactic `decide` proved that the proposition` |\n\n## Diff del Texto Legal\n\n```diff\n--- a/Art. 218 (inc. 218.2)\n+++ b/Art. 218 (inc. 218.2)\n@@ -1 +1 @@\n-con excepción del recurso de reconsideración que se resuelve en el plazo de quince (15) días.\n+incluyendo el recurso de reconsideración que se resuelve en el plazo de treinta (30) días.\n```\n\n## Diff en Formalización Lean 4\n\n```diff\n--- a/lean/LexVerify/Laws/LPAG_27444/Plazos.lean\n+++ b/lean/LexVerify/Laws/LPAG_27444/Plazos.lean\n@@ -1,3 +1,3 @@\n def plazoResolucionRecurso : TipoRecurso → Nat\n-  | .reconsideracion => 15\n+  | .reconsideracion => 30\n   | .apelacion => 30\n```\n\n## Salida del Compilador (`lake build`)\n\n```text\n✔ [3/20] Built LexVerify.Core.Basic (409ms)\n✔ [5/20] Built LexVerify.Core.Plazos (447ms)\n✔ [7/20] Built LexVerify.Core.Silencio (430ms)\n✔ [9/20] Built LexVerify.Core.UIT (255ms)\n✔ [11/20] Built LexVerify.Core (234ms)\n✔ [13/20] Built LexVerify.Laws.LPAG_27444.Plazos (288ms)\n✔ [15/20] Built LexVerify.Laws.LPAG_27444.Silencio (297ms)\n✔ [17/20] Built LexVerify.Laws.LPAG_27444 (255ms)\n✖ [19/20] Building LexVerify.Audits.LPAG_Audit (275ms)\ntrace: .> LEAN_PATH=/private/var/folders/y9/l517gtzj3n3_m2f5kz_mf56r0000gp/T/lexverify-shadow-obv1nkzl/lean/.lake/build/lib/lean /Users/herivera/.elan/toolchains/leanprover--lean4---v4.37.0/bin/lean /private/var/folders/y9/l517gtzj3n3_m2f5kz_mf56r0000gp/T/lexverify-shadow-obv1nkzl/lean/LexVerify/Audits/LPAG_Audit.lean -o /private/var/folders/y9/l517gtzj3n3_m2f5kz_mf56r0000gp/T/lexverify-shadow-obv1nkzl/lean/.lake/build/lib/lean/LexVerify/Audits/LPAG_Audit.olean -i /private/var/folders/y9/l517gtzj3n3_m2f5kz_mf56r0000gp/T/lexverify-shadow-obv1nkzl/lean/.lake/build/lib/lean/LexVerify/Audits/LPAG_Audit.ilean -c /private/var/folders/y9/l517gtzj3n3_m2f5kz_mf56r0000gp/T/lexverify-shadow-obv1nkzl/lean/.lake/build/ir/LexVerify/Audits/LPAG_Audit.c --setup /private/var/folders/y9/l517gtzj3n3_m2f5kz_mf56r0000gp/T/lexverify-shadow-obv1nkzl/lean/.lake/build/ir/LexVerify/Audits/LPAG_Audit.setup.json --json\nerror: LexVerify/Audits/LPAG_Audit.lean:26:2: Tactic `decide` proved that the proposition\n  plazoResolucionRecurso TipoRecurso.reconsideracion < plazoResolucionRecurso TipoRecurso.apelacion\nis false\nerror: LexVerify/Audits/LPAG_Audit.lean:111:2: Tactic `decide` proved that the proposition\n  estadoSilencioEnDia TipoSilencio.negativo (plazoResolucionRecurso TipoRecurso.reconsideracion) 16 =\n      ResultadoSilencio.habilitadoSilencioNegativo ∧\n    estadoSilencioEnDia TipoSilencio.positivo (plazoResolucionRecurso TipoRecurso.reconsideracion) 16 =\n      ResultadoSilencio.pendiente\nis false\nSome required targets logged failures:\n- LexVerify.Audits.LPAG_Audit\nerror: build failed\n```\n"
     }
   ]
 }

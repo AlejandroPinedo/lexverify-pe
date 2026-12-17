@@ -18,6 +18,7 @@ _LAW_LEAN_FILES: dict[str, list[tuple[str, str]]] = {
         ("law", "lean/LexVerify/Laws/LPAG_27444/Plazos.lean"),
         ("law", "lean/LexVerify/Laws/LPAG_27444/Silencio.lean"),
         ("audit", "lean/LexVerify/Audits/LPAG_Audit.lean"),
+        ("audit", "lean/LexVerify/Audits/CrossLaw_Audit.lean"),
         ("core", "lean/LexVerify/Core/Plazos.lean"),
     ],
     "lir_tuo": [
@@ -44,6 +45,20 @@ _LAW_LEAN_FILES: dict[str, list[tuple[str, str]]] = {
         ("law", "lean/LexVerify/Laws/CodigoTributario/PrescripcionYRecursos.lean"),
         ("audit", "lean/LexVerify/Audits/CodigoTributario_Audit.lean"),
         ("core", "lean/LexVerify/Core/Plazos.lean"),
+    ],
+    "mype_013_2013": [
+        ("law", "lean/LexVerify/Laws/MYPE_013_2013/RegimenLaboral.lean"),
+        ("audit", "lean/LexVerify/Audits/MYPE_vs_DL728_Audit.lean"),
+        ("core", "lean/LexVerify/Core/UIT.lean"),
+    ],
+    "constitucion_1993": [
+        ("law", "lean/LexVerify/Laws/Constitucion_1993/EquilibrioPoderes.lean"),
+        ("audit", "lean/LexVerify/Audits/Constitucion_Audit.lean"),
+    ],
+    "contrataciones_32069": [
+        ("law", "lean/LexVerify/Laws/Contrataciones_32069/ContratosMenores.lean"),
+        ("audit", "lean/LexVerify/Audits/Contrataciones_Audit.lean"),
+        ("core", "lean/LexVerify/Core/UIT.lean"),
     ],
 }
 

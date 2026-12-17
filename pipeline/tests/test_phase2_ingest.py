@@ -30,6 +30,9 @@ def test_laws_registry_validates_and_rejects_duplicate_ids() -> None:
         "rnt_016_2009_mtc",
         "consumidor_29571",
         "codigo_tributario",
+        "mype_013_2013",
+        "constitucion_1993",
+        "contrataciones_32069",
     ]
 
     first = registry.laws[0]

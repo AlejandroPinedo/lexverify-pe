@@ -1,11 +1,12 @@
 import { useMemo, useState } from "react";
-import { ShieldAlert, Terminal } from "lucide-react";
-import type { CveBundleEntry, CveSeverity } from "../types/lexverify";
+import { Check, Copy, Download, ShieldAlert, Terminal } from "lucide-react";
+import type { CveBundleEntry, CveSeverity, LawBundleEntry } from "../types/lexverify";
 import { InteractiveSimulators } from "./InteractiveSimulators";
 import { LeanCodeBlock } from "./LeanCodeBlock";
 
 interface CveExplorerViewProps {
   cves: CveBundleEntry[];
+  laws: LawBundleEntry[];
   selectedCveId: string;
   onSelectCveId: (cveId: string) => void;
   lawFilter: string;
@@ -21,12 +22,14 @@ const SEVERITY_STYLES: Record<CveSeverity, string> = {
 
 export function CveExplorerView({
   cves,
+  laws,
   selectedCveId,
   onSelectCveId,
   lawFilter,
   onChangeLawFilter,
 }: CveExplorerViewProps) {
   const [severityFilter, setSeverityFilter] = useState<"all" | CveSeverity>("all");
+  const [copiedMd, setCopiedMd] = useState(false);
 
   const filteredCves = useMemo(() => {
     return cves.filter((cve) => {
@@ -44,6 +47,30 @@ export function CveExplorerView({
     [filteredCves, selectedCveId, cves],
   );
 
+  const handleCopyMarkdown = async () => {
+    if (!activeCve?.markdown_report) return;
+    try {
+      await navigator.clipboard.writeText(activeCve.markdown_report);
+      setCopiedMd(true);
+      setTimeout(() => setCopiedMd(false), 1600);
+    } catch {
+      setCopiedMd(false);
+    }
+  };
+
+  const handleDownloadMarkdown = () => {
+    if (!activeCve?.markdown_report) return;
+    const blob = new Blob([activeCve.markdown_report], {
+      type: "text/markdown;charset=utf-8",
+    });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `${activeCve.cve_id}.md`;
+    link.click();
+    URL.revokeObjectURL(url);
+  };
+
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#E5E2DA] bg-white p-4 shadow-xs">
@@ -53,7 +80,7 @@ export function CveExplorerView({
           </h1>
           <p className="text-xs text-[#6B7280]">
             Defectos normativos demostrados con contraejemplo concreto y prueba compilable
-            en Lean 4, más simuladores interactivos.
+            en Lean 4, más simuladores interactivos y exportación Markdown.
           </p>
         </div>
 
@@ -64,12 +91,12 @@ export function CveExplorerView({
             className="rounded-lg border border-[#E5E2DA] bg-[#F8F7F4] px-2.5 py-1.5 font-medium text-[#111827]"
           >
             <option value="all">Todas las leyes</option>
-            <option value="lpag_27444">LPAG (Ley 27444)</option>
-            <option value="lir_tuo">TUO LIR (5ta Categoría)</option>
-            <option value="dl_728_lpcl">TUO D.L. 728 (Laboral)</option>
-            <option value="rnt_016_2009_mtc">TUO RNT (Tránsito)</option>
-            <option value="consumidor_29571">Código del Consumidor (Ley 29571)</option>
-            <option value="codigo_tributario">Código Tributario (D.S. 133-2013-EF)</option>
+            {laws.map((law) => (
+              <option key={law.id} value={law.id}>
+                {law.canonical.metadata.codigo_oficial.split(" (")[0]}
+              </option>
+            ))}
+            <option value="cross_law">Cross-Law (Sistémico)</option>
           </select>
 
           <select
@@ -86,7 +113,7 @@ export function CveExplorerView({
       </div>
 
       <div className="grid gap-5 lg:grid-cols-12">
-        <aside className="space-y-2.5 lg:col-span-4">
+        <aside className="max-h-[780px] space-y-2.5 overflow-y-auto pr-1 lg:col-span-4">
           {filteredCves.map((cve) => {
             const active = cve.cve_id === activeCve?.cve_id;
             return (
@@ -129,19 +156,51 @@ export function CveExplorerView({
         {activeCve && (
           <section className="space-y-5 lg:col-span-8">
             <div className="rounded-xl border border-[#E5E2DA] bg-white p-6 shadow-xs">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center gap-1 rounded bg-[#991B1B] px-2.5 py-1 font-mono text-xs font-bold text-white">
-                  <ShieldAlert className="h-3.5 w-3.5" />
-                  {activeCve.cve_id}
-                </span>
-                <span
-                  className={`rounded-full border px-2.5 py-0.5 font-mono text-xs font-semibold uppercase ${SEVERITY_STYLES[activeCve.severidad]}`}
-                >
-                  Severidad: {activeCve.severidad}
-                </span>
-                <span className="rounded-full border border-[#065F46]/25 bg-[#065F46]/10 px-2.5 py-0.5 font-mono text-xs font-medium text-[#065F46]">
-                  Estado: {activeCve.estado}
-                </span>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="inline-flex items-center gap-1 rounded bg-[#991B1B] px-2.5 py-1 font-mono text-xs font-bold text-white">
+                    <ShieldAlert className="h-3.5 w-3.5" />
+                    {activeCve.cve_id}
+                  </span>
+                  <span
+                    className={`rounded-full border px-2.5 py-0.5 font-mono text-xs font-semibold uppercase ${SEVERITY_STYLES[activeCve.severidad]}`}
+                  >
+                    Severidad: {activeCve.severidad}
+                  </span>
+                  <span className="rounded-full border border-[#065F46]/25 bg-[#065F46]/10 px-2.5 py-0.5 font-mono text-xs font-medium text-[#065F46]">
+                    Estado: {activeCve.estado}
+                  </span>
+                </div>
+
+                {activeCve.markdown_report && (
+                  <div className="flex gap-1.5">
+                    <button
+                      type="button"
+                      onClick={handleCopyMarkdown}
+                      className="inline-flex items-center gap-1 rounded-lg border border-[#E5E2DA] bg-[#F8F7F4] px-2.5 py-1 text-xs font-medium text-[#111827] hover:border-[#9CA3AF]"
+                    >
+                      {copiedMd ? (
+                        <>
+                          <Check className="h-3.5 w-3.5 text-[#065F46]" />
+                          <span>Copiado</span>
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="h-3.5 w-3.5" />
+                          <span>Copiar .md</span>
+                        </>
+                      )}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleDownloadMarkdown}
+                      className="inline-flex items-center gap-1 rounded-lg bg-[#0F172A] px-2.5 py-1 text-xs font-medium text-white hover:bg-[#1E293B]"
+                    >
+                      <Download className="h-3.5 w-3.5" />
+                      <span>Exportar .md</span>
+                    </button>
+                  </div>
+                )}
               </div>
 
               <h2 className="mt-3 text-xl font-bold text-[#111827]">

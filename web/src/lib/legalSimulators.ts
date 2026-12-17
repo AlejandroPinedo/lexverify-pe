@@ -363,3 +363,91 @@ export function evaluateCodigoTributarioArt43(anio: number): CodigoTributarioRes
       prescritoContribuyente && (!prescritoSunatSinDDJJ || !prescritoSunatAgente),
   };
 }
+
+export type RegimenEmpresarial = "microempresa" | "pequenaEmpresa" | "regimenGeneral";
+
+export interface MypeVsDl728Result {
+  regimen: RegimenEmpresarial;
+  tasaDiariaPorAnio: number;
+  topeDias: number;
+  indemnizacionDias: number;
+  esAcantilado150: boolean;
+  esAcantilado1700: boolean;
+}
+
+export function evaluateMypeVsDl728(
+  uitSoles: number,
+  ventasAnualesSoles: number,
+  aniosServicio: number,
+): MypeVsDl728Result {
+  const umbral150 = 150 * uitSoles;
+  const umbral1700 = 1700 * uitSoles;
+  const regimen: RegimenEmpresarial =
+    ventasAnualesSoles <= umbral150
+      ? "microempresa"
+      : ventasAnualesSoles <= umbral1700
+        ? "pequenaEmpresa"
+        : "regimenGeneral";
+  const tasa =
+    regimen === "microempresa" ? 10 : regimen === "pequenaEmpresa" ? 20 : 45;
+  const tope =
+    regimen === "microempresa" ? 90 : regimen === "pequenaEmpresa" ? 120 : 360;
+  return {
+    regimen,
+    tasaDiariaPorAnio: tasa,
+    topeDias: tope,
+    indemnizacionDias: Math.min(tasa * aniosServicio, tope),
+    esAcantilado150: ventasAnualesSoles > umbral150 && ventasAnualesSoles <= umbral150 + 50000,
+    esAcantilado1700: ventasAnualesSoles > umbral1700,
+  };
+}
+
+export interface ConstitucionResult {
+  puedeDisolverCongreso: boolean;
+  puedeCensurarGabinete: boolean;
+  puedeVacarPresidente: boolean;
+  asimetriaAnio5: boolean;
+}
+
+export function evaluateConstitucionEstado(
+  anioMandato: number,
+  enEstadoDeSitio: boolean,
+  gabinetesCensurados: number,
+  votosCongreso: number,
+): ConstitucionResult {
+  const puedeDisolverCongreso =
+    !enEstadoDeSitio && anioMandato < 5 && gabinetesCensurados >= 2;
+  const puedeCensurarGabinete = votosCongreso >= 66;
+  const puedeVacarPresidente = votosCongreso >= 87;
+  return {
+    puedeDisolverCongreso,
+    puedeCensurarGabinete,
+    puedeVacarPresidente,
+    asimetriaAnio5:
+      anioMandato >= 5 &&
+      gabinetesCensurados >= 2 &&
+      !puedeDisolverCongreso &&
+      (puedeCensurarGabinete || puedeVacarPresidente),
+  };
+}
+
+export interface ContratacionesResult {
+  esContratoMenor: boolean;
+  procedeApelacion: boolean;
+  umbral8UITSoles: number;
+  topePenalidad10PctSoles: number;
+}
+
+export function evaluateContrataciones32069(
+  uitSoles: number,
+  montoContratoSoles: number,
+): ContratacionesResult {
+  const umbral = 8 * uitSoles;
+  const esMenor = montoContratoSoles <= umbral;
+  return {
+    esContratoMenor: esMenor,
+    procedeApelacion: !esMenor,
+    umbral8UITSoles: umbral,
+    topePenalidad10PctSoles: Math.floor(montoContratoSoles * 10) / 100,
+  };
+}

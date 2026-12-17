@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0.0",
+  "metadata": {
+    "id": "contrataciones_32069",
+    "codigo_oficial": "Ley N.° 32069 (Ley General de Contrataciones Públicas)",
+    "titulo": "Ley General de Contrataciones Públicas",
+    "tipo": "ley",
+    "entidad_emisora": "Congreso de la República",
+    "fecha_publicacion": "2024-06-24",
+    "fecha_vigencia": "2025-04-22",
+    "fecha_corte": "2026-12-16",
+    "fuente_oficial": "SPIJ / OECE / Diario Oficial El Peruano",
+    "fuente_url": "https://www.gob.pe/osce",
+    "archivo_raw": "data/raw/contrataciones_ley_32069.txt"
+  },
+  "titulos": [
+    {
+      "numero": "III",
+      "titulo": "CONTRATOS MENORES Y PROCEDIMIENTOS",
+      "capitulos": [],
+      "articulos_directos": [
+        {
+          "numero": "34",
+          "epigrafe": "Contratos menores",
+          "texto": "Los contratos menores son aquellos cuyos montos resultan iguales o inferiores a ocho (8) Unidades Impositivas Tributarias (UIT) vigentes al momento de la contratación, no requieren procedimiento de selección competitivo y están sujetos a supervisión del OECE y prohibición de fraccionamiento.",
+          "incisos": [],
+          "fecha_vigencia": "2025-04-22",
+          "vigente": true,
+          "modificatorias": [],
+          "lean_symbol": "LexVerify.Laws.Contrataciones_32069.esContratoMenorArt34"
+        }
+      ]
+    },
+    {
+      "numero": "V",
+      "titulo": "SOLUCIÓN DE CONTROVERSIAS Y PENALIDADES",
+      "capitulos": [],
+      "articulos_directos": [
+        {
+          "numero": "72",
+          "epigrafe": "Recurso de apelación precontractual",
+          "texto": "El recurso de apelación constituye el mecanismo exclusivo para impugnar actos dictados durante procedimientos de selección competitivos previos al perfeccionamiento del contrato. Los actos derivados de contratos menores (iguales o inferiores a 8 UIT) quedan excluidos del recurso de apelación precontractual.",
+          "incisos": [],
+          "fecha_vigencia": "2025-04-22",
+          "vigente": true,
+          "modificatorias": [],
+          "lean_symbol": "LexVerify.Laws.Contrataciones_32069.procedeApelacionPrecontractualArt72"
+        },
+        {
+          "numero": "73",
+          "epigrafe": "Plazos de impugnación y límite acumulado de penalidades",
+          "texto": "Los plazos procedimentales del recurso de apelación se computan en días hábiles conforme a la ley y su reglamento. La suma acumulada de penalidades por mora u otras penalidades contractuales no puede exceder el diez por ciento (10%) del monto vigente del contrato.",
+          "incisos": [],
+          "fecha_vigencia": "2025-04-22",
+          "vigente": true,
+          "modificatorias": [],
+          "lean_symbol": "LexVerify.Laws.Contrataciones_32069.topePenalidadCentimos"
+        }
+      ]
+    }
+  ],
+  "disposiciones_complementarias": [
+    {
+      "categoria": "final",
+      "numero": "PRIMERA",
+      "texto": "La Ley N.° 32069 sustituye el régimen previo de la Ley N.° 30225 incorporando los contratos menores dentro del ámbito de supervisión de la contratación pública.",
+      "fecha_vigencia": "2025-04-22"
+    }
+  ],
+  "historial_modificatorias": [
+    {
+      "norma_modificatoria": "Ley N.° 32069",
+      "articulo_modificatorio": "Texto íntegro",
+      "fecha_publicacion": "2024-06-24",
+      "fecha_vigencia": "2025-04-22",
+      "tipo_cambio": "creacion",
+      "resumen": "Regula contratos menores hasta 8 UIT, exclusión de apelación precontractual y tope de penalidad de 10%.",
+      "fuente_url": null
+    }
+  ]
+}

@@ -182,3 +182,18 @@ def test_regression_report_markdown_exists_and_is_complete() -> None:
     assert "inafecto_hasta_7_uit" in content
     assert "-  multiplosUIT 7 uit" in content
     assert "+  multiplosUIT 5 uit" in content
+
+
+def test_regression_detector_catches_constitucion_art134_amendment() -> None:
+    """Detect broken Art. 134 safety invariant if dissolution needs only 1 censure."""
+    proposal = load_amendment_proposal(
+        AMENDMENTS_DIR / "sim_const_art134_una_censura.json"
+    )
+    report = run_regression_check(proposal, repo_root=REPO_ROOT)
+
+    assert report.baseline_passed is True
+    assert report.post_amendment_passed is False
+    assert report.regression_detected is True
+    assert "no_disolucion_con_una_censura" in {
+        bt.theorem_name for bt in report.broken_theorems
+    }

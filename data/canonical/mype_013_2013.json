@@ -1,0 +1,101 @@
+{
+  "schema_version": "1.0.0",
+  "metadata": {
+    "id": "mype_013_2013",
+    "codigo_oficial": "D.S. N.° 013-2013-PRODUCE (TUO Ley MYPE)",
+    "titulo": "Texto Único Ordenado de la Ley de Impulso al Desarrollo Productivo y al Crecimiento Empresarial",
+    "tipo": "tuo",
+    "entidad_emisora": "Ministerio de la Producción",
+    "fecha_publicacion": "2013-12-28",
+    "fecha_vigencia": "2013-12-29",
+    "fecha_corte": "2026-12-16",
+    "fuente_oficial": "SPIJ / PRODUCE / Diario Oficial El Peruano",
+    "fuente_url": "https://www.gob.pe/produce",
+    "archivo_raw": "data/raw/mype_ds_013_2013_produce.txt"
+  },
+  "titulos": [
+    {
+      "numero": "I",
+      "titulo": "DISPOSICIONES GENERALES",
+      "capitulos": [],
+      "articulos_directos": [
+        {
+          "numero": "5",
+          "epigrafe": "Características de las MYPE",
+          "texto": "Las micro y pequeñas empresas se clasifican según su nivel de ventas anuales en Unidades Impositivas Tributarias (UIT):",
+          "incisos": [
+            {
+              "id": "5.1",
+              "label": "1.",
+              "texto": "Microempresa: ventas anuales hasta el monto máximo de ciento cincuenta (150) Unidades Impositivas Tributarias (UIT).",
+              "sub_incisos": [],
+              "modificatorias": []
+            },
+            {
+              "id": "5.2",
+              "label": "2.",
+              "texto": "Pequeña empresa: ventas anuales superiores a ciento cincuenta (150) UIT y hasta el monto máximo de mil setecientas (1,700) Unidades Impositivas Tributarias (UIT).",
+              "sub_incisos": [],
+              "modificatorias": []
+            }
+          ],
+          "fecha_vigencia": "2013-12-29",
+          "vigente": true,
+          "modificatorias": [],
+          "lean_symbol": "LexVerify.Laws.MYPE_013_2013.clasificarEmpresaArt5"
+        }
+      ]
+    },
+    {
+      "numero": "VI",
+      "titulo": "RÉGIMEN LABORAL DE LA MICRO Y PEQUEÑA EMPRESA",
+      "capitulos": [],
+      "articulos_directos": [
+        {
+          "numero": "56",
+          "epigrafe": "Indemnización por despido injustificado",
+          "texto": "El importe de la indemnización por despido injustificado en el régimen laboral especial MYPE se calcula por año completo de servicios (y fracciones por dozavos) conforme a las siguientes reglas:",
+          "incisos": [
+            {
+              "id": "56.1",
+              "label": "1.",
+              "texto": "Microempresa: diez (10) remuneraciones diarias por cada año completo de servicios con un tope máximo de noventa (90) remuneraciones diarias.",
+              "sub_incisos": [],
+              "modificatorias": []
+            },
+            {
+              "id": "56.2",
+              "label": "2.",
+              "texto": "Pequeña empresa: veinte (20) remuneraciones diarias por cada año completo de servicios con un tope máximo de ciento veinte (120) remuneraciones diarias.",
+              "sub_incisos": [],
+              "modificatorias": []
+            }
+          ],
+          "fecha_vigencia": "2013-12-29",
+          "vigente": true,
+          "modificatorias": [],
+          "lean_symbol": "LexVerify.Laws.MYPE_013_2013.indemnizacionDespidoDias"
+        }
+      ]
+    }
+  ],
+  "disposiciones_complementarias": [
+    {
+      "categoria": "final",
+      "numero": "PRIMERA",
+      "texto": "El régimen laboral especial MYPE coexiste con el régimen laboral general del Decreto Legislativo N.° 728 aplicable a empresas que superan las 1,700 UIT de ventas anuales.",
+      "fecha_vigencia": "2013-12-29"
+    }
+  ],
+  "historial_modificatorias": [
+    {
+      "norma_modificatoria": "Decreto Supremo N.° 013-2013-PRODUCE",
+      "articulo_modificatorio": "Texto íntegro TUO",
+      "fecha_publicacion": "2013-12-28",
+      "fecha_vigencia": "2013-12-29",
+      "tipo_cambio": "creacion",
+      "resumen": "Aprueba el TUO de la Ley MYPE fijando umbrales de 150 y 1,700 UIT y régimen laboral especial.",
+      "fuente_url": null
+    }
+  ]
+}

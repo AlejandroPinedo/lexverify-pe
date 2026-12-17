@@ -177,6 +177,105 @@
           "resumen": "Aprueba el Texto Único Ordenado del Código Tributario."
         }
       ]
+    },
+    {
+      "id": "mype_013_2013",
+      "codigo_oficial": "D.S. N.° 013-2013-PRODUCE (TUO Ley MYPE)",
+      "titulo": "Texto Único Ordenado de la Ley de Impulso al Desarrollo Productivo y al Crecimiento Empresarial",
+      "tipo": "tuo",
+      "entidad_emisora": "Ministerio de la Producción",
+      "fecha_publicacion": "2013-12-28",
+      "fecha_vigencia": "2013-12-29",
+      "fecha_corte": "2026-12-16",
+      "fuente_oficial": "SPIJ / PRODUCE / Diario Oficial El Peruano",
+      "fuente_url": "https://www.gob.pe/produce",
+      "source_kind": "local_file",
+      "source_format": "txt",
+      "source_path": "data/raw/mype_ds_013_2013_produce.txt",
+      "output_canonical": "data/canonical/mype_013_2013.json",
+      "status": "auto_ingested",
+      "expected_articles": ["5", "56"],
+      "lean_symbols": {
+        "5": "LexVerify.Laws.MYPE_013_2013.clasificarEmpresaArt5",
+        "56": "LexVerify.Laws.MYPE_013_2013.indemnizacionDespidoDias"
+      },
+      "historial_modificatorias": [
+        {
+          "norma_modificatoria": "Decreto Supremo N.° 013-2013-PRODUCE",
+          "articulo_modificatorio": "Texto íntegro TUO",
+          "fecha_publicacion": "2013-12-28",
+          "fecha_vigencia": "2013-12-29",
+          "tipo_cambio": "creacion",
+          "resumen": "Aprueba el TUO de la Ley MYPE fijando umbrales de 150 y 1,700 UIT y régimen laboral especial."
+        }
+      ]
+    },
+    {
+      "id": "constitucion_1993",
+      "codigo_oficial": "Constitución Política del Perú (1993)",
+      "titulo": "Constitución Política del Perú — Equilibrio Ejecutivo-Legislativo",
+      "tipo": "otro",
+      "entidad_emisora": "Congreso Constituyente Democrático",
+      "fecha_publicacion": "1993-12-30",
+      "fecha_vigencia": "1993-12-31",
+      "fecha_corte": "2026-12-16",
+      "fuente_oficial": "SPIJ / Congreso de la República / El Peruano",
+      "fuente_url": "https://www.congreso.gob.pe/",
+      "source_kind": "local_file",
+      "source_format": "txt",
+      "source_path": "data/raw/constitucion_1993_equilibrio_poderes.txt",
+      "output_canonical": "data/canonical/constitucion_1993.json",
+      "status": "auto_ingested",
+      "expected_articles": ["113", "132", "133", "134"],
+      "lean_symbols": {
+        "113": "LexVerify.Laws.Constitucion_1993.puedeVacarPresidenteArt113",
+        "132": "LexVerify.Laws.Constitucion_1993.puedeCensurarGabineteArt132",
+        "133": "LexVerify.Laws.Constitucion_1993.aplicarCensura",
+        "134": "LexVerify.Laws.Constitucion_1993.puedeDisolverCongresoArt134"
+      },
+      "historial_modificatorias": [
+        {
+          "norma_modificatoria": "Constitución Política del Perú de 1993",
+          "articulo_modificatorio": "Arts. 113°, 132°, 133° y 134°",
+          "fecha_publicacion": "1993-12-30",
+          "fecha_vigencia": "1993-12-31",
+          "tipo_cambio": "creacion",
+          "resumen": "Establece el régimen de vacancia presidencial, censura ministerial y disolución del Congreso."
+        }
+      ]
+    },
+    {
+      "id": "contrataciones_32069",
+      "codigo_oficial": "Ley N.° 32069 (Ley General de Contrataciones Públicas)",
+      "titulo": "Ley General de Contrataciones Públicas",
+      "tipo": "ley",
+      "entidad_emisora": "Congreso de la República",
+      "fecha_publicacion": "2024-06-24",
+      "fecha_vigencia": "2025-04-22",
+      "fecha_corte": "2026-12-16",
+      "fuente_oficial": "SPIJ / OECE / Diario Oficial El Peruano",
+      "fuente_url": "https://www.gob.pe/osce",
+      "source_kind": "local_file",
+      "source_format": "txt",
+      "source_path": "data/raw/contrataciones_ley_32069.txt",
+      "output_canonical": "data/canonical/contrataciones_32069.json",
+      "status": "auto_ingested",
+      "expected_articles": ["34", "72", "73"],
+      "lean_symbols": {
+        "34": "LexVerify.Laws.Contrataciones_32069.esContratoMenorArt34",
+        "72": "LexVerify.Laws.Contrataciones_32069.procedeApelacionPrecontractualArt72",
+        "73": "LexVerify.Laws.Contrataciones_32069.topePenalidadCentimos"
+      },
+      "historial_modificatorias": [
+        {
+          "norma_modificatoria": "Ley N.° 32069",
+          "articulo_modificatorio": "Texto íntegro",
+          "fecha_publicacion": "2024-06-24",
+          "fecha_vigencia": "2025-04-22",
+          "tipo_cambio": "creacion",
+          "resumen": "Regula contratos menores hasta 8 UIT, exclusión de apelación precontractual y tope de penalidad de 10%."
+        }
+      ]
     }
   ]
 }

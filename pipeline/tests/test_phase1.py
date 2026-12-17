@@ -83,16 +83,9 @@ def test_canonical_law_rejects_duplicate_articles() -> None:
 def test_legal_cves_catalog_and_lean_references() -> None:
     """Verify every Legal CVE in the catalog points to a real sorry-free Lean theorem."""
     catalog = load_cve_catalog(CANONICAL_DIR / "legal_cves.json")
-    assert len(catalog.cves) == 8
+    assert len(catalog.cves) == 12
     assert [c.cve_id for c in catalog.cves] == [
-        "LEGAL-CVE-2026-0001",
-        "LEGAL-CVE-2026-0002",
-        "LEGAL-CVE-2026-0003",
-        "LEGAL-CVE-2026-0004",
-        "LEGAL-CVE-2026-0005",
-        "LEGAL-CVE-2026-0006",
-        "LEGAL-CVE-2026-0007",
-        "LEGAL-CVE-2026-0008",
+        f"LEGAL-CVE-2026-{i:04d}" for i in range(1, 13)
     ]
     for cve in catalog.cves:
         verify_cve_lean_reference(cve, repo_root=REPO_ROOT)
@@ -106,7 +99,7 @@ def test_cve_reporter_matches_committed_reports(tmp_path: Path) -> None:
         repo_root=REPO_ROOT,
         verify_lean=False,
     )
-    assert len(generated) == 9
+    assert len(generated) == 13
 
     for gen_path in generated:
         committed_path = REPORTS_DIR / gen_path.name
