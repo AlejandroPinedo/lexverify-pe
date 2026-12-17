@@ -61,6 +61,17 @@ Ver el índice completo en [reports/README.md](./reports/README.md):
 * `LEGAL-CVE-2026-0017`: Acantilado tributario >28x entre Nuevo RUS Categoría 2 (S/ 50) y débito IGV-IPM 18%.
 * `LEGAL-CVE-2026-0018`: Exclusión total en la barrera del 5% (Art. 20° LOE) con 21+ listas simétricas.
 
+## Detector de Regresiones por Modificatorias (9 Simulaciones)
+
+El detector aislado en `lean/` ([regression.py](./pipeline/verifier/regression.py)) evalúa propuestas de reforma en `data/amendments/*.json` y genera reportes Markdown en `reports/regressions/`:
+
+```bash
+cd pipeline
+.venv/bin/python -m verifier.regression --all --expect-regression --output-dir ../reports/regressions
+```
+
+Cubre 9 simulaciones activas: TUO LIR Art. 46° (`SIM-DL-2026-001`), LPAG Art. 218° (`SIM-LEY-2026-002`), Constitución Art. 134° (`SIM-CONST-2026-003`), Contrataciones Ley 32069 (`SIM-CONTRAT-2026-004`), LPDP Art. 39° (`SIM-LPDP-2026-005`), Código Penal Art. 84° / Ley 31751 (`SIM-CP-2026-006`), CTS D.S. 001-97-TR (`SIM-CTS-2026-007`), Nuevo RUS / IGV (`SIM-NRUS-2026-008`) y Ley Electoral Art. 20° (`SIM-LOE-2026-009`).
+
 ## Configuración Local
 
 ```bash

@@ -1,0 +1,19 @@
+{
+  "amendment_id": "SIM-LOE-2026-009",
+  "norma_propuesta": "Proyecto de Modificatoria a la Ley Orgánica de Elecciones (Simulación) — Reducción de la valla electoral de 5% a 3% (Art. 20°)",
+  "ley_afectada_id": "ley_electoral_26859",
+  "audit_module": "LexVerify.Audits.LeyElectoral_Audit",
+  "fecha_propuesta": "2026-12-16",
+  "descripcion": "Simula rebajar la barrera electoral porcentual nacional del 5% al 3% en el Art. 20° de la Ley N.° 26859, evaluando qué propiedades del filtro y contraejemplo cambian.",
+  "patches": [
+    {
+      "article_numero": "20",
+      "inciso_id": "1",
+      "texto_anterior": "Alcanzar al menos cinco por ciento (5%) de los votos válidos a nivel nacional, o superar el mínimo alternativo de escaños en más de una circunscripción según norma vigente.",
+      "texto_nuevo": "Alcanzar al menos tres por ciento (3%) de los votos válidos a nivel nacional, o superar el mínimo alternativo de escaños en más de una circunscripción según norma vigente.",
+      "lean_file": "lean/LexVerify/Laws/LeyElectoral_26859/VallaElectoral.lean",
+      "lean_target_snippet": "  decide (0 < votosValidosTotales ∧ 20 * votosLista ≥ votosValidosTotales)",
+      "lean_replacement_snippet": "  decide (0 < votosValidosTotales ∧ 100 * votosLista ≥ 3 * votosValidosTotales)"
+    }
+  ]
+}

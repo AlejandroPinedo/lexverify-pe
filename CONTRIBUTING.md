@@ -17,10 +17,11 @@
    cd pipeline && .venv/bin/python -m ingest.runner --all
    ```
 4. Crea `lean/LexVerify/Laws/<Modulo>/` y `lean/LexVerify/Audits/<Modulo>_Audit.lean` y regístralos en `lean/LexVerify/Audits.lean` y `lean/LexVerify.lean`.
-5. Si demuestras un defecto normativo con contraejemplo concreto, agrégalo a `data/canonical/legal_cves.json` y regenera reportes + bundle web:
+5. Si demuestras un defecto normativo con contraejemplo concreto, agrégalo a `data/canonical/legal_cves.json` y regenera reportes + bundle web; si además agregas una modificatoria simulada en `data/amendments/*.json`, valida también el detector de regresiones:
    ```bash
    cd pipeline
    .venv/bin/python -m verifier.cve_reporter --verify-lean
+   .venv/bin/python -m verifier.regression --all --expect-regression --output-dir ../reports/regressions
    .venv/bin/python -m verifier.export_web_data
    .venv/bin/pytest -v
    ```

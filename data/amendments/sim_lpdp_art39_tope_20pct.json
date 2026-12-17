@@ -1,0 +1,19 @@
+{
+  "amendment_id": "SIM-LPDP-2026-005",
+  "norma_propuesta": "Proyecto de Modificatoria a la Ley N.° 29733 (Simulación) — Duplicación del tope sancionador sobre ingresos brutos de 10% a 20% (Art. 39° num. 4)",
+  "ley_afectada_id": "datos_personales_29733",
+  "audit_module": "LexVerify.Audits.DatosPersonales_Audit",
+  "fecha_propuesta": "2026-12-16",
+  "descripcion": "Simula elevar el tope máximo anual por multa de protección de datos del 10% (/ 10) al 20% (/ 5) de los ingresos brutos anuales en el Art. 39° num. 4 de la Ley N.° 29733.",
+  "patches": [
+    {
+      "article_numero": "39",
+      "inciso_id": "4",
+      "texto_anterior": "En ningún caso la multa impuesta podrá exceder del diez por ciento (10%) de los ingresos brutos anuales percibidos por el infractor en el ejercicio anterior.",
+      "texto_nuevo": "En ningún caso la multa impuesta podrá exceder del veinte por ciento (20%) de los ingresos brutos anuales percibidos por el infractor en el ejercicio anterior.",
+      "lean_file": "lean/LexVerify/Laws/DatosPersonales_29733/SancionesYARCO.lean",
+      "lean_target_snippet": "  ingresosBrutosAnuales / 10",
+      "lean_replacement_snippet": "  ingresosBrutosAnuales / 5"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "amendment_id": "SIM-CP-2026-006",
+  "norma_propuesta": "Proyecto de Modificatoria al Art. 84° del Código Penal (Simulación) — Ampliación del tope de suspensión de 12 a 36 meses",
+  "ley_afectada_id": "codigo_penal_635",
+  "audit_module": "LexVerify.Audits.CodigoPenal_Audit",
+  "fecha_propuesta": "2026-12-16",
+  "descripcion": "Simula ampliar el tope máximo de suspensión de la prescripción penal del Art. 84° CP (mod. Ley N.° 31751) de 1 año (12 meses) a 3 años (36 meses), verificando los teoremas que cambian.",
+  "patches": [
+    {
+      "article_numero": "84",
+      "inciso_id": "1",
+      "texto_anterior": "Conforme a la Ley N.° 31751, la suspensión de la prescripción no podrá prolongarse más allá de un (1) año.",
+      "texto_nuevo": "La suspensión de la prescripción no podrá prolongarse más allá de tres (3) años.",
+      "lean_file": "lean/LexVerify/Laws/CodigoPenal_635/PrescripcionPenal.lean",
+      "lean_target_snippet": "def topeSuspensionMesesLey31751 : Nat := 12",
+      "lean_replacement_snippet": "def topeSuspensionMesesLey31751 : Nat := 36"
+    }
+  ]
+}

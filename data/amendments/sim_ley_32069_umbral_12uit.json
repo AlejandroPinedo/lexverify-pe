@@ -1,0 +1,19 @@
+{
+  "amendment_id": "SIM-CONTRAT-2026-004",
+  "norma_propuesta": "Proyecto de Modificatoria a la Ley N.° 32069 (Simulación) — Elevación del tope de contratos menores de 8 UIT a 12 UIT (Art. 34°)",
+  "ley_afectada_id": "contrataciones_32069",
+  "audit_module": "LexVerify.Audits.Contrataciones_Audit",
+  "fecha_propuesta": "2026-12-16",
+  "descripcion": "Simula elevar el umbral de contratos menores de 8 UIT a 12 UIT en el artículo 34° de la Ley N.° 32069, verificando la ruptura del invariante de apelación precontractual para contratos entre 8 y 12 UIT.",
+  "patches": [
+    {
+      "article_numero": "34",
+      "inciso_id": null,
+      "texto_anterior": "Contratos menores cuyos montos sean iguales o inferiores a ocho (8) UIT.",
+      "texto_nuevo": "Contratos menores cuyos montos sean iguales o inferiores a doce (12) UIT.",
+      "lean_file": "lean/LexVerify/Laws/Contrataciones_32069/ContratosMenores.lean",
+      "lean_target_snippet": "def umbralContratoMenorUIT : Nat := 8",
+      "lean_replacement_snippet": "def umbralContratoMenorUIT : Nat := 12"
+    }
+  ]
+}

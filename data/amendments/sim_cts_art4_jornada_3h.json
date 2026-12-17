@@ -1,0 +1,19 @@
+{
+  "amendment_id": "SIM-CTS-2026-007",
+  "norma_propuesta": "Proyecto de Modificatoria al TUO CTS D.S. N.° 001-97-TR (Simulación) — Reducción de jornada mínima a 3 horas (180 min/día, Art. 4°)",
+  "ley_afectada_id": "cts_gratificaciones",
+  "audit_module": "LexVerify.Audits.CTS_Gratificaciones_Audit",
+  "fecha_propuesta": "2026-12-16",
+  "descripcion": "Simula reducir la jornada mínima diaria promedio exigida para CTS de 4 horas (240 minutos) a 3 horas (180 minutos) en el Art. 4° del D.S. N.° 001-97-TR.",
+  "patches": [
+    {
+      "article_numero": "4",
+      "inciso_id": "1",
+      "texto_anterior": "El trabajador debe cumplir, cuando menos en promedio, una jornada mínima diaria de cuatro (4) horas, equivalente a doscientos cuarenta (240) minutos diarios.",
+      "texto_nuevo": "El trabajador debe cumplir, cuando menos en promedio, una jornada mínima diaria de tres (3) horas, equivalente a ciento ochenta (180) minutos diarios.",
+      "lean_file": "lean/LexVerify/Laws/CTS_Gratificaciones/BeneficiosSociales.lean",
+      "lean_target_snippet": "def jornadaMinimaCTSMinutos : Nat := 240",
+      "lean_replacement_snippet": "def jornadaMinimaCTSMinutos : Nat := 180"
+    }
+  ]
+}

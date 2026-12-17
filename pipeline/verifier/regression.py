@@ -259,23 +259,35 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         description="Detect broken Lean 4 legal invariants caused by a normative amendment."
     )
-    parser.add_argument(
+    source_group = parser.add_mutually_exclusive_group(required=True)
+    source_group.add_argument(
         "--proposal",
         type=Path,
-        required=True,
+        default=None,
         help="Path to AmendmentProposal JSON file.",
+    )
+    source_group.add_argument(
+        "--all",
+        action="store_true",
+        help="Run regression detection against all proposals in data/amendments/*.json.",
     )
     parser.add_argument(
         "--output-md",
         type=Path,
         default=None,
-        help="Optional output path for Markdown regression report.",
+        help="Optional output path for single-proposal Markdown regression report.",
     )
     parser.add_argument(
         "--output-json",
         type=Path,
         default=None,
-        help="Optional output path for JSON regression report.",
+        help="Optional output path for single-proposal JSON regression report.",
+    )
+    parser.add_argument(
+        "--output-dir",
+        type=Path,
+        default=None,
+        help="Optional directory to write <amendment_id>.md report(s) for batch runs.",
     )
     parser.add_argument(
         "--expect-regression",
@@ -284,29 +296,48 @@ def main(argv: list[str] | None = None) -> int:
     )
     args = parser.parse_args(argv)
 
-    proposal = load_amendment_proposal(args.proposal)
-    report = run_regression_check(proposal, repo_root=repo_root)
+    if args.all:
+        proposal_paths = sorted((repo_root / "data" / "amendments").glob("*.json"))
+        if not proposal_paths:
+            print("No amendment proposals found in data/amendments/")
+            return 1
+    else:
+        proposal_paths = [args.proposal]
 
-    if args.output_md is not None:
-        args.output_md.parent.mkdir(parents=True, exist_ok=True)
-        args.output_md.write_text(render_regression_markdown(report), encoding="utf-8")
+    exit_code = 0
+    for prop_path in proposal_paths:
+        proposal = load_amendment_proposal(prop_path)
+        report = run_regression_check(proposal, repo_root=repo_root)
 
-    if args.output_json is not None:
-        args.output_json.parent.mkdir(parents=True, exist_ok=True)
-        args.output_json.write_text(
-            f"{report.model_dump_json(indent=2)}\n", encoding="utf-8"
+        if args.output_md is not None and not args.all:
+            args.output_md.parent.mkdir(parents=True, exist_ok=True)
+            args.output_md.write_text(render_regression_markdown(report), encoding="utf-8")
+
+        if args.output_dir is not None:
+            args.output_dir.mkdir(parents=True, exist_ok=True)
+            out_path = args.output_dir / f"{report.amendment_id}.md"
+            out_path.write_text(render_regression_markdown(report), encoding="utf-8")
+
+        if args.output_json is not None and not args.all:
+            args.output_json.parent.mkdir(parents=True, exist_ok=True)
+            args.output_json.write_text(
+                f"{report.model_dump_json(indent=2)}\n", encoding="utf-8"
+            )
+
+        broken_names = ", ".join(bt.theorem_name for bt in report.broken_theorems) or "none"
+        print(
+            f"[{report.amendment_id}] baseline={report.baseline_passed} "
+            f"post={report.post_amendment_passed} regression={report.regression_detected} "
+            f"broken_theorems=[{broken_names}]"
         )
 
-    broken_names = ", ".join(bt.theorem_name for bt in report.broken_theorems) or "none"
-    print(
-        f"[{report.amendment_id}] baseline={report.baseline_passed} "
-        f"post={report.post_amendment_passed} regression={report.regression_detected} "
-        f"broken_theorems=[{broken_names}]"
-    )
+        if args.expect_regression:
+            if not (report.baseline_passed and report.regression_detected and report.broken_theorems):
+                exit_code = 1
+        elif not report.baseline_passed or report.regression_detected:
+            exit_code = 1
 
-    if args.expect_regression:
-        return 0 if (report.regression_detected and report.broken_theorems) else 1
-    return 1 if report.regression_detected else 0
+    return exit_code
 
 
 if __name__ == "__main__":

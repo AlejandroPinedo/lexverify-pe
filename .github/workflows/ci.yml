@@ -78,10 +78,7 @@ jobs:
 
       - name: Detect simulated legislative regressions
         working-directory: pipeline
-        run: |
-          python -m verifier.regression --proposal ../data/amendments/sim_dl_lir_art46_deduccion.json --expect-regression
-          python -m verifier.regression --proposal ../data/amendments/sim_ley_lpag_art218_reconsideracion.json --expect-regression
-          python -m verifier.regression --proposal ../data/amendments/sim_const_art134_una_censura.json --expect-regression
+        run: python -m verifier.regression --all --expect-regression
 
   web-build:
     name: Public Web Explorer Production Build

@@ -197,3 +197,22 @@ def test_regression_detector_catches_constitucion_art134_amendment() -> None:
     assert "no_disolucion_con_una_censura" in {
         bt.theorem_name for bt in report.broken_theorems
     }
+
+
+def test_all_amendment_proposals_detect_regressions_and_have_reports() -> None:
+    """Verify every amendment proposal in data/amendments/ detects a regression and has a report."""
+    proposal_paths = sorted(AMENDMENTS_DIR.glob("*.json"))
+    assert len(proposal_paths) >= 9
+
+    for prop_path in proposal_paths:
+        proposal = load_amendment_proposal(prop_path)
+        report_md = REGRESSION_REPORTS_DIR / f"{proposal.amendment_id}.md"
+        assert report_md.is_file(), f"Missing regression report for {proposal.amendment_id}"
+        content = report_md.read_text(encoding="utf-8")
+        assert "REGRESIÓN DETECTADA" in content
+
+        report = run_regression_check(proposal, repo_root=REPO_ROOT)
+        assert report.baseline_passed is True
+        assert report.post_amendment_passed is False
+        assert report.regression_detected is True
+        assert report.broken_theorems

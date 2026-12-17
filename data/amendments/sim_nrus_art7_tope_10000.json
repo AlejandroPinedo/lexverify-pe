@@ -1,0 +1,19 @@
+{
+  "amendment_id": "SIM-NRUS-2026-008",
+  "norma_propuesta": "Proyecto de Modificatoria al Nuevo RUS D.L. N.° 937 (Simulación) — Ampliación del tope de Categoría 2 a S/ 10,000 mensuales (Art. 7°)",
+  "ley_afectada_id": "igv_nrus",
+  "audit_module": "LexVerify.Audits.IGV_NRUS_Audit",
+  "fecha_propuesta": "2026-12-16",
+  "descripcion": "Simula ampliar el tope de ingresos mensuales de la Categoría 2 del Nuevo RUS de S/ 8,000 (800,000 céntimos) a S/ 10,000 (1,000,000 céntimos) en el Art. 7° del D.L. N.° 937.",
+  "patches": [
+    {
+      "article_numero": "7",
+      "inciso_id": "2",
+      "texto_anterior": "Categoría 2: más de cinco mil soles (S/ 5,000) y hasta ocho mil soles (S/ 8,000) mensuales, con cuota mensual fija de cincuenta soles (S/ 50).",
+      "texto_nuevo": "Categoría 2: más de cinco mil soles (S/ 5,000) y hasta diez mil soles (S/ 10,000) mensuales, con cuota mensual fija de cincuenta soles (S/ 50).",
+      "lean_file": "lean/LexVerify/Laws/IGV_NRUS/TributosMype.lean",
+      "lean_target_snippet": "  else if ingresosMensualesCentimos ≤ 800000 then",
+      "lean_replacement_snippet": "  else if ingresosMensualesCentimos ≤ 1000000 then"
+    }
+  ]
+}
