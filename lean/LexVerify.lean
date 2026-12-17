@@ -8,4 +8,10 @@ import LexVerify.Laws.CodigoTributario
 import LexVerify.Laws.MYPE_013_2013
 import LexVerify.Laws.Constitucion_1993
 import LexVerify.Laws.Contrataciones_32069
+import LexVerify.Laws.DatosPersonales_29733
+import LexVerify.Laws.CodigoCivil_295
+import LexVerify.Laws.CodigoPenal_635
+import LexVerify.Laws.CTS_Gratificaciones
+import LexVerify.Laws.IGV_NRUS
+import LexVerify.Laws.LeyElectoral_26859
 import LexVerify.Audits

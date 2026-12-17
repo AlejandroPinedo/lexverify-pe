@@ -33,6 +33,12 @@ def test_laws_registry_validates_and_rejects_duplicate_ids() -> None:
         "mype_013_2013",
         "constitucion_1993",
         "contrataciones_32069",
+        "datos_personales_29733",
+        "codigo_civil_295",
+        "codigo_penal_635",
+        "cts_gratificaciones",
+        "igv_nrus",
+        "ley_electoral_26859",
     ]
 
     first = registry.laws[0]

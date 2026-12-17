@@ -1,0 +1,121 @@
+{
+  "schema_version": "1.0.0",
+  "metadata": {
+    "id": "datos_personales_29733",
+    "codigo_oficial": "Ley N.° 29733 (Ley de Protección de Datos Personales)",
+    "titulo": "Ley de Protección de Datos Personales (Plazos ARCO y Escala de Multas)",
+    "tipo": "ley",
+    "entidad_emisora": "Congreso de la República",
+    "fecha_publicacion": "2011-07-03",
+    "fecha_vigencia": "2013-05-08",
+    "fecha_corte": "2026-12-16",
+    "fuente_oficial": "SPIJ / ANPDP / Diario Oficial El Peruano",
+    "fuente_url": "https://spij.minjus.gob.pe/",
+    "archivo_raw": "data/raw/datos_personales_ley_29733.txt"
+  },
+  "titulos": [
+    {
+      "numero": "I",
+      "titulo": "DERECHOS ARCO Y PROCEDIMIENTO ANTE LA AUTORIDAD",
+      "capitulos": [
+        {
+          "numero": "I",
+          "titulo": "PLAZOS DE ATENCIÓN Y RÉGIMEN SANCIONADOR",
+          "articulos": [
+            {
+              "numero": "20",
+              "epigrafe": "Plazos de atención de solicitudes del titular",
+              "texto": "El titular del banco de datos personales debe responder dentro de plazos máximos legales:",
+              "incisos": [
+                {
+                  "id": "20.1",
+                  "label": "1.",
+                  "texto": "Para el derecho de información: ocho (8) días hábiles contados desde la presentación de la solicitud.",
+                  "sub_incisos": [],
+                  "modificatorias": []
+                },
+                {
+                  "id": "20.2",
+                  "label": "2.",
+                  "texto": "Para el derecho de acceso: veinte (20) días hábiles contados desde el día siguiente de la presentación.",
+                  "sub_incisos": [],
+                  "modificatorias": []
+                },
+                {
+                  "id": "20.3",
+                  "label": "3.",
+                  "texto": "Para los derechos de rectificación, cancelación y oposición: diez (10) días hábiles contados desde el día siguiente de la presentación.",
+                  "sub_incisos": [],
+                  "modificatorias": []
+                }
+              ],
+              "fecha_vigencia": "2013-05-08",
+              "vigente": true,
+              "modificatorias": [],
+              "lean_symbol": "LexVerify.Laws.DatosPersonales_29733.plazoARCODiasHabiles"
+            },
+            {
+              "numero": "39",
+              "epigrafe": "Escala de multas y tope por ingresos brutos",
+              "texto": "Las infracciones administrativas son sancionadas por la Autoridad con multas según su gravedad y un límite máximo anual:",
+              "incisos": [
+                {
+                  "id": "39.1",
+                  "label": "1.",
+                  "texto": "Infracciones leves: multa desde cero punto cinco (0.5) UIT hasta cinco (5) UIT.",
+                  "sub_incisos": [],
+                  "modificatorias": []
+                },
+                {
+                  "id": "39.2",
+                  "label": "2.",
+                  "texto": "Infracciones graves: multa mayor de cinco (5) UIT hasta cincuenta (50) UIT.",
+                  "sub_incisos": [],
+                  "modificatorias": []
+                },
+                {
+                  "id": "39.3",
+                  "label": "3.",
+                  "texto": "Infracciones muy graves: multa mayor de cincuenta (50) UIT hasta cien (100) UIT.",
+                  "sub_incisos": [],
+                  "modificatorias": []
+                },
+                {
+                  "id": "39.4",
+                  "label": "4.",
+                  "texto": "En ningún caso la multa impuesta podrá exceder del diez por ciento (10%) de los ingresos brutos anuales percibidos por el infractor en el ejercicio anterior.",
+                  "sub_incisos": [],
+                  "modificatorias": []
+                }
+              ],
+              "fecha_vigencia": "2013-05-08",
+              "vigente": true,
+              "modificatorias": [],
+              "lean_symbol": "LexVerify.Laws.DatosPersonales_29733.intervaloMultaCentimosArt39"
+            }
+          ]
+        }
+      ],
+      "articulos_directos": []
+    }
+  ],
+  "disposiciones_complementarias": [
+    {
+      "categoria": "final",
+      "numero": "PRIMERA",
+      "texto": "Cuando el diez por ciento (10%) de los ingresos brutos anuales resulte inferior al piso mínimo de la escala, se requiere regla expresa de primacía para evitar intervalo sancionador vacío.",
+      "fecha_vigencia": "2013-05-08"
+    }
+  ],
+  "historial_modificatorias": [
+    {
+      "norma_modificatoria": "Ley N.° 29733",
+      "articulo_modificatorio": "Texto íntegro",
+      "fecha_publicacion": "2011-07-03",
+      "fecha_vigencia": "2013-05-08",
+      "tipo_cambio": "creacion",
+      "resumen": "Establece plazos ARCO y multas de 0.5 a 100 UIT con tope del 10% de ingresos brutos anuales.",
+      "fuente_url": null
+    }
+  ]
+}

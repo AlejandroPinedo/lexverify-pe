@@ -7,4 +7,10 @@ import LexVerify.Audits.CodigoTributario_Audit
 import LexVerify.Audits.MYPE_vs_DL728_Audit
 import LexVerify.Audits.Constitucion_Audit
 import LexVerify.Audits.Contrataciones_Audit
+import LexVerify.Audits.DatosPersonales_Audit
+import LexVerify.Audits.CodigoCivil_Audit
+import LexVerify.Audits.CodigoPenal_Audit
+import LexVerify.Audits.CTS_Gratificaciones_Audit
+import LexVerify.Audits.IGV_NRUS_Audit
+import LexVerify.Audits.LeyElectoral_Audit
 import LexVerify.Audits.CrossLaw_Audit

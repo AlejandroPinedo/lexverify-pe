@@ -451,3 +451,150 @@ export function evaluateContrataciones32069(
     topePenalidad10PctSoles: Math.floor(montoContratoSoles * 10) / 100,
   };
 }
+
+export type LpdpGravedad = "leve" | "grave" | "muyGrave";
+
+export interface LpdpResult {
+  pisoEscalaSoles: number;
+  techoEscalaSoles: number;
+  tope10PctSoles: number;
+  intervaloVacio: boolean;
+}
+
+export function evaluateDatosPersonalesArt39(
+  uitSoles: number,
+  ingresosAnualesSoles: number,
+  gravedad: LpdpGravedad,
+): LpdpResult {
+  const multPiso = gravedad === "leve" ? 0.5 : gravedad === "grave" ? 5 : 50;
+  const multTecho = gravedad === "leve" ? 5 : gravedad === "grave" ? 50 : 100;
+  const pisoEscalaSoles = multPiso * uitSoles;
+  const techoEscalaSoles = Math.min(multTecho * uitSoles, ingresosAnualesSoles * 0.1);
+  const tope10PctSoles = ingresosAnualesSoles * 0.1;
+  return {
+    pisoEscalaSoles,
+    techoEscalaSoles,
+    tope10PctSoles,
+    intervaloVacio: techoEscalaSoles < pisoEscalaSoles,
+  };
+}
+
+export interface CodigoCivilResult {
+  contractualAnios: number;
+  extracontractualAnios: number;
+  serviciosNoLaboralesAnios: number;
+  brechaAnios: number;
+  ratioContractualSobreExtra: number;
+}
+
+export function evaluateCodigoCivilArt2001(anioEvaluado: number): CodigoCivilResult & {
+  extracontractualPrescrito: boolean;
+  contractualPrescrito: boolean;
+} {
+  const contractualAnios = 10;
+  const extracontractualAnios = 2;
+  return {
+    contractualAnios,
+    extracontractualAnios,
+    serviciosNoLaboralesAnios: 3,
+    brechaAnios: contractualAnios - extracontractualAnios,
+    ratioContractualSobreExtra: contractualAnios / extracontractualAnios,
+    extracontractualPrescrito: anioEvaluado > extracontractualAnios,
+    contractualPrescrito: anioEvaluado > contractualAnios,
+  };
+}
+
+export interface CodigoPenalResult {
+  ordinariaMeses: number;
+  extraordinariaMeses: number;
+  topeSuspensionMeses: number;
+  techoTotalMeses: number;
+  extinguidoPorLey31751: boolean;
+}
+
+export function evaluateCodigoPenalLey31751(
+  penaMaximaAnios: number,
+  duracionProcesoMeses: number,
+): CodigoPenalResult {
+  const ordinariaMeses = Math.min(penaMaximaAnios * 12, 240);
+  const extraordinariaMeses = Math.floor((ordinariaMeses * 3) / 2);
+  const topeSuspensionMeses = 12;
+  const techoTotalMeses = extraordinariaMeses + topeSuspensionMeses;
+  return {
+    ordinariaMeses,
+    extraordinariaMeses,
+    topeSuspensionMeses,
+    techoTotalMeses,
+    extinguidoPorLey31751: duracionProcesoMeses > techoTotalMeses,
+  };
+}
+
+export interface CtsGratificacionesResult {
+  calificaCts: boolean;
+  ctsSemestralSoles: number;
+  calificaGratificacionMes: boolean;
+  gratificacionSextoSoles: number;
+}
+
+export function evaluateCtsGratificaciones(
+  remuneracionSoles: number,
+  minutosDiarios: number,
+  diasLaboradosMes: number,
+): CtsGratificacionesResult {
+  const calificaCts = minutosDiarios >= 240;
+  const ctsSemestralSoles = calificaCts ? remuneracionSoles / 2 : 0;
+  const calificaGratificacionMes = diasLaboradosMes >= 30;
+  const gratificacionSextoSoles = calificaGratificacionMes ? remuneracionSoles / 6 : 0;
+  return {
+    calificaCts,
+    ctsSemestralSoles,
+    calificaGratificacionMes,
+    gratificacionSextoSoles,
+  };
+}
+
+export interface IgvNrusResult {
+  regimen: "Nuevo RUS Cat. 1" | "Nuevo RUS Cat. 2" | "Expulsado a IGV-IPM 18%";
+  obligacionMensualSoles: number;
+  factorSaltoVsCat2: number;
+}
+
+export function evaluateIgvNrus(ventasMensualesSoles: number): IgvNrusResult {
+  if (ventasMensualesSoles <= 5000) {
+    return {
+      regimen: "Nuevo RUS Cat. 1",
+      obligacionMensualSoles: 20,
+      factorSaltoVsCat2: 0.4,
+    };
+  }
+  if (ventasMensualesSoles <= 8000) {
+    return {
+      regimen: "Nuevo RUS Cat. 2",
+      obligacionMensualSoles: 50,
+      factorSaltoVsCat2: 1,
+    };
+  }
+  const igv = Math.round(ventasMensualesSoles * 18) / 100;
+  return {
+    regimen: "Expulsado a IGV-IPM 18%",
+    obligacionMensualSoles: igv,
+    factorSaltoVsCat2: igv / 50,
+  };
+}
+
+export interface LeyElectoralResult {
+  porcentajePorLista: number;
+  listasQueSuperanValla: number;
+  vacioRepresentacionPorcentual: boolean;
+}
+
+export function evaluateLeyElectoral26859(numListasSimetricas: number): LeyElectoralResult {
+  const listas = Math.max(1, numListasSimetricas);
+  const porcentajePorLista = 100 / listas;
+  const supera = porcentajePorLista >= 5;
+  return {
+    porcentajePorLista,
+    listasQueSuperanValla: supera ? listas : 0,
+    vacioRepresentacionPorcentual: !supera,
+  };
+}

@@ -1,0 +1,1 @@
+import LexVerify.Laws.CodigoCivil_295.PrescripcionCivil

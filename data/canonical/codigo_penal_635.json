@@ -1,0 +1,111 @@
+{
+  "schema_version": "1.0.0",
+  "metadata": {
+    "id": "codigo_penal_635",
+    "codigo_oficial": "Decreto Legislativo N.° 635 (Código Penal mod. Ley N.° 31751)",
+    "titulo": "Código Penal Peruano (Prescripción Ordinaria, Extraordinaria y Tope de Suspensión)",
+    "tipo": "decreto_legislativo",
+    "entidad_emisora": "Congreso de la República / Poder Ejecutivo",
+    "fecha_publicacion": "1991-04-08",
+    "fecha_vigencia": "2023-05-26",
+    "fecha_corte": "2026-12-16",
+    "fuente_oficial": "SPIJ / Diario Oficial El Peruano",
+    "fuente_url": "https://spij.minjus.gob.pe/",
+    "archivo_raw": "data/raw/codigo_penal_dl_635_y_ley_31751.txt"
+  },
+  "titulos": [
+    {
+      "numero": "I",
+      "titulo": "EXTINCIÓN DE LA ACCIÓN PENAL",
+      "capitulos": [
+        {
+          "numero": "I",
+          "titulo": "PRESCRIPCIÓN ORDINARIA, EXTRAORDINARIA Y SUSPENSIÓN",
+          "articulos": [
+            {
+              "numero": "80",
+              "epigrafe": "Plazos de prescripción de la acción penal",
+              "texto": "La acción penal prescribe en un tiempo igual al máximo de la pena privativa de libertad fijada por la ley para el delito, con tope ordinario de veinte (20) años.",
+              "incisos": [
+                {
+                  "id": "80.1",
+                  "label": "1.",
+                  "texto": "El plazo ordinario equivale al máximo legal de la pena para el tipo penal.",
+                  "sub_incisos": [],
+                  "modificatorias": []
+                },
+                {
+                  "id": "80.2",
+                  "label": "2.",
+                  "texto": "En ningún caso el plazo ordinario excede los veinte (20) años para pena temporal.",
+                  "sub_incisos": [],
+                  "modificatorias": []
+                }
+              ],
+              "fecha_vigencia": "2023-05-26",
+              "vigente": true,
+              "modificatorias": [],
+              "lean_symbol": "LexVerify.Laws.CodigoPenal_635.prescripcionOrdinariaMesesArt80"
+            },
+            {
+              "numero": "83",
+              "epigrafe": "Prescripción extraordinaria de la acción penal",
+              "texto": "La acción penal prescribe, en todo caso, cuando el tiempo transcurrido sobrepasa en una mitad al plazo ordinario de prescripción.",
+              "incisos": [
+                {
+                  "id": "83.1",
+                  "label": "1.",
+                  "texto": "El plazo extraordinario equivale al plazo ordinario multiplicado por tres medios (1.5x).",
+                  "sub_incisos": [],
+                  "modificatorias": []
+                }
+              ],
+              "fecha_vigencia": "2023-05-26",
+              "vigente": true,
+              "modificatorias": [],
+              "lean_symbol": "LexVerify.Laws.CodigoPenal_635.prescripcionExtraordinariaMesesArt83"
+            },
+            {
+              "numero": "84",
+              "epigrafe": "Suspensión de la prescripción con tope máximo (Ley N.° 31751)",
+              "texto": "Si el comienzo o la continuación del proceso penal depende de cualquier cuestión que deba resolverse en otro procedimiento o por formalización aplicable, se suspende la prescripción con un límite máximo.",
+              "incisos": [
+                {
+                  "id": "84.1",
+                  "label": "1.",
+                  "texto": "Conforme a la Ley N.° 31751, la suspensión de la prescripción no podrá prolongarse más allá de un (1) año.",
+                  "sub_incisos": [],
+                  "modificatorias": []
+                }
+              ],
+              "fecha_vigencia": "2023-05-26",
+              "vigente": true,
+              "modificatorias": [],
+              "lean_symbol": "LexVerify.Laws.CodigoPenal_635.techoTotalConSuspensionMesesArt84"
+            }
+          ]
+        }
+      ],
+      "articulos_directos": []
+    }
+  ],
+  "disposiciones_complementarias": [
+    {
+      "categoria": "final",
+      "numero": "PRIMERA",
+      "texto": "Para delitos con pena máxima baja (por ejemplo, dos años), la suma del plazo extraordinario más el tope único de un año puede provocar extinción antes de concluir etapas procesales ordinarias.",
+      "fecha_vigencia": "2023-05-26"
+    }
+  ],
+  "historial_modificatorias": [
+    {
+      "norma_modificatoria": "Ley N.° 31751",
+      "articulo_modificatorio": "Art. 84",
+      "fecha_publicacion": "2023-05-25",
+      "fecha_vigencia": "2023-05-26",
+      "tipo_cambio": "modificacion",
+      "resumen": "Limita la suspensión de la prescripción penal a un máximo de un (1) año.",
+      "fuente_url": null
+    }
+  ]
+}

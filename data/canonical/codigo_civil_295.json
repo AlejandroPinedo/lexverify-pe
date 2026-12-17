@@ -1,0 +1,82 @@
+{
+  "schema_version": "1.0.0",
+  "metadata": {
+    "id": "codigo_civil_295",
+    "codigo_oficial": "Decreto Legislativo N.° 295 (Código Civil)",
+    "titulo": "Código Civil Peruano (Plazos de Prescripción Extintiva - Art. 2001°)",
+    "tipo": "decreto_legislativo",
+    "entidad_emisora": "Presidencia de la República (Delegación Legislativa)",
+    "fecha_publicacion": "1984-07-25",
+    "fecha_vigencia": "1984-11-14",
+    "fecha_corte": "2026-12-16",
+    "fuente_oficial": "SPIJ / Diario Oficial El Peruano",
+    "fuente_url": "https://spij.minjus.gob.pe/",
+    "archivo_raw": "data/raw/codigo_civil_dl_295.txt"
+  },
+  "titulos": [
+    {
+      "numero": "I",
+      "titulo": "PRESCRIPCIÓN EXTINTIVA",
+      "capitulos": [
+        {
+          "numero": "I",
+          "titulo": "PLAZOS GENERALES DE PRESCRIPCIÓN",
+          "articulos": [
+            {
+              "numero": "2001",
+              "epigrafe": "Plazos de prescripción extintiva",
+              "texto": "Salvo disposición diversa de la ley, las acciones civiles prescriben en los siguientes plazos:",
+              "incisos": [
+                {
+                  "id": "2001.1",
+                  "label": "1.",
+                  "texto": "A los diez (10) años: la acción personal, la acción real, la que nace de una ejecutoria y la de nulidad del acto jurídico.",
+                  "sub_incisos": [],
+                  "modificatorias": []
+                },
+                {
+                  "id": "2001.3",
+                  "label": "3.",
+                  "texto": "A los tres (3) años: la acción para el pago de remuneraciones por servicios prestados como consecuencia de vínculo no laboral.",
+                  "sub_incisos": [],
+                  "modificatorias": []
+                },
+                {
+                  "id": "2001.4",
+                  "label": "4.",
+                  "texto": "A los dos (2) años: la acción de anulabilidad, la acción revocatoria, la acción indemnizatoria por responsabilidad extracontractual y la que corresponda contra representantes de incapaces.",
+                  "sub_incisos": [],
+                  "modificatorias": []
+                }
+              ],
+              "fecha_vigencia": "1984-11-14",
+              "vigente": true,
+              "modificatorias": [],
+              "lean_symbol": "LexVerify.Laws.CodigoCivil_295.plazoPrescripcionAniosArt2001"
+            }
+          ]
+        }
+      ],
+      "articulos_directos": []
+    }
+  ],
+  "disposiciones_complementarias": [
+    {
+      "categoria": "final",
+      "numero": "PRIMERA",
+      "texto": "El mismo daño patrimonial o personal puede quedar sujeto a diez (10) años o dos (2) años según la calificación contractual o extracontractual de la pretensión.",
+      "fecha_vigencia": "1984-11-14"
+    }
+  ],
+  "historial_modificatorias": [
+    {
+      "norma_modificatoria": "Decreto Legislativo N.° 295",
+      "articulo_modificatorio": "Art. 2001",
+      "fecha_publicacion": "1984-07-25",
+      "fecha_vigencia": "1984-11-14",
+      "tipo_cambio": "creacion",
+      "resumen": "Fija prescripción extintiva de 10 años para acción personal y nulidad, 3 para servicios no laborales y 2 para extracontractual.",
+      "fuente_url": null
+    }
+  ]
+}

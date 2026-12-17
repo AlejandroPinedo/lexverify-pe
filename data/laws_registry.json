@@ -276,6 +276,198 @@
           "resumen": "Regula contratos menores hasta 8 UIT, exclusión de apelación precontractual y tope de penalidad de 10%."
         }
       ]
+    },
+    {
+      "id": "datos_personales_29733",
+      "codigo_oficial": "Ley N.° 29733 (Ley de Protección de Datos Personales)",
+      "titulo": "Ley de Protección de Datos Personales (Plazos ARCO y Escala de Multas)",
+      "tipo": "ley",
+      "entidad_emisora": "Congreso de la República",
+      "fecha_publicacion": "2011-07-03",
+      "fecha_vigencia": "2013-05-08",
+      "fecha_corte": "2026-12-16",
+      "fuente_oficial": "SPIJ / ANPDP / Diario Oficial El Peruano",
+      "fuente_url": "https://spij.minjus.gob.pe/",
+      "source_kind": "local_file",
+      "source_format": "txt",
+      "source_path": "data/raw/datos_personales_ley_29733.txt",
+      "output_canonical": "data/canonical/datos_personales_29733.json",
+      "status": "auto_ingested",
+      "expected_articles": ["20", "39"],
+      "lean_symbols": {
+        "20": "LexVerify.Laws.DatosPersonales_29733.plazoARCODiasHabiles",
+        "39": "LexVerify.Laws.DatosPersonales_29733.intervaloMultaCentimosArt39"
+      },
+      "historial_modificatorias": [
+        {
+          "norma_modificatoria": "Ley N.° 29733",
+          "articulo_modificatorio": "Texto íntegro",
+          "fecha_publicacion": "2011-07-03",
+          "fecha_vigencia": "2013-05-08",
+          "tipo_cambio": "creacion",
+          "resumen": "Establece plazos ARCO y multas de 0.5 a 100 UIT con tope del 10% de ingresos brutos anuales."
+        }
+      ]
+    },
+    {
+      "id": "codigo_civil_295",
+      "codigo_oficial": "Decreto Legislativo N.° 295 (Código Civil)",
+      "titulo": "Código Civil Peruano (Plazos de Prescripción Extintiva - Art. 2001°)",
+      "tipo": "decreto_legislativo",
+      "entidad_emisora": "Presidencia de la República (Delegación Legislativa)",
+      "fecha_publicacion": "1984-07-25",
+      "fecha_vigencia": "1984-11-14",
+      "fecha_corte": "2026-12-16",
+      "fuente_oficial": "SPIJ / Diario Oficial El Peruano",
+      "fuente_url": "https://spij.minjus.gob.pe/",
+      "source_kind": "local_file",
+      "source_format": "txt",
+      "source_path": "data/raw/codigo_civil_dl_295.txt",
+      "output_canonical": "data/canonical/codigo_civil_295.json",
+      "status": "auto_ingested",
+      "expected_articles": ["2001"],
+      "lean_symbols": {
+        "2001": "LexVerify.Laws.CodigoCivil_295.plazoPrescripcionAniosArt2001"
+      },
+      "historial_modificatorias": [
+        {
+          "norma_modificatoria": "Decreto Legislativo N.° 295",
+          "articulo_modificatorio": "Art. 2001",
+          "fecha_publicacion": "1984-07-25",
+          "fecha_vigencia": "1984-11-14",
+          "tipo_cambio": "creacion",
+          "resumen": "Fija prescripción extintiva de 10 años para acción personal y nulidad, 3 para servicios no laborales y 2 para extracontractual."
+        }
+      ]
+    },
+    {
+      "id": "codigo_penal_635",
+      "codigo_oficial": "Decreto Legislativo N.° 635 (Código Penal mod. Ley N.° 31751)",
+      "titulo": "Código Penal Peruano (Prescripción Ordinaria, Extraordinaria y Tope de Suspensión)",
+      "tipo": "decreto_legislativo",
+      "entidad_emisora": "Congreso de la República / Poder Ejecutivo",
+      "fecha_publicacion": "1991-04-08",
+      "fecha_vigencia": "2023-05-26",
+      "fecha_corte": "2026-12-16",
+      "fuente_oficial": "SPIJ / Diario Oficial El Peruano",
+      "fuente_url": "https://spij.minjus.gob.pe/",
+      "source_kind": "local_file",
+      "source_format": "txt",
+      "source_path": "data/raw/codigo_penal_dl_635_y_ley_31751.txt",
+      "output_canonical": "data/canonical/codigo_penal_635.json",
+      "status": "auto_ingested",
+      "expected_articles": ["80", "83", "84"],
+      "lean_symbols": {
+        "80": "LexVerify.Laws.CodigoPenal_635.prescripcionOrdinariaMesesArt80",
+        "83": "LexVerify.Laws.CodigoPenal_635.prescripcionExtraordinariaMesesArt83",
+        "84": "LexVerify.Laws.CodigoPenal_635.techoTotalConSuspensionMesesArt84"
+      },
+      "historial_modificatorias": [
+        {
+          "norma_modificatoria": "Ley N.° 31751",
+          "articulo_modificatorio": "Art. 84",
+          "fecha_publicacion": "2023-05-25",
+          "fecha_vigencia": "2023-05-26",
+          "tipo_cambio": "modificacion",
+          "resumen": "Limita la suspensión de la prescripción penal a un máximo de un (1) año."
+        }
+      ]
+    },
+    {
+      "id": "cts_gratificaciones",
+      "codigo_oficial": "D.S. N.° 001-97-TR (TUO CTS) y Ley N.° 27735 (Gratificaciones)",
+      "titulo": "Régimen de CTS (Jornada Mínima 4h) y Gratificaciones Legales (Mes Calendario Completo)",
+      "tipo": "tuo",
+      "entidad_emisora": "Ministerio de Trabajo y Congreso de la República",
+      "fecha_publicacion": "2002-05-28",
+      "fecha_vigencia": "2002-05-29",
+      "fecha_corte": "2026-12-16",
+      "fuente_oficial": "SPIJ / MTPE / Diario Oficial El Peruano",
+      "fuente_url": "https://spij.minjus.gob.pe/",
+      "source_kind": "local_file",
+      "source_format": "txt",
+      "source_path": "data/raw/cts_ds_001_97_tr_y_gratificaciones_27735.txt",
+      "output_canonical": "data/canonical/cts_gratificaciones.json",
+      "status": "auto_ingested",
+      "expected_articles": ["4", "6"],
+      "lean_symbols": {
+        "4": "LexVerify.Laws.CTS_Gratificaciones.tieneDerechoCTSArt4",
+        "6": "LexVerify.Laws.CTS_Gratificaciones.mesesComputablesGratificacionArt6"
+      },
+      "historial_modificatorias": [
+        {
+          "norma_modificatoria": "Ley N.° 27735 / D.S. N.° 001-97-TR",
+          "articulo_modificatorio": "Art. 4 CTS y Art. 6 Gratificaciones",
+          "fecha_publicacion": "2002-05-28",
+          "fecha_vigencia": "2002-05-29",
+          "tipo_cambio": "creacion",
+          "resumen": "Exige jornada mínima de 4 horas diarias para CTS y meses calendario completos para gratificaciones."
+        }
+      ]
+    },
+    {
+      "id": "igv_nrus",
+      "codigo_oficial": "D.S. N.° 055-99-EF (TUO IGV) y D.L. N.° 937 (Nuevo RUS)",
+      "titulo": "Régimen del IGV-IPM (18%) y Nuevo Régimen Único Simplificado (Categorías 1 y 2)",
+      "tipo": "tuo",
+      "entidad_emisora": "Ministerio de Economía y Finanzas / SUNAT",
+      "fecha_publicacion": "2003-11-14",
+      "fecha_vigencia": "2004-01-01",
+      "fecha_corte": "2026-12-16",
+      "fuente_oficial": "SUNAT / MEF / Diario Oficial El Peruano",
+      "fuente_url": "https://spij.minjus.gob.pe/",
+      "source_kind": "local_file",
+      "source_format": "txt",
+      "source_path": "data/raw/igv_ds_055_99_ef_y_nrus_dl_937.txt",
+      "output_canonical": "data/canonical/igv_nrus.json",
+      "status": "auto_ingested",
+      "expected_articles": ["7", "17"],
+      "lean_symbols": {
+        "7": "LexVerify.Laws.IGV_NRUS.cuotaNuevoRusCentimosArt7",
+        "17": "LexVerify.Laws.IGV_NRUS.igvBrutoCentimosArt17"
+      },
+      "historial_modificatorias": [
+        {
+          "norma_modificatoria": "D.L. N.° 937 y Ley N.° 29666",
+          "articulo_modificatorio": "Art. 7 Nuevo RUS y Art. 17 TUO IGV",
+          "fecha_publicacion": "2011-02-20",
+          "fecha_vigencia": "2011-03-01",
+          "tipo_cambio": "modificacion",
+          "resumen": "Fija cuotas de S/ 20 y S/ 50 hasta S/ 8,000 en Nuevo RUS y 16% IGV + 2% IPM en régimen general."
+        }
+      ]
+    },
+    {
+      "id": "ley_electoral_26859",
+      "codigo_oficial": "Ley N.° 26859 (Ley Orgánica de Elecciones)",
+      "titulo": "Ley Orgánica de Elecciones (Valla Electoral 5% y Primera Vuelta Presidencial)",
+      "tipo": "ley",
+      "entidad_emisora": "Congreso de la República",
+      "fecha_publicacion": "1997-10-01",
+      "fecha_vigencia": "1997-10-02",
+      "fecha_corte": "2026-12-16",
+      "fuente_oficial": "SPIJ / JNE / Diario Oficial El Peruano",
+      "fuente_url": "https://spij.minjus.gob.pe/",
+      "source_kind": "local_file",
+      "source_format": "txt",
+      "source_path": "data/raw/ley_electoral_26859.txt",
+      "output_canonical": "data/canonical/ley_electoral_26859.json",
+      "status": "auto_ingested",
+      "expected_articles": ["20", "111"],
+      "lean_symbols": {
+        "20": "LexVerify.Laws.LeyElectoral_26859.superaValla5PctArt20",
+        "111": "LexVerify.Laws.LeyElectoral_26859.ganaEnPrimeraVueltaArt111"
+      },
+      "historial_modificatorias": [
+        {
+          "norma_modificatoria": "Ley N.° 28617 / Ley N.° 26859",
+          "articulo_modificatorio": "Art. 20 y Art. 111",
+          "fecha_publicacion": "2005-10-29",
+          "fecha_vigencia": "2005-10-30",
+          "tipo_cambio": "modificacion",
+          "resumen": "Consolida barrera electoral del 5% de votos válidos para asignación parlamentaria y >50% en primera vuelta."
+        }
+      ]
     }
   ]
 }

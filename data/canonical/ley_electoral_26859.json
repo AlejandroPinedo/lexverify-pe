@@ -1,0 +1,100 @@
+{
+  "schema_version": "1.0.0",
+  "metadata": {
+    "id": "ley_electoral_26859",
+    "codigo_oficial": "Ley N.° 26859 (Ley Orgánica de Elecciones)",
+    "titulo": "Ley Orgánica de Elecciones (Valla Electoral 5% y Primera Vuelta Presidencial)",
+    "tipo": "ley",
+    "entidad_emisora": "Congreso de la República",
+    "fecha_publicacion": "1997-10-01",
+    "fecha_vigencia": "1997-10-02",
+    "fecha_corte": "2026-12-16",
+    "fuente_oficial": "SPIJ / JNE / Diario Oficial El Peruano",
+    "fuente_url": "https://spij.minjus.gob.pe/",
+    "archivo_raw": "data/raw/ley_electoral_26859.txt"
+  },
+  "titulos": [
+    {
+      "numero": "I",
+      "titulo": "BARRERA ELECTORAL Y PROCLAMACIÓN PRESIDENCIAL",
+      "capitulos": [
+        {
+          "numero": "I",
+          "titulo": "REGLAS DE REPRESENTACIÓN Y MAYORÍA ABSOLUTA",
+          "articulos": [
+            {
+              "numero": "20",
+              "epigrafe": "Barrera electoral para representación parlamentaria",
+              "texto": "Para acceder al procedimiento de distribución de escaños del Congreso de la República, las organizaciones políticas deben superar la valla electoral legal:",
+              "incisos": [
+                {
+                  "id": "20.1",
+                  "label": "1.",
+                  "texto": "Alcanzar al menos cinco por ciento (5%) de los votos válidos a nivel nacional, o superar el mínimo alternativo de escaños en más de una circunscripción según norma vigente.",
+                  "sub_incisos": [],
+                  "modificatorias": []
+                },
+                {
+                  "id": "20.2",
+                  "label": "2.",
+                  "texto": "Las listas que obtienen estrictamente menos del cinco por ciento (5%) de votos válidos nacionales quedan excluidas de la asignación por porcentaje nacional.",
+                  "sub_incisos": [],
+                  "modificatorias": []
+                }
+              ],
+              "fecha_vigencia": "1997-10-02",
+              "vigente": true,
+              "modificatorias": [],
+              "lean_symbol": "LexVerify.Laws.LeyElectoral_26859.superaValla5PctArt20"
+            },
+            {
+              "numero": "111",
+              "epigrafe": "Mayoría requerida en primera vuelta presidencial",
+              "texto": "Para resultar elegido Presidente de la República en primera vuelta se exige mayoría absoluta sobre votos válidos:",
+              "incisos": [
+                {
+                  "id": "111.1",
+                  "label": "1.",
+                  "texto": "La fórmula presidencial ganadora debe obtener más de la mitad (más del 50%) de los votos válidos emitidos, sin computar votos nulos ni en blanco.",
+                  "sub_incisos": [],
+                  "modificatorias": []
+                },
+                {
+                  "id": "111.2",
+                  "label": "2.",
+                  "texto": "De no alcanzarse dicho umbral, las dos fórmulas con mayor votación pasan a segunda vuelta electoral.",
+                  "sub_incisos": [],
+                  "modificatorias": []
+                }
+              ],
+              "fecha_vigencia": "1997-10-02",
+              "vigente": true,
+              "modificatorias": [],
+              "lean_symbol": "LexVerify.Laws.LeyElectoral_26859.ganaEnPrimeraVueltaArt111"
+            }
+          ]
+        }
+      ],
+      "articulos_directos": []
+    }
+  ],
+  "disposiciones_complementarias": [
+    {
+      "categoria": "final",
+      "numero": "PRIMERA",
+      "texto": "Bajo fragmentación extrema de veintiuna o más listas simétricas por debajo del 5%, ninguna lista supera la valla nacional porcentual pese a sumar el 100% de los votos válidos.",
+      "fecha_vigencia": "1997-10-02"
+    }
+  ],
+  "historial_modificatorias": [
+    {
+      "norma_modificatoria": "Ley N.° 28617 / Ley N.° 26859",
+      "articulo_modificatorio": "Art. 20 y Art. 111",
+      "fecha_publicacion": "2005-10-29",
+      "fecha_vigencia": "2005-10-30",
+      "tipo_cambio": "modificacion",
+      "resumen": "Consolida barrera electoral del 5% de votos válidos para asignación parlamentaria y >50% en primera vuelta.",
+      "fuente_url": null
+    }
+  ]
+}

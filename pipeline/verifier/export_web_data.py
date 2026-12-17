@@ -60,6 +60,36 @@ _LAW_LEAN_FILES: dict[str, list[tuple[str, str]]] = {
         ("audit", "lean/LexVerify/Audits/Contrataciones_Audit.lean"),
         ("core", "lean/LexVerify/Core/UIT.lean"),
     ],
+    "datos_personales_29733": [
+        ("law", "lean/LexVerify/Laws/DatosPersonales_29733/SancionesYARCO.lean"),
+        ("audit", "lean/LexVerify/Audits/DatosPersonales_Audit.lean"),
+        ("core", "lean/LexVerify/Core/UIT.lean"),
+    ],
+    "codigo_civil_295": [
+        ("law", "lean/LexVerify/Laws/CodigoCivil_295/PrescripcionCivil.lean"),
+        ("audit", "lean/LexVerify/Audits/CodigoCivil_Audit.lean"),
+        ("core", "lean/LexVerify/Core/UIT.lean"),
+    ],
+    "codigo_penal_635": [
+        ("law", "lean/LexVerify/Laws/CodigoPenal_635/PrescripcionPenal.lean"),
+        ("audit", "lean/LexVerify/Audits/CodigoPenal_Audit.lean"),
+        ("core", "lean/LexVerify/Core/UIT.lean"),
+    ],
+    "cts_gratificaciones": [
+        ("law", "lean/LexVerify/Laws/CTS_Gratificaciones/BeneficiosSociales.lean"),
+        ("audit", "lean/LexVerify/Audits/CTS_Gratificaciones_Audit.lean"),
+        ("core", "lean/LexVerify/Core/UIT.lean"),
+    ],
+    "igv_nrus": [
+        ("law", "lean/LexVerify/Laws/IGV_NRUS/TributosMype.lean"),
+        ("audit", "lean/LexVerify/Audits/IGV_NRUS_Audit.lean"),
+        ("core", "lean/LexVerify/Core/UIT.lean"),
+    ],
+    "ley_electoral_26859": [
+        ("law", "lean/LexVerify/Laws/LeyElectoral_26859/VallaElectoral.lean"),
+        ("audit", "lean/LexVerify/Audits/LeyElectoral_Audit.lean"),
+        ("core", "lean/LexVerify/Core/UIT.lean"),
+    ],
 }
 
 _THEOREM_DECL_RE = re.compile(r"^\s*(?:private\s+|protected\s+)?theorem\s+([A-Za-z0-9_'.]+)\b")

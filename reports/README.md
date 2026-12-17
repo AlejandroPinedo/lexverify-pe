@@ -16,3 +16,9 @@ Inconsistencias normativas demostradas formalmente en Lean 4 sin `sorry`.
 | [LEGAL-CVE-2026-0010](./LEGAL-CVE-2026-0010.md) | `alta` | `contradiccion` | Constitución Política del Perú (1993) | `cve_constitucion_art134_asimetria_anio5` | `verificado` |
 | [LEGAL-CVE-2026-0011](./LEGAL-CVE-2026-0011.md) | `media` | `vacio_legal` | Ley N.° 32069 (Ley General de Contrataciones Públicas) | `cve_contrataciones_32069_umbral_8uit_2026` | `verificado` |
 | [LEGAL-CVE-2026-0012](./LEGAL-CVE-2026-0012.md) | `media` | `error_plazo` | LPAG (D.S. 004-2019-JUS) · Código Tributario · D.L. 728 · Consumo (Ley 31435) | `cve_crosslaw_fragmentacion_plazos_impugnacion` | `verificado` |
+| [LEGAL-CVE-2026-0013](./LEGAL-CVE-2026-0013.md) | `alta` | `contradiccion` | Ley N.° 29733 (Ley de Protección de Datos Personales) | `cve_lpdp_art39_intervalo_vacio_2026` | `verificado` |
+| [LEGAL-CVE-2026-0014](./LEGAL-CVE-2026-0014.md) | `alta` | `error_plazo` | Decreto Legislativo N.° 295 (Código Civil) | `cve_cc_art2001_asimetria_contractual_extracontractual` | `verificado` |
+| [LEGAL-CVE-2026-0015](./LEGAL-CVE-2026-0015.md) | `critica` | `regresion_modificatoria` | D.L. N.° 635 (Código Penal) mod. por Ley N.° 31751 | `cve_cp_art84_tope_suspension_ley31751` | `verificado` |
+| [LEGAL-CVE-2026-0016](./LEGAL-CVE-2026-0016.md) | `alta` | `descalce_aritmetico` | D.S. N.° 001-97-TR (Art. 4°) y Ley N.° 27735 (Art. 6°) | `cve_cts_gratificaciones_acantilado_parcial` | `verificado` |
+| [LEGAL-CVE-2026-0017](./LEGAL-CVE-2026-0017.md) | `critica` | `descalce_aritmetico` | D.L. N.° 937 (Art. 7°) y D.S. N.° 055-99-EF (Art. 17°) | `cve_nrus_igv_acantilado_tributario` | `verificado` |
+| [LEGAL-CVE-2026-0018](./LEGAL-CVE-2026-0018.md) | `media` | `vacio_legal` | Ley N.° 26859 (Ley Orgánica de Elecciones) | `cve_loe_art20_paradoja_fragmentacion_5pct` | `verificado` |

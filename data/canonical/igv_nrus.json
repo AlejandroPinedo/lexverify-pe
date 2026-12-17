@@ -1,0 +1,107 @@
+{
+  "schema_version": "1.0.0",
+  "metadata": {
+    "id": "igv_nrus",
+    "codigo_oficial": "D.S. N.° 055-99-EF (TUO IGV) y D.L. N.° 937 (Nuevo RUS)",
+    "titulo": "Régimen del IGV-IPM (18%) y Nuevo Régimen Único Simplificado (Categorías 1 y 2)",
+    "tipo": "tuo",
+    "entidad_emisora": "Ministerio de Economía y Finanzas / SUNAT",
+    "fecha_publicacion": "2003-11-14",
+    "fecha_vigencia": "2004-01-01",
+    "fecha_corte": "2026-12-16",
+    "fuente_oficial": "SUNAT / MEF / Diario Oficial El Peruano",
+    "fuente_url": "https://spij.minjus.gob.pe/",
+    "archivo_raw": "data/raw/igv_ds_055_99_ef_y_nrus_dl_937.txt"
+  },
+  "titulos": [
+    {
+      "numero": "I",
+      "titulo": "TRIBUTACIÓN DE PEQUEÑOS CONTRIBUYENTES Y RÉGIMEN GENERAL DE IGV",
+      "capitulos": [
+        {
+          "numero": "I",
+          "titulo": "CATEGORÍAS DEL NUEVO RUS Y TASA COMBINADA DE IGV-IPM",
+          "articulos": [
+            {
+              "numero": "7",
+              "epigrafe": "Categorías y cuotas mensuales del Nuevo RUS (D.L",
+              "texto": "N.° 937) Los sujetos del Nuevo Régimen Único Simplificado ubicados en las categorías generales tributan una cuota mensual fija según sus ingresos brutos o adquisiciones mensuales:",
+              "incisos": [
+                {
+                  "id": "7.1",
+                  "label": "1.",
+                  "texto": "Categoría 1: hasta cinco mil soles (S/ 5,000) de ingresos brutos o adquisiciones mensuales, con cuota mensual fija de veinte soles (S/ 20).",
+                  "sub_incisos": [],
+                  "modificatorias": []
+                },
+                {
+                  "id": "7.2",
+                  "label": "2.",
+                  "texto": "Categoría 2: más de cinco mil soles (S/ 5,000) y hasta ocho mil soles (S/ 8,000) mensuales, con cuota mensual fija de cincuenta soles (S/ 50).",
+                  "sub_incisos": [],
+                  "modificatorias": []
+                },
+                {
+                  "id": "7.3",
+                  "label": "3.",
+                  "texto": "Superar el tope mensual de ocho mil soles (S/ 8,000) o los límites anuales excluye al contribuyente del Nuevo RUS hacia regímenes con IGV.",
+                  "sub_incisos": [],
+                  "modificatorias": []
+                }
+              ],
+              "fecha_vigencia": "2004-01-01",
+              "vigente": true,
+              "modificatorias": [],
+              "lean_symbol": "LexVerify.Laws.IGV_NRUS.cuotaNuevoRusCentimosArt7"
+            },
+            {
+              "numero": "17",
+              "epigrafe": "Tasa del Impuesto General a las Ventas e IPM (D.S",
+              "texto": "N.° 055-99-EF y Ley N.° 29666) Las operaciones gravadas con el Impuesto General a las Ventas están afectas a la tasa combinada general aplicable sobre la base imponible:",
+              "incisos": [
+                {
+                  "id": "17.1",
+                  "label": "1.",
+                  "texto": "La tasa del IGV asciende a dieciséis por ciento (16%).",
+                  "sub_incisos": [],
+                  "modificatorias": []
+                },
+                {
+                  "id": "17.2",
+                  "label": "2.",
+                  "texto": "Adicionalmente se aplica dos por ciento (2%) por Impuesto de Promoción Municipal (IPM), totalizando dieciocho por ciento (18%) de impuesto bruto sobre ventas mensuales.",
+                  "sub_incisos": [],
+                  "modificatorias": []
+                }
+              ],
+              "fecha_vigencia": "2004-01-01",
+              "vigente": true,
+              "modificatorias": [],
+              "lean_symbol": "LexVerify.Laws.IGV_NRUS.igvBrutoCentimosArt17"
+            }
+          ]
+        }
+      ],
+      "articulos_directos": []
+    }
+  ],
+  "disposiciones_complementarias": [
+    {
+      "categoria": "final",
+      "numero": "PRIMERA",
+      "texto": "Un incremento marginal de un sol sobre S/ 8,000 mensuales expulsa al microempresario del Nuevo RUS (S/ 50 de cuota única) hacia tributación con 18% de IGV-IPM bruto sobre el íntegro de ventas gravadas.",
+      "fecha_vigencia": "2004-01-01"
+    }
+  ],
+  "historial_modificatorias": [
+    {
+      "norma_modificatoria": "D.L. N.° 937 y Ley N.° 29666",
+      "articulo_modificatorio": "Art. 7 Nuevo RUS y Art. 17 TUO IGV",
+      "fecha_publicacion": "2011-02-20",
+      "fecha_vigencia": "2011-03-01",
+      "tipo_cambio": "modificacion",
+      "resumen": "Fija cuotas de S/ 20 y S/ 50 hasta S/ 8,000 en Nuevo RUS y 16% IGV + 2% IPM en régimen general.",
+      "fuente_url": null
+    }
+  ]
+}

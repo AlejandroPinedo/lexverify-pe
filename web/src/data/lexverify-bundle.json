@@ -2,12 +2,12 @@
   "schema_version": "1.0.0",
   "summary": {
     "lean_toolchain": "leanprover/lean4:v4.37.0",
-    "total_laws": 9,
-    "formalized_laws": 9,
-    "auto_ingested_laws": 7,
-    "total_articles": 35,
-    "total_cves": 12,
-    "total_theorems": 47,
+    "total_laws": 15,
+    "formalized_laws": 15,
+    "auto_ingested_laws": 13,
+    "total_articles": 47,
+    "total_cves": 18,
+    "total_theorems": 62,
     "sorry_count": 0
   },
   "laws": [
@@ -1983,6 +1983,944 @@
         "theorems": 3,
         "cves": 1
       }
+    },
+    {
+      "id": "datos_personales_29733",
+      "registry_status": "auto_ingested",
+      "verification_status": "formalizado_auditado",
+      "source_format": "txt",
+      "canonical": {
+        "schema_version": "1.0.0",
+        "metadata": {
+          "id": "datos_personales_29733",
+          "codigo_oficial": "Ley N.° 29733 (Ley de Protección de Datos Personales)",
+          "titulo": "Ley de Protección de Datos Personales (Plazos ARCO y Escala de Multas)",
+          "tipo": "ley",
+          "entidad_emisora": "Congreso de la República",
+          "fecha_publicacion": "2011-07-03",
+          "fecha_vigencia": "2013-05-08",
+          "fecha_corte": "2026-12-16",
+          "fuente_oficial": "SPIJ / ANPDP / Diario Oficial El Peruano",
+          "fuente_url": "https://spij.minjus.gob.pe/",
+          "archivo_raw": "data/raw/datos_personales_ley_29733.txt"
+        },
+        "titulos": [
+          {
+            "numero": "I",
+            "titulo": "DERECHOS ARCO Y PROCEDIMIENTO ANTE LA AUTORIDAD",
+            "capitulos": [
+              {
+                "numero": "I",
+                "titulo": "PLAZOS DE ATENCIÓN Y RÉGIMEN SANCIONADOR",
+                "articulos": [
+                  {
+                    "numero": "20",
+                    "epigrafe": "Plazos de atención de solicitudes del titular",
+                    "texto": "El titular del banco de datos personales debe responder dentro de plazos máximos legales:",
+                    "incisos": [
+                      {
+                        "id": "20.1",
+                        "label": "1.",
+                        "texto": "Para el derecho de información: ocho (8) días hábiles contados desde la presentación de la solicitud.",
+                        "sub_incisos": [],
+                        "modificatorias": []
+                      },
+                      {
+                        "id": "20.2",
+                        "label": "2.",
+                        "texto": "Para el derecho de acceso: veinte (20) días hábiles contados desde el día siguiente de la presentación.",
+                        "sub_incisos": [],
+                        "modificatorias": []
+                      },
+                      {
+                        "id": "20.3",
+                        "label": "3.",
+                        "texto": "Para los derechos de rectificación, cancelación y oposición: diez (10) días hábiles contados desde el día siguiente de la presentación.",
+                        "sub_incisos": [],
+                        "modificatorias": []
+                      }
+                    ],
+                    "fecha_vigencia": "2013-05-08",
+                    "vigente": true,
+                    "modificatorias": [],
+                    "lean_symbol": "LexVerify.Laws.DatosPersonales_29733.plazoARCODiasHabiles"
+                  },
+                  {
+                    "numero": "39",
+                    "epigrafe": "Escala de multas y tope por ingresos brutos",
+                    "texto": "Las infracciones administrativas son sancionadas por la Autoridad con multas según su gravedad y un límite máximo anual:",
+                    "incisos": [
+                      {
+                        "id": "39.1",
+                        "label": "1.",
+                        "texto": "Infracciones leves: multa desde cero punto cinco (0.5) UIT hasta cinco (5) UIT.",
+                        "sub_incisos": [],
+                        "modificatorias": []
+                      },
+                      {
+                        "id": "39.2",
+                        "label": "2.",
+                        "texto": "Infracciones graves: multa mayor de cinco (5) UIT hasta cincuenta (50) UIT.",
+                        "sub_incisos": [],
+                        "modificatorias": []
+                      },
+                      {
+                        "id": "39.3",
+                        "label": "3.",
+                        "texto": "Infracciones muy graves: multa mayor de cincuenta (50) UIT hasta cien (100) UIT.",
+                        "sub_incisos": [],
+                        "modificatorias": []
+                      },
+                      {
+                        "id": "39.4",
+                        "label": "4.",
+                        "texto": "En ningún caso la multa impuesta podrá exceder del diez por ciento (10%) de los ingresos brutos anuales percibidos por el infractor en el ejercicio anterior.",
+                        "sub_incisos": [],
+                        "modificatorias": []
+                      }
+                    ],
+                    "fecha_vigencia": "2013-05-08",
+                    "vigente": true,
+                    "modificatorias": [],
+                    "lean_symbol": "LexVerify.Laws.DatosPersonales_29733.intervaloMultaCentimosArt39"
+                  }
+                ]
+              }
+            ],
+            "articulos_directos": []
+          }
+        ],
+        "disposiciones_complementarias": [
+          {
+            "categoria": "final",
+            "numero": "PRIMERA",
+            "texto": "Cuando el diez por ciento (10%) de los ingresos brutos anuales resulte inferior al piso mínimo de la escala, se requiere regla expresa de primacía para evitar intervalo sancionador vacío.",
+            "fecha_vigencia": "2013-05-08"
+          }
+        ],
+        "historial_modificatorias": [
+          {
+            "norma_modificatoria": "Ley N.° 29733",
+            "articulo_modificatorio": "Texto íntegro",
+            "fecha_publicacion": "2011-07-03",
+            "fecha_vigencia": "2013-05-08",
+            "tipo_cambio": "creacion",
+            "resumen": "Establece plazos ARCO y multas de 0.5 a 100 UIT con tope del 10% de ingresos brutos anuales.",
+            "fuente_url": null
+          }
+        ]
+      },
+      "lean_files": [
+        {
+          "path": "lean/LexVerify/Laws/DatosPersonales_29733/SancionesYARCO.lean",
+          "role": "law",
+          "lines": 74,
+          "theorem_count": 0,
+          "content": "import LexVerify.Core\n\nnamespace LexVerify.Laws.DatosPersonales_29733\n\nopen LexVerify.Core\n\n/-- Trazabilidad: Ley N.° 29733 (Protección de Datos Personales), Art. 20°. -/\ndef refArt20_LPDP : NormRef :=\n  { ley := \"Ley N.° 29733\"\n  , articulo := \"Art. 20°\"\n  , inciso := none\n  , fechaVigencia := \"2013-05-08\"\n  , fuente := \"SPIJ / ANPDP / El Peruano\"\n  }\n\n/-- Trazabilidad: Ley N.° 29733, Art. 39° (escala de multas y tope del 10% de ingresos brutos). -/\ndef refArt39_LPDP : NormRef :=\n  { ley := \"Ley N.° 29733\"\n  , articulo := \"Art. 39°\"\n  , inciso := some \"incisos 1-4\"\n  , fechaVigencia := \"2013-05-08\"\n  , fuente := \"SPIJ / ANPDP / El Peruano\"\n  }\n\n/-- Derechos ARCO del titular del dato personal (Art. 20°). -/\ninductive DerechoARCO where\n  | informacion\n  | acceso\n  | rectificacionCancelacionOposicion\n  deriving Repr, DecidableEq\n\n/-- Clasificación de infracciones administrativas en la LPDP (Art. 39°). -/\ninductive GravedadLPDP where\n  | leve\n  | grave\n  | muyGrave\n  deriving Repr, DecidableEq\n\n/-- Plazo máximo de respuesta en días hábiles según derecho ARCO (Art. 20°). -/\ndef plazoARCODiasHabiles : DerechoARCO → Nat\n  | .informacion => 8\n  | .acceso => 20\n  | .rectificacionCancelacionOposicion => 10\n\n/-- Piso mínimo legal de multa en céntimos según gravedad (Art. 39°). -/\ndef pisoMultaCentimosArt39 (uit : UITCentimos) : GravedadLPDP → MontoCentimos\n  | .leve => uit / 2\n  | .grave => multiplosUIT 5 uit\n  | .muyGrave => multiplosUIT 50 uit\n\n/-- Techo máximo nominal de escala en céntimos según gravedad (Art. 39°). -/\ndef techoEscalaCentimosArt39 (uit : UITCentimos) : GravedadLPDP → MontoCentimos\n  | .leve => multiplosUIT 5 uit\n  | .grave => multiplosUIT 50 uit\n  | .muyGrave => multiplosUIT 100 uit\n\n/-- Límite del 10% de los ingresos brutos anuales del ejercicio anterior (Art. 39° num. 4). -/\ndef topeIngresosBrutos10Pct (ingresosBrutosAnuales : MontoCentimos) : MontoCentimos :=\n  ingresosBrutosAnuales / 10\n\n/-- Intervalo efectivo `[piso, min(techoEscala, tope10%)]` resultante de Art. 39°. -/\ndef intervaloMultaCentimosArt39 (uit ingresosBrutosAnuales : MontoCentimos)\n    (g : GravedadLPDP) : MontoCentimos × MontoCentimos :=\n  let piso := pisoMultaCentimosArt39 uit g\n  let techo := min (techoEscalaCentimosArt39 uit g) (topeIngresosBrutos10Pct ingresosBrutosAnuales)\n  (piso, techo)\n\n/-- Determina si el tope de ingresos brutos vuelve vacío el intervalo sancionador (`techo < piso`). -/\ndef intervaloSancionEsVacioArt39 (uit ingresosBrutosAnuales : MontoCentimos)\n    (g : GravedadLPDP) : Bool :=\n  let par := intervaloMultaCentimosArt39 uit ingresosBrutosAnuales g\n  decide (par.2 < par.1)\n\nend LexVerify.Laws.DatosPersonales_29733"
+        },
+        {
+          "path": "lean/LexVerify/Audits/DatosPersonales_Audit.lean",
+          "role": "audit",
+          "lines": 42,
+          "theorem_count": 3,
+          "content": "import LexVerify.Laws.DatosPersonales_29733\n\nnamespace LexVerify.Audits.DatosPersonales\n\nopen LexVerify.Core\nopen LexVerify.Laws.DatosPersonales_29733\n\n-- ============================================================================\n-- Invariantes Positivos Verificados (Ley N.° 29733)\n-- ============================================================================\n\n/-- Todo derecho ARCO cuenta con un plazo positivo estricto en días hábiles (Art. 20°). -/\ntheorem plazo_arco_positivo (d : DerechoARCO) :\n    8 ≤ plazoARCODiasHabiles d := by\n  cases d <;> simp [plazoARCODiasHabiles]\n\n/-- El tope del 10% de ingresos brutos anuales nunca supera los propios ingresos. -/\ntheorem tope_10_pct_acotado (ingresos : Nat) :\n    10 * topeIngresosBrutos10Pct ingresos ≤ ingresos := by\n  unfold topeIngresosBrutos10Pct\n  dsimp only [MontoCentimos]\n  omega\n\n-- ============================================================================\n-- Legal CVE Demostrado con Contraejemplo Concreto\n-- ============================================================================\n\n/--\nLEGAL-CVE-2026-0013: Intervalo sancionador vacío en multas de protección de datos\n(Ley N.° 29733, Art. 39°).\nCon UIT 2026 = S/ 5,500.00 (550,000 céntimos), el piso mínimo de una infracción leve\nes 0.5 UIT = S/ 2,750.00 (275,000 céntimos). Si una microempresa tuvo ingresos brutos\nanuales de S/ 20,000.00 (2,000,000 céntimos), el tope del 10% equivale a S/ 2,000.00\n(200,000 céntimos), generando la contradicción `multa ∈ [2,750; 2,000]` (intervalo vacío).\n-/\ntheorem cve_lpdp_art39_intervalo_vacio_2026 :\n    (intervaloMultaCentimosArt39 uit2026 2000000 .leve).1 = 275000 ∧\n    (intervaloMultaCentimosArt39 uit2026 2000000 .leve).2 = 200000 ∧\n    intervaloSancionEsVacioArt39 uit2026 2000000 .leve = true := by\n  decide\n\nend LexVerify.Audits.DatosPersonales"
+        },
+        {
+          "path": "lean/LexVerify/Core/UIT.lean",
+          "role": "core",
+          "lines": 41,
+          "theorem_count": 0,
+          "content": "import LexVerify.Core.Basic\n\nnamespace LexVerify.Core\n\n/-- Unidad Impositiva Tributaria (UIT) expressed in céntimos (S/ 1.00 = 100 céntimos). -/\nabbrev UITCentimos := MontoCentimos\n\n/--\nUIT vigente para el ejercicio 2025: S/ 5,350.00 = 535,000 céntimos.\nTrazabilidad: D.S. N.° 260-2024-EF, Art. 1, vigente desde 2025-01-01 (El Peruano).\n-/\ndef uit2025 : UITCentimos := 535000\n\n/--\nUIT vigente para el ejercicio 2026: S/ 5,500.00 = 550,000 céntimos.\nTrazabilidad: D.S. N.° 301-2025-EF, Art. 1, publicado 2025-12-17, vigente desde 2026-01-01 (El Peruano).\n-/\ndef uit2026 : UITCentimos := 550000\n\n/-- Compute an integer multiple of a UIT value in céntimos. -/\ndef multiplosUIT (n : Nat) (uit : UITCentimos) : MontoCentimos :=\n  n * uit\n\n/-- Convert scaled hundredths of céntimos (percentage points * céntimos) back to céntimos. -/\ndef desdeX100 (valorX100 : Nat) : MontoCentimos :=\n  valorX100 / 100\n\ntheorem multiplosUIT_mono (n : Nat) (uit₁ uit₂ : UITCentimos) (h : uit₁ ≤ uit₂) :\n    multiplosUIT n uit₁ ≤ multiplosUIT n uit₂ := by\n  simp only [multiplosUIT]\n  exact Nat.mul_le_mul_left n h\n\ntheorem multiplosUIT_add (a b : Nat) (uit : UITCentimos) :\n    multiplosUIT a uit + multiplosUIT b uit = multiplosUIT (a + b) uit := by\n  simp only [multiplosUIT]\n  exact (Nat.add_mul a b uit).symm\n\ntheorem uit2026_gt_uit2025 : uit2025 < uit2026 := by\n  decide\n\nend LexVerify.Core"
+        }
+      ],
+      "article_traceability": {
+        "20": {
+          "lean_file": "lean/LexVerify/Laws/DatosPersonales_29733/SancionesYARCO.lean",
+          "symbol": "LexVerify.Laws.DatosPersonales_29733.plazoARCODiasHabiles",
+          "leaf_symbol": "plazoARCODiasHabiles",
+          "start_line": 39,
+          "end_line": 43
+        },
+        "39": {
+          "lean_file": "lean/LexVerify/Laws/DatosPersonales_29733/SancionesYARCO.lean",
+          "symbol": "LexVerify.Laws.DatosPersonales_29733.intervaloMultaCentimosArt39",
+          "leaf_symbol": "intervaloMultaCentimosArt39",
+          "start_line": 61,
+          "end_line": 66
+        }
+      },
+      "cve_ids": [
+        "LEGAL-CVE-2026-0013"
+      ],
+      "stats": {
+        "articles": 2,
+        "incisos": 7,
+        "theorems": 3,
+        "cves": 1
+      }
+    },
+    {
+      "id": "codigo_civil_295",
+      "registry_status": "auto_ingested",
+      "verification_status": "formalizado_auditado",
+      "source_format": "txt",
+      "canonical": {
+        "schema_version": "1.0.0",
+        "metadata": {
+          "id": "codigo_civil_295",
+          "codigo_oficial": "Decreto Legislativo N.° 295 (Código Civil)",
+          "titulo": "Código Civil Peruano (Plazos de Prescripción Extintiva - Art. 2001°)",
+          "tipo": "decreto_legislativo",
+          "entidad_emisora": "Presidencia de la República (Delegación Legislativa)",
+          "fecha_publicacion": "1984-07-25",
+          "fecha_vigencia": "1984-11-14",
+          "fecha_corte": "2026-12-16",
+          "fuente_oficial": "SPIJ / Diario Oficial El Peruano",
+          "fuente_url": "https://spij.minjus.gob.pe/",
+          "archivo_raw": "data/raw/codigo_civil_dl_295.txt"
+        },
+        "titulos": [
+          {
+            "numero": "I",
+            "titulo": "PRESCRIPCIÓN EXTINTIVA",
+            "capitulos": [
+              {
+                "numero": "I",
+                "titulo": "PLAZOS GENERALES DE PRESCRIPCIÓN",
+                "articulos": [
+                  {
+                    "numero": "2001",
+                    "epigrafe": "Plazos de prescripción extintiva",
+                    "texto": "Salvo disposición diversa de la ley, las acciones civiles prescriben en los siguientes plazos:",
+                    "incisos": [
+                      {
+                        "id": "2001.1",
+                        "label": "1.",
+                        "texto": "A los diez (10) años: la acción personal, la acción real, la que nace de una ejecutoria y la de nulidad del acto jurídico.",
+                        "sub_incisos": [],
+                        "modificatorias": []
+                      },
+                      {
+                        "id": "2001.3",
+                        "label": "3.",
+                        "texto": "A los tres (3) años: la acción para el pago de remuneraciones por servicios prestados como consecuencia de vínculo no laboral.",
+                        "sub_incisos": [],
+                        "modificatorias": []
+                      },
+                      {
+                        "id": "2001.4",
+                        "label": "4.",
+                        "texto": "A los dos (2) años: la acción de anulabilidad, la acción revocatoria, la acción indemnizatoria por responsabilidad extracontractual y la que corresponda contra representantes de incapaces.",
+                        "sub_incisos": [],
+                        "modificatorias": []
+                      }
+                    ],
+                    "fecha_vigencia": "1984-11-14",
+                    "vigente": true,
+                    "modificatorias": [],
+                    "lean_symbol": "LexVerify.Laws.CodigoCivil_295.plazoPrescripcionAniosArt2001"
+                  }
+                ]
+              }
+            ],
+            "articulos_directos": []
+          }
+        ],
+        "disposiciones_complementarias": [
+          {
+            "categoria": "final",
+            "numero": "PRIMERA",
+            "texto": "El mismo daño patrimonial o personal puede quedar sujeto a diez (10) años o dos (2) años según la calificación contractual o extracontractual de la pretensión.",
+            "fecha_vigencia": "1984-11-14"
+          }
+        ],
+        "historial_modificatorias": [
+          {
+            "norma_modificatoria": "Decreto Legislativo N.° 295",
+            "articulo_modificatorio": "Art. 2001",
+            "fecha_publicacion": "1984-07-25",
+            "fecha_vigencia": "1984-11-14",
+            "tipo_cambio": "creacion",
+            "resumen": "Fija prescripción extintiva de 10 años para acción personal y nulidad, 3 para servicios no laborales y 2 para extracontractual.",
+            "fuente_url": null
+          }
+        ]
+      },
+      "lean_files": [
+        {
+          "path": "lean/LexVerify/Laws/CodigoCivil_295/PrescripcionCivil.lean",
+          "role": "law",
+          "lines": 42,
+          "theorem_count": 0,
+          "content": "import LexVerify.Core\n\nnamespace LexVerify.Laws.CodigoCivil_295\n\nopen LexVerify.Core\n\n/-- Trazabilidad: Decreto Legislativo N.° 295 (Código Civil), Art. 2001°. -/\ndef refArt2001_CC : NormRef :=\n  { ley := \"Decreto Legislativo N.° 295\"\n  , articulo := \"Art. 2001°\"\n  , inciso := some \"incisos 1, 3 y 4\"\n  , fechaVigencia := \"1984-11-14\"\n  , fuente := \"SPIJ / El Peruano\"\n  }\n\n/-- Pretensiones civiles típicas reguladas en el Art. 2001° del Código Civil. -/\ninductive PretensionCivil where\n  | accionPersonal\n  | accionReal\n  | nulidadActoJuridico\n  | serviciosNoLaborales\n  | anulabilidad\n  | revocatoria\n  | indemnizacionExtracontractual\n  deriving Repr, DecidableEq\n\n/-- Plazo de prescripción extintiva en años (Art. 2001° CC). -/\ndef plazoPrescripcionAniosArt2001 : PretensionCivil → Nat\n  | .accionPersonal => 10\n  | .accionReal => 10\n  | .nulidadActoJuridico => 10\n  | .serviciosNoLaborales => 3\n  | .anulabilidad => 2\n  | .revocatoria => 2\n  | .indemnizacionExtracontractual => 2\n\n/-- Diferencia absoluta en años entre responsabilidad contractual (10) y extracontractual (2). -/\ndef brechaResponsabilidadDanioAnios : Nat :=\n  plazoPrescripcionAniosArt2001 .accionPersonal -\n    plazoPrescripcionAniosArt2001 .indemnizacionExtracontractual\n\nend LexVerify.Laws.CodigoCivil_295"
+        },
+        {
+          "path": "lean/LexVerify/Audits/CodigoCivil_Audit.lean",
+          "role": "audit",
+          "lines": 34,
+          "theorem_count": 2,
+          "content": "import LexVerify.Laws.CodigoCivil_295\n\nnamespace LexVerify.Audits.CodigoCivil\n\nopen LexVerify.Laws.CodigoCivil_295\n\n-- ============================================================================\n-- Invariantes Positivos Verificados (Código Civil Art. 2001°)\n-- ============================================================================\n\n/-- Toda pretensión civil del Art. 2001° cuenta con un plazo mínimo de 2 años. -/\ntheorem plazo_prescripcion_minimo_2_anios (p : PretensionCivil) :\n    2 ≤ plazoPrescripcionAniosArt2001 p := by\n  cases p <;> decide\n\n-- ============================================================================\n-- Legal CVE Demostrado con Contraejemplo Concreto\n-- ============================================================================\n\n/--\nLEGAL-CVE-2026-0014: Asimetría temporal de 5x entre responsabilidad contractual (10 años)\ny responsabilidad extracontractual (2 años) en el Art. 2001° del Código Civil.\nUn mismo daño económico sufre 8 años de diferencia prescriptiva según la calificación\njurídica de la demanda.\n-/\ntheorem cve_cc_art2001_asimetria_contractual_extracontractual :\n    plazoPrescripcionAniosArt2001 .accionPersonal = 10 ∧\n    plazoPrescripcionAniosArt2001 .indemnizacionExtracontractual = 2 ∧\n    plazoPrescripcionAniosArt2001 .accionPersonal =\n      5 * plazoPrescripcionAniosArt2001 .indemnizacionExtracontractual ∧\n    brechaResponsabilidadDanioAnios = 8 := by\n  decide\n\nend LexVerify.Audits.CodigoCivil"
+        },
+        {
+          "path": "lean/LexVerify/Core/UIT.lean",
+          "role": "core",
+          "lines": 41,
+          "theorem_count": 0,
+          "content": "import LexVerify.Core.Basic\n\nnamespace LexVerify.Core\n\n/-- Unidad Impositiva Tributaria (UIT) expressed in céntimos (S/ 1.00 = 100 céntimos). -/\nabbrev UITCentimos := MontoCentimos\n\n/--\nUIT vigente para el ejercicio 2025: S/ 5,350.00 = 535,000 céntimos.\nTrazabilidad: D.S. N.° 260-2024-EF, Art. 1, vigente desde 2025-01-01 (El Peruano).\n-/\ndef uit2025 : UITCentimos := 535000\n\n/--\nUIT vigente para el ejercicio 2026: S/ 5,500.00 = 550,000 céntimos.\nTrazabilidad: D.S. N.° 301-2025-EF, Art. 1, publicado 2025-12-17, vigente desde 2026-01-01 (El Peruano).\n-/\ndef uit2026 : UITCentimos := 550000\n\n/-- Compute an integer multiple of a UIT value in céntimos. -/\ndef multiplosUIT (n : Nat) (uit : UITCentimos) : MontoCentimos :=\n  n * uit\n\n/-- Convert scaled hundredths of céntimos (percentage points * céntimos) back to céntimos. -/\ndef desdeX100 (valorX100 : Nat) : MontoCentimos :=\n  valorX100 / 100\n\ntheorem multiplosUIT_mono (n : Nat) (uit₁ uit₂ : UITCentimos) (h : uit₁ ≤ uit₂) :\n    multiplosUIT n uit₁ ≤ multiplosUIT n uit₂ := by\n  simp only [multiplosUIT]\n  exact Nat.mul_le_mul_left n h\n\ntheorem multiplosUIT_add (a b : Nat) (uit : UITCentimos) :\n    multiplosUIT a uit + multiplosUIT b uit = multiplosUIT (a + b) uit := by\n  simp only [multiplosUIT]\n  exact (Nat.add_mul a b uit).symm\n\ntheorem uit2026_gt_uit2025 : uit2025 < uit2026 := by\n  decide\n\nend LexVerify.Core"
+        }
+      ],
+      "article_traceability": {
+        "2001": {
+          "lean_file": "lean/LexVerify/Laws/CodigoCivil_295/PrescripcionCivil.lean",
+          "symbol": "LexVerify.Laws.CodigoCivil_295.plazoPrescripcionAniosArt2001",
+          "leaf_symbol": "plazoPrescripcionAniosArt2001",
+          "start_line": 27,
+          "end_line": 35
+        }
+      },
+      "cve_ids": [
+        "LEGAL-CVE-2026-0014"
+      ],
+      "stats": {
+        "articles": 1,
+        "incisos": 3,
+        "theorems": 2,
+        "cves": 1
+      }
+    },
+    {
+      "id": "codigo_penal_635",
+      "registry_status": "auto_ingested",
+      "verification_status": "formalizado_auditado",
+      "source_format": "txt",
+      "canonical": {
+        "schema_version": "1.0.0",
+        "metadata": {
+          "id": "codigo_penal_635",
+          "codigo_oficial": "Decreto Legislativo N.° 635 (Código Penal mod. Ley N.° 31751)",
+          "titulo": "Código Penal Peruano (Prescripción Ordinaria, Extraordinaria y Tope de Suspensión)",
+          "tipo": "decreto_legislativo",
+          "entidad_emisora": "Congreso de la República / Poder Ejecutivo",
+          "fecha_publicacion": "1991-04-08",
+          "fecha_vigencia": "2023-05-26",
+          "fecha_corte": "2026-12-16",
+          "fuente_oficial": "SPIJ / Diario Oficial El Peruano",
+          "fuente_url": "https://spij.minjus.gob.pe/",
+          "archivo_raw": "data/raw/codigo_penal_dl_635_y_ley_31751.txt"
+        },
+        "titulos": [
+          {
+            "numero": "I",
+            "titulo": "EXTINCIÓN DE LA ACCIÓN PENAL",
+            "capitulos": [
+              {
+                "numero": "I",
+                "titulo": "PRESCRIPCIÓN ORDINARIA, EXTRAORDINARIA Y SUSPENSIÓN",
+                "articulos": [
+                  {
+                    "numero": "80",
+                    "epigrafe": "Plazos de prescripción de la acción penal",
+                    "texto": "La acción penal prescribe en un tiempo igual al máximo de la pena privativa de libertad fijada por la ley para el delito, con tope ordinario de veinte (20) años.",
+                    "incisos": [
+                      {
+                        "id": "80.1",
+                        "label": "1.",
+                        "texto": "El plazo ordinario equivale al máximo legal de la pena para el tipo penal.",
+                        "sub_incisos": [],
+                        "modificatorias": []
+                      },
+                      {
+                        "id": "80.2",
+                        "label": "2.",
+                        "texto": "En ningún caso el plazo ordinario excede los veinte (20) años para pena temporal.",
+                        "sub_incisos": [],
+                        "modificatorias": []
+                      }
+                    ],
+                    "fecha_vigencia": "2023-05-26",
+                    "vigente": true,
+                    "modificatorias": [],
+                    "lean_symbol": "LexVerify.Laws.CodigoPenal_635.prescripcionOrdinariaMesesArt80"
+                  },
+                  {
+                    "numero": "83",
+                    "epigrafe": "Prescripción extraordinaria de la acción penal",
+                    "texto": "La acción penal prescribe, en todo caso, cuando el tiempo transcurrido sobrepasa en una mitad al plazo ordinario de prescripción.",
+                    "incisos": [
+                      {
+                        "id": "83.1",
+                        "label": "1.",
+                        "texto": "El plazo extraordinario equivale al plazo ordinario multiplicado por tres medios (1.5x).",
+                        "sub_incisos": [],
+                        "modificatorias": []
+                      }
+                    ],
+                    "fecha_vigencia": "2023-05-26",
+                    "vigente": true,
+                    "modificatorias": [],
+                    "lean_symbol": "LexVerify.Laws.CodigoPenal_635.prescripcionExtraordinariaMesesArt83"
+                  },
+                  {
+                    "numero": "84",
+                    "epigrafe": "Suspensión de la prescripción con tope máximo (Ley N.° 31751)",
+                    "texto": "Si el comienzo o la continuación del proceso penal depende de cualquier cuestión que deba resolverse en otro procedimiento o por formalización aplicable, se suspende la prescripción con un límite máximo.",
+                    "incisos": [
+                      {
+                        "id": "84.1",
+                        "label": "1.",
+                        "texto": "Conforme a la Ley N.° 31751, la suspensión de la prescripción no podrá prolongarse más allá de un (1) año.",
+                        "sub_incisos": [],
+                        "modificatorias": []
+                      }
+                    ],
+                    "fecha_vigencia": "2023-05-26",
+                    "vigente": true,
+                    "modificatorias": [],
+                    "lean_symbol": "LexVerify.Laws.CodigoPenal_635.techoTotalConSuspensionMesesArt84"
+                  }
+                ]
+              }
+            ],
+            "articulos_directos": []
+          }
+        ],
+        "disposiciones_complementarias": [
+          {
+            "categoria": "final",
+            "numero": "PRIMERA",
+            "texto": "Para delitos con pena máxima baja (por ejemplo, dos años), la suma del plazo extraordinario más el tope único de un año puede provocar extinción antes de concluir etapas procesales ordinarias.",
+            "fecha_vigencia": "2023-05-26"
+          }
+        ],
+        "historial_modificatorias": [
+          {
+            "norma_modificatoria": "Ley N.° 31751",
+            "articulo_modificatorio": "Art. 84",
+            "fecha_publicacion": "2023-05-25",
+            "fecha_vigencia": "2023-05-26",
+            "tipo_cambio": "modificacion",
+            "resumen": "Limita la suspensión de la prescripción penal a un máximo de un (1) año.",
+            "fuente_url": null
+          }
+        ]
+      },
+      "lean_files": [
+        {
+          "path": "lean/LexVerify/Laws/CodigoPenal_635/PrescripcionPenal.lean",
+          "role": "law",
+          "lines": 53,
+          "theorem_count": 0,
+          "content": "import LexVerify.Core\n\nnamespace LexVerify.Laws.CodigoPenal_635\n\nopen LexVerify.Core\n\n/-- Trazabilidad: Decreto Legislativo N.° 635 (Código Penal), Art. 80°. -/\ndef refArt80_CP : NormRef :=\n  { ley := \"Decreto Legislativo N.° 635\"\n  , articulo := \"Art. 80°\"\n  , inciso := none\n  , fechaVigencia := \"1991-04-08\"\n  , fuente := \"SPIJ / El Peruano\"\n  }\n\n/-- Trazabilidad: Código Penal, Art. 83° (prescripción extraordinaria = 1.5x ordinaria). -/\ndef refArt83_CP : NormRef :=\n  { ley := \"Decreto Legislativo N.° 635\"\n  , articulo := \"Art. 83°\"\n  , inciso := none\n  , fechaVigencia := \"1991-04-08\"\n  , fuente := \"SPIJ / El Peruano\"\n  }\n\n/-- Trazabilidad: Código Penal, Art. 84° modificado por Ley N.° 31751 (tope 1 año de suspensión). -/\ndef refArt84_CP_Ley31751 : NormRef :=\n  { ley := \"Ley N.° 31751 (mod. D.L. N.° 635)\"\n  , articulo := \"Art. 84°\"\n  , inciso := none\n  , fechaVigencia := \"2023-05-26\"\n  , fuente := \"SPIJ / El Peruano\"\n  }\n\n/-- Tope máximo ordinario para pena temporal: 20 años = 240 meses (Art. 80°). -/\ndef topeOrdinarioMesesArt80 : Nat := 240\n\n/-- Tope legal único de suspensión incorporado por la Ley N.° 31751: 1 año = 12 meses. -/\ndef topeSuspensionMesesLey31751 : Nat := 12\n\n/-- Plazo ordinario de prescripción penal en meses (Art. 80° CP). -/\ndef prescripcionOrdinariaMesesArt80 (penaMaximaAnios : Nat) : Nat :=\n  min (penaMaximaAnios * 12) topeOrdinarioMesesArt80\n\n/-- Plazo extraordinario de prescripción penal en meses: 1.5x el ordinario (Art. 83° CP). -/\ndef prescripcionExtraordinariaMesesArt83 (penaMaximaAnios : Nat) : Nat :=\n  (prescripcionOrdinariaMesesArt80 penaMaximaAnios * 3) / 2\n\n/-- Tiempo total máximo de persecución penal sumando el tope de suspensión de 12 meses (Art. 84°). -/\ndef techoTotalConSuspensionMesesArt84 (penaMaximaAnios suspensionRequeridaMeses : Nat) : Nat :=\n  prescripcionExtraordinariaMesesArt83 penaMaximaAnios +\n    min suspensionRequeridaMeses topeSuspensionMesesLey31751\n\nend LexVerify.Laws.CodigoPenal_635"
+        },
+        {
+          "path": "lean/LexVerify/Audits/CodigoPenal_Audit.lean",
+          "role": "audit",
+          "lines": 44,
+          "theorem_count": 3,
+          "content": "import LexVerify.Laws.CodigoPenal_635\n\nnamespace LexVerify.Audits.CodigoPenal\n\nopen LexVerify.Laws.CodigoPenal_635\n\n-- ============================================================================\n-- Invariantes Positivos Verificados (Código Penal Arts. 80°, 83°, 84°)\n-- ============================================================================\n\n/-- El plazo ordinario de prescripción nunca supera los 20 años (240 meses) para pena temporal. -/\ntheorem ordinaria_nunca_excede_240_meses (penaMaximaAnios : Nat) :\n    prescripcionOrdinariaMesesArt80 penaMaximaAnios ≤ 240 := by\n  unfold prescripcionOrdinariaMesesArt80 topeOrdinarioMesesArt80\n  omega\n\n/-- La prescripción extraordinaria (1.5x) nunca excede 30 años (360 meses). -/\ntheorem extraordinaria_acotada_360_meses (penaMaximaAnios : Nat) :\n    prescripcionExtraordinariaMesesArt83 penaMaximaAnios ≤ 360 := by\n  unfold prescripcionExtraordinariaMesesArt83 prescripcionOrdinariaMesesArt80 topeOrdinarioMesesArt80\n  omega\n\n-- ============================================================================\n-- Legal CVE Demostrado con Contraejemplo Concreto\n-- ============================================================================\n\n/--\nLEGAL-CVE-2026-0015: Extinción anticipada por tope de suspensión de 1 año (Ley N.° 31751,\nmod. Art. 84° CP).\nPara un delito con pena máxima de 2 años (24 meses):\n- Prescripción ordinaria (Art. 80°): 24 meses (2 años).\n- Prescripción extraordinaria (Art. 83°): 36 meses (3 años).\n- Tope único de suspensión (Ley N.° 31751): +12 meses (1 año), aunque el proceso demore 24 meses.\nEl techo máximo absoluto de persecución es 48 meses (4 años), por debajo de una duración\nprocesal de 60 meses (5 años), forzando la prescripción automática de la acción penal.\n-/\ntheorem cve_cp_art84_tope_suspension_ley31751 :\n    prescripcionOrdinariaMesesArt80 2 = 24 ∧\n    prescripcionExtraordinariaMesesArt83 2 = 36 ∧\n    techoTotalConSuspensionMesesArt84 2 24 = 48 ∧\n    techoTotalConSuspensionMesesArt84 2 24 < 60 := by\n  decide\n\nend LexVerify.Audits.CodigoPenal"
+        },
+        {
+          "path": "lean/LexVerify/Core/UIT.lean",
+          "role": "core",
+          "lines": 41,
+          "theorem_count": 0,
+          "content": "import LexVerify.Core.Basic\n\nnamespace LexVerify.Core\n\n/-- Unidad Impositiva Tributaria (UIT) expressed in céntimos (S/ 1.00 = 100 céntimos). -/\nabbrev UITCentimos := MontoCentimos\n\n/--\nUIT vigente para el ejercicio 2025: S/ 5,350.00 = 535,000 céntimos.\nTrazabilidad: D.S. N.° 260-2024-EF, Art. 1, vigente desde 2025-01-01 (El Peruano).\n-/\ndef uit2025 : UITCentimos := 535000\n\n/--\nUIT vigente para el ejercicio 2026: S/ 5,500.00 = 550,000 céntimos.\nTrazabilidad: D.S. N.° 301-2025-EF, Art. 1, publicado 2025-12-17, vigente desde 2026-01-01 (El Peruano).\n-/\ndef uit2026 : UITCentimos := 550000\n\n/-- Compute an integer multiple of a UIT value in céntimos. -/\ndef multiplosUIT (n : Nat) (uit : UITCentimos) : MontoCentimos :=\n  n * uit\n\n/-- Convert scaled hundredths of céntimos (percentage points * céntimos) back to céntimos. -/\ndef desdeX100 (valorX100 : Nat) : MontoCentimos :=\n  valorX100 / 100\n\ntheorem multiplosUIT_mono (n : Nat) (uit₁ uit₂ : UITCentimos) (h : uit₁ ≤ uit₂) :\n    multiplosUIT n uit₁ ≤ multiplosUIT n uit₂ := by\n  simp only [multiplosUIT]\n  exact Nat.mul_le_mul_left n h\n\ntheorem multiplosUIT_add (a b : Nat) (uit : UITCentimos) :\n    multiplosUIT a uit + multiplosUIT b uit = multiplosUIT (a + b) uit := by\n  simp only [multiplosUIT]\n  exact (Nat.add_mul a b uit).symm\n\ntheorem uit2026_gt_uit2025 : uit2025 < uit2026 := by\n  decide\n\nend LexVerify.Core"
+        }
+      ],
+      "article_traceability": {
+        "80": {
+          "lean_file": "lean/LexVerify/Laws/CodigoPenal_635/PrescripcionPenal.lean",
+          "symbol": "LexVerify.Laws.CodigoPenal_635.prescripcionOrdinariaMesesArt80",
+          "leaf_symbol": "prescripcionOrdinariaMesesArt80",
+          "start_line": 40,
+          "end_line": 42
+        },
+        "83": {
+          "lean_file": "lean/LexVerify/Laws/CodigoPenal_635/PrescripcionPenal.lean",
+          "symbol": "LexVerify.Laws.CodigoPenal_635.prescripcionExtraordinariaMesesArt83",
+          "leaf_symbol": "prescripcionExtraordinariaMesesArt83",
+          "start_line": 44,
+          "end_line": 46
+        },
+        "84": {
+          "lean_file": "lean/LexVerify/Laws/CodigoPenal_635/PrescripcionPenal.lean",
+          "symbol": "LexVerify.Laws.CodigoPenal_635.techoTotalConSuspensionMesesArt84",
+          "leaf_symbol": "techoTotalConSuspensionMesesArt84",
+          "start_line": 48,
+          "end_line": 51
+        }
+      },
+      "cve_ids": [
+        "LEGAL-CVE-2026-0015"
+      ],
+      "stats": {
+        "articles": 3,
+        "incisos": 4,
+        "theorems": 3,
+        "cves": 1
+      }
+    },
+    {
+      "id": "cts_gratificaciones",
+      "registry_status": "auto_ingested",
+      "verification_status": "formalizado_auditado",
+      "source_format": "txt",
+      "canonical": {
+        "schema_version": "1.0.0",
+        "metadata": {
+          "id": "cts_gratificaciones",
+          "codigo_oficial": "D.S. N.° 001-97-TR (TUO CTS) y Ley N.° 27735 (Gratificaciones)",
+          "titulo": "Régimen de CTS (Jornada Mínima 4h) y Gratificaciones Legales (Mes Calendario Completo)",
+          "tipo": "tuo",
+          "entidad_emisora": "Ministerio de Trabajo y Congreso de la República",
+          "fecha_publicacion": "2002-05-28",
+          "fecha_vigencia": "2002-05-29",
+          "fecha_corte": "2026-12-16",
+          "fuente_oficial": "SPIJ / MTPE / Diario Oficial El Peruano",
+          "fuente_url": "https://spij.minjus.gob.pe/",
+          "archivo_raw": "data/raw/cts_ds_001_97_tr_y_gratificaciones_27735.txt"
+        },
+        "titulos": [
+          {
+            "numero": "I",
+            "titulo": "BENEFICIOS SOCIALES DEL RÉGIMEN PRIVADO",
+            "capitulos": [
+              {
+                "numero": "I",
+                "titulo": "JORNADA MÍNIMA PARA CTS Y MES COMPLETO PARA GRATIFICACIONES",
+                "articulos": [
+                  {
+                    "numero": "4",
+                    "epigrafe": "Requisito de jornada mínima para la CTS (D.S",
+                    "texto": "N.° 001-97-TR) Solo están comprendidos en el beneficio de Compensación por Tiempo de Servicios los trabajadores sujetos al régimen laboral de la actividad privada que cumplan una jornada mínima diaria promedio.",
+                    "incisos": [
+                      {
+                        "id": "4.1",
+                        "label": "1.",
+                        "texto": "El trabajador debe cumplir, cuando menos en promedio, una jornada mínima diaria de cuatro (4) horas, equivalente a doscientos cuarenta (240) minutos diarios.",
+                        "sub_incisos": [],
+                        "modificatorias": []
+                      },
+                      {
+                        "id": "4.2",
+                        "label": "2.",
+                        "texto": "Quien labore por debajo de cuatro (4) horas diarias promedio queda excluido íntegramente del depósito de CTS.",
+                        "sub_incisos": [],
+                        "modificatorias": []
+                      }
+                    ],
+                    "fecha_vigencia": "2002-05-29",
+                    "vigente": true,
+                    "modificatorias": [],
+                    "lean_symbol": "LexVerify.Laws.CTS_Gratificaciones.tieneDerechoCTSArt4"
+                  },
+                  {
+                    "numero": "6",
+                    "epigrafe": "Requisitos de mes calendario completo para Gratificaciones (Ley N.° 27735)",
+                    "texto": "Para tener derecho a la gratificación ordinaria o trunca en función de meses laborados se exige haber cumplido mes calendario completo.",
+                    "incisos": [
+                      {
+                        "id": "6.1",
+                        "label": "1.",
+                        "texto": "El trabajador debe haber laborado como mínimo un mes calendario completo en el semestre correspondiente para percibir cada sexto computable.",
+                        "sub_incisos": [],
+                        "modificatorias": []
+                      },
+                      {
+                        "id": "6.2",
+                        "label": "2.",
+                        "texto": "Las fracciones menores a un mes calendario completo (por ejemplo, veintinueve días laborados sin completar el mes) no otorgan pago proporcional de gratificación.",
+                        "sub_incisos": [],
+                        "modificatorias": []
+                      }
+                    ],
+                    "fecha_vigencia": "2002-05-29",
+                    "vigente": true,
+                    "modificatorias": [],
+                    "lean_symbol": "LexVerify.Laws.CTS_Gratificaciones.mesesComputablesGratificacionArt6"
+                  }
+                ]
+              }
+            ],
+            "articulos_directos": []
+          }
+        ],
+        "disposiciones_complementarias": [
+          {
+            "categoria": "final",
+            "numero": "PRIMERA",
+            "texto": "Tanto el umbral de cuatro horas diarias en CTS como el requisito de mes calendario completo en gratificaciones generan discontinuidades tipo todo-o-nada frente a reducciones mínimas de jornada o días trabajados.",
+            "fecha_vigencia": "2002-05-29"
+          }
+        ],
+        "historial_modificatorias": [
+          {
+            "norma_modificatoria": "Ley N.° 27735 / D.S. N.° 001-97-TR",
+            "articulo_modificatorio": "Art. 4 CTS y Art. 6 Gratificaciones",
+            "fecha_publicacion": "2002-05-28",
+            "fecha_vigencia": "2002-05-29",
+            "tipo_cambio": "creacion",
+            "resumen": "Exige jornada mínima de 4 horas diarias para CTS y meses calendario completos para gratificaciones.",
+            "fuente_url": null
+          }
+        ]
+      },
+      "lean_files": [
+        {
+          "path": "lean/LexVerify/Laws/CTS_Gratificaciones/BeneficiosSociales.lean",
+          "role": "law",
+          "lines": 49,
+          "theorem_count": 0,
+          "content": "import LexVerify.Core\n\nnamespace LexVerify.Laws.CTS_Gratificaciones\n\nopen LexVerify.Core\n\n/-- Trazabilidad: D.S. N.° 001-97-TR (TUO CTS), Art. 4° (jornada mínima de 4 horas). -/\ndef refArt4_CTS : NormRef :=\n  { ley := \"D.S. N.° 001-97-TR (TUO CTS)\"\n  , articulo := \"Art. 4°\"\n  , inciso := none\n  , fechaVigencia := \"1997-03-01\"\n  , fuente := \"SPIJ / MTPE / El Peruano\"\n  }\n\n/-- Trazabilidad: Ley N.° 27735 (Gratificaciones), Art. 6° (mes calendario completo). -/\ndef refArt6_Gratificaciones : NormRef :=\n  { ley := \"Ley N.° 27735\"\n  , articulo := \"Art. 6°\"\n  , inciso := none\n  , fechaVigencia := \"2002-05-29\"\n  , fuente := \"SPIJ / MTPE / El Peruano\"\n  }\n\n/-- Jornada mínima diaria promedio exigida para CTS: 4 horas = 240 minutos (Art. 4°). -/\ndef jornadaMinimaCTSMinutos : Nat := 240\n\n/-- Verifica acceso a CTS según jornada diaria promedio en minutos (Art. 4°). -/\ndef tieneDerechoCTSArt4 (minutosDiariosPromedio : Nat) : Bool :=\n  decide (jornadaMinimaCTSMinutos ≤ minutosDiariosPromedio)\n\n/-- Depósito semestral de CTS en céntimos según jornada y meses completos del semestre. -/\ndef depositoCTSSemestralCentimos (remuneracionComputableCentimos : MontoCentimos)\n    (minutosDiariosPromedio mesesCompletosSemestre : Nat) : MontoCentimos :=\n  if tieneDerechoCTSArt4 minutosDiariosPromedio then\n    (remuneracionComputableCentimos * min mesesCompletosSemestre 6) / 12\n  else\n    0\n\n/-- Meses calendario completos computables en un mes de 30 días para gratificación (Art. 6°). -/\ndef mesesComputablesEnMesCalendarioArt6 (diasLaboradosEnMes : Nat) : Nat :=\n  if 30 ≤ diasLaboradosEnMes then 1 else 0\n\n/-- Gratificación computable en céntimos para un periodo de un mes calendario (sexto). -/\ndef gratificacionSextoCentimosArt6 (remuneracionCentimos : MontoCentimos)\n    (diasLaboradosEnMes : Nat) : MontoCentimos :=\n  (remuneracionCentimos * mesesComputablesEnMesCalendarioArt6 diasLaboradosEnMes) / 6\n\nend LexVerify.Laws.CTS_Gratificaciones"
+        },
+        {
+          "path": "lean/LexVerify/Audits/CTS_Gratificaciones_Audit.lean",
+          "role": "audit",
+          "lines": 46,
+          "theorem_count": 3,
+          "content": "import LexVerify.Laws.CTS_Gratificaciones\n\nnamespace LexVerify.Audits.CTS_Gratificaciones\n\nopen LexVerify.Core\nopen LexVerify.Laws.CTS_Gratificaciones\n\n-- ============================================================================\n-- Invariantes Positivos Verificados (CTS y Gratificaciones)\n-- ============================================================================\n\n/-- Cualquier trabajador con promedio diario inferior a 240 minutos (4h) recibe 0 CTS. -/\ntheorem cts_bajo_240_min_es_cero (remuneracion : MontoCentimos) (mins meses : Nat)\n    (h : mins < 240) :\n    depositoCTSSemestralCentimos remuneracion mins meses = 0 := by\n  unfold depositoCTSSemestralCentimos tieneDerechoCTSArt4 jornadaMinimaCTSMinutos\n  have hFalse : decide (240 ≤ mins) = false := decide_eq_false (by omega)\n  simp [hFalse]\n\n/-- Toda fracción inferior a 30 días calendario en el mes genera 0 gratificación computable. -/\ntheorem gratificacion_incompleta_es_cero (remuneracion : MontoCentimos) (dias : Nat)\n    (h : dias < 30) :\n    gratificacionSextoCentimosArt6 remuneracion dias = 0 := by\n  unfold gratificacionSextoCentimosArt6 mesesComputablesEnMesCalendarioArt6\n  have hNot : ¬ (30 ≤ dias) := by omega\n  simp [hNot]\n\n-- ============================================================================\n-- Legal CVE Demostrado con Contraejemplo Concreto\n-- ============================================================================\n\n/--\nLEGAL-CVE-2026-0016: Acantilado todo-o-nada en beneficios sociales por 1 minuto de jornada (CTS,\nD.S. N.° 001-97-TR Art. 4°) o 1 día calendario (Gratificaciones, Ley N.° 27735 Art. 6°).\nCon remuneración mensual computable de S/ 3,000.00 (300,000 céntimos):\n- 239 min/día (3h 59m) → S/ 0.00 de CTS semestral; 240 min/día (4h 00m) → S/ 1,500.00.\n- 29 días laborados en el mes → S/ 0.00 de sexto de gratificación; 30 días → S/ 500.00.\n-/\ntheorem cve_cts_gratificaciones_acantilado_parcial :\n    depositoCTSSemestralCentimos 300000 239 6 = 0 ∧\n    depositoCTSSemestralCentimos 300000 240 6 = 150000 ∧\n    gratificacionSextoCentimosArt6 300000 29 = 0 ∧\n    gratificacionSextoCentimosArt6 300000 30 = 50000 := by\n  decide\n\nend LexVerify.Audits.CTS_Gratificaciones"
+        },
+        {
+          "path": "lean/LexVerify/Core/UIT.lean",
+          "role": "core",
+          "lines": 41,
+          "theorem_count": 0,
+          "content": "import LexVerify.Core.Basic\n\nnamespace LexVerify.Core\n\n/-- Unidad Impositiva Tributaria (UIT) expressed in céntimos (S/ 1.00 = 100 céntimos). -/\nabbrev UITCentimos := MontoCentimos\n\n/--\nUIT vigente para el ejercicio 2025: S/ 5,350.00 = 535,000 céntimos.\nTrazabilidad: D.S. N.° 260-2024-EF, Art. 1, vigente desde 2025-01-01 (El Peruano).\n-/\ndef uit2025 : UITCentimos := 535000\n\n/--\nUIT vigente para el ejercicio 2026: S/ 5,500.00 = 550,000 céntimos.\nTrazabilidad: D.S. N.° 301-2025-EF, Art. 1, publicado 2025-12-17, vigente desde 2026-01-01 (El Peruano).\n-/\ndef uit2026 : UITCentimos := 550000\n\n/-- Compute an integer multiple of a UIT value in céntimos. -/\ndef multiplosUIT (n : Nat) (uit : UITCentimos) : MontoCentimos :=\n  n * uit\n\n/-- Convert scaled hundredths of céntimos (percentage points * céntimos) back to céntimos. -/\ndef desdeX100 (valorX100 : Nat) : MontoCentimos :=\n  valorX100 / 100\n\ntheorem multiplosUIT_mono (n : Nat) (uit₁ uit₂ : UITCentimos) (h : uit₁ ≤ uit₂) :\n    multiplosUIT n uit₁ ≤ multiplosUIT n uit₂ := by\n  simp only [multiplosUIT]\n  exact Nat.mul_le_mul_left n h\n\ntheorem multiplosUIT_add (a b : Nat) (uit : UITCentimos) :\n    multiplosUIT a uit + multiplosUIT b uit = multiplosUIT (a + b) uit := by\n  simp only [multiplosUIT]\n  exact (Nat.add_mul a b uit).symm\n\ntheorem uit2026_gt_uit2025 : uit2025 < uit2026 := by\n  decide\n\nend LexVerify.Core"
+        }
+      ],
+      "article_traceability": {
+        "4": {
+          "lean_file": "lean/LexVerify/Laws/CTS_Gratificaciones/BeneficiosSociales.lean",
+          "symbol": "LexVerify.Laws.CTS_Gratificaciones.tieneDerechoCTSArt4",
+          "leaf_symbol": "tieneDerechoCTSArt4",
+          "start_line": 28,
+          "end_line": 30
+        }
+      },
+      "cve_ids": [
+        "LEGAL-CVE-2026-0016"
+      ],
+      "stats": {
+        "articles": 2,
+        "incisos": 4,
+        "theorems": 3,
+        "cves": 1
+      }
+    },
+    {
+      "id": "igv_nrus",
+      "registry_status": "auto_ingested",
+      "verification_status": "formalizado_auditado",
+      "source_format": "txt",
+      "canonical": {
+        "schema_version": "1.0.0",
+        "metadata": {
+          "id": "igv_nrus",
+          "codigo_oficial": "D.S. N.° 055-99-EF (TUO IGV) y D.L. N.° 937 (Nuevo RUS)",
+          "titulo": "Régimen del IGV-IPM (18%) y Nuevo Régimen Único Simplificado (Categorías 1 y 2)",
+          "tipo": "tuo",
+          "entidad_emisora": "Ministerio de Economía y Finanzas / SUNAT",
+          "fecha_publicacion": "2003-11-14",
+          "fecha_vigencia": "2004-01-01",
+          "fecha_corte": "2026-12-16",
+          "fuente_oficial": "SUNAT / MEF / Diario Oficial El Peruano",
+          "fuente_url": "https://spij.minjus.gob.pe/",
+          "archivo_raw": "data/raw/igv_ds_055_99_ef_y_nrus_dl_937.txt"
+        },
+        "titulos": [
+          {
+            "numero": "I",
+            "titulo": "TRIBUTACIÓN DE PEQUEÑOS CONTRIBUYENTES Y RÉGIMEN GENERAL DE IGV",
+            "capitulos": [
+              {
+                "numero": "I",
+                "titulo": "CATEGORÍAS DEL NUEVO RUS Y TASA COMBINADA DE IGV-IPM",
+                "articulos": [
+                  {
+                    "numero": "7",
+                    "epigrafe": "Categorías y cuotas mensuales del Nuevo RUS (D.L",
+                    "texto": "N.° 937) Los sujetos del Nuevo Régimen Único Simplificado ubicados en las categorías generales tributan una cuota mensual fija según sus ingresos brutos o adquisiciones mensuales:",
+                    "incisos": [
+                      {
+                        "id": "7.1",
+                        "label": "1.",
+                        "texto": "Categoría 1: hasta cinco mil soles (S/ 5,000) de ingresos brutos o adquisiciones mensuales, con cuota mensual fija de veinte soles (S/ 20).",
+                        "sub_incisos": [],
+                        "modificatorias": []
+                      },
+                      {
+                        "id": "7.2",
+                        "label": "2.",
+                        "texto": "Categoría 2: más de cinco mil soles (S/ 5,000) y hasta ocho mil soles (S/ 8,000) mensuales, con cuota mensual fija de cincuenta soles (S/ 50).",
+                        "sub_incisos": [],
+                        "modificatorias": []
+                      },
+                      {
+                        "id": "7.3",
+                        "label": "3.",
+                        "texto": "Superar el tope mensual de ocho mil soles (S/ 8,000) o los límites anuales excluye al contribuyente del Nuevo RUS hacia regímenes con IGV.",
+                        "sub_incisos": [],
+                        "modificatorias": []
+                      }
+                    ],
+                    "fecha_vigencia": "2004-01-01",
+                    "vigente": true,
+                    "modificatorias": [],
+                    "lean_symbol": "LexVerify.Laws.IGV_NRUS.cuotaNuevoRusCentimosArt7"
+                  },
+                  {
+                    "numero": "17",
+                    "epigrafe": "Tasa del Impuesto General a las Ventas e IPM (D.S",
+                    "texto": "N.° 055-99-EF y Ley N.° 29666) Las operaciones gravadas con el Impuesto General a las Ventas están afectas a la tasa combinada general aplicable sobre la base imponible:",
+                    "incisos": [
+                      {
+                        "id": "17.1",
+                        "label": "1.",
+                        "texto": "La tasa del IGV asciende a dieciséis por ciento (16%).",
+                        "sub_incisos": [],
+                        "modificatorias": []
+                      },
+                      {
+                        "id": "17.2",
+                        "label": "2.",
+                        "texto": "Adicionalmente se aplica dos por ciento (2%) por Impuesto de Promoción Municipal (IPM), totalizando dieciocho por ciento (18%) de impuesto bruto sobre ventas mensuales.",
+                        "sub_incisos": [],
+                        "modificatorias": []
+                      }
+                    ],
+                    "fecha_vigencia": "2004-01-01",
+                    "vigente": true,
+                    "modificatorias": [],
+                    "lean_symbol": "LexVerify.Laws.IGV_NRUS.igvBrutoCentimosArt17"
+                  }
+                ]
+              }
+            ],
+            "articulos_directos": []
+          }
+        ],
+        "disposiciones_complementarias": [
+          {
+            "categoria": "final",
+            "numero": "PRIMERA",
+            "texto": "Un incremento marginal de un sol sobre S/ 8,000 mensuales expulsa al microempresario del Nuevo RUS (S/ 50 de cuota única) hacia tributación con 18% de IGV-IPM bruto sobre el íntegro de ventas gravadas.",
+            "fecha_vigencia": "2004-01-01"
+          }
+        ],
+        "historial_modificatorias": [
+          {
+            "norma_modificatoria": "D.L. N.° 937 y Ley N.° 29666",
+            "articulo_modificatorio": "Art. 7 Nuevo RUS y Art. 17 TUO IGV",
+            "fecha_publicacion": "2011-02-20",
+            "fecha_vigencia": "2011-03-01",
+            "tipo_cambio": "modificacion",
+            "resumen": "Fija cuotas de S/ 20 y S/ 50 hasta S/ 8,000 en Nuevo RUS y 16% IGV + 2% IPM en régimen general.",
+            "fuente_url": null
+          }
+        ]
+      },
+      "lean_files": [
+        {
+          "path": "lean/LexVerify/Laws/IGV_NRUS/TributosMype.lean",
+          "role": "law",
+          "lines": 47,
+          "theorem_count": 0,
+          "content": "import LexVerify.Core\n\nnamespace LexVerify.Laws.IGV_NRUS\n\nopen LexVerify.Core\n\n/-- Trazabilidad: D.L. N.° 937 (Nuevo RUS), Art. 7° (Categorías 1 y 2). -/\ndef refArt7_NRUS : NormRef :=\n  { ley := \"D.L. N.° 937 (Nuevo RUS)\"\n  , articulo := \"Art. 7°\"\n  , inciso := some \"Categorías 1 y 2\"\n  , fechaVigencia := \"2004-01-01\"\n  , fuente := \"SUNAT / SPIJ / El Peruano\"\n  }\n\n/-- Trazabilidad: D.S. N.° 055-99-EF (TUO IGV) y Ley N.° 29666, Art. 17° (16% IGV + 2% IPM). -/\ndef refArt17_IGV : NormRef :=\n  { ley := \"D.S. N.° 055-99-EF (TUO IGV)\"\n  , articulo := \"Art. 17°\"\n  , inciso := none\n  , fechaVigencia := \"2011-03-01\"\n  , fuente := \"SUNAT / SPIJ / El Peruano\"\n  }\n\n/-- Tasa combinada vigente de IGV (16%) + IPM (2%) = 18%. -/\ndef tasaCombinadaIGVPct : Nat := 18\n\n/-- Cuota fija mensual en céntimos del Nuevo RUS (Art. 7°); `none` si excede S/ 8,000.00. -/\ndef cuotaNuevoRusCentimosArt7 (ingresosMensualesCentimos : MontoCentimos) : Option MontoCentimos :=\n  if ingresosMensualesCentimos ≤ 500000 then\n    some 2000\n  else if ingresosMensualesCentimos ≤ 800000 then\n    some 5000\n  else\n    none\n\n/-- Débito bruto mensual del IGV-IPM (18%) en céntimos sobre ventas gravadas (Art. 17°). -/\ndef igvBrutoCentimosArt17 (ventasGravadasCentimos : MontoCentimos) : MontoCentimos :=\n  (ventasGravadasCentimos * tasaCombinadaIGVPct) / 100\n\n/-- Obligación tributaria mensual mínima (sin crédito fiscal) al permanecer o salir del Nuevo RUS. -/\ndef obligacionMensualBrutaCentimos (ventasMensualesCentimos : MontoCentimos) : MontoCentimos :=\n  match cuotaNuevoRusCentimosArt7 ventasMensualesCentimos with\n  | some cuota => cuota\n  | none => igvBrutoCentimosArt17 ventasMensualesCentimos\n\nend LexVerify.Laws.IGV_NRUS"
+        },
+        {
+          "path": "lean/LexVerify/Audits/IGV_NRUS_Audit.lean",
+          "role": "audit",
+          "lines": 39,
+          "theorem_count": 2,
+          "content": "import LexVerify.Laws.IGV_NRUS\n\nnamespace LexVerify.Audits.IGV_NRUS\n\nopen LexVerify.Core\nopen LexVerify.Laws.IGV_NRUS\n\n-- ============================================================================\n-- Invariantes Positivos Verificados (Nuevo RUS y TUO IGV)\n-- ============================================================================\n\n/-- Dentro del Nuevo RUS, la cuota de Categoría 1 (S/ 20) es estrictamente menor que Categoría 2 (S/ 50). -/\ntheorem nrus_cat1_menor_cat2 (v1 v2 : Nat)\n    (h1 : v1 ≤ 500000) (h2 : 500000 < v2) (h3 : v2 ≤ 800000) :\n    obligacionMensualBrutaCentimos v1 < obligacionMensualBrutaCentimos v2 := by\n  unfold obligacionMensualBrutaCentimos cuotaNuevoRusCentimosArt7\n  have hle1 : v1 ≤ 500000 := h1\n  have hnot : ¬ (v2 ≤ 500000) := by omega\n  have hle2 : v2 ≤ 800000 := h3\n  simp [hle1, hnot, hle2]\n\n-- ============================================================================\n-- Legal CVE Demostrado con Contraejemplo Concreto\n-- ============================================================================\n\n/--\nLEGAL-CVE-2026-0017: Acantilado tributario >28x al superar en S/ 1.00 el tope del Nuevo RUS\n(D.L. N.° 937 Art. 7° vs D.S. N.° 055-99-EF Art. 17°).\n- Con S/ 8,000.00 de ventas mensuales (800,000 céntimos): cuota única Nuevo RUS = S/ 50.00 (5,000 céntimos).\n- Con S/ 8,001.00 (800,100 céntimos): expulsión del Nuevo RUS y débito bruto IGV-IPM del 18%\n  = S/ 1,440.18 (144,018 céntimos), multiplicando por más de 28 veces la obligación bruta mensual.\n-/\ntheorem cve_nrus_igv_acantilado_tributario :\n    obligacionMensualBrutaCentimos 800000 = 5000 ∧\n    obligacionMensualBrutaCentimos 800100 = 144018 ∧\n    obligacionMensualBrutaCentimos 800100 > 28 * obligacionMensualBrutaCentimos 800000 := by\n  decide\n\nend LexVerify.Audits.IGV_NRUS"
+        },
+        {
+          "path": "lean/LexVerify/Core/UIT.lean",
+          "role": "core",
+          "lines": 41,
+          "theorem_count": 0,
+          "content": "import LexVerify.Core.Basic\n\nnamespace LexVerify.Core\n\n/-- Unidad Impositiva Tributaria (UIT) expressed in céntimos (S/ 1.00 = 100 céntimos). -/\nabbrev UITCentimos := MontoCentimos\n\n/--\nUIT vigente para el ejercicio 2025: S/ 5,350.00 = 535,000 céntimos.\nTrazabilidad: D.S. N.° 260-2024-EF, Art. 1, vigente desde 2025-01-01 (El Peruano).\n-/\ndef uit2025 : UITCentimos := 535000\n\n/--\nUIT vigente para el ejercicio 2026: S/ 5,500.00 = 550,000 céntimos.\nTrazabilidad: D.S. N.° 301-2025-EF, Art. 1, publicado 2025-12-17, vigente desde 2026-01-01 (El Peruano).\n-/\ndef uit2026 : UITCentimos := 550000\n\n/-- Compute an integer multiple of a UIT value in céntimos. -/\ndef multiplosUIT (n : Nat) (uit : UITCentimos) : MontoCentimos :=\n  n * uit\n\n/-- Convert scaled hundredths of céntimos (percentage points * céntimos) back to céntimos. -/\ndef desdeX100 (valorX100 : Nat) : MontoCentimos :=\n  valorX100 / 100\n\ntheorem multiplosUIT_mono (n : Nat) (uit₁ uit₂ : UITCentimos) (h : uit₁ ≤ uit₂) :\n    multiplosUIT n uit₁ ≤ multiplosUIT n uit₂ := by\n  simp only [multiplosUIT]\n  exact Nat.mul_le_mul_left n h\n\ntheorem multiplosUIT_add (a b : Nat) (uit : UITCentimos) :\n    multiplosUIT a uit + multiplosUIT b uit = multiplosUIT (a + b) uit := by\n  simp only [multiplosUIT]\n  exact (Nat.add_mul a b uit).symm\n\ntheorem uit2026_gt_uit2025 : uit2025 < uit2026 := by\n  decide\n\nend LexVerify.Core"
+        }
+      ],
+      "article_traceability": {
+        "7": {
+          "lean_file": "lean/LexVerify/Laws/IGV_NRUS/TributosMype.lean",
+          "symbol": "LexVerify.Laws.IGV_NRUS.cuotaNuevoRusCentimosArt7",
+          "leaf_symbol": "cuotaNuevoRusCentimosArt7",
+          "start_line": 28,
+          "end_line": 35
+        },
+        "17": {
+          "lean_file": "lean/LexVerify/Laws/IGV_NRUS/TributosMype.lean",
+          "symbol": "LexVerify.Laws.IGV_NRUS.igvBrutoCentimosArt17",
+          "leaf_symbol": "igvBrutoCentimosArt17",
+          "start_line": 37,
+          "end_line": 39
+        }
+      },
+      "cve_ids": [
+        "LEGAL-CVE-2026-0017"
+      ],
+      "stats": {
+        "articles": 2,
+        "incisos": 5,
+        "theorems": 2,
+        "cves": 1
+      }
+    },
+    {
+      "id": "ley_electoral_26859",
+      "registry_status": "auto_ingested",
+      "verification_status": "formalizado_auditado",
+      "source_format": "txt",
+      "canonical": {
+        "schema_version": "1.0.0",
+        "metadata": {
+          "id": "ley_electoral_26859",
+          "codigo_oficial": "Ley N.° 26859 (Ley Orgánica de Elecciones)",
+          "titulo": "Ley Orgánica de Elecciones (Valla Electoral 5% y Primera Vuelta Presidencial)",
+          "tipo": "ley",
+          "entidad_emisora": "Congreso de la República",
+          "fecha_publicacion": "1997-10-01",
+          "fecha_vigencia": "1997-10-02",
+          "fecha_corte": "2026-12-16",
+          "fuente_oficial": "SPIJ / JNE / Diario Oficial El Peruano",
+          "fuente_url": "https://spij.minjus.gob.pe/",
+          "archivo_raw": "data/raw/ley_electoral_26859.txt"
+        },
+        "titulos": [
+          {
+            "numero": "I",
+            "titulo": "BARRERA ELECTORAL Y PROCLAMACIÓN PRESIDENCIAL",
+            "capitulos": [
+              {
+                "numero": "I",
+                "titulo": "REGLAS DE REPRESENTACIÓN Y MAYORÍA ABSOLUTA",
+                "articulos": [
+                  {
+                    "numero": "20",
+                    "epigrafe": "Barrera electoral para representación parlamentaria",
+                    "texto": "Para acceder al procedimiento de distribución de escaños del Congreso de la República, las organizaciones políticas deben superar la valla electoral legal:",
+                    "incisos": [
+                      {
+                        "id": "20.1",
+                        "label": "1.",
+                        "texto": "Alcanzar al menos cinco por ciento (5%) de los votos válidos a nivel nacional, o superar el mínimo alternativo de escaños en más de una circunscripción según norma vigente.",
+                        "sub_incisos": [],
+                        "modificatorias": []
+                      },
+                      {
+                        "id": "20.2",
+                        "label": "2.",
+                        "texto": "Las listas que obtienen estrictamente menos del cinco por ciento (5%) de votos válidos nacionales quedan excluidas de la asignación por porcentaje nacional.",
+                        "sub_incisos": [],
+                        "modificatorias": []
+                      }
+                    ],
+                    "fecha_vigencia": "1997-10-02",
+                    "vigente": true,
+                    "modificatorias": [],
+                    "lean_symbol": "LexVerify.Laws.LeyElectoral_26859.superaValla5PctArt20"
+                  },
+                  {
+                    "numero": "111",
+                    "epigrafe": "Mayoría requerida en primera vuelta presidencial",
+                    "texto": "Para resultar elegido Presidente de la República en primera vuelta se exige mayoría absoluta sobre votos válidos:",
+                    "incisos": [
+                      {
+                        "id": "111.1",
+                        "label": "1.",
+                        "texto": "La fórmula presidencial ganadora debe obtener más de la mitad (más del 50%) de los votos válidos emitidos, sin computar votos nulos ni en blanco.",
+                        "sub_incisos": [],
+                        "modificatorias": []
+                      },
+                      {
+                        "id": "111.2",
+                        "label": "2.",
+                        "texto": "De no alcanzarse dicho umbral, las dos fórmulas con mayor votación pasan a segunda vuelta electoral.",
+                        "sub_incisos": [],
+                        "modificatorias": []
+                      }
+                    ],
+                    "fecha_vigencia": "1997-10-02",
+                    "vigente": true,
+                    "modificatorias": [],
+                    "lean_symbol": "LexVerify.Laws.LeyElectoral_26859.ganaEnPrimeraVueltaArt111"
+                  }
+                ]
+              }
+            ],
+            "articulos_directos": []
+          }
+        ],
+        "disposiciones_complementarias": [
+          {
+            "categoria": "final",
+            "numero": "PRIMERA",
+            "texto": "Bajo fragmentación extrema de veintiuna o más listas simétricas por debajo del 5%, ninguna lista supera la valla nacional porcentual pese a sumar el 100% de los votos válidos.",
+            "fecha_vigencia": "1997-10-02"
+          }
+        ],
+        "historial_modificatorias": [
+          {
+            "norma_modificatoria": "Ley N.° 28617 / Ley N.° 26859",
+            "articulo_modificatorio": "Art. 20 y Art. 111",
+            "fecha_publicacion": "2005-10-29",
+            "fecha_vigencia": "2005-10-30",
+            "tipo_cambio": "modificacion",
+            "resumen": "Consolida barrera electoral del 5% de votos válidos para asignación parlamentaria y >50% en primera vuelta.",
+            "fuente_url": null
+          }
+        ]
+      },
+      "lean_files": [
+        {
+          "path": "lean/LexVerify/Laws/LeyElectoral_26859/VallaElectoral.lean",
+          "role": "law",
+          "lines": 37,
+          "theorem_count": 0,
+          "content": "import LexVerify.Core\n\nnamespace LexVerify.Laws.LeyElectoral_26859\n\nopen LexVerify.Core\n\n/-- Trazabilidad: Ley N.° 26859 (Ley Orgánica de Elecciones), Art. 20° (valla electoral 5%). -/\ndef refArt20_LOE : NormRef :=\n  { ley := \"Ley N.° 26859\"\n  , articulo := \"Art. 20°\"\n  , inciso := none\n  , fechaVigencia := \"1997-10-02\"\n  , fuente := \"SPIJ / JNE / El Peruano\"\n  }\n\n/-- Trazabilidad: Ley N.° 26859, Art. 111° (mayoría absoluta en primera vuelta presidencial). -/\ndef refArt111_LOE : NormRef :=\n  { ley := \"Ley N.° 26859\"\n  , articulo := \"Art. 111°\"\n  , inciso := none\n  , fechaVigencia := \"1997-10-02\"\n  , fuente := \"SPIJ / JNE / El Peruano\"\n  }\n\n/-- Verifica si una lista alcanza al menos el 5% de los votos válidos (`20 * votos ≥ total`, Art. 20°). -/\ndef superaValla5PctArt20 (votosLista votosValidosTotales : Nat) : Bool :=\n  decide (0 < votosValidosTotales ∧ 20 * votosLista ≥ votosValidosTotales)\n\n/-- Verifica si una fórmula gana en primera vuelta presidencial (`> 50%`, Art. 111°). -/\ndef ganaEnPrimeraVueltaArt111 (votosFormula votosValidosTotales : Nat) : Bool :=\n  decide (0 < votosValidosTotales ∧ 2 * votosFormula > votosValidosTotales)\n\n/-- Cuenta cuántas listas de un escrutinio superan la barrera porcentual del 5%. -/\ndef cuantasSuperanVallaArt20 (votosPorLista : List Nat) (votosValidosTotales : Nat) : Nat :=\n  (votosPorLista.filter (fun v => superaValla5PctArt20 v votosValidosTotales)).length\n\nend LexVerify.Laws.LeyElectoral_26859"
+        },
+        {
+          "path": "lean/LexVerify/Audits/LeyElectoral_Audit.lean",
+          "role": "audit",
+          "lines": 38,
+          "theorem_count": 2,
+          "content": "import LexVerify.Laws.LeyElectoral_26859\n\nnamespace LexVerify.Audits.LeyElectoral\n\nopen LexVerify.Laws.LeyElectoral_26859\n\n-- ============================================================================\n-- Invariantes Positivos Verificados (Ley N.° 26859)\n-- ============================================================================\n\n/-- Toda votación que alcanza >50% en primera vuelta presidencial supera automáticamente el 5%. -/\ntheorem primera_vuelta_implica_supera_valla (votos total : Nat)\n    (h : ganaEnPrimeraVueltaArt111 votos total = true) :\n    superaValla5PctArt20 votos total = true := by\n  unfold ganaEnPrimeraVueltaArt111 at h\n  unfold superaValla5PctArt20\n  have hp : 0 < total ∧ 2 * votos > total := of_decide_eq_true h\n  exact decide_eq_true ⟨hp.1, by omega⟩\n\n-- ============================================================================\n-- Legal CVE Demostrado con Contraejemplo Concreto\n-- ============================================================================\n\n/--\nLEGAL-CVE-2026-0018: Exclusión total en la barrera del 5% por fragmentación multipartidaria\n(Ley N.° 26859, Art. 20°).\nCon 21 listas que obtienen 100 votos válidos cada una (total 2,100 votos válidos = 4.76% c/u):\n- El 100% de los votos válidos emitidos (2,100) se concentra en esas 21 listas.\n- Exactamente 0 listas alcanzan la valla porcentual del 5% nacional (`20 * 100 < 2,100`),\n  dejando un vacío de asignación en el criterio porcentual puro sin regla de respaldo.\n-/\ntheorem cve_loe_art20_paradoja_fragmentacion_5pct :\n    cuantasSuperanVallaArt20 (List.replicate 21 100) 2100 = 0 ∧\n    (List.replicate 21 100).sum = 2100 ∧\n    superaValla5PctArt20 100 2100 = false := by\n  decide\n\nend LexVerify.Audits.LeyElectoral"
+        },
+        {
+          "path": "lean/LexVerify/Core/UIT.lean",
+          "role": "core",
+          "lines": 41,
+          "theorem_count": 0,
+          "content": "import LexVerify.Core.Basic\n\nnamespace LexVerify.Core\n\n/-- Unidad Impositiva Tributaria (UIT) expressed in céntimos (S/ 1.00 = 100 céntimos). -/\nabbrev UITCentimos := MontoCentimos\n\n/--\nUIT vigente para el ejercicio 2025: S/ 5,350.00 = 535,000 céntimos.\nTrazabilidad: D.S. N.° 260-2024-EF, Art. 1, vigente desde 2025-01-01 (El Peruano).\n-/\ndef uit2025 : UITCentimos := 535000\n\n/--\nUIT vigente para el ejercicio 2026: S/ 5,500.00 = 550,000 céntimos.\nTrazabilidad: D.S. N.° 301-2025-EF, Art. 1, publicado 2025-12-17, vigente desde 2026-01-01 (El Peruano).\n-/\ndef uit2026 : UITCentimos := 550000\n\n/-- Compute an integer multiple of a UIT value in céntimos. -/\ndef multiplosUIT (n : Nat) (uit : UITCentimos) : MontoCentimos :=\n  n * uit\n\n/-- Convert scaled hundredths of céntimos (percentage points * céntimos) back to céntimos. -/\ndef desdeX100 (valorX100 : Nat) : MontoCentimos :=\n  valorX100 / 100\n\ntheorem multiplosUIT_mono (n : Nat) (uit₁ uit₂ : UITCentimos) (h : uit₁ ≤ uit₂) :\n    multiplosUIT n uit₁ ≤ multiplosUIT n uit₂ := by\n  simp only [multiplosUIT]\n  exact Nat.mul_le_mul_left n h\n\ntheorem multiplosUIT_add (a b : Nat) (uit : UITCentimos) :\n    multiplosUIT a uit + multiplosUIT b uit = multiplosUIT (a + b) uit := by\n  simp only [multiplosUIT]\n  exact (Nat.add_mul a b uit).symm\n\ntheorem uit2026_gt_uit2025 : uit2025 < uit2026 := by\n  decide\n\nend LexVerify.Core"
+        }
+      ],
+      "article_traceability": {
+        "20": {
+          "lean_file": "lean/LexVerify/Laws/LeyElectoral_26859/VallaElectoral.lean",
+          "symbol": "LexVerify.Laws.LeyElectoral_26859.superaValla5PctArt20",
+          "leaf_symbol": "superaValla5PctArt20",
+          "start_line": 25,
+          "end_line": 27
+        },
+        "111": {
+          "lean_file": "lean/LexVerify/Laws/LeyElectoral_26859/VallaElectoral.lean",
+          "symbol": "LexVerify.Laws.LeyElectoral_26859.ganaEnPrimeraVueltaArt111",
+          "leaf_symbol": "ganaEnPrimeraVueltaArt111",
+          "start_line": 29,
+          "end_line": 31
+        }
+      },
+      "cve_ids": [
+        "LEGAL-CVE-2026-0018"
+      ],
+      "stats": {
+        "articles": 2,
+        "incisos": 4,
+        "theorems": 2,
+        "cves": 1
+      }
     }
   ],
   "cves": [
@@ -2423,6 +3361,215 @@
         "code": "/--\nLEGAL-CVE-2026-0012: Fragmentación heterogénea de plazos impugnatorios y de respuesta\nentre cuatro regímenes legales peruanos (LPAG, Código Tributario, D.L. 728 y Consumo):\n- 15 días hábiles: Recursos LPAG (Art. 218.2), Apelación Tributaria (Art. 146°),\n  y Respuesta a Reclamos de Consumo (Ley 31435, Art. 24.1).\n- 20 días hábiles: Reclamación Tributaria ante SUNAT (Art. 137°).\n- 22 días hábiles semanales equivalentes: Caducidad Laboral D.L. 728 (30 días naturales, Art. 36°).\n- 30 días hábiles: Apelación LPAG (Art. 218.2).\n-/\ntheorem cve_crosslaw_fragmentacion_plazos_impugnacion :\n    plazoApelacionTFHabiles = plazoInterposicionRecursoHabiles ∧\n    plazoInterposicionRecursoHabiles = plazoRespuestaReclamoHabiles ∧\n    plazoInterposicionRecursoHabiles < plazoReclamacionHabiles ∧\n    plazoReclamacionHabiles < diasHabilesEnPeriodo plazoCaducidadNaturales ∧\n    diasHabilesEnPeriodo plazoCaducidadNaturales < plazoResolucionRecurso .apelacion := by\n  decide"
       },
       "markdown_report": "# LEGAL-CVE-2026-0012: Fragmentación Cross-Law de plazos ciudadanos de defensa (15, 20, 22 hábiles / 30 naturales y 30 hábiles)\n\n| Campo | Valor |\n| :--- | :--- |\n| **ID** | `LEGAL-CVE-2026-0012` |\n| **Estado** | `verificado` |\n| **Severidad** | Media (`media`) |\n| **Categoría** | `error_plazo` |\n| **Norma Oficial** | LPAG (D.S. 004-2019-JUS) · Código Tributario · D.L. 728 · Consumo (Ley 31435) |\n| **Fecha de Detección** | `2026-12-16` |\n\n## Artículos Afectados\n\n- Art. 218.2 LPAG (15 días hábiles)\n- Art. 24.1 Ley 29571 / Ley 31435 (15 días hábiles)\n- Art. 146° Código Tributario (15 días hábiles)\n- Art. 137° Código Tributario (20 días hábiles)\n- Art. 36° TUO D.L. 728 (30 días naturales = 22 hábiles)\n\n## Invariante Violado\n\nPredictibilidad y unificación de plazos de impugnación en el ordenamiento peruano\n\n## Descripción del Hallazgo\n\nComparando formalmente cuatro regímenes vigentes en Lean 4, el ciudadano enfrenta cuatro métricas incompatibles para ejercer defensa o reclamo: 15 días hábiles (recursos LPAG, apelación tributaria, respuesta reclamos Consumo), 20 días hábiles (reclamación SUNAT), 30 días naturales equivalentes a 22 días hábiles (caducidad laboral D.L. 728) y 30 días hábiles (apelación LPAG).\n\n## Contraejemplo Verificado\n\n| Parámetro / Resultado | Valor |\n| :--- | :--- |\n| `lpag_recursos_y_consumo_habiles` | `15` |\n| `ct_reclamacion_habiles` | `20` |\n| `dl728_caducidad_habiles_equiv` | `22` |\n| `dl728_caducidad_naturales` | `30` |\n| `lpag_apelacion_resolucion_habiles` | `30` |\n\n## Prueba Formal en Lean 4\n\n- **Archivo:** `lean/LexVerify/Audits/CrossLaw_Audit.lean`\n- **Teorema:** `cve_crosslaw_fragmentacion_plazos_impugnacion`\n- **Reproducibilidad:**\n\n```bash\ncd lean && lake build LexVerify.Audits.CrossLaw_Audit\n```\n\n## Recomendación Legislativa\n\nEstandarizar los plazos de impugnación y caducidad en días hábiles uniformes mediante una ley marco de simplificación procesal.\n"
+    },
+    {
+      "cve_id": "LEGAL-CVE-2026-0013",
+      "titulo": "Intervalo sancionador vacío en Ley N.° 29733 Art. 39° por colisión entre piso 0.5 UIT y tope 10% de ingresos",
+      "severidad": "alta",
+      "categoria": "contradiccion",
+      "ley_id": "datos_personales_29733",
+      "norma_oficial": "Ley N.° 29733 (Ley de Protección de Datos Personales)",
+      "articulos_afectados": [
+        "Art. 39° (inc. 1 y 4)"
+      ],
+      "invariante_violado": "Factibilidad del intervalo sancionador: piso mínimo legal ≤ tope máximo porcentual sobre ingresos",
+      "descripcion": "El artículo 39° fija un piso mínimo de 0.5 UIT (S/ 2,750 con UIT 2026) para infracciones leves y simultáneamente prohíbe que la multa supere el 10% de los ingresos brutos anuales del ejercicio anterior. Para cualquier microempresa con ingresos anuales de S/ 20,000, el tope del 10% equivale a S/ 2,000 < S/ 2,750, produciendo un intervalo sancionador vacío [2,750; 2,000].",
+      "contraejemplo": {
+        "uit_2026_centimos": 550000,
+        "ingresos_brutos_centimos": 2000000,
+        "piso_leve_0_5_uit_centimos": 275000,
+        "tope_10_pct_centimos": 200000,
+        "intervalo_vacio": true
+      },
+      "archivo_lean": "lean/LexVerify/Audits/DatosPersonales_Audit.lean",
+      "teorema_lean": "cve_lpdp_art39_intervalo_vacio_2026",
+      "comando_verificacion": "cd lean && lake build LexVerify.Audits.DatosPersonales_Audit",
+      "fecha_deteccion": "2026-12-16",
+      "estado": "verificado",
+      "recomendacion_legislativa": "Declarar expresamente la prevalencia del tope del 10% de ingresos brutos sobre el piso mínimo de UIT o habilitar amonestación escrita para microempresas.",
+      "lean_proof_excerpt": {
+        "file": "lean/LexVerify/Audits/DatosPersonales_Audit.lean",
+        "theorem_name": "cve_lpdp_art39_intervalo_vacio_2026",
+        "start_line": 28,
+        "end_line": 40,
+        "code": "/--\nLEGAL-CVE-2026-0013: Intervalo sancionador vacío en multas de protección de datos\n(Ley N.° 29733, Art. 39°).\nCon UIT 2026 = S/ 5,500.00 (550,000 céntimos), el piso mínimo de una infracción leve\nes 0.5 UIT = S/ 2,750.00 (275,000 céntimos). Si una microempresa tuvo ingresos brutos\nanuales de S/ 20,000.00 (2,000,000 céntimos), el tope del 10% equivale a S/ 2,000.00\n(200,000 céntimos), generando la contradicción `multa ∈ [2,750; 2,000]` (intervalo vacío).\n-/\ntheorem cve_lpdp_art39_intervalo_vacio_2026 :\n    (intervaloMultaCentimosArt39 uit2026 2000000 .leve).1 = 275000 ∧\n    (intervaloMultaCentimosArt39 uit2026 2000000 .leve).2 = 200000 ∧\n    intervaloSancionEsVacioArt39 uit2026 2000000 .leve = true := by\n  decide"
+      },
+      "markdown_report": "# LEGAL-CVE-2026-0013: Intervalo sancionador vacío en Ley N.° 29733 Art. 39° por colisión entre piso 0.5 UIT y tope 10% de ingresos\n\n| Campo | Valor |\n| :--- | :--- |\n| **ID** | `LEGAL-CVE-2026-0013` |\n| **Estado** | `verificado` |\n| **Severidad** | Alta (`alta`) |\n| **Categoría** | `contradiccion` |\n| **Norma Oficial** | Ley N.° 29733 (Ley de Protección de Datos Personales) |\n| **Fecha de Detección** | `2026-12-16` |\n\n## Artículos Afectados\n\n- Art. 39° (inc. 1 y 4)\n\n## Invariante Violado\n\nFactibilidad del intervalo sancionador: piso mínimo legal ≤ tope máximo porcentual sobre ingresos\n\n## Descripción del Hallazgo\n\nEl artículo 39° fija un piso mínimo de 0.5 UIT (S/ 2,750 con UIT 2026) para infracciones leves y simultáneamente prohíbe que la multa supere el 10% de los ingresos brutos anuales del ejercicio anterior. Para cualquier microempresa con ingresos anuales de S/ 20,000, el tope del 10% equivale a S/ 2,000 < S/ 2,750, produciendo un intervalo sancionador vacío [2,750; 2,000].\n\n## Contraejemplo Verificado\n\n| Parámetro / Resultado | Valor |\n| :--- | :--- |\n| `uit_2026_centimos` | `550000` |\n| `ingresos_brutos_centimos` | `2000000` |\n| `piso_leve_0_5_uit_centimos` | `275000` |\n| `tope_10_pct_centimos` | `200000` |\n| `intervalo_vacio` | `True` |\n\n## Prueba Formal en Lean 4\n\n- **Archivo:** `lean/LexVerify/Audits/DatosPersonales_Audit.lean`\n- **Teorema:** `cve_lpdp_art39_intervalo_vacio_2026`\n- **Reproducibilidad:**\n\n```bash\ncd lean && lake build LexVerify.Audits.DatosPersonales_Audit\n```\n\n## Recomendación Legislativa\n\nDeclarar expresamente la prevalencia del tope del 10% de ingresos brutos sobre el piso mínimo de UIT o habilitar amonestación escrita para microempresas.\n"
+    },
+    {
+      "cve_id": "LEGAL-CVE-2026-0014",
+      "titulo": "Asimetría prescriptiva de 5x (10 años vs 2 años) en el Art. 2001° del Código Civil ante el mismo daño",
+      "severidad": "alta",
+      "categoria": "error_plazo",
+      "ley_id": "codigo_civil_295",
+      "norma_oficial": "Decreto Legislativo N.° 295 (Código Civil)",
+      "articulos_afectados": [
+        "Art. 2001° (inc. 1 y 4)"
+      ],
+      "invariante_violado": "Consistencia temporal para pretensiones resarcitorias equivalentes",
+      "descripcion": "El artículo 2001° establece un plazo de 10 años para la acción personal (responsabilidad contractual, inc. 1) pero solo 2 años para la indemnización por responsabilidad extracontractual (inc. 4). Un mismo hecho dañoso genera 8 años de brecha prescriptiva (relación 5x) dependiendo únicamente de si se califica dentro o fuera de un vínculo contractual.",
+      "contraejemplo": {
+        "plazo_contractual_anios": 10,
+        "plazo_extracontractual_anios": 2,
+        "relacion_multiplicativa": 5,
+        "brecha_anios": 8
+      },
+      "archivo_lean": "lean/LexVerify/Audits/CodigoCivil_Audit.lean",
+      "teorema_lean": "cve_cc_art2001_asimetria_contractual_extracontractual",
+      "comando_verificacion": "cd lean && lake build LexVerify.Audits.CodigoCivil_Audit",
+      "fecha_deteccion": "2026-12-16",
+      "estado": "verificado",
+      "recomendacion_legislativa": "Unificar o aproximar los plazos prescriptorios de responsabilidad civil contractual y extracontractual bajo reglas comunes de cognoscibilidad del daño.",
+      "lean_proof_excerpt": {
+        "file": "lean/LexVerify/Audits/CodigoCivil_Audit.lean",
+        "theorem_name": "cve_cc_art2001_asimetria_contractual_extracontractual",
+        "start_line": 20,
+        "end_line": 32,
+        "code": "/--\nLEGAL-CVE-2026-0014: Asimetría temporal de 5x entre responsabilidad contractual (10 años)\ny responsabilidad extracontractual (2 años) en el Art. 2001° del Código Civil.\nUn mismo daño económico sufre 8 años de diferencia prescriptiva según la calificación\njurídica de la demanda.\n-/\ntheorem cve_cc_art2001_asimetria_contractual_extracontractual :\n    plazoPrescripcionAniosArt2001 .accionPersonal = 10 ∧\n    plazoPrescripcionAniosArt2001 .indemnizacionExtracontractual = 2 ∧\n    plazoPrescripcionAniosArt2001 .accionPersonal =\n      5 * plazoPrescripcionAniosArt2001 .indemnizacionExtracontractual ∧\n    brechaResponsabilidadDanioAnios = 8 := by\n  decide"
+      },
+      "markdown_report": "# LEGAL-CVE-2026-0014: Asimetría prescriptiva de 5x (10 años vs 2 años) en el Art. 2001° del Código Civil ante el mismo daño\n\n| Campo | Valor |\n| :--- | :--- |\n| **ID** | `LEGAL-CVE-2026-0014` |\n| **Estado** | `verificado` |\n| **Severidad** | Alta (`alta`) |\n| **Categoría** | `error_plazo` |\n| **Norma Oficial** | Decreto Legislativo N.° 295 (Código Civil) |\n| **Fecha de Detección** | `2026-12-16` |\n\n## Artículos Afectados\n\n- Art. 2001° (inc. 1 y 4)\n\n## Invariante Violado\n\nConsistencia temporal para pretensiones resarcitorias equivalentes\n\n## Descripción del Hallazgo\n\nEl artículo 2001° establece un plazo de 10 años para la acción personal (responsabilidad contractual, inc. 1) pero solo 2 años para la indemnización por responsabilidad extracontractual (inc. 4). Un mismo hecho dañoso genera 8 años de brecha prescriptiva (relación 5x) dependiendo únicamente de si se califica dentro o fuera de un vínculo contractual.\n\n## Contraejemplo Verificado\n\n| Parámetro / Resultado | Valor |\n| :--- | :--- |\n| `plazo_contractual_anios` | `10` |\n| `plazo_extracontractual_anios` | `2` |\n| `relacion_multiplicativa` | `5` |\n| `brecha_anios` | `8` |\n\n## Prueba Formal en Lean 4\n\n- **Archivo:** `lean/LexVerify/Audits/CodigoCivil_Audit.lean`\n- **Teorema:** `cve_cc_art2001_asimetria_contractual_extracontractual`\n- **Reproducibilidad:**\n\n```bash\ncd lean && lake build LexVerify.Audits.CodigoCivil_Audit\n```\n\n## Recomendación Legislativa\n\nUnificar o aproximar los plazos prescriptorios de responsabilidad civil contractual y extracontractual bajo reglas comunes de cognoscibilidad del daño.\n"
+    },
+    {
+      "cve_id": "LEGAL-CVE-2026-0015",
+      "titulo": "Extinción penal anticipada en delitos de pena baja por tope de suspensión de 1 año (Ley N.° 31751, Art. 84° CP)",
+      "severidad": "critica",
+      "categoria": "regresion_modificatoria",
+      "ley_id": "codigo_penal_635",
+      "norma_oficial": "D.L. N.° 635 (Código Penal) mod. por Ley N.° 31751",
+      "articulos_afectados": [
+        "Art. 80°",
+        "Art. 83°",
+        "Art. 84°"
+      ],
+      "invariante_violado": "Preservación de la capacidad persecutoria efectiva ante demoras procesales complejas",
+      "descripcion": "Para un delito con pena máxima de 2 años (24 meses), el Art. 80° fija 2 años de prescripción ordinaria y el Art. 83° fija 3 años (36 meses) de prescripción extraordinaria. Al limitar el Art. 84° (Ley N.° 31751) la suspensión a un tope máximo de 1 año (12 meses), el techo absoluto de persecución queda en 48 meses (4 años), provocando prescripción automática antes de los 60 meses (5 años).",
+      "contraejemplo": {
+        "pena_maxima_anios": 2,
+        "ordinaria_meses": 24,
+        "extraordinaria_meses": 36,
+        "tope_suspension_ley_31751_meses": 12,
+        "techo_total_meses": 48,
+        "duracion_proceso_referencial_meses": 60
+      },
+      "archivo_lean": "lean/LexVerify/Audits/CodigoPenal_Audit.lean",
+      "teorema_lean": "cve_cp_art84_tope_suspension_ley31751",
+      "comando_verificacion": "cd lean && lake build LexVerify.Audits.CodigoPenal_Audit",
+      "fecha_deteccion": "2026-12-16",
+      "estado": "verificado",
+      "recomendacion_legislativa": "Establecer un tope de suspensión proporcional al plazo extraordinario de cada tipo penal en lugar de un límite plano de 1 año.",
+      "lean_proof_excerpt": {
+        "file": "lean/LexVerify/Audits/CodigoPenal_Audit.lean",
+        "theorem_name": "cve_cp_art84_tope_suspension_ley31751",
+        "start_line": 27,
+        "end_line": 42,
+        "code": "/--\nLEGAL-CVE-2026-0015: Extinción anticipada por tope de suspensión de 1 año (Ley N.° 31751,\nmod. Art. 84° CP).\nPara un delito con pena máxima de 2 años (24 meses):\n- Prescripción ordinaria (Art. 80°): 24 meses (2 años).\n- Prescripción extraordinaria (Art. 83°): 36 meses (3 años).\n- Tope único de suspensión (Ley N.° 31751): +12 meses (1 año), aunque el proceso demore 24 meses.\nEl techo máximo absoluto de persecución es 48 meses (4 años), por debajo de una duración\nprocesal de 60 meses (5 años), forzando la prescripción automática de la acción penal.\n-/\ntheorem cve_cp_art84_tope_suspension_ley31751 :\n    prescripcionOrdinariaMesesArt80 2 = 24 ∧\n    prescripcionExtraordinariaMesesArt83 2 = 36 ∧\n    techoTotalConSuspensionMesesArt84 2 24 = 48 ∧\n    techoTotalConSuspensionMesesArt84 2 24 < 60 := by\n  decide"
+      },
+      "markdown_report": "# LEGAL-CVE-2026-0015: Extinción penal anticipada en delitos de pena baja por tope de suspensión de 1 año (Ley N.° 31751, Art. 84° CP)\n\n| Campo | Valor |\n| :--- | :--- |\n| **ID** | `LEGAL-CVE-2026-0015` |\n| **Estado** | `verificado` |\n| **Severidad** | Crítica (`critica`) |\n| **Categoría** | `regresion_modificatoria` |\n| **Norma Oficial** | D.L. N.° 635 (Código Penal) mod. por Ley N.° 31751 |\n| **Fecha de Detección** | `2026-12-16` |\n\n## Artículos Afectados\n\n- Art. 80°\n- Art. 83°\n- Art. 84°\n\n## Invariante Violado\n\nPreservación de la capacidad persecutoria efectiva ante demoras procesales complejas\n\n## Descripción del Hallazgo\n\nPara un delito con pena máxima de 2 años (24 meses), el Art. 80° fija 2 años de prescripción ordinaria y el Art. 83° fija 3 años (36 meses) de prescripción extraordinaria. Al limitar el Art. 84° (Ley N.° 31751) la suspensión a un tope máximo de 1 año (12 meses), el techo absoluto de persecución queda en 48 meses (4 años), provocando prescripción automática antes de los 60 meses (5 años).\n\n## Contraejemplo Verificado\n\n| Parámetro / Resultado | Valor |\n| :--- | :--- |\n| `pena_maxima_anios` | `2` |\n| `ordinaria_meses` | `24` |\n| `extraordinaria_meses` | `36` |\n| `tope_suspension_ley_31751_meses` | `12` |\n| `techo_total_meses` | `48` |\n| `duracion_proceso_referencial_meses` | `60` |\n\n## Prueba Formal en Lean 4\n\n- **Archivo:** `lean/LexVerify/Audits/CodigoPenal_Audit.lean`\n- **Teorema:** `cve_cp_art84_tope_suspension_ley31751`\n- **Reproducibilidad:**\n\n```bash\ncd lean && lake build LexVerify.Audits.CodigoPenal_Audit\n```\n\n## Recomendación Legislativa\n\nEstablecer un tope de suspensión proporcional al plazo extraordinario de cada tipo penal en lugar de un límite plano de 1 año.\n"
+    },
+    {
+      "cve_id": "LEGAL-CVE-2026-0016",
+      "titulo": "Acantilado binario todo-o-nada en CTS (239 vs 240 min/día) y Gratificaciones (29 vs 30 días)",
+      "severidad": "alta",
+      "categoria": "descalce_aritmetico",
+      "ley_id": "cts_gratificaciones",
+      "norma_oficial": "D.S. N.° 001-97-TR (Art. 4°) y Ley N.° 27735 (Art. 6°)",
+      "articulos_afectados": [
+        "Art. 4° (D.S. 001-97-TR)",
+        "Art. 6° (Ley 27735)"
+      ],
+      "invariante_violado": "Proporcionalidad continua entre tiempo efectivo laborado y beneficios sociales",
+      "descripcion": "Con remuneración computable de S/ 3,000.00, un trabajador con promedio de 239 min/día (3h 59m) recibe S/ 0.00 de CTS frente a S/ 1,500.00 semestrales con 240 min/día (4h 00m). Asimismo, 29 días laborados dentro de un mes sin completar el mes calendario otorgan S/ 0.00 de sexto de gratificación frente a S/ 500.00 con 30 días.",
+      "contraejemplo": {
+        "remuneracion_centimos": 300000,
+        "cts_239_min_centimos": 0,
+        "cts_240_min_centimos": 150000,
+        "gratificacion_29_dias_centimos": 0,
+        "gratificacion_30_dias_centimos": 50000
+      },
+      "archivo_lean": "lean/LexVerify/Audits/CTS_Gratificaciones_Audit.lean",
+      "teorema_lean": "cve_cts_gratificaciones_acantilado_parcial",
+      "comando_verificacion": "cd lean && lake build LexVerify.Audits.CTS_Gratificaciones_Audit",
+      "fecha_deteccion": "2026-12-16",
+      "estado": "verificado",
+      "recomendacion_legislativa": "Reconocer CTS y gratificaciones proporcionales por horas y días efectivamente laborados eliminando umbrales excluyentes binarios.",
+      "lean_proof_excerpt": {
+        "file": "lean/LexVerify/Audits/CTS_Gratificaciones_Audit.lean",
+        "theorem_name": "cve_cts_gratificaciones_acantilado_parcial",
+        "start_line": 32,
+        "end_line": 44,
+        "code": "/--\nLEGAL-CVE-2026-0016: Acantilado todo-o-nada en beneficios sociales por 1 minuto de jornada (CTS,\nD.S. N.° 001-97-TR Art. 4°) o 1 día calendario (Gratificaciones, Ley N.° 27735 Art. 6°).\nCon remuneración mensual computable de S/ 3,000.00 (300,000 céntimos):\n- 239 min/día (3h 59m) → S/ 0.00 de CTS semestral; 240 min/día (4h 00m) → S/ 1,500.00.\n- 29 días laborados en el mes → S/ 0.00 de sexto de gratificación; 30 días → S/ 500.00.\n-/\ntheorem cve_cts_gratificaciones_acantilado_parcial :\n    depositoCTSSemestralCentimos 300000 239 6 = 0 ∧\n    depositoCTSSemestralCentimos 300000 240 6 = 150000 ∧\n    gratificacionSextoCentimosArt6 300000 29 = 0 ∧\n    gratificacionSextoCentimosArt6 300000 30 = 50000 := by\n  decide"
+      },
+      "markdown_report": "# LEGAL-CVE-2026-0016: Acantilado binario todo-o-nada en CTS (239 vs 240 min/día) y Gratificaciones (29 vs 30 días)\n\n| Campo | Valor |\n| :--- | :--- |\n| **ID** | `LEGAL-CVE-2026-0016` |\n| **Estado** | `verificado` |\n| **Severidad** | Alta (`alta`) |\n| **Categoría** | `descalce_aritmetico` |\n| **Norma Oficial** | D.S. N.° 001-97-TR (Art. 4°) y Ley N.° 27735 (Art. 6°) |\n| **Fecha de Detección** | `2026-12-16` |\n\n## Artículos Afectados\n\n- Art. 4° (D.S. 001-97-TR)\n- Art. 6° (Ley 27735)\n\n## Invariante Violado\n\nProporcionalidad continua entre tiempo efectivo laborado y beneficios sociales\n\n## Descripción del Hallazgo\n\nCon remuneración computable de S/ 3,000.00, un trabajador con promedio de 239 min/día (3h 59m) recibe S/ 0.00 de CTS frente a S/ 1,500.00 semestrales con 240 min/día (4h 00m). Asimismo, 29 días laborados dentro de un mes sin completar el mes calendario otorgan S/ 0.00 de sexto de gratificación frente a S/ 500.00 con 30 días.\n\n## Contraejemplo Verificado\n\n| Parámetro / Resultado | Valor |\n| :--- | :--- |\n| `remuneracion_centimos` | `300000` |\n| `cts_239_min_centimos` | `0` |\n| `cts_240_min_centimos` | `150000` |\n| `gratificacion_29_dias_centimos` | `0` |\n| `gratificacion_30_dias_centimos` | `50000` |\n\n## Prueba Formal en Lean 4\n\n- **Archivo:** `lean/LexVerify/Audits/CTS_Gratificaciones_Audit.lean`\n- **Teorema:** `cve_cts_gratificaciones_acantilado_parcial`\n- **Reproducibilidad:**\n\n```bash\ncd lean && lake build LexVerify.Audits.CTS_Gratificaciones_Audit\n```\n\n## Recomendación Legislativa\n\nReconocer CTS y gratificaciones proporcionales por horas y días efectivamente laborados eliminando umbrales excluyentes binarios.\n"
+    },
+    {
+      "cve_id": "LEGAL-CVE-2026-0017",
+      "titulo": "Acantilado tributario >28x entre Nuevo RUS Categoría 2 (S/ 50) y débito IGV-IPM 18% por S/ 1.00 adicional",
+      "severidad": "critica",
+      "categoria": "descalce_aritmetico",
+      "ley_id": "igv_nrus",
+      "norma_oficial": "D.L. N.° 937 (Art. 7°) y D.S. N.° 055-99-EF (Art. 17°)",
+      "articulos_afectados": [
+        "Art. 7° (D.L. 937)",
+        "Art. 17° (D.S. 055-99-EF)"
+      ],
+      "invariante_violado": "Continuidad marginal de la carga tributaria al cruzar tramos de ingresos brutos",
+      "descripcion": "Un contribuyente del Nuevo RUS con S/ 8,000.00 de ventas mensuales paga una cuota única fija de S/ 50.00 (5,000 céntimos). Si factura S/ 8,001.00 (+S/ 1.00), queda excluido del régimen simplificado y sujeto a 18% de IGV-IPM bruto sobre el íntegro de ventas (S/ 1,440.18 = 144,018 céntimos), un salto superior a 28 veces antes de crédito fiscal.",
+      "contraejemplo": {
+        "ventas_en_umbral_centimos": 800000,
+        "cuota_nrus_centimos": 5000,
+        "ventas_sobre_umbral_centimos": 800100,
+        "igv_bruto_18_pct_centimos": 144018,
+        "factor_salto_minimo": "> 28x"
+      },
+      "archivo_lean": "lean/LexVerify/Audits/IGV_NRUS_Audit.lean",
+      "teorema_lean": "cve_nrus_igv_acantilado_tributario",
+      "comando_verificacion": "cd lean && lake build LexVerify.Audits.IGV_NRUS_Audit",
+      "fecha_deteccion": "2026-12-16",
+      "estado": "verificado",
+      "recomendacion_legislativa": "Gravar únicamente el tramo marginal excedente o incorporar un régimen puente progresivo de crédito presunto al salir del Nuevo RUS.",
+      "lean_proof_excerpt": {
+        "file": "lean/LexVerify/Audits/IGV_NRUS_Audit.lean",
+        "theorem_name": "cve_nrus_igv_acantilado_tributario",
+        "start_line": 26,
+        "end_line": 37,
+        "code": "/--\nLEGAL-CVE-2026-0017: Acantilado tributario >28x al superar en S/ 1.00 el tope del Nuevo RUS\n(D.L. N.° 937 Art. 7° vs D.S. N.° 055-99-EF Art. 17°).\n- Con S/ 8,000.00 de ventas mensuales (800,000 céntimos): cuota única Nuevo RUS = S/ 50.00 (5,000 céntimos).\n- Con S/ 8,001.00 (800,100 céntimos): expulsión del Nuevo RUS y débito bruto IGV-IPM del 18%\n  = S/ 1,440.18 (144,018 céntimos), multiplicando por más de 28 veces la obligación bruta mensual.\n-/\ntheorem cve_nrus_igv_acantilado_tributario :\n    obligacionMensualBrutaCentimos 800000 = 5000 ∧\n    obligacionMensualBrutaCentimos 800100 = 144018 ∧\n    obligacionMensualBrutaCentimos 800100 > 28 * obligacionMensualBrutaCentimos 800000 := by\n  decide"
+      },
+      "markdown_report": "# LEGAL-CVE-2026-0017: Acantilado tributario >28x entre Nuevo RUS Categoría 2 (S/ 50) y débito IGV-IPM 18% por S/ 1.00 adicional\n\n| Campo | Valor |\n| :--- | :--- |\n| **ID** | `LEGAL-CVE-2026-0017` |\n| **Estado** | `verificado` |\n| **Severidad** | Crítica (`critica`) |\n| **Categoría** | `descalce_aritmetico` |\n| **Norma Oficial** | D.L. N.° 937 (Art. 7°) y D.S. N.° 055-99-EF (Art. 17°) |\n| **Fecha de Detección** | `2026-12-16` |\n\n## Artículos Afectados\n\n- Art. 7° (D.L. 937)\n- Art. 17° (D.S. 055-99-EF)\n\n## Invariante Violado\n\nContinuidad marginal de la carga tributaria al cruzar tramos de ingresos brutos\n\n## Descripción del Hallazgo\n\nUn contribuyente del Nuevo RUS con S/ 8,000.00 de ventas mensuales paga una cuota única fija de S/ 50.00 (5,000 céntimos). Si factura S/ 8,001.00 (+S/ 1.00), queda excluido del régimen simplificado y sujeto a 18% de IGV-IPM bruto sobre el íntegro de ventas (S/ 1,440.18 = 144,018 céntimos), un salto superior a 28 veces antes de crédito fiscal.\n\n## Contraejemplo Verificado\n\n| Parámetro / Resultado | Valor |\n| :--- | :--- |\n| `ventas_en_umbral_centimos` | `800000` |\n| `cuota_nrus_centimos` | `5000` |\n| `ventas_sobre_umbral_centimos` | `800100` |\n| `igv_bruto_18_pct_centimos` | `144018` |\n| `factor_salto_minimo` | `> 28x` |\n\n## Prueba Formal en Lean 4\n\n- **Archivo:** `lean/LexVerify/Audits/IGV_NRUS_Audit.lean`\n- **Teorema:** `cve_nrus_igv_acantilado_tributario`\n- **Reproducibilidad:**\n\n```bash\ncd lean && lake build LexVerify.Audits.IGV_NRUS_Audit\n```\n\n## Recomendación Legislativa\n\nGravar únicamente el tramo marginal excedente o incorporar un régimen puente progresivo de crédito presunto al salir del Nuevo RUS.\n"
+    },
+    {
+      "cve_id": "LEGAL-CVE-2026-0018",
+      "titulo": "Exclusión total en la barrera electoral del 5% (Art. 20° LOE) bajo fragmentación simétrica de 21+ listas",
+      "severidad": "media",
+      "categoria": "vacio_legal",
+      "ley_id": "ley_electoral_26859",
+      "norma_oficial": "Ley N.° 26859 (Ley Orgánica de Elecciones)",
+      "articulos_afectados": [
+        "Art. 20°",
+        "Art. 111°"
+      ],
+      "invariante_violado": "Admisibilidad no vacía: al menos una organización política supera la barrera porcentual con 100% de votos válidos",
+      "descripcion": "El criterio porcentual nacional de la valla del 5% (Art. 20°) exige al menos 20 * votos ≥ votos_válidos_totales. Si concurren 21 listas simétricas con 100 votos válidos cada una (2,100 votos válidos = 4.76% por lista), exactamente 0 listas superan la valla del 5% pese a representar el 100% de la votación válida nacional.",
+      "contraejemplo": {
+        "numero_listas_simetricas": 21,
+        "votos_por_lista": 100,
+        "votos_validos_totales": 2100,
+        "porcentaje_por_lista": "4.76%",
+        "listas_que_superan_5_pct": 0
+      },
+      "archivo_lean": "lean/LexVerify/Audits/LeyElectoral_Audit.lean",
+      "teorema_lean": "cve_loe_art20_paradoja_fragmentacion_5pct",
+      "comando_verificacion": "cd lean && lake build LexVerify.Audits.LeyElectoral_Audit",
+      "fecha_deteccion": "2026-12-16",
+      "estado": "verificado",
+      "recomendacion_legislativa": "Definir una regla explícita de reducción gradual de la barrera porcentual o cierre por orden de prelación cuando ninguna lista alcance el 5%.",
+      "lean_proof_excerpt": {
+        "file": "lean/LexVerify/Audits/LeyElectoral_Audit.lean",
+        "theorem_name": "cve_loe_art20_paradoja_fragmentacion_5pct",
+        "start_line": 24,
+        "end_line": 36,
+        "code": "/--\nLEGAL-CVE-2026-0018: Exclusión total en la barrera del 5% por fragmentación multipartidaria\n(Ley N.° 26859, Art. 20°).\nCon 21 listas que obtienen 100 votos válidos cada una (total 2,100 votos válidos = 4.76% c/u):\n- El 100% de los votos válidos emitidos (2,100) se concentra en esas 21 listas.\n- Exactamente 0 listas alcanzan la valla porcentual del 5% nacional (`20 * 100 < 2,100`),\n  dejando un vacío de asignación en el criterio porcentual puro sin regla de respaldo.\n-/\ntheorem cve_loe_art20_paradoja_fragmentacion_5pct :\n    cuantasSuperanVallaArt20 (List.replicate 21 100) 2100 = 0 ∧\n    (List.replicate 21 100).sum = 2100 ∧\n    superaValla5PctArt20 100 2100 = false := by\n  decide"
+      },
+      "markdown_report": "# LEGAL-CVE-2026-0018: Exclusión total en la barrera electoral del 5% (Art. 20° LOE) bajo fragmentación simétrica de 21+ listas\n\n| Campo | Valor |\n| :--- | :--- |\n| **ID** | `LEGAL-CVE-2026-0018` |\n| **Estado** | `verificado` |\n| **Severidad** | Media (`media`) |\n| **Categoría** | `vacio_legal` |\n| **Norma Oficial** | Ley N.° 26859 (Ley Orgánica de Elecciones) |\n| **Fecha de Detección** | `2026-12-16` |\n\n## Artículos Afectados\n\n- Art. 20°\n- Art. 111°\n\n## Invariante Violado\n\nAdmisibilidad no vacía: al menos una organización política supera la barrera porcentual con 100% de votos válidos\n\n## Descripción del Hallazgo\n\nEl criterio porcentual nacional de la valla del 5% (Art. 20°) exige al menos 20 * votos ≥ votos_válidos_totales. Si concurren 21 listas simétricas con 100 votos válidos cada una (2,100 votos válidos = 4.76% por lista), exactamente 0 listas superan la valla del 5% pese a representar el 100% de la votación válida nacional.\n\n## Contraejemplo Verificado\n\n| Parámetro / Resultado | Valor |\n| :--- | :--- |\n| `numero_listas_simetricas` | `21` |\n| `votos_por_lista` | `100` |\n| `votos_validos_totales` | `2100` |\n| `porcentaje_por_lista` | `4.76%` |\n| `listas_que_superan_5_pct` | `0` |\n\n## Prueba Formal en Lean 4\n\n- **Archivo:** `lean/LexVerify/Audits/LeyElectoral_Audit.lean`\n- **Teorema:** `cve_loe_art20_paradoja_fragmentacion_5pct`\n- **Reproducibilidad:**\n\n```bash\ncd lean && lake build LexVerify.Audits.LeyElectoral_Audit\n```\n\n## Recomendación Legislativa\n\nDefinir una regla explícita de reducción gradual de la barrera porcentual o cierre por orden de prelación cuando ninguna lista alcance el 5%.\n"
     }
   ],
   "amendments": [

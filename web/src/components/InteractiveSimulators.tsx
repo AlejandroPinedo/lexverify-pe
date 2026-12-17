@@ -2,16 +2,23 @@ import { useEffect, useState } from "react";
 import { AlertTriangle, CheckCircle2, RotateCcw } from "lucide-react";
 import {
   calculateLirQuinta,
+  evaluateCodigoCivilArt2001,
+  evaluateCodigoPenalLey31751,
   evaluateCodigoTributarioArt43,
   evaluateConstitucionEstado,
   evaluateConsumidorArt110,
   evaluateContrataciones32069,
+  evaluateCtsGratificaciones,
+  evaluateDatosPersonalesArt39,
   evaluateDl728,
+  evaluateIgvNrus,
+  evaluateLeyElectoral26859,
   evaluateLpagArt225,
   evaluateLpagSilenceTimeline,
   evaluateMypeVsDl728,
   evaluateRntArt336,
   type ConsumidorGravedad,
+  type LpdpGravedad,
   type RntGravedad,
   type TipoRecurso,
 } from "../lib/legalSimulators";
@@ -72,6 +79,28 @@ export function InteractiveSimulators({ activeCveId }: SimulatorProps) {
   // Contrataciones 32069 state
   const [montoContratoSoles, setMontoContratoSoles] = useState(44000);
 
+  // Datos Personales 29733 state
+  const [lpdpIngresosSoles, setLpdpIngresosSoles] = useState(20000);
+  const [lpdpGravedad, setLpdpGravedad] = useState<LpdpGravedad>("leve");
+
+  // Código Civil Art. 2001 state
+  const [ccAnioEvaluado, setCcAnioEvaluado] = useState(5);
+
+  // Código Penal + Ley 31751 state
+  const [cpPenaMaxAnios, setCpPenaMaxAnios] = useState(2);
+  const [cpDuracionProcesoMeses, setCpDuracionProcesoMeses] = useState(60);
+
+  // CTS & Gratificaciones state
+  const [ctsRemuneracionSoles, setCtsRemuneracionSoles] = useState(3000);
+  const [ctsMinutosDiarios, setCtsMinutosDiarios] = useState(239);
+  const [gratiDiasMes, setGratiDiasMes] = useState(29);
+
+  // IGV & Nuevo RUS state
+  const [nrusVentasSoles, setNrusVentasSoles] = useState(8001);
+
+  // Ley Electoral 26859 state
+  const [loeNumListas, setLoeNumListas] = useState(21);
+
   useEffect(() => {
     if (activeCveId === "LEGAL-CVE-2026-0001") {
       setRecurso225("apelacion");
@@ -113,6 +142,22 @@ export function InteractiveSimulators({ activeCveId }: SimulatorProps) {
       setConstVotos(87);
     } else if (activeCveId === "LEGAL-CVE-2026-0011") {
       setMontoContratoSoles(44000);
+    } else if (activeCveId === "LEGAL-CVE-2026-0013") {
+      setLpdpIngresosSoles(20000);
+      setLpdpGravedad("leve");
+    } else if (activeCveId === "LEGAL-CVE-2026-0014") {
+      setCcAnioEvaluado(5);
+    } else if (activeCveId === "LEGAL-CVE-2026-0015") {
+      setCpPenaMaxAnios(2);
+      setCpDuracionProcesoMeses(60);
+    } else if (activeCveId === "LEGAL-CVE-2026-0016") {
+      setCtsRemuneracionSoles(3000);
+      setCtsMinutosDiarios(239);
+      setGratiDiasMes(29);
+    } else if (activeCveId === "LEGAL-CVE-2026-0017") {
+      setNrusVentasSoles(8001);
+    } else if (activeCveId === "LEGAL-CVE-2026-0018") {
+      setLoeNumListas(21);
     }
   }, [activeCveId]);
 
@@ -889,6 +934,441 @@ export function InteractiveSimulators({ activeCveId }: SimulatorProps) {
               </div>
             </div>
           ))}
+        </div>
+      </div>
+    );
+  }
+
+  if (activeCveId === "LEGAL-CVE-2026-0013") {
+    const res = evaluateDatosPersonalesArt39(uitSoles, lpdpIngresosSoles, lpdpGravedad);
+    return (
+      <div className="space-y-4 rounded-xl border border-[#E5E2DA] bg-[#F8F7F4] p-5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 className="text-sm font-bold text-[#111827]">
+              Simulador Interactivo — Multas LPDP vs Tope 10% (Ley N.° 29733 Art. 39°)
+            </h3>
+            <p className="text-xs text-[#6B7280]">
+              Detecta intervalos sancionadores vacíos entre el piso en UIT y el tope de ingresos.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => {
+              setLpdpIngresosSoles(20000);
+              setLpdpGravedad("leve");
+            }}
+            className="inline-flex items-center gap-1 rounded border border-[#991B1B]/30 bg-white px-2.5 py-1 text-xs font-medium text-[#991B1B] hover:bg-[#991B1B]/5"
+          >
+            <RotateCcw className="h-3 w-3" />
+            Testigo S/ 20,000
+          </button>
+        </div>
+
+        <div className="grid gap-4 sm:grid-cols-2">
+          <div className="rounded-lg border border-[#E5E2DA] bg-white p-3">
+            <div className="flex items-center justify-between text-xs">
+              <span className="font-medium text-[#111827]">Ingresos brutos anuales</span>
+              <span className="font-mono font-bold">{PEN_FORMAT.format(lpdpIngresosSoles)}</span>
+            </div>
+            <input
+              type="range"
+              min={5000}
+              max={100000}
+              step={1000}
+              value={lpdpIngresosSoles}
+              onChange={(e) => setLpdpIngresosSoles(Number(e.target.value))}
+              className="mt-2 w-full accent-[#0F172A]"
+            />
+          </div>
+
+          <div className="rounded-lg border border-[#E5E2DA] bg-white p-3">
+            <label className="block text-xs font-medium text-[#111827]">Gravedad</label>
+            <select
+              value={lpdpGravedad}
+              onChange={(e) => setLpdpGravedad(e.target.value as LpdpGravedad)}
+              className="mt-1.5 w-full rounded border border-[#D1D5DB] bg-[#F8F7F4] px-2.5 py-1.5 font-mono text-xs"
+            >
+              <option value="leve">Leve (0.5 – 5 UIT)</option>
+              <option value="grave">Grave (5 – 50 UIT)</option>
+              <option value="muyGrave">Muy Grave (50 – 100 UIT)</option>
+            </select>
+          </div>
+        </div>
+
+        <div className="grid gap-3 sm:grid-cols-2">
+          <div className="rounded-lg border border-[#E5E2DA] bg-white p-3 text-xs">
+            <p className="text-[#6B7280]">Piso mínimo Art. 39°</p>
+            <p className="mt-1 font-mono text-base font-bold">
+              {PEN_FORMAT.format(res.pisoEscalaSoles)}
+            </p>
+          </div>
+          <div className="rounded-lg border border-[#E5E2DA] bg-white p-3 text-xs">
+            <p className="text-[#6B7280]">Tope máximo 10% ingresos</p>
+            <p className="mt-1 font-mono text-base font-bold">
+              {PEN_FORMAT.format(res.tope10PctSoles)}
+            </p>
+          </div>
+        </div>
+
+        <div
+          className={`flex items-start gap-2 rounded-lg border p-3 text-xs ${
+            res.intervaloVacio
+              ? "border-[#991B1B]/40 bg-red-50 text-red-950"
+              : "border-emerald-300 bg-emerald-50 text-emerald-950"
+          }`}
+        >
+          {res.intervaloVacio ? (
+            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#991B1B]" />
+          ) : (
+            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700" />
+          )}
+          <p className="leading-relaxed">
+            {res.intervaloVacio
+              ? `LEGAL-CVE-2026-0013 disparado: el intervalo [${PEN_FORMAT.format(res.pisoEscalaSoles)}; ${PEN_FORMAT.format(res.tope10PctSoles)}] es vacío (techo < piso).`
+              : `Intervalo válido: [${PEN_FORMAT.format(res.pisoEscalaSoles)}; ${PEN_FORMAT.format(res.techoEscalaSoles)}].`}
+          </p>
+        </div>
+      </div>
+    );
+  }
+
+  if (activeCveId === "LEGAL-CVE-2026-0014") {
+    const res = evaluateCodigoCivilArt2001(ccAnioEvaluado);
+    return (
+      <div className="space-y-4 rounded-xl border border-[#E5E2DA] bg-[#F8F7F4] p-5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 className="text-sm font-bold text-[#111827]">
+              Simulador Interactivo — Prescripción Contractual vs Extracontractual (Art. 2001° CC)
+            </h3>
+            <p className="text-xs text-[#6B7280]">
+              Asimetría de 5x (10 años vs 2 años) según calificación jurídica del daño.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => setCcAnioEvaluado(5)}
+            className="inline-flex items-center gap-1 rounded border border-[#991B1B]/30 bg-white px-2.5 py-1 text-xs font-medium text-[#991B1B] hover:bg-[#991B1B]/5"
+          >
+            <RotateCcw className="h-3 w-3" />
+            Año 5
+          </button>
+        </div>
+
+        <div className="rounded-lg border border-[#E5E2DA] bg-white p-3">
+          <div className="flex items-center justify-between text-xs">
+            <span className="font-medium text-[#111827]">Años desde el daño</span>
+            <span className="font-mono font-bold">Año {ccAnioEvaluado}</span>
+          </div>
+          <input
+            type="range"
+            min={1}
+            max={12}
+            value={ccAnioEvaluado}
+            onChange={(e) => setCcAnioEvaluado(Number(e.target.value))}
+            className="mt-2 w-full accent-[#0F172A]"
+          />
+        </div>
+
+        <div className="grid gap-3 sm:grid-cols-2">
+          <div className="rounded-lg border border-[#E5E2DA] bg-white p-3 text-xs">
+            <p className="text-[#6B7280]">Extracontractual (Art. 2001.4 — 2 años)</p>
+            <p className="mt-1 font-mono font-bold text-[#991B1B]">
+              {res.extracontractualPrescrito ? "PRESCRITA" : "VIGENTE"}
+            </p>
+          </div>
+          <div className="rounded-lg border border-[#E5E2DA] bg-white p-3 text-xs">
+            <p className="text-[#6B7280]">Contractual (Art. 2001.1 — 10 años)</p>
+            <p className="mt-1 font-mono font-bold text-emerald-700">
+              {res.contractualPrescrito ? "PRESCRITA" : "VIGENTE"}
+            </p>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (activeCveId === "LEGAL-CVE-2026-0015") {
+    const res = evaluateCodigoPenalLey31751(cpPenaMaxAnios, cpDuracionProcesoMeses);
+    return (
+      <div className="space-y-4 rounded-xl border border-[#E5E2DA] bg-[#F8F7F4] p-5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 className="text-sm font-bold text-[#111827]">
+              Simulador Interactivo — Prescripción Penal + Tope Ley N.° 31751 (Art. 84° CP)
+            </h3>
+            <p className="text-xs text-[#6B7280]">
+              Extraordinaria (1.5x) + tope único de 12 meses de suspensión.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => {
+              setCpPenaMaxAnios(2);
+              setCpDuracionProcesoMeses(60);
+            }}
+            className="inline-flex items-center gap-1 rounded border border-[#991B1B]/30 bg-white px-2.5 py-1 text-xs font-medium text-[#991B1B] hover:bg-[#991B1B]/5"
+          >
+            <RotateCcw className="h-3 w-3" />
+            Delito 2 años / 60m
+          </button>
+        </div>
+
+        <div className="grid gap-4 sm:grid-cols-2">
+          <div className="rounded-lg border border-[#E5E2DA] bg-white p-3">
+            <div className="flex items-center justify-between text-xs">
+              <span className="font-medium text-[#111827]">Pena máxima legal</span>
+              <span className="font-mono font-bold">{cpPenaMaxAnios} años</span>
+            </div>
+            <input
+              type="range"
+              min={1}
+              max={15}
+              value={cpPenaMaxAnios}
+              onChange={(e) => setCpPenaMaxAnios(Number(e.target.value))}
+              className="mt-2 w-full accent-[#0F172A]"
+            />
+          </div>
+
+          <div className="rounded-lg border border-[#E5E2DA] bg-white p-3">
+            <div className="flex items-center justify-between text-xs">
+              <span className="font-medium text-[#111827]">Duración real del proceso</span>
+              <span className="font-mono font-bold">{cpDuracionProcesoMeses} meses</span>
+            </div>
+            <input
+              type="range"
+              min={12}
+              max={120}
+              step={6}
+              value={cpDuracionProcesoMeses}
+              onChange={(e) => setCpDuracionProcesoMeses(Number(e.target.value))}
+              className="mt-2 w-full accent-[#0F172A]"
+            />
+          </div>
+        </div>
+
+        <div
+          className={`flex items-start gap-2 rounded-lg border p-3 text-xs ${
+            res.extinguidoPorLey31751
+              ? "border-[#991B1B]/40 bg-red-50 text-red-950"
+              : "border-emerald-300 bg-emerald-50 text-emerald-950"
+          }`}
+        >
+          {res.extinguidoPorLey31751 ? (
+            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#991B1B]" />
+          ) : (
+            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700" />
+          )}
+          <p className="leading-relaxed">
+            Ordinaria: {res.ordinariaMeses}m | Extraordinaria: {res.extraordinariaMeses}m | Techo +
+            Ley 31751 (12m): <strong>{res.techoTotalMeses} meses</strong>.{" "}
+            {res.extinguidoPorLey31751
+              ? `LEGAL-CVE-2026-0015: acción penal prescrita antes de los ${cpDuracionProcesoMeses} meses.`
+              : "Acción penal vigente dentro del techo máximo."}
+          </p>
+        </div>
+      </div>
+    );
+  }
+
+  if (activeCveId === "LEGAL-CVE-2026-0016") {
+    const res = evaluateCtsGratificaciones(
+      ctsRemuneracionSoles,
+      ctsMinutosDiarios,
+      gratiDiasMes,
+    );
+    return (
+      <div className="space-y-4 rounded-xl border border-[#E5E2DA] bg-[#F8F7F4] p-5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 className="text-sm font-bold text-[#111827]">
+              Simulador Interactivo — Acantilado CTS (4h) y Gratificaciones (Mes Completo)
+            </h3>
+            <p className="text-xs text-[#6B7280]">
+              Un minuto bajo 240 min/día o un día bajo 30 días anula el beneficio completo.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => {
+              setCtsRemuneracionSoles(3000);
+              setCtsMinutosDiarios(239);
+              setGratiDiasMes(29);
+            }}
+            className="inline-flex items-center gap-1 rounded border border-[#991B1B]/30 bg-white px-2.5 py-1 text-xs font-medium text-[#991B1B] hover:bg-[#991B1B]/5"
+          >
+            <RotateCcw className="h-3 w-3" />
+            Testigo 239m / 29d
+          </button>
+        </div>
+
+        <div className="grid gap-4 sm:grid-cols-2">
+          <div className="rounded-lg border border-[#E5E2DA] bg-white p-3">
+            <div className="flex items-center justify-between text-xs">
+              <span className="font-medium text-[#111827]">Jornada diaria (mín. 240m)</span>
+              <span className="font-mono font-bold">{ctsMinutosDiarios} min/día</span>
+            </div>
+            <input
+              type="range"
+              min={180}
+              max={480}
+              value={ctsMinutosDiarios}
+              onChange={(e) => setCtsMinutosDiarios(Number(e.target.value))}
+              className="mt-2 w-full accent-[#0F172A]"
+            />
+          </div>
+
+          <div className="rounded-lg border border-[#E5E2DA] bg-white p-3">
+            <div className="flex items-center justify-between text-xs">
+              <span className="font-medium text-[#111827]">Días calendario en el mes</span>
+              <span className="font-mono font-bold">{gratiDiasMes} días</span>
+            </div>
+            <input
+              type="range"
+              min={1}
+              max={30}
+              value={gratiDiasMes}
+              onChange={(e) => setGratiDiasMes(Number(e.target.value))}
+              className="mt-2 w-full accent-[#0F172A]"
+            />
+          </div>
+        </div>
+
+        <div className="grid gap-3 sm:grid-cols-2">
+          <div className="rounded-lg border border-[#E5E2DA] bg-white p-3 text-xs">
+            <p className="text-[#6B7280]">CTS semestral (base {PEN_FORMAT.format(ctsRemuneracionSoles)})</p>
+            <p className="mt-1 font-mono text-base font-bold text-[#991B1B]">
+              {PEN_FORMAT.format(res.ctsSemestralSoles)}
+            </p>
+          </div>
+          <div className="rounded-lg border border-[#E5E2DA] bg-white p-3 text-xs">
+            <p className="text-[#6B7280]">Sexto de gratificación del mes</p>
+            <p className="mt-1 font-mono text-base font-bold text-[#991B1B]">
+              {PEN_FORMAT.format(res.gratificacionSextoSoles)}
+            </p>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (activeCveId === "LEGAL-CVE-2026-0017") {
+    const res = evaluateIgvNrus(nrusVentasSoles);
+    const expelled = res.regimen === "Expulsado a IGV-IPM 18%";
+    return (
+      <div className="space-y-4 rounded-xl border border-[#E5E2DA] bg-[#F8F7F4] p-5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 className="text-sm font-bold text-[#111827]">
+              Simulador Interactivo — Acantilado Nuevo RUS vs IGV-IPM 18%
+            </h3>
+            <p className="text-xs text-[#6B7280]">
+              Tope mensual de S/ 8,000 (cuota S/ 50) vs 18% bruto desde S/ 8,001.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => setNrusVentasSoles(8001)}
+            className="inline-flex items-center gap-1 rounded border border-[#991B1B]/30 bg-white px-2.5 py-1 text-xs font-medium text-[#991B1B] hover:bg-[#991B1B]/5"
+          >
+            <RotateCcw className="h-3 w-3" />
+            Salto S/ 8,001
+          </button>
+        </div>
+
+        <div className="rounded-lg border border-[#E5E2DA] bg-white p-3">
+          <div className="flex items-center justify-between text-xs">
+            <span className="font-medium text-[#111827]">Ventas mensuales</span>
+            <span className="font-mono font-bold">{PEN_FORMAT.format(nrusVentasSoles)}</span>
+          </div>
+          <input
+            type="range"
+            min={3000}
+            max={12000}
+            step={1}
+            value={nrusVentasSoles}
+            onChange={(e) => setNrusVentasSoles(Number(e.target.value))}
+            className="mt-2 w-full accent-[#0F172A]"
+          />
+        </div>
+
+        <div
+          className={`flex items-start gap-2 rounded-lg border p-3 text-xs ${
+            expelled
+              ? "border-[#991B1B]/40 bg-red-50 text-red-950"
+              : "border-emerald-300 bg-emerald-50 text-emerald-950"
+          }`}
+        >
+          {expelled ? (
+            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#991B1B]" />
+          ) : (
+            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700" />
+          )}
+          <p className="leading-relaxed">
+            Régimen: <strong>{res.regimen}</strong> — Obligación bruta:{" "}
+            <strong className="font-mono">{PEN_FORMAT.format(res.obligacionMensualSoles)}</strong>{" "}
+            ({res.factorSaltoVsCat2.toFixed(1)}x frente a Cat. 2).
+          </p>
+        </div>
+      </div>
+    );
+  }
+
+  if (activeCveId === "LEGAL-CVE-2026-0018") {
+    const res = evaluateLeyElectoral26859(loeNumListas);
+    return (
+      <div className="space-y-4 rounded-xl border border-[#E5E2DA] bg-[#F8F7F4] p-5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 className="text-sm font-bold text-[#111827]">
+              Simulador Interactivo — Valla Electoral del 5% (Ley N.° 26859 Art. 20°)
+            </h3>
+            <p className="text-xs text-[#6B7280]">
+              Fragmentación en listas simétricas que dejan 0 listas sobre el umbral porcentual.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => setLoeNumListas(21)}
+            className="inline-flex items-center gap-1 rounded border border-[#991B1B]/30 bg-white px-2.5 py-1 text-xs font-medium text-[#991B1B] hover:bg-[#991B1B]/5"
+          >
+            <RotateCcw className="h-3 w-3" />
+            21 Listas (4.76%)
+          </button>
+        </div>
+
+        <div className="rounded-lg border border-[#E5E2DA] bg-white p-3">
+          <div className="flex items-center justify-between text-xs">
+            <span className="font-medium text-[#111827]">Listas simétricas en competencia</span>
+            <span className="font-mono font-bold">{loeNumListas} listas</span>
+          </div>
+          <input
+            type="range"
+            min={5}
+            max={35}
+            value={loeNumListas}
+            onChange={(e) => setLoeNumListas(Number(e.target.value))}
+            className="mt-2 w-full accent-[#0F172A]"
+          />
+        </div>
+
+        <div
+          className={`flex items-start gap-2 rounded-lg border p-3 text-xs ${
+            res.vacioRepresentacionPorcentual
+              ? "border-[#991B1B]/40 bg-red-50 text-red-950"
+              : "border-emerald-300 bg-emerald-50 text-emerald-950"
+          }`}
+        >
+          {res.vacioRepresentacionPorcentual ? (
+            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#991B1B]" />
+          ) : (
+            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700" />
+          )}
+          <p className="leading-relaxed">
+            Cada lista obtiene <strong>{res.porcentajePorLista.toFixed(2)}%</strong> de votos válidos;
+            listas que superan 5%: <strong>{res.listasQueSuperanValla}</strong>.
+          </p>
         </div>
       </div>
     );

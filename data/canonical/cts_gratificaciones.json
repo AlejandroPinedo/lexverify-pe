@@ -1,0 +1,100 @@
+{
+  "schema_version": "1.0.0",
+  "metadata": {
+    "id": "cts_gratificaciones",
+    "codigo_oficial": "D.S. N.° 001-97-TR (TUO CTS) y Ley N.° 27735 (Gratificaciones)",
+    "titulo": "Régimen de CTS (Jornada Mínima 4h) y Gratificaciones Legales (Mes Calendario Completo)",
+    "tipo": "tuo",
+    "entidad_emisora": "Ministerio de Trabajo y Congreso de la República",
+    "fecha_publicacion": "2002-05-28",
+    "fecha_vigencia": "2002-05-29",
+    "fecha_corte": "2026-12-16",
+    "fuente_oficial": "SPIJ / MTPE / Diario Oficial El Peruano",
+    "fuente_url": "https://spij.minjus.gob.pe/",
+    "archivo_raw": "data/raw/cts_ds_001_97_tr_y_gratificaciones_27735.txt"
+  },
+  "titulos": [
+    {
+      "numero": "I",
+      "titulo": "BENEFICIOS SOCIALES DEL RÉGIMEN PRIVADO",
+      "capitulos": [
+        {
+          "numero": "I",
+          "titulo": "JORNADA MÍNIMA PARA CTS Y MES COMPLETO PARA GRATIFICACIONES",
+          "articulos": [
+            {
+              "numero": "4",
+              "epigrafe": "Requisito de jornada mínima para la CTS (D.S",
+              "texto": "N.° 001-97-TR) Solo están comprendidos en el beneficio de Compensación por Tiempo de Servicios los trabajadores sujetos al régimen laboral de la actividad privada que cumplan una jornada mínima diaria promedio.",
+              "incisos": [
+                {
+                  "id": "4.1",
+                  "label": "1.",
+                  "texto": "El trabajador debe cumplir, cuando menos en promedio, una jornada mínima diaria de cuatro (4) horas, equivalente a doscientos cuarenta (240) minutos diarios.",
+                  "sub_incisos": [],
+                  "modificatorias": []
+                },
+                {
+                  "id": "4.2",
+                  "label": "2.",
+                  "texto": "Quien labore por debajo de cuatro (4) horas diarias promedio queda excluido íntegramente del depósito de CTS.",
+                  "sub_incisos": [],
+                  "modificatorias": []
+                }
+              ],
+              "fecha_vigencia": "2002-05-29",
+              "vigente": true,
+              "modificatorias": [],
+              "lean_symbol": "LexVerify.Laws.CTS_Gratificaciones.tieneDerechoCTSArt4"
+            },
+            {
+              "numero": "6",
+              "epigrafe": "Requisitos de mes calendario completo para Gratificaciones (Ley N.° 27735)",
+              "texto": "Para tener derecho a la gratificación ordinaria o trunca en función de meses laborados se exige haber cumplido mes calendario completo.",
+              "incisos": [
+                {
+                  "id": "6.1",
+                  "label": "1.",
+                  "texto": "El trabajador debe haber laborado como mínimo un mes calendario completo en el semestre correspondiente para percibir cada sexto computable.",
+                  "sub_incisos": [],
+                  "modificatorias": []
+                },
+                {
+                  "id": "6.2",
+                  "label": "2.",
+                  "texto": "Las fracciones menores a un mes calendario completo (por ejemplo, veintinueve días laborados sin completar el mes) no otorgan pago proporcional de gratificación.",
+                  "sub_incisos": [],
+                  "modificatorias": []
+                }
+              ],
+              "fecha_vigencia": "2002-05-29",
+              "vigente": true,
+              "modificatorias": [],
+              "lean_symbol": "LexVerify.Laws.CTS_Gratificaciones.mesesComputablesGratificacionArt6"
+            }
+          ]
+        }
+      ],
+      "articulos_directos": []
+    }
+  ],
+  "disposiciones_complementarias": [
+    {
+      "categoria": "final",
+      "numero": "PRIMERA",
+      "texto": "Tanto el umbral de cuatro horas diarias en CTS como el requisito de mes calendario completo en gratificaciones generan discontinuidades tipo todo-o-nada frente a reducciones mínimas de jornada o días trabajados.",
+      "fecha_vigencia": "2002-05-29"
+    }
+  ],
+  "historial_modificatorias": [
+    {
+      "norma_modificatoria": "Ley N.° 27735 / D.S. N.° 001-97-TR",
+      "articulo_modificatorio": "Art. 4 CTS y Art. 6 Gratificaciones",
+      "fecha_publicacion": "2002-05-28",
+      "fecha_vigencia": "2002-05-29",
+      "tipo_cambio": "creacion",
+      "resumen": "Exige jornada mínima de 4 horas diarias para CTS y meses calendario completos para gratificaciones.",
+      "fuente_url": null
+    }
+  ]
+}

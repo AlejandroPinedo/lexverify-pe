@@ -21,7 +21,7 @@ flowchart LR
   E --> G["web/ (React + TS + Tailwind Explorer)"]
 ```
 
-## Normas Auditadas (9 Leyes en Lean 4)
+## Normas Auditadas (15 Leyes en Lean 4)
 
 | ID | Norma Oficial | Módulo Lean 4 | Estado |
 | :--- | :--- | :--- | :--- |
@@ -34,8 +34,14 @@ flowchart LR
 | `mype_013_2013` | D.S. N.° 013-2013-PRODUCE (TUO Ley MYPE) | `LexVerify.Laws.MYPE_013_2013` | Formalizada y Auditada |
 | `constitucion_1993` | Constitución Política del Perú (Arts. 113°, 132°–134°) | `LexVerify.Laws.Constitucion_1993` | Formalizada y Auditada |
 | `contrataciones_32069` | Ley N.° 32069 (Ley General de Contrataciones Públicas) | `LexVerify.Laws.Contrataciones_32069` | Formalizada y Auditada |
+| `datos_personales_29733` | Ley N.° 29733 (Ley de Protección de Datos Personales) | `LexVerify.Laws.DatosPersonales_29733` | Formalizada y Auditada |
+| `codigo_civil_295` | D.L. N.° 295 (Código Civil — Art. 2001°) | `LexVerify.Laws.CodigoCivil_295` | Formalizada y Auditada |
+| `codigo_penal_635` | D.L. N.° 635 + Ley N.° 31751 (Código Penal — Prescripción) | `LexVerify.Laws.CodigoPenal_635` | Formalizada y Auditada |
+| `cts_gratificaciones` | D.S. N.° 001-97-TR (CTS) y Ley N.° 27735 (Gratificaciones) | `LexVerify.Laws.CTS_Gratificaciones` | Formalizada y Auditada |
+| `igv_nrus` | D.S. N.° 055-99-EF (IGV) y D.L. N.° 937 (Nuevo RUS) | `LexVerify.Laws.IGV_NRUS` | Formalizada y Auditada |
+| `ley_electoral_26859` | Ley N.° 26859 (Ley Orgánica de Elecciones) | `LexVerify.Laws.LeyElectoral_26859` | Formalizada y Auditada |
 
-## Catálogo de Legal CVEs Verificados (12)
+## Catálogo de Legal CVEs Verificados (18)
 
 Ver el índice completo en [reports/README.md](./reports/README.md):
 * `LEGAL-CVE-2026-0001`..`0003`: Colisión y vacío en Art. 225 LPAG + ventana asimétrica post Ley N.° 31603.
@@ -48,6 +54,12 @@ Ver el índice completo en [reports/README.md](./reports/README.md):
 * `LEGAL-CVE-2026-0010`: Asimetría constitucional Año 5 (Art. 134° bloquea disolución mientras subsisten censura y vacancia).
 * `LEGAL-CVE-2026-0011`: Discontinuidad de apelación precontractual en el umbral de 8 UIT (Ley N.° 32069).
 * `LEGAL-CVE-2026-0012`: Fragmentación Cross-Law de plazos de impugnación (15 / 20 / 22 / 30 días).
+* `LEGAL-CVE-2026-0013`: Intervalo sancionador vacío en Art. 39° LPDP (piso 0.5 UIT vs tope 10% de ingresos).
+* `LEGAL-CVE-2026-0014`: Asimetría prescriptiva de 5x (10 años vs 2 años) en Art. 2001° del Código Civil.
+* `LEGAL-CVE-2026-0015`: Extinción penal anticipada en penas bajas por tope de suspensión de 1 año (Ley N.° 31751).
+* `LEGAL-CVE-2026-0016`: Acantilado binario en CTS (239 vs 240 min/día) y Gratificaciones (29 vs 30 días).
+* `LEGAL-CVE-2026-0017`: Acantilado tributario >28x entre Nuevo RUS Categoría 2 (S/ 50) y débito IGV-IPM 18%.
+* `LEGAL-CVE-2026-0018`: Exclusión total en la barrera del 5% (Art. 20° LOE) con 21+ listas simétricas.
 
 ## Configuración Local
 
