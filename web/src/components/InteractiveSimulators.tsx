@@ -19,6 +19,8 @@ import {
   evaluateRntArt336,
   evaluateSbsFsdArt152,
   evaluateSbsSolvenciaExposicion,
+  evaluateSbs3274PagoAnticipado,
+  evaluateSbs3274Preaviso,
   type ConsumidorGravedad,
   type LpdpGravedad,
   type RntGravedad,
@@ -114,6 +116,14 @@ export function InteractiveSimulators({ activeCveId }: SimulatorProps) {
   const [sbsExposicionPctTier1, setSbsExposicionPctTier1] = useState(15);
   const [sbsConGarantia, setSbsConGarantia] = useState(false);
 
+  // Res. SBS 3274-2017 Art. 29 state
+  const [sbs3274CuotaSoles, setSbs3274CuotaSoles] = useState(1000);
+  const [sbs3274PagoSoles, setSbs3274PagoSoles] = useState(2000);
+  const [sbs3274InstruccionExpresa, setSbs3274InstruccionExpresa] = useState(false);
+
+  // Res. SBS 3274-2017 Art. 33 state
+  const [sbs3274CausalPrudencial, setSbs3274CausalPrudencial] = useState(true);
+
   useEffect(() => {
     if (activeCveId === "LEGAL-CVE-2026-0001") {
       setRecurso225("apelacion");
@@ -178,6 +188,12 @@ export function InteractiveSimulators({ activeCveId }: SimulatorProps) {
     } else if (activeCveId === "LEGAL-CVE-2026-0020") {
       setSbsExposicionPctTier1(15);
       setSbsConGarantia(false);
+    } else if (activeCveId === "LEGAL-CVE-2026-0021") {
+      setSbs3274CuotaSoles(1000);
+      setSbs3274PagoSoles(2000);
+      setSbs3274InstruccionExpresa(false);
+    } else if (activeCveId === "LEGAL-CVE-2026-0022") {
+      setSbs3274CausalPrudencial(true);
     }
   }, [activeCveId]);
 
@@ -1577,6 +1593,158 @@ export function InteractiveSimulators({ activeCveId }: SimulatorProps) {
             {res.exposicionPermitidaArt204
               ? `Exposición dentro del tope legal Art. 204° (≤ ${res.limitePctArt204}% Nivel 1), pero su default perfora los 3 umbrales del Art. 199° simultáneamente.`
               : `Excede el tope Art. 204° sin garantía (${res.limitePctArt204}% Nivel 1).`}
+          </p>
+        </div>
+      </div>
+    );
+  }
+
+  if (activeCveId === "LEGAL-CVE-2026-0021") {
+    const res = evaluateSbs3274PagoAnticipado(
+      sbs3274CuotaSoles,
+      sbs3274PagoSoles,
+      sbs3274InstruccionExpresa,
+    );
+    return (
+      <div className="space-y-4 rounded-xl border border-[#E5E2DA] bg-[#F8F7F4] p-5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 className="text-sm font-bold text-[#111827]">
+              Simulador Interactivo — Pago Anticipado vs Adelanto de Cuotas (Res. SBS 3274-2017 Art. 29°)
+            </h3>
+            <p className="text-xs text-[#6B7280]">
+              Umbral binario &gt; 2 cuotas cuando el cliente no expresa instrucción por escrito.
+            </p>
+          </div>
+          <div className="flex gap-1.5">
+            <button
+              type="button"
+              onClick={() => {
+                setSbs3274CuotaSoles(1000);
+                setSbs3274PagoSoles(2000);
+                setSbs3274InstruccionExpresa(false);
+              }}
+              className="inline-flex items-center gap-1 rounded border border-[#991B1B]/30 bg-white px-2.5 py-1 text-xs font-medium text-[#991B1B] hover:bg-[#991B1B]/5"
+            >
+              <RotateCcw className="h-3 w-3" />
+              2 Cuotas (S/ 2,000)
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setSbs3274CuotaSoles(1000);
+                setSbs3274PagoSoles(2001);
+                setSbs3274InstruccionExpresa(false);
+              }}
+              className="inline-flex items-center gap-1 rounded border border-[#065F46]/30 bg-white px-2.5 py-1 text-xs font-medium text-[#065F46] hover:bg-emerald-50"
+            >
+              +S/ 1 (S/ 2,001)
+            </button>
+          </div>
+        </div>
+
+        <div className="grid gap-4 sm:grid-cols-2">
+          <div className="rounded-lg border border-[#E5E2DA] bg-white p-3">
+            <div className="flex items-center justify-between text-xs">
+              <span className="font-medium text-[#111827]">Monto abonado (cuota = S/ {sbs3274CuotaSoles})</span>
+              <span className="font-mono font-bold">{PEN_FORMAT.format(sbs3274PagoSoles)}</span>
+            </div>
+            <input
+              type="range"
+              min={1000}
+              max={4000}
+              step={1}
+              value={sbs3274PagoSoles}
+              onChange={(e) => setSbs3274PagoSoles(Number(e.target.value))}
+              className="mt-2 w-full accent-[#0F172A]"
+            />
+          </div>
+
+          <label className="flex items-center gap-2 rounded-lg border border-[#E5E2DA] bg-white p-3 text-xs font-medium text-[#111827]">
+            <input
+              type="checkbox"
+              checked={sbs3274InstruccionExpresa}
+              onChange={(e) => setSbs3274InstruccionExpresa(e.target.checked)}
+              className="accent-[#0F172A]"
+            />
+            Cliente expresó instrucción de Pago Anticipado
+          </label>
+        </div>
+
+        <div
+          className={`flex items-start gap-2 rounded-lg border p-3 text-xs ${
+            !res.reduceInteresesFuturos
+              ? "border-[#991B1B]/40 bg-red-50 text-red-950"
+              : "border-emerald-300 bg-emerald-50 text-emerald-950"
+          }`}
+        >
+          {!res.reduceInteresesFuturos ? (
+            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#991B1B]" />
+          ) : (
+            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700" />
+          )}
+          <p className="leading-relaxed">
+            Equivalente: <strong>{res.cuotasPagadas.toFixed(3)} cuotas</strong> → Imputación:{" "}
+            <strong className="font-mono">{res.clasificacion}</strong>{" "}
+            {res.reduceInteresesFuturos
+              ? "(Reduce capital e intereses futuros)."
+              : "(Adelanto de cuotas por defecto: no reduce intereses por devengar)."}
+          </p>
+        </div>
+      </div>
+    );
+  }
+
+  if (activeCveId === "LEGAL-CVE-2026-0022") {
+    const res = evaluateSbs3274Preaviso(sbs3274CausalPrudencial);
+    return (
+      <div className="space-y-4 rounded-xl border border-[#E5E2DA] bg-[#F8F7F4] p-5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 className="text-sm font-bold text-[#111827]">
+              Simulador Interactivo — Preaviso 45 días vs Excepción Prudencial (Arts. 33°–34°)
+            </h3>
+            <p className="text-xs text-[#6B7280]">
+              Ventana contractual ordinaria (45 días) frente a causal prudencial sin preaviso.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => setSbs3274CausalPrudencial(true)}
+            className="inline-flex items-center gap-1 rounded border border-[#991B1B]/30 bg-white px-2.5 py-1 text-xs font-medium text-[#991B1B] hover:bg-[#991B1B]/5"
+          >
+            <RotateCcw className="h-3 w-3" />
+            Causal Prudencial
+          </button>
+        </div>
+
+        <label className="flex items-center gap-2 rounded-lg border border-[#E5E2DA] bg-white p-3 text-xs font-medium text-[#111827]">
+          <input
+            type="checkbox"
+            checked={sbs3274CausalPrudencial}
+            onChange={(e) => setSbs3274CausalPrudencial(e.target.checked)}
+            className="accent-[#0F172A]"
+          />
+          Invocar excepción prudencial por riesgo crediticio / sobreendeudamiento (Art. 85° CPDC)
+        </label>
+
+        <div
+          className={`flex items-start gap-2 rounded-lg border p-3 text-xs ${
+            !res.cumpleGarantia45Dias
+              ? "border-[#991B1B]/40 bg-red-50 text-red-950"
+              : "border-emerald-300 bg-emerald-50 text-emerald-950"
+          }`}
+        >
+          {!res.cumpleGarantia45Dias ? (
+            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#991B1B]" />
+          ) : (
+            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700" />
+          )}
+          <p className="leading-relaxed">
+            Preaviso efectivo exigible: <strong className="font-mono">{res.preavisoEfectivoDias} días</strong>{" "}
+            {res.cumpleGarantia45Dias
+              ? "(Cumple ventana mínima ordinaria de 45 días para evaluar cambios o resolver contrato)."
+              : "(Ventana colapsada a 0 días; el cliente toma conocimiento tras la aplicación del cambio)."}
           </p>
         </div>
       </div>

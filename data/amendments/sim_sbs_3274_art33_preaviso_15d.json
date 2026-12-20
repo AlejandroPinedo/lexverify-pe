@@ -1,0 +1,19 @@
+{
+  "amendment_id": "SIM-SBS-3274-2026-011",
+  "norma_propuesta": "Proyecto de Modificatoria a la Resolución SBS N.° 3274-2017 (Simulación) — Reducción del preaviso contractual de 45 días a 15 días (Arts. 33° y 34°)",
+  "ley_afectada_id": "sbs_conducta_mercado_3274_2017",
+  "audit_module": "LexVerify.Audits.ConductaMercado_SBS_Audit",
+  "fecha_propuesta": "2026-12-19",
+  "descripcion": "Simula recortar el plazo mínimo ordinario de preaviso para alzas unilaterales de tasas, comisiones o gastos de 45 días calendario a 15 días en el Art. 33° del Reglamento de Gestión de Conducta de Mercado, verificando qué garantías formales se rompen.",
+  "patches": [
+    {
+      "article_numero": "33",
+      "inciso_id": "1",
+      "texto_anterior": "Las empresas deben comunicar previamente al usuario toda modificación ordinaria con una anticipación no menor a cuarenta y cinco (45) días calendario antes de su entrada en vigencia.",
+      "texto_nuevo": "Las empresas deben comunicar previamente al usuario toda modificación ordinaria con una anticipación no menor a quince (15) días calendario antes de su entrada en vigencia.",
+      "lean_file": "lean/LexVerify/Laws/ConductaMercado_SBS_3274/ConductaMercado.lean",
+      "lean_target_snippet": "def preavisoGeneralDiasArt33 : Nat := 45",
+      "lean_replacement_snippet": "def preavisoGeneralDiasArt33 : Nat := 15"
+    }
+  ]
+}

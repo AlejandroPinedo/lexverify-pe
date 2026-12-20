@@ -18,6 +18,7 @@ class NormType(str, Enum):
     TUO = "tuo"
     DECRETO_URGENCIA = "decreto_urgencia"
     RESOLUCION_MINISTERIAL = "resolucion_ministerial"
+    RESOLUCION_SBS = "resolucion_sbs"
     ORDENANZA = "ordenanza"
     OTRO = "otro"
 

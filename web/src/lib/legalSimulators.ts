@@ -665,3 +665,37 @@ export function evaluateSbsSolvenciaExposicion(
     perforaTresUmbrales,
   };
 }
+
+export interface Sbs3274PagoAnticipadoResult {
+  clasificacion: "pagoAnticipado" | "adelantoCuotas";
+  reduceInteresesFuturos: boolean;
+  cuotasPagadas: number;
+}
+
+export function evaluateSbs3274PagoAnticipado(
+  cuotaExigibleSoles: number,
+  pagoRealizadoSoles: number,
+  instruccionExpresa: boolean,
+): Sbs3274PagoAnticipadoResult {
+  const esAnticipado = instruccionExpresa || pagoRealizadoSoles > 2 * cuotaExigibleSoles;
+  return {
+    clasificacion: esAnticipado ? "pagoAnticipado" : "adelantoCuotas",
+    reduceInteresesFuturos: esAnticipado,
+    cuotasPagadas: cuotaExigibleSoles > 0 ? pagoRealizadoSoles / cuotaExigibleSoles : 0,
+  };
+}
+
+export interface Sbs3274PreavisoResult {
+  preavisoEfectivoDias: number;
+  cumpleGarantia45Dias: boolean;
+}
+
+export function evaluateSbs3274Preaviso(
+  causalPrudencialSinPreaviso: boolean,
+): Sbs3274PreavisoResult {
+  const preavisoEfectivoDias = causalPrudencialSinPreaviso ? 0 : 45;
+  return {
+    preavisoEfectivoDias,
+    cumpleGarantia45Dias: preavisoEfectivoDias >= 45,
+  };
+}

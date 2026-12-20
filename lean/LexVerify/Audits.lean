@@ -14,4 +14,5 @@ import LexVerify.Audits.CTS_Gratificaciones_Audit
 import LexVerify.Audits.IGV_NRUS_Audit
 import LexVerify.Audits.LeyElectoral_Audit
 import LexVerify.Audits.SistemaFinanciero_Audit
+import LexVerify.Audits.ConductaMercado_SBS_Audit
 import LexVerify.Audits.CrossLaw_Audit

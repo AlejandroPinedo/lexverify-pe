@@ -558,6 +558,57 @@
       "fecha_deteccion": "2026-12-19",
       "estado": "verificado",
       "recomendacion_legislativa": "Exigir colchón adicional automático de absorción por concentración individual o computar el recargo sobre el excedente del 10% del Nivel 1."
+    },
+    {
+      "cve_id": "LEGAL-CVE-2026-0021",
+      "titulo": "Acantilado de 2 cuotas en pago anticipado vs adelanto de cuotas (Resolución SBS N.° 3274-2017 Art. 29°)",
+      "severidad": "alta",
+      "categoria": "descalce_aritmetico",
+      "ley_id": "sbs_conducta_mercado_3274_2017",
+      "norma_oficial": "Resolución SBS N.° 3274-2017 (Reglamento de Conducta de Mercado)",
+      "articulos_afectados": [
+        "Art. 29° (num. 2 y 3)"
+      ],
+      "invariante_violado": "Proporcionalidad continua en la reducción de intereses futuros frente a amortizaciones extraordinarias",
+      "descripcion": "Para un crédito con cuota exigible de S/ 1,000.00 sin instrucción expresa del usuario, un abono exacto de S/ 2,000.00 (2.00 cuotas) se imputa por defecto como adelanto de cuotas sin reducir intereses por devengar. Bastan S/ 1.00 adicional (S/ 2,001.00) para cruzar el umbral > 2 cuotas y activar automáticamente la imputación como pago anticipado con reducción de intereses futuros.",
+      "contraejemplo": {
+        "cuota_exigible_centimos": 100000,
+        "pago_dos_cuotas_centimos": 200000,
+        "clasificacion_2000": "adelantoCuotas (sin reducción de intereses)",
+        "pago_sobre_umbral_centimos": 200100,
+        "clasificacion_2001": "pagoAnticipado (reduce intereses futuros)"
+      },
+      "archivo_lean": "lean/LexVerify/Audits/ConductaMercado_SBS_Audit.lean",
+      "teorema_lean": "cve_sbs3274_art29_acantilado_dos_cuotas",
+      "comando_verificacion": "cd lean && lake build LexVerify.Audits.ConductaMercado_SBS_Audit",
+      "fecha_deteccion": "2026-12-19",
+      "estado": "verificado",
+      "recomendacion_legislativa": "Establecer el pago anticipado con reducción de capital como regla por defecto para cualquier excedente sobre la cuota del periodo."
+    },
+    {
+      "cve_id": "LEGAL-CVE-2026-0022",
+      "titulo": "Colisión entre el preaviso garantizado de 45 días (Arts. 33°-34° SBS 3274-2017) y la excepción prudencial de 0 días",
+      "severidad": "alta",
+      "categoria": "contradiccion",
+      "ley_id": "sbs_conducta_mercado_3274_2017",
+      "norma_oficial": "Resolución SBS N.° 3274-2017 y Art. 85° del Código del Consumidor",
+      "articulos_afectados": [
+        "Art. 33° (num. 1 y 2)",
+        "Art. 34°"
+      ],
+      "invariante_violado": "Garantía mínima uniforme de anticipación de 45 días para evaluar alzas contractuales o resolver el contrato sin penalidad",
+      "descripcion": "Los artículos 33° y 34° exigen un preaviso mínimo de 45 días calendario (incluyendo cronograma con TCEA recalculada) antes de modificar tasas, comisiones o gastos. Sin embargo, cuando la empresa invoca la excepción prudencial por riesgo crediticio o sobreendeudamiento (en concordancia con el Art. 85° CPDC), la ventana efectiva de preaviso colapsa de 45 a 0 días.",
+      "contraejemplo": {
+        "preaviso_ordinario_dias": 45,
+        "preaviso_causal_prudencial_dias": 0,
+        "diferencia_dias": -45
+      },
+      "archivo_lean": "lean/LexVerify/Audits/ConductaMercado_SBS_Audit.lean",
+      "teorema_lean": "cve_sbs3274_art33_colision_preaviso_45_vs_prudencial",
+      "comando_verificacion": "cd lean && lake build LexVerify.Audits.ConductaMercado_SBS_Audit",
+      "fecha_deteccion": "2026-12-19",
+      "estado": "verificado",
+      "recomendacion_legislativa": "Exigir ventana mínima de salida sin penalidad ni alza de tasa efectiva previa incluso tras notificación posterior de causal prudencial."
     }
   ]
 }

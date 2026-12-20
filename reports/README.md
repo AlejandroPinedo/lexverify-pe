@@ -24,3 +24,5 @@ Inconsistencias normativas demostradas formalmente en Lean 4 sin `sorry`.
 | [LEGAL-CVE-2026-0018](./LEGAL-CVE-2026-0018.md) | `media` | `vacio_legal` | Ley N.° 26859 (Ley Orgánica de Elecciones) | `cve_loe_art20_paradoja_fragmentacion_5pct` | `verificado` |
 | [LEGAL-CVE-2026-0019](./LEGAL-CVE-2026-0019.md) | `alta` | `contradiccion` | Ley N.° 26702 (Ley General del Sistema Financiero) | `cve_sbs_art152_asimetria_fsd_persona_juridica` | `verificado` |
 | [LEGAL-CVE-2026-0020](./LEGAL-CVE-2026-0020.md) | `critica` | `descalce_aritmetico` | Ley N.° 26702 (mod. D.L. N.° 1531 y D.L. N.° 1646) | `cve_sbs_art199_vs_art204_fragilidad_exposicion_unica` | `verificado` |
+| [LEGAL-CVE-2026-0021](./LEGAL-CVE-2026-0021.md) | `alta` | `descalce_aritmetico` | Resolución SBS N.° 3274-2017 (Reglamento de Conducta de Mercado) | `cve_sbs3274_art29_acantilado_dos_cuotas` | `verificado` |
+| [LEGAL-CVE-2026-0022](./LEGAL-CVE-2026-0022.md) | `alta` | `contradiccion` | Resolución SBS N.° 3274-2017 y Art. 85° del Código del Consumidor | `cve_sbs3274_art33_colision_preaviso_45_vs_prudencial` | `verificado` |

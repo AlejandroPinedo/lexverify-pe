@@ -509,6 +509,47 @@
           "resumen": "Fija límites a grandes exposiciones de 15% sin garantías calificadas y 25% con garantías sobre Nivel 1."
         }
       ]
+    },
+    {
+      "id": "sbs_conducta_mercado_3274_2017",
+      "codigo_oficial": "Resolución SBS N.° 3274-2017 (Reglamento de Conducta de Mercado)",
+      "titulo": "Reglamento de Gestión de Conducta de Mercado del Sistema Financiero (Pago Anticipado y Preaviso)",
+      "tipo": "resolucion_sbs",
+      "entidad_emisora": "Superintendencia de Banca, Seguros y AFP (SBS)",
+      "fecha_publicacion": "2017-08-21",
+      "fecha_vigencia": "2017-08-21",
+      "fecha_corte": "2026-12-19",
+      "fuente_oficial": "SBS / SPIJ / Diario Oficial El Peruano",
+      "fuente_url": "https://www.sbs.gob.pe/",
+      "source_kind": "local_file",
+      "source_format": "txt",
+      "source_path": "data/raw/sbs_conducta_mercado_3274_2017.txt",
+      "output_canonical": "data/canonical/sbs_conducta_mercado_3274_2017.json",
+      "status": "auto_ingested",
+      "expected_articles": ["29", "33", "34"],
+      "lean_symbols": {
+        "29": "LexVerify.Laws.ConductaMercado_SBS_3274.clasificarPagoPorDefectoArt29",
+        "33": "LexVerify.Laws.ConductaMercado_SBS_3274.preavisoEfectivoDiasArt33",
+        "34": "LexVerify.Laws.ConductaMercado_SBS_3274.requierePreaviso45DiasArt33"
+      },
+      "historial_modificatorias": [
+        {
+          "norma_modificatoria": "Resolución SBS N.° 3274-2017",
+          "articulo_modificatorio": "Arts. 29, 33 y 34",
+          "fecha_publicacion": "2017-08-21",
+          "fecha_vigencia": "2017-08-21",
+          "tipo_cambio": "creacion",
+          "resumen": "Aprueba el derecho de pago anticipado con umbral de 2 cuotas y preaviso mínimo de 45 días para modificaciones contractuales."
+        },
+        {
+          "norma_modificatoria": "Resolución SBS N.° 1870-2020",
+          "articulo_modificatorio": "Disposiciones complementarias COVID-19",
+          "fecha_publicacion": "2020-07-30",
+          "fecha_vigencia": "2020-07-31",
+          "tipo_cambio": "modificacion",
+          "resumen": "Incorpora facilidades extraordinarias de reprogramación y conducta de mercado frente a dificultades temporales de pago."
+        }
+      ]
     }
   ]
 }
