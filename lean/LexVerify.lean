@@ -14,4 +14,5 @@ import LexVerify.Laws.CodigoPenal_635
 import LexVerify.Laws.CTS_Gratificaciones
 import LexVerify.Laws.IGV_NRUS
 import LexVerify.Laws.LeyElectoral_26859
+import LexVerify.Laws.SistemaFinanciero_26702
 import LexVerify.Audits

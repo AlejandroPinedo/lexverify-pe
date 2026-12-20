@@ -39,6 +39,7 @@ def test_laws_registry_validates_and_rejects_duplicate_ids() -> None:
         "cts_gratificaciones",
         "igv_nrus",
         "ley_electoral_26859",
+        "sistema_financiero_26702",
     ]
 
     first = registry.laws[0]

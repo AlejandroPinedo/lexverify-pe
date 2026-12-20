@@ -90,6 +90,11 @@ _LAW_LEAN_FILES: dict[str, list[tuple[str, str]]] = {
         ("audit", "lean/LexVerify/Audits/LeyElectoral_Audit.lean"),
         ("core", "lean/LexVerify/Core/UIT.lean"),
     ],
+    "sistema_financiero_26702": [
+        ("law", "lean/LexVerify/Laws/SistemaFinanciero_26702/SolvenciaYFSD.lean"),
+        ("audit", "lean/LexVerify/Audits/SistemaFinanciero_Audit.lean"),
+        ("core", "lean/LexVerify/Core/UIT.lean"),
+    ],
 }
 
 _THEOREM_DECL_RE = re.compile(r"^\s*(?:private\s+|protected\s+)?theorem\s+([A-Za-z0-9_'.]+)\b")

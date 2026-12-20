@@ -22,3 +22,5 @@ Inconsistencias normativas demostradas formalmente en Lean 4 sin `sorry`.
 | [LEGAL-CVE-2026-0016](./LEGAL-CVE-2026-0016.md) | `alta` | `descalce_aritmetico` | D.S. N.° 001-97-TR (Art. 4°) y Ley N.° 27735 (Art. 6°) | `cve_cts_gratificaciones_acantilado_parcial` | `verificado` |
 | [LEGAL-CVE-2026-0017](./LEGAL-CVE-2026-0017.md) | `critica` | `descalce_aritmetico` | D.L. N.° 937 (Art. 7°) y D.S. N.° 055-99-EF (Art. 17°) | `cve_nrus_igv_acantilado_tributario` | `verificado` |
 | [LEGAL-CVE-2026-0018](./LEGAL-CVE-2026-0018.md) | `media` | `vacio_legal` | Ley N.° 26859 (Ley Orgánica de Elecciones) | `cve_loe_art20_paradoja_fragmentacion_5pct` | `verificado` |
+| [LEGAL-CVE-2026-0019](./LEGAL-CVE-2026-0019.md) | `alta` | `contradiccion` | Ley N.° 26702 (Ley General del Sistema Financiero) | `cve_sbs_art152_asimetria_fsd_persona_juridica` | `verificado` |
+| [LEGAL-CVE-2026-0020](./LEGAL-CVE-2026-0020.md) | `critica` | `descalce_aritmetico` | Ley N.° 26702 (mod. D.L. N.° 1531 y D.L. N.° 1646) | `cve_sbs_art199_vs_art204_fragilidad_exposicion_unica` | `verificado` |

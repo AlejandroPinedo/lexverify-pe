@@ -1,0 +1,19 @@
+{
+  "amendment_id": "SIM-SBS-2026-010",
+  "norma_propuesta": "Proyecto de Modificatoria a la Ley N.° 26702 (Simulación) — Reducción del límite global de patrimonio efectivo de 10% a 8% (Art. 199°)",
+  "ley_afectada_id": "sistema_financiero_26702",
+  "audit_module": "LexVerify.Audits.SistemaFinanciero_Audit",
+  "fecha_propuesta": "2026-12-19",
+  "descripcion": "Simula rebajar el requerimiento global mínimo de patrimonio efectivo total en el Art. 199° de la Ley N.° 26702 de 10% (Basilea III + ley peruana) a 8% de los APR totales, verificando qué invariantes prudenciales de solvencia se rompen.",
+  "patches": [
+    {
+      "article_numero": "199",
+      "inciso_id": "3",
+      "texto_anterior": "El Patrimonio Efectivo Total debe ser igual o mayor al diez por ciento (10%) de los APR totales por riesgo de crédito, mercado y operacional.",
+      "texto_nuevo": "El Patrimonio Efectivo Total debe ser igual o mayor al ocho por ciento (8%) de los APR totales por riesgo de crédito, mercado y operacional.",
+      "lean_file": "lean/LexVerify/Laws/SistemaFinanciero_26702/SolvenciaYFSD.lean",
+      "lean_target_snippet": "  decide (0 < s.apr ∧ 10 * s.peTotal ≥ s.apr)",
+      "lean_replacement_snippet": "  decide (0 < s.apr ∧ 100 * s.peTotal ≥ 8 * s.apr)"
+    }
+  ]
+}

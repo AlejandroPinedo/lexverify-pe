@@ -1,0 +1,27 @@
+LEY N.° 26702 - LEY GENERAL DEL SISTEMA FINANCIERO Y DEL SISTEMA DE SEGUROS
+Publicación: 1996-12-09 | Modificatorias: D.L. N.° 1531 (2022-03-19) y D.L. N.° 1646 (2024-09-13)
+
+TÍTULO I - FONDO DE SEGURO DE DEPÓSITOS, SOLVENCIA Y GRANDES EXPOSICIONES
+
+CAPÍTULO I - COBERTURA DE DEPÓSITOS, BASILEA III Y LÍMITES DE CONCENTRACIÓN
+
+Artículo 152°.- Imposiciones respaldadas por el Fondo de Seguro de Depósitos
+El Fondo de Seguro de Depósitos (FSD) respalda únicamente las imposiciones comprendidas en los siguientes supuestos:
+1. Los depósitos nominativos, bajo cualquier modalidad, de las personas naturales y las personas jurídicas privadas sin fines de lucro.
+2. Los intereses devengados por los depósitos señalados en el inciso precedente hasta la fecha de recepción de la relación correspondiente.
+3. Los depósitos a la vista de las demás personas jurídicas, con exclusión de los depósitos de las empresas del sistema financiero.
+
+Artículo 199°.- Límite global y niveles mínimos de patrimonio efectivo (D.L. N.° 1531)
+Las empresas del sistema financiero deben cumplir permanentemente requerimientos mínimos de solvencia en proporción a sus activos y contingentes ponderados por riesgo totales (APR):
+1. El Capital Ordinario de Nivel 1 (CET1) debe ser igual o mayor al cuatro punto cinco por ciento (4.5%) de los APR totales.
+2. El Patrimonio Efectivo de Nivel 1 debe ser igual o mayor al seis por ciento (6%) de los APR totales.
+3. El Patrimonio Efectivo Total debe ser igual o mayor al diez por ciento (10%) de los APR totales por riesgo de crédito, mercado y operacional.
+
+Artículo 204°.- Límites a grandes exposiciones sobre Patrimonio Efectivo Nivel 1 (D.L. N.° 1646)
+Los financiamientos otorgados a una contraparte o grupo de contrapartes conectadas por riesgo único se sujetan a límites calculados sobre el Patrimonio Efectivo de Nivel 1:
+1. El límite general máximo sin garantías calificadas asciende al quince por ciento (15%) del Patrimonio Efectivo de Nivel 1.
+2. El límite puede ampliarse hasta el veinticinco por ciento (25%) del Patrimonio Efectivo de Nivel 1 cuando cuente con garantías elegibles determinadas por la SBS o corresponda a empresas del sistema financiero, sin exceder en ningún caso dicho 25%.
+
+DISPOSICIONES COMPLEMENTARIAS FINALES
+
+PRIMERA.- Cuando una empresa cumple exactamente los mínimos de solvencia del Art. 199° (CET1 4.5%, Nivel 1 6% y PE Total 10%) y concentra una exposición sin garantía del 15% del Nivel 1 admitida por el Art. 204°, el incumplimiento total de esa única contraparte equivale al 0.90% de los APR y perfora simultáneamente los tres umbrales mínimos de solvencia.

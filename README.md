@@ -21,7 +21,7 @@ flowchart LR
   E --> G["web/ (React + TS + Tailwind Explorer)"]
 ```
 
-## Normas Auditadas (15 Leyes en Lean 4)
+## Normas Auditadas (16 Leyes en Lean 4)
 
 | ID | Norma Oficial | Módulo Lean 4 | Estado |
 | :--- | :--- | :--- | :--- |
@@ -40,8 +40,9 @@ flowchart LR
 | `cts_gratificaciones` | D.S. N.° 001-97-TR (CTS) y Ley N.° 27735 (Gratificaciones) | `LexVerify.Laws.CTS_Gratificaciones` | Formalizada y Auditada |
 | `igv_nrus` | D.S. N.° 055-99-EF (IGV) y D.L. N.° 937 (Nuevo RUS) | `LexVerify.Laws.IGV_NRUS` | Formalizada y Auditada |
 | `ley_electoral_26859` | Ley N.° 26859 (Ley Orgánica de Elecciones) | `LexVerify.Laws.LeyElectoral_26859` | Formalizada y Auditada |
+| `sistema_financiero_26702` | Ley N.° 26702 + D.L. 1531 + D.L. 1646 (Sistema Financiero y SBS) | `LexVerify.Laws.SistemaFinanciero_26702` | Formalizada y Auditada |
 
-## Catálogo de Legal CVEs Verificados (18)
+## Catálogo de Legal CVEs Verificados (20)
 
 Ver el índice completo en [reports/README.md](./reports/README.md):
 * `LEGAL-CVE-2026-0001`..`0003`: Colisión y vacío en Art. 225 LPAG + ventana asimétrica post Ley N.° 31603.
@@ -60,8 +61,10 @@ Ver el índice completo en [reports/README.md](./reports/README.md):
 * `LEGAL-CVE-2026-0016`: Acantilado binario en CTS (239 vs 240 min/día) y Gratificaciones (29 vs 30 días).
 * `LEGAL-CVE-2026-0017`: Acantilado tributario >28x entre Nuevo RUS Categoría 2 (S/ 50) y débito IGV-IPM 18%.
 * `LEGAL-CVE-2026-0018`: Exclusión total en la barrera del 5% (Art. 20° LOE) con 21+ listas simétricas.
+* `LEGAL-CVE-2026-0019`: Exclusión asimétrica de depósitos a plazo y ahorros de PJ lucrativas en FSD (Ley N.° 26702 Art. 152°).
+* `LEGAL-CVE-2026-0020`: Fragilidad ante default único del 15% Tier 1 entre Art. 199° (Basilea III) y Art. 204° (D.L. 1646).
 
-## Detector de Regresiones por Modificatorias (9 Simulaciones)
+## Detector de Regresiones por Modificatorias (10 Simulaciones)
 
 El detector aislado en `lean/` ([regression.py](./pipeline/verifier/regression.py)) evalúa propuestas de reforma en `data/amendments/*.json` y genera reportes Markdown en `reports/regressions/`:
 
@@ -70,7 +73,7 @@ cd pipeline
 .venv/bin/python -m verifier.regression --all --expect-regression --output-dir ../reports/regressions
 ```
 
-Cubre 9 simulaciones activas: TUO LIR Art. 46° (`SIM-DL-2026-001`), LPAG Art. 218° (`SIM-LEY-2026-002`), Constitución Art. 134° (`SIM-CONST-2026-003`), Contrataciones Ley 32069 (`SIM-CONTRAT-2026-004`), LPDP Art. 39° (`SIM-LPDP-2026-005`), Código Penal Art. 84° / Ley 31751 (`SIM-CP-2026-006`), CTS D.S. 001-97-TR (`SIM-CTS-2026-007`), Nuevo RUS / IGV (`SIM-NRUS-2026-008`) y Ley Electoral Art. 20° (`SIM-LOE-2026-009`).
+Cubre 10 simulaciones activas: TUO LIR Art. 46° (`SIM-DL-2026-001`), LPAG Art. 218° (`SIM-LEY-2026-002`), Constitución Art. 134° (`SIM-CONST-2026-003`), Contrataciones Ley 32069 (`SIM-CONTRAT-2026-004`), LPDP Art. 39° (`SIM-LPDP-2026-005`), Código Penal Art. 84° / Ley 31751 (`SIM-CP-2026-006`), CTS D.S. 001-97-TR (`SIM-CTS-2026-007`), Nuevo RUS / IGV (`SIM-NRUS-2026-008`), Ley Electoral Art. 20° (`SIM-LOE-2026-009`) y Ley N.° 26702 Art. 199° (`SIM-SBS-2026-010`).
 
 ## Configuración Local
 

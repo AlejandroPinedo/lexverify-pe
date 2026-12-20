@@ -598,3 +598,70 @@ export function evaluateLeyElectoral26859(numListasSimetricas: number): LeyElect
     vacioRepresentacionPorcentual: !supera,
   };
 }
+
+export type SbsDepositante =
+  | "personaNatural"
+  | "pjSinFinesLucro"
+  | "pjConFinesLucro"
+  | "empresaSistemaFinanciero";
+
+export type SbsModalidad = "ahorro" | "plazoFijo" | "vista" | "cts";
+
+export interface SbsFsdResult {
+  respaldado: boolean;
+  coberturaSoles: number;
+}
+
+export function evaluateSbsFsdArt152(
+  depositante: SbsDepositante,
+  modalidad: SbsModalidad,
+  montoSoles: number,
+  topeFsdSoles: number,
+): SbsFsdResult {
+  const respaldado =
+    depositante === "personaNatural" ||
+    depositante === "pjSinFinesLucro" ||
+    (depositante === "pjConFinesLucro" && modalidad === "vista");
+  return {
+    respaldado,
+    coberturaSoles: respaldado ? Math.min(montoSoles, topeFsdSoles) : 0,
+  };
+}
+
+export interface SbsSolvenciaExposicionResult {
+  cumpleInicial: boolean;
+  exposicionPermitidaArt204: boolean;
+  limitePctArt204: number;
+  exposicionSobreTier1Pct: number;
+  cet1PostDefaultPct: number;
+  tier1PostDefaultPct: number;
+  peTotalPostDefaultPct: number;
+  perforaTresUmbrales: boolean;
+}
+
+export function evaluateSbsSolvenciaExposicion(
+  apr: number,
+  exposicionPctTier1: number,
+  conGarantiaCalificada: boolean,
+): SbsSolvenciaExposicionResult {
+  const cet1Inicial = apr * 0.045;
+  const tier1Inicial = apr * 0.06;
+  const peTotalInicial = apr * 0.1;
+  const perdida = tier1Inicial * (exposicionPctTier1 / 100);
+  const aprPost = Math.max(1, apr - perdida);
+  const cet1PostPct = ((cet1Inicial - perdida) / aprPost) * 100;
+  const tier1PostPct = ((tier1Inicial - perdida) / aprPost) * 100;
+  const peTotalPostPct = ((peTotalInicial - perdida) / aprPost) * 100;
+  const limitePctArt204 = conGarantiaCalificada ? 25 : 15;
+  const perforaTresUmbrales = cet1PostPct < 4.5 && tier1PostPct < 6 && peTotalPostPct < 10;
+  return {
+    cumpleInicial: true,
+    exposicionPermitidaArt204: exposicionPctTier1 <= limitePctArt204,
+    limitePctArt204,
+    exposicionSobreTier1Pct: exposicionPctTier1,
+    cet1PostDefaultPct: cet1PostPct,
+    tier1PostDefaultPct: tier1PostPct,
+    peTotalPostDefaultPct: peTotalPostPct,
+    perforaTresUmbrales,
+  };
+}

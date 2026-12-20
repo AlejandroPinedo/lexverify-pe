@@ -17,9 +17,13 @@ import {
   evaluateLpagSilenceTimeline,
   evaluateMypeVsDl728,
   evaluateRntArt336,
+  evaluateSbsFsdArt152,
+  evaluateSbsSolvenciaExposicion,
   type ConsumidorGravedad,
   type LpdpGravedad,
   type RntGravedad,
+  type SbsDepositante,
+  type SbsModalidad,
   type TipoRecurso,
 } from "../lib/legalSimulators";
 
@@ -101,6 +105,15 @@ export function InteractiveSimulators({ activeCveId }: SimulatorProps) {
   // Ley Electoral 26859 state
   const [loeNumListas, setLoeNumListas] = useState(21);
 
+  // Ley 26702 FSD Art. 152 state
+  const [sbsDepositante, setSbsDepositante] = useState<SbsDepositante>("pjConFinesLucro");
+  const [sbsModalidad, setSbsModalidad] = useState<SbsModalidad>("plazoFijo");
+  const [sbsMontoSoles, setSbsMontoSoles] = useState(100000);
+
+  // Ley 26702 Solvencia Art. 199 vs Art. 204 state
+  const [sbsExposicionPctTier1, setSbsExposicionPctTier1] = useState(15);
+  const [sbsConGarantia, setSbsConGarantia] = useState(false);
+
   useEffect(() => {
     if (activeCveId === "LEGAL-CVE-2026-0001") {
       setRecurso225("apelacion");
@@ -158,6 +171,13 @@ export function InteractiveSimulators({ activeCveId }: SimulatorProps) {
       setNrusVentasSoles(8001);
     } else if (activeCveId === "LEGAL-CVE-2026-0018") {
       setLoeNumListas(21);
+    } else if (activeCveId === "LEGAL-CVE-2026-0019") {
+      setSbsDepositante("pjConFinesLucro");
+      setSbsModalidad("plazoFijo");
+      setSbsMontoSoles(100000);
+    } else if (activeCveId === "LEGAL-CVE-2026-0020") {
+      setSbsExposicionPctTier1(15);
+      setSbsConGarantia(false);
     }
   }, [activeCveId]);
 
@@ -1368,6 +1388,195 @@ export function InteractiveSimulators({ activeCveId }: SimulatorProps) {
           <p className="leading-relaxed">
             Cada lista obtiene <strong>{res.porcentajePorLista.toFixed(2)}%</strong> de votos válidos;
             listas que superan 5%: <strong>{res.listasQueSuperanValla}</strong>.
+          </p>
+        </div>
+      </div>
+    );
+  }
+
+  if (activeCveId === "LEGAL-CVE-2026-0019") {
+    const res = evaluateSbsFsdArt152(sbsDepositante, sbsModalidad, sbsMontoSoles, 120000);
+    return (
+      <div className="space-y-4 rounded-xl border border-[#E5E2DA] bg-[#F8F7F4] p-5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 className="text-sm font-bold text-[#111827]">
+              Simulador Interactivo — Cobertura FSD (Ley N.° 26702 Art. 152°)
+            </h3>
+            <p className="text-xs text-[#6B7280]">
+              Tope referencial FSD: S/ 120,000.00. Contrasta cuenta corriente vs plazo fijo en MYPE.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => {
+              setSbsDepositante("pjConFinesLucro");
+              setSbsModalidad("plazoFijo");
+              setSbsMontoSoles(100000);
+            }}
+            className="inline-flex items-center gap-1 rounded border border-[#991B1B]/30 bg-white px-2.5 py-1 text-xs font-medium text-[#991B1B] hover:bg-[#991B1B]/5"
+          >
+            <RotateCcw className="h-3 w-3" />
+            MYPE Plazo Fijo
+          </button>
+        </div>
+
+        <div className="grid gap-4 sm:grid-cols-3">
+          <div className="rounded-lg border border-[#E5E2DA] bg-white p-3">
+            <label className="block text-xs font-medium text-[#111827]">Tipo de Depositante</label>
+            <select
+              value={sbsDepositante}
+              onChange={(e) => setSbsDepositante(e.target.value as SbsDepositante)}
+              className="mt-1.5 w-full rounded border border-[#D1D5DB] bg-[#F8F7F4] px-2 py-1.5 font-mono text-xs"
+            >
+              <option value="pjConFinesLucro">PJ con fines de lucro (MYPE)</option>
+              <option value="personaNatural">Persona Natural</option>
+              <option value="pjSinFinesLucro">PJ sin fines de lucro</option>
+              <option value="empresaSistemaFinanciero">Empresa Sist. Financiero</option>
+            </select>
+          </div>
+
+          <div className="rounded-lg border border-[#E5E2DA] bg-white p-3">
+            <label className="block text-xs font-medium text-[#111827]">Modalidad</label>
+            <select
+              value={sbsModalidad}
+              onChange={(e) => setSbsModalidad(e.target.value as SbsModalidad)}
+              className="mt-1.5 w-full rounded border border-[#D1D5DB] bg-[#F8F7F4] px-2 py-1.5 font-mono text-xs"
+            >
+              <option value="plazoFijo">Plazo Fijo</option>
+              <option value="ahorro">Ahorros</option>
+              <option value="vista">A la Vista (Cta. Cte.)</option>
+              <option value="cts">CTS</option>
+            </select>
+          </div>
+
+          <div className="rounded-lg border border-[#E5E2DA] bg-white p-3">
+            <div className="flex items-center justify-between text-xs">
+              <span className="font-medium text-[#111827]">Depósito</span>
+              <span className="font-mono font-bold">{PEN_FORMAT.format(sbsMontoSoles)}</span>
+            </div>
+            <input
+              type="range"
+              min={10000}
+              max={150000}
+              step={5000}
+              value={sbsMontoSoles}
+              onChange={(e) => setSbsMontoSoles(Number(e.target.value))}
+              className="mt-2.5 w-full accent-[#0F172A]"
+            />
+          </div>
+        </div>
+
+        <div
+          className={`flex items-start gap-2 rounded-lg border p-3 text-xs ${
+            !res.respaldado
+              ? "border-[#991B1B]/40 bg-red-50 text-red-950"
+              : "border-emerald-300 bg-emerald-50 text-emerald-950"
+          }`}
+        >
+          {!res.respaldado ? (
+            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#991B1B]" />
+          ) : (
+            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700" />
+          )}
+          <p className="leading-relaxed">
+            Cobertura FSD efectiva:{" "}
+            <strong className="font-mono">{PEN_FORMAT.format(res.coberturaSoles)}</strong>{" "}
+            {!res.respaldado
+              ? "(Excluido por Art. 152° Ley 26702: PJ lucrativas solo están cubiertas en cuentas a la vista)."
+              : "(Respaldado hasta tope vigente del Art. 153°)."}
+          </p>
+        </div>
+      </div>
+    );
+  }
+
+  if (activeCveId === "LEGAL-CVE-2026-0020") {
+    const res = evaluateSbsSolvenciaExposicion(10000, sbsExposicionPctTier1, sbsConGarantia);
+    return (
+      <div className="space-y-4 rounded-xl border border-[#E5E2DA] bg-[#F8F7F4] p-5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 className="text-sm font-bold text-[#111827]">
+              Simulador Interactivo — Basilea III vs Grandes Exposiciones (Arts. 199° y 204°)
+            </h3>
+            <p className="text-xs text-[#6B7280]">
+              Entidad en mínimos legales (CET1 4.5%, Nivel 1 6%, Global 10%) ante default de 1 contraparte.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => {
+              setSbsExposicionPctTier1(15);
+              setSbsConGarantia(false);
+            }}
+            className="inline-flex items-center gap-1 rounded border border-[#991B1B]/30 bg-white px-2.5 py-1 text-xs font-medium text-[#991B1B] hover:bg-[#991B1B]/5"
+          >
+            <RotateCcw className="h-3 w-3" />
+            Testigo 15% Tier 1
+          </button>
+        </div>
+
+        <div className="grid gap-4 sm:grid-cols-2">
+          <div className="rounded-lg border border-[#E5E2DA] bg-white p-3">
+            <div className="flex items-center justify-between text-xs">
+              <span className="font-medium text-[#111827]">Exposición (% del Nivel 1)</span>
+              <span className="font-mono font-bold">{sbsExposicionPctTier1}%</span>
+            </div>
+            <input
+              type="range"
+              min={1}
+              max={25}
+              value={sbsExposicionPctTier1}
+              onChange={(e) => setSbsExposicionPctTier1(Number(e.target.value))}
+              className="mt-2 w-full accent-[#0F172A]"
+            />
+          </div>
+
+          <label className="flex items-center gap-2 rounded-lg border border-[#E5E2DA] bg-white p-3 text-xs font-medium text-[#111827]">
+            <input
+              type="checkbox"
+              checked={sbsConGarantia}
+              onChange={(e) => setSbsConGarantia(e.target.checked)}
+              className="accent-[#0F172A]"
+            />
+            Cuenta con garantía calificada SBS (límite Art. 204 sube de 15% a 25%)
+          </label>
+        </div>
+
+        <div className="grid gap-3 sm:grid-cols-3 text-xs">
+          <div className="rounded-lg border border-[#E5E2DA] bg-white p-3">
+            <p className="text-[#6B7280]">CET1 post-default (mín 4.5%)</p>
+            <p className="mt-1 font-mono text-base font-bold text-[#991B1B]">
+              {res.cet1PostDefaultPct.toFixed(2)}%
+            </p>
+          </div>
+          <div className="rounded-lg border border-[#E5E2DA] bg-white p-3">
+            <p className="text-[#6B7280]">Nivel 1 post-default (mín 6.0%)</p>
+            <p className="mt-1 font-mono text-base font-bold text-[#991B1B]">
+              {res.tier1PostDefaultPct.toFixed(2)}%
+            </p>
+          </div>
+          <div className="rounded-lg border border-[#E5E2DA] bg-white p-3">
+            <p className="text-[#6B7280]">PE Total post-default (mín 10.0%)</p>
+            <p className="mt-1 font-mono text-base font-bold text-[#991B1B]">
+              {res.peTotalPostDefaultPct.toFixed(2)}%
+            </p>
+          </div>
+        </div>
+
+        <div
+          className={`flex items-start gap-2 rounded-lg border p-3 text-xs ${
+            res.exposicionPermitidaArt204 && res.perforaTresUmbrales
+              ? "border-[#991B1B]/40 bg-red-50 text-red-950"
+              : "border-amber-300 bg-amber-50 text-amber-950"
+          }`}
+        >
+          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#991B1B]" />
+          <p className="leading-relaxed">
+            {res.exposicionPermitidaArt204
+              ? `Exposición dentro del tope legal Art. 204° (≤ ${res.limitePctArt204}% Nivel 1), pero su default perfora los 3 umbrales del Art. 199° simultáneamente.`
+              : `Excede el tope Art. 204° sin garantía (${res.limitePctArt204}% Nivel 1).`}
           </p>
         </div>
       </div>

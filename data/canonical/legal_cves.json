@@ -503,6 +503,61 @@
       "fecha_deteccion": "2026-12-16",
       "estado": "verificado",
       "recomendacion_legislativa": "Definir una regla explícita de reducción gradual de la barrera porcentual o cierre por orden de prelación cuando ninguna lista alcance el 5%."
+    },
+    {
+      "cve_id": "LEGAL-CVE-2026-0019",
+      "titulo": "Exclusión asimétrica de depósitos a plazo y ahorros de personas jurídicas lucrativas en el FSD (Ley N.° 26702 Art. 152°)",
+      "severidad": "alta",
+      "categoria": "contradiccion",
+      "ley_id": "sistema_financiero_26702",
+      "norma_oficial": "Ley N.° 26702 (Ley General del Sistema Financiero)",
+      "articulos_afectados": [
+        "Art. 152° (num. 1 y 3)"
+      ],
+      "invariante_violado": "Neutralidad de cobertura del Fondo de Seguro de Depósitos frente a modalidades conservadoras equivalentes de liquidez",
+      "descripcion": "El artículo 152° num. 3 limita la cobertura del Fondo de Seguro de Depósitos (FSD) de las personas jurídicas con fines de lucro exclusivamente a sus depósitos a la vista (cuentas corrientes). Una MYPE que mantiene S/ 100,000.00 en cuenta corriente cuenta con 100% de cobertura frente a un tope de S/ 120,000.00, pero si traslada esos mismos S/ 100,000.00 a un depósito a plazo fijo o cuenta de ahorros dentro del mismo banco queda con S/ 0.00 de cobertura ante intervención.",
+      "contraejemplo": {
+        "depositante": "Persona jurídica con fines de lucro (MYPE)",
+        "monto_centimos": 10000000,
+        "tope_fsd_referencial_centimos": 12000000,
+        "cobertura_vista_centimos": 10000000,
+        "cobertura_plazo_fijo_centimos": 0,
+        "cobertura_ahorro_centimos": 0
+      },
+      "archivo_lean": "lean/LexVerify/Audits/SistemaFinanciero_Audit.lean",
+      "teorema_lean": "cve_sbs_art152_asimetria_fsd_persona_juridica",
+      "comando_verificacion": "cd lean && lake build LexVerify.Audits.SistemaFinanciero_Audit",
+      "fecha_deteccion": "2026-12-19",
+      "estado": "verificado",
+      "recomendacion_legislativa": "Extender la cobertura del FSD hasta el tope legal a depósitos nominativos a plazo y de ahorro de micro y pequeñas empresas formalizadas."
+    },
+    {
+      "cve_id": "LEGAL-CVE-2026-0020",
+      "titulo": "Fragilidad ante default de una sola gran exposición autorizada entre Art. 199° (D.L. 1531) y Art. 204° (D.L. 1646) de la Ley N.° 26702",
+      "severidad": "critica",
+      "categoria": "descalce_aritmetico",
+      "ley_id": "sistema_financiero_26702",
+      "norma_oficial": "Ley N.° 26702 (mod. D.L. N.° 1531 y D.L. N.° 1646)",
+      "articulos_afectados": [
+        "Art. 199° (D.L. N.° 1531)",
+        "Art. 204° (D.L. N.° 1646)"
+      ],
+      "invariante_violado": "Resiliencia individual ante incumplimiento total de la mayor contraparte permitida dentro de los límites legales",
+      "descripcion": "Una entidad financiera que opera en los mínimos de solvencia del Art. 199° (APR = 10,000; CET1 = 450 [4.5%]; Nivel 1 = 600 [6.0%]; Patrimonio Efectivo Total = 1,000 [10.0%]) cumple legalmente con el Art. 204° num. 1 si concentra una exposición sin garantía del 15% de su Nivel 1 (90 unidades). Sin embargo, el incumplimiento total de esa única contraparte reduce CET1 a 360 (3.63% < 4.5%), Nivel 1 a 510 (5.15% < 6%) y PE Total a 910 (9.18% < 10%), perforando simultáneamente los tres requerimientos legales de solvencia.",
+      "contraejemplo": {
+        "apr_inicial": 10000,
+        "cet1_inicial_4_5pct": 450,
+        "tier1_inicial_6pct": 600,
+        "pe_total_inicial_10pct": 1000,
+        "exposicion_unica_15pct_tier1": 90,
+        "perfora_tres_umbrales_art199": true
+      },
+      "archivo_lean": "lean/LexVerify/Audits/SistemaFinanciero_Audit.lean",
+      "teorema_lean": "cve_sbs_art199_vs_art204_fragilidad_exposicion_unica",
+      "comando_verificacion": "cd lean && lake build LexVerify.Audits.SistemaFinanciero_Audit",
+      "fecha_deteccion": "2026-12-19",
+      "estado": "verificado",
+      "recomendacion_legislativa": "Exigir colchón adicional automático de absorción por concentración individual o computar el recargo sobre el excedente del 10% del Nivel 1."
     }
   ]
 }

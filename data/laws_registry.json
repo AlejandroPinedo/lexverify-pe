@@ -468,6 +468,47 @@
           "resumen": "Consolida barrera electoral del 5% de votos válidos para asignación parlamentaria y >50% en primera vuelta."
         }
       ]
+    },
+    {
+      "id": "sistema_financiero_26702",
+      "codigo_oficial": "Ley N.° 26702 (mod. D.L. 1531 y D.L. 1646)",
+      "titulo": "Ley General del Sistema Financiero y del Sistema de Seguros (FSD, Basilea III y Grandes Exposiciones)",
+      "tipo": "ley",
+      "entidad_emisora": "Congreso de la República / SBS",
+      "fecha_publicacion": "1996-12-09",
+      "fecha_vigencia": "2025-06-01",
+      "fecha_corte": "2026-12-16",
+      "fuente_oficial": "SPIJ / SBS / Diario Oficial El Peruano",
+      "fuente_url": "https://www.sbs.gob.pe/",
+      "source_kind": "local_file",
+      "source_format": "txt",
+      "source_path": "data/raw/sistema_financiero_ley_26702.txt",
+      "output_canonical": "data/canonical/sistema_financiero_26702.json",
+      "status": "auto_ingested",
+      "expected_articles": ["152", "199", "204"],
+      "lean_symbols": {
+        "152": "LexVerify.Laws.SistemaFinanciero_26702.coberturaFSDArt152",
+        "199": "LexVerify.Laws.SistemaFinanciero_26702.cumpleSolvenciaArt199",
+        "204": "LexVerify.Laws.SistemaFinanciero_26702.cumpleLimiteExposicionArt204"
+      },
+      "historial_modificatorias": [
+        {
+          "norma_modificatoria": "Decreto Legislativo N.° 1531",
+          "articulo_modificatorio": "Art. 199",
+          "fecha_publicacion": "2022-03-19",
+          "fecha_vigencia": "2023-01-01",
+          "tipo_cambio": "modificacion",
+          "resumen": "Adecúa el Art. 199° a Basilea III exigiendo CET1 ≥ 4.5%, Nivel 1 ≥ 6% y Límite Global ≥ 10%."
+        },
+        {
+          "norma_modificatoria": "Decreto Legislativo N.° 1646",
+          "articulo_modificatorio": "Art. 204",
+          "fecha_publicacion": "2024-09-13",
+          "fecha_vigencia": "2025-06-01",
+          "tipo_cambio": "modificacion",
+          "resumen": "Fija límites a grandes exposiciones de 15% sin garantías calificadas y 25% con garantías sobre Nivel 1."
+        }
+      ]
     }
   ]
 }
