@@ -1,0 +1,19 @@
+{
+  "amendment_id": "SIM-COMP-2026-014",
+  "norma_propuesta": "Proyecto de Modificatoria al TUO D.L. N.° 1034 (Simulación) — Reducción del tope de multa muy grave a 5% de ingresos brutos (Art. 46°)",
+  "ley_afectada_id": "libre_competencia_1034",
+  "audit_module": "LexVerify.Audits.LibreCompetencia_Audit",
+  "fecha_propuesta": "2026-12-19",
+  "descripcion": "Simula reducir el tope máximo porcentual para infracciones anticompetitivas muy graves en el Art. 46° de 12% a 5% de los ingresos brutos anuales.",
+  "patches": [
+    {
+      "article_numero": "46",
+      "inciso_id": "3",
+      "texto_anterior": "Infracción muy grave: multa superior a mil (1,000) UIT, sin superar el doce por ciento (12%) de las ventas o ingresos brutos anuales del infractor.",
+      "texto_nuevo": "Infracción muy grave: multa superior a mil (1,000) UIT, sin superar el cinco por ciento (5%) de las ventas o ingresos brutos anuales del infractor.",
+      "lean_file": "lean/LexVerify/Laws/LibreCompetencia_1034/Antimonopolio.lean",
+      "lean_target_snippet": "  | .muyGrave => 12",
+      "lean_replacement_snippet": "  | .muyGrave => 5"
+    }
+  ]
+}

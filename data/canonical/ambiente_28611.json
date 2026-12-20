@@ -1,0 +1,86 @@
+{
+  "schema_version": "1.0.0",
+  "metadata": {
+    "id": "ambiente_28611",
+    "codigo_oficial": "Ley N.° 28611 mod. Ley N.° 30011 (Ley General del Ambiente)",
+    "titulo": "Ley General del Ambiente (Tope Sancionador de 30,000 UIT y Límite OEFA del 10%)",
+    "tipo": "ley",
+    "entidad_emisora": "Congreso de la República / MINAM / OEFA",
+    "fecha_publicacion": "2005-10-13",
+    "fecha_vigencia": "2013-04-27",
+    "fecha_corte": "2026-12-19",
+    "fuente_oficial": "SPIJ / OEFA / MINAM / El Peruano",
+    "fuente_url": "https://spij.minjus.gob.pe/",
+    "archivo_raw": "data/raw/ambiente_ley_28611_y_30011.txt"
+  },
+  "titulos": [
+    {
+      "numero": "I",
+      "titulo": "FISCALIZACIÓN AMBIENTAL Y RÉGIMEN DE SANCIONES",
+      "capitulos": [
+        {
+          "numero": "I",
+          "titulo": "TOPES DE MULTA EN UIT Y PRINCIPIO DE NO CONFISCATORIEDAD",
+          "articulos": [
+            {
+              "numero": "136",
+              "epigrafe": "Sanciones y tope máximo ambiental de 30,000 UIT (Ley N.° 30011)",
+              "texto": "Las infracciones a la legislación ambiental son sancionadas por la autoridad ambiental competente con medidas correctivas y multas pecuniarias:",
+              "incisos": [
+                {
+                  "id": "136.1",
+                  "label": "1.",
+                  "texto": "Las multas coercitivas o administrativas por infracciones muy graves alcanzan un tope legal máximo de treinta mil (30,000) Unidades Impositivas Tributarias (UIT).",
+                  "sub_incisos": [],
+                  "modificatorias": []
+                }
+              ],
+              "fecha_vigencia": "2013-04-27",
+              "vigente": true,
+              "modificatorias": [],
+              "lean_symbol": "LexVerify.Laws.Ambiente_28611.topeLegalMultaCentimosArt136"
+            },
+            {
+              "numero": "137",
+              "epigrafe": "Regla de razonabilidad y límite de ingresos brutos anuales",
+              "texto": "La graduación de multas ambientales respeta límites de proporcionalidad vinculados a la capacidad económica del administrado conforme a los reglamentos del SINEFA:",
+              "incisos": [
+                {
+                  "id": "137.1",
+                  "label": "1.",
+                  "texto": "En la práctica sancionadora del OEFA la multa final no debe exceder el tope de diez por ciento (10%) de los ingresos brutos anuales percibidos en el ejercicio anterior por el infractor.",
+                  "sub_incisos": [],
+                  "modificatorias": []
+                }
+              ],
+              "fecha_vigencia": "2013-04-27",
+              "vigente": true,
+              "modificatorias": [],
+              "lean_symbol": "LexVerify.Laws.Ambiente_28611.multaMaximaAplicableOEFA"
+            }
+          ]
+        }
+      ],
+      "articulos_directos": []
+    }
+  ],
+  "disposiciones_complementarias": [
+    {
+      "categoria": "final",
+      "numero": "PRIMERA",
+      "texto": "La coexistencia entre el techo estatutario de 30,000 UIT (S/ 165,000,000 con UIT 2026) y el tope de no confiscatoriedad del 10% sobre ingresos colapsa a cero cuando una empresa infractora en etapa preoperativa registra ingresos brutos anuales iguales a cero.",
+      "fecha_vigencia": "2013-04-27"
+    }
+  ],
+  "historial_modificatorias": [
+    {
+      "norma_modificatoria": "Ley N.° 30011",
+      "articulo_modificatorio": "Art. 136 num. 136.2",
+      "fecha_publicacion": "2013-04-26",
+      "fecha_vigencia": "2013-04-27",
+      "tipo_cambio": "modificacion",
+      "resumen": "Eleva el tope máximo de multas ambientales a 30,000 UIT en infracciones muy graves.",
+      "fuente_url": null
+    }
+  ]
+}

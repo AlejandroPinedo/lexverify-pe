@@ -40,15 +40,15 @@
 ## Salida del Compilador (`lake build`)
 
 ```text
-✔ [3/18] Built LexVerify.Core.Plazos (408ms)
-✔ [5/18] Built LexVerify.Core.Silencio (405ms)
-✔ [7/18] Built LexVerify.Core.Basic (417ms)
-✔ [9/18] Built LexVerify.Core.UIT (266ms)
-✔ [11/18] Built LexVerify.Core (256ms)
-✔ [13/18] Built LexVerify.Laws.Constitucion_1993.EquilibrioPoderes (304ms)
-✔ [15/18] Built LexVerify.Laws.Constitucion_1993 (248ms)
-✖ [17/18] Building LexVerify.Audits.Constitucion_Audit (266ms)
-trace: .> LEAN_PATH=/private/var/folders/y9/l517gtzj3n3_m2f5kz_mf56r0000gp/T/lexverify-shadow-xhzqyxmw/lean/.lake/build/lib/lean /Users/herivera/.elan/toolchains/leanprover--lean4---v4.37.0/bin/lean /private/var/folders/y9/l517gtzj3n3_m2f5kz_mf56r0000gp/T/lexverify-shadow-xhzqyxmw/lean/LexVerify/Audits/Constitucion_Audit.lean -o /private/var/folders/y9/l517gtzj3n3_m2f5kz_mf56r0000gp/T/lexverify-shadow-xhzqyxmw/lean/.lake/build/lib/lean/LexVerify/Audits/Constitucion_Audit.olean -i /private/var/folders/y9/l517gtzj3n3_m2f5kz_mf56r0000gp/T/lexverify-shadow-xhzqyxmw/lean/.lake/build/lib/lean/LexVerify/Audits/Constitucion_Audit.ilean -c /private/var/folders/y9/l517gtzj3n3_m2f5kz_mf56r0000gp/T/lexverify-shadow-xhzqyxmw/lean/.lake/build/ir/LexVerify/Audits/Constitucion_Audit.c --setup /private/var/folders/y9/l517gtzj3n3_m2f5kz_mf56r0000gp/T/lexverify-shadow-xhzqyxmw/lean/.lake/build/ir/LexVerify/Audits/Constitucion_Audit.setup.json --json
+✔ [3/18] Built LexVerify.Core.Basic (409ms)
+✔ [5/18] Built LexVerify.Core.Plazos (403ms)
+✔ [7/18] Built LexVerify.Core.Silencio (406ms)
+✔ [9/18] Built LexVerify.Core.UIT (260ms)
+✔ [11/18] Built LexVerify.Core (246ms)
+✔ [13/18] Built LexVerify.Laws.Constitucion_1993.EquilibrioPoderes (287ms)
+✔ [15/18] Built LexVerify.Laws.Constitucion_1993 (236ms)
+✖ [17/18] Building LexVerify.Audits.Constitucion_Audit (268ms)
+trace: .> LEAN_PATH=/private/var/folders/y9/l517gtzj3n3_m2f5kz_mf56r0000gp/T/lexverify-shadow-tss_2vml/lean/.lake/build/lib/lean /Users/herivera/.elan/toolchains/leanprover--lean4---v4.37.0/bin/lean /private/var/folders/y9/l517gtzj3n3_m2f5kz_mf56r0000gp/T/lexverify-shadow-tss_2vml/lean/LexVerify/Audits/Constitucion_Audit.lean -o /private/var/folders/y9/l517gtzj3n3_m2f5kz_mf56r0000gp/T/lexverify-shadow-tss_2vml/lean/.lake/build/lib/lean/LexVerify/Audits/Constitucion_Audit.olean -i /private/var/folders/y9/l517gtzj3n3_m2f5kz_mf56r0000gp/T/lexverify-shadow-tss_2vml/lean/.lake/build/lib/lean/LexVerify/Audits/Constitucion_Audit.ilean -c /private/var/folders/y9/l517gtzj3n3_m2f5kz_mf56r0000gp/T/lexverify-shadow-tss_2vml/lean/.lake/build/ir/LexVerify/Audits/Constitucion_Audit.c --setup /private/var/folders/y9/l517gtzj3n3_m2f5kz_mf56r0000gp/T/lexverify-shadow-tss_2vml/lean/.lake/build/ir/LexVerify/Audits/Constitucion_Audit.setup.json --json
 error: LexVerify/Audits/Constitucion_Audit.lean:20:45: unsolved goals
 s : EstadoConstitucional
 hCens : s.gabinetesCensurados = 1

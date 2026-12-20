@@ -100,6 +100,36 @@ _LAW_LEAN_FILES: dict[str, list[tuple[str, str]]] = {
         ("audit", "lean/LexVerify/Audits/ConductaMercado_SBS_Audit.lean"),
         ("core", "lean/LexVerify/Core/UIT.lean"),
     ],
+    "transparencia_27806": [
+        ("law", "lean/LexVerify/Laws/Transparencia_27806/AccesoInformacion.lean"),
+        ("audit", "lean/LexVerify/Audits/Transparencia_Audit.lean"),
+        ("core", "lean/LexVerify/Core/UIT.lean"),
+    ],
+    "sst_29783": [
+        ("law", "lean/LexVerify/Laws/SST_29783/SeguridadTrabajo.lean"),
+        ("audit", "lean/LexVerify/Audits/SST_Audit.lean"),
+        ("core", "lean/LexVerify/Core/UIT.lean"),
+    ],
+    "libre_competencia_1034": [
+        ("law", "lean/LexVerify/Laws/LibreCompetencia_1034/Antimonopolio.lean"),
+        ("audit", "lean/LexVerify/Audits/LibreCompetencia_Audit.lean"),
+        ("core", "lean/LexVerify/Core/UIT.lean"),
+    ],
+    "sociedades_26887": [
+        ("law", "lean/LexVerify/Laws/Sociedades_26887/CapitalYPerdidas.lean"),
+        ("audit", "lean/LexVerify/Audits/Sociedades_Audit.lean"),
+        ("core", "lean/LexVerify/Core/UIT.lean"),
+    ],
+    "cas_1057": [
+        ("law", "lean/LexVerify/Laws/CAS_1057/RegimenCAS.lean"),
+        ("audit", "lean/LexVerify/Audits/CAS_Audit.lean"),
+        ("core", "lean/LexVerify/Core/UIT.lean"),
+    ],
+    "ambiente_28611": [
+        ("law", "lean/LexVerify/Laws/Ambiente_28611/SancionesOEFA.lean"),
+        ("audit", "lean/LexVerify/Audits/Ambiente_Audit.lean"),
+        ("core", "lean/LexVerify/Core/UIT.lean"),
+    ],
 }
 
 _THEOREM_DECL_RE = re.compile(r"^\s*(?:private\s+|protected\s+)?theorem\s+([A-Za-z0-9_'.]+)\b")

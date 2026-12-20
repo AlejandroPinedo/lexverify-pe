@@ -609,6 +609,167 @@
       "fecha_deteccion": "2026-12-19",
       "estado": "verificado",
       "recomendacion_legislativa": "Exigir ventana mínima de salida sin penalidad ni alza de tasa efectiva previa incluso tras notificación posterior de causal prudencial."
+    },
+    {
+      "cve_id": "LEGAL-CVE-2026-0023",
+      "titulo": "Prórroga de entrega sin techo numérico en el Art. 11° del TUO de Transparencia (D.S. N.° 021-2019-JUS)",
+      "severidad": "alta",
+      "categoria": "vacio_legal",
+      "ley_id": "transparencia_27806",
+      "norma_oficial": "D.S. N.° 021-2019-JUS (TUO de la Ley N.° 27806)",
+      "articulos_afectados": [
+        "Art. 11° (num. 1 y 2)",
+        "Art. 13°"
+      ],
+      "invariante_violado": "Acotamiento temporal uniforme del plazo máximo de atención en solicitudes de acceso a la información pública",
+      "descripcion": "Aunque el artículo 11° fija un plazo ordinario de entrega de 10 días hábiles y exige comunicar la prórroga dentro de los 2 días hábiles, no establece un límite máximo legal uniforme de días para dicha prórroga excepcional, permitiendo diferimientos de 90 días hábiles (100 días efectivos totales) por encima del horizonte ordinario de apelación.",
+      "contraejemplo": {
+        "plazo_ordinario_habiles": 10,
+        "aviso_prorroga_habiles": 2,
+        "prorroga_sin_techo_habiles": 90,
+        "plazo_efectivo_total_habiles": 100
+      },
+      "archivo_lean": "lean/LexVerify/Audits/Transparencia_Audit.lean",
+      "teorema_lean": "cve_transparencia_art11_prorroga_sin_techo",
+      "comando_verificacion": "cd lean && lake build LexVerify.Audits.Transparencia_Audit",
+      "fecha_deteccion": "2026-12-19",
+      "estado": "verificado",
+      "recomendacion_legislativa": "Fijar un tope legal máximo absoluto de prórroga (por ejemplo, +10 días hábiles improrrogables) y silencio positivo o traslado automático al TTAIP."
+    },
+    {
+      "cve_id": "LEGAL-CVE-2026-0024",
+      "titulo": "Acantilado institucional SST en 20 trabajadores: salto 4x de órgano y activación simultánea de RISST (Ley N.° 29783)",
+      "severidad": "media",
+      "categoria": "descalce_aritmetico",
+      "ley_id": "sst_29783",
+      "norma_oficial": "Ley N.° 29783 (Ley de Seguridad y Salud en el Trabajo)",
+      "articulos_afectados": [
+        "Art. 29°",
+        "Art. 34°"
+      ],
+      "invariante_violado": "Progresividad gradual de cargas institucionales conforme crece la planilla del empleador",
+      "descripcion": "Los artículos 29° y 34° trazan un corte binario rígido en 20 trabajadores: con 19 trabajadores basta 1 Supervisor SST y no es obligatorio contar con RISST; al contratar al trabajador número 20, el empleador debe constituir simultáneamente un Comité Paritario (mínimo 4 miembros = salto 4x) y aprobar el Reglamento Interno de SST.",
+      "contraejemplo": {
+        "trabajadores_bajo_umbral": 19,
+        "miembros_sst_19": 1,
+        "exige_risst_19": false,
+        "trabajadores_en_umbral": 20,
+        "miembros_sst_20": 4,
+        "exige_risst_20": true
+      },
+      "archivo_lean": "lean/LexVerify/Audits/SST_Audit.lean",
+      "teorema_lean": "cve_sst_art29_art34_acantilado_20_trabajadores",
+      "comando_verificacion": "cd lean && lake build LexVerify.Audits.SST_Audit",
+      "fecha_deteccion": "2026-12-19",
+      "estado": "verificado",
+      "recomendacion_legislativa": "Desacoplar los umbrales del Comité Paritario y del RISST introduciendo tramos escalonados según nivel de riesgo del sector económico."
+    },
+    {
+      "cve_id": "LEGAL-CVE-2026-0025",
+      "titulo": "Intervalo sancionador vacío en infracciones muy graves del TUO D.L. N.° 1034 Art. 46° (>1,000 UIT vs tope 12% ingresos)",
+      "severidad": "alta",
+      "categoria": "contradiccion",
+      "ley_id": "libre_competencia_1034",
+      "norma_oficial": "D.S. N.° 030-2019-PCM (TUO del D.L. N.° 1034)",
+      "articulos_afectados": [
+        "Art. 46° (num. 3)",
+        "Art. 47°"
+      ],
+      "invariante_violado": "Factibilidad no vacía entre el piso mínimo de UIT para infracciones muy graves y el tope de 12% de ingresos",
+      "descripcion": "El Art. 46° num. 3 exige imponer más de 1,000 UIT (S/ 5,500,000.00 con UIT 2026) por infracciones muy graves, pero a la vez limita la multa al 12% de las ventas o ingresos brutos anuales. Para una empresa mediana con ingresos anuales de S/ 20,000,000.00, el tope del 12% equivale a S/ 2,400,000.00 < S/ 5,500,000.00, generando un intervalo sancionador vacío.",
+      "contraejemplo": {
+        "uit_2026_centimos": 550000,
+        "piso_1000_uit_centimos": 550000000,
+        "ingresos_anuales_centimos": 2000000000,
+        "tope_12_pct_centimos": 240000000,
+        "intervalo_vacio": true
+      },
+      "archivo_lean": "lean/LexVerify/Audits/LibreCompetencia_Audit.lean",
+      "teorema_lean": "cve_dl1034_art46_intervalo_vacio_muy_grave_2026",
+      "comando_verificacion": "cd lean && lake build LexVerify.Audits.LibreCompetencia_Audit",
+      "fecha_deteccion": "2026-12-19",
+      "estado": "verificado",
+      "recomendacion_legislativa": "Establecer regla expresa de prelación del tope porcentual sobre ingresos o reclasificación automática del piso mínimo de UIT cuando exista déficit."
+    },
+    {
+      "cve_id": "LEGAL-CVE-2026-0026",
+      "titulo": "Acantilado societario de disolución en el tercio del capital pagado (Ley N.° 26887 Arts. 220° y 407°)",
+      "severidad": "alta",
+      "categoria": "descalce_aritmetico",
+      "ley_id": "sociedades_26887",
+      "norma_oficial": "Ley N.° 26887 (Ley General de Sociedades)",
+      "articulos_afectados": [
+        "Art. 220°",
+        "Art. 229°",
+        "Art. 407°"
+      ],
+      "invariante_violado": "Transición continua entre alerta patrimonial por pérdidas y causal de disolución societaria",
+      "descripcion": "Para una sociedad con capital pagado de S/ 300,000.00, un patrimonio neto exacto de S/ 100,000.00 (1/3 del capital) activa únicamente la reducción obligatoria del Art. 220° sin causal de disolución. Una pérdida adicional de S/ 1.00 (patrimonio neto = S/ 99,999.00) hace caer la razón por debajo del tercio y activa inmediatamente la causal de disolución del Art. 407°.",
+      "contraejemplo": {
+        "capital_pagado_centimos": 30000000,
+        "patrimonio_en_tercio_centimos": 10000000,
+        "disolucion_en_100000": false,
+        "patrimonio_bajo_tercio_centimos": 9999900,
+        "disolucion_en_99999": true
+      },
+      "archivo_lean": "lean/LexVerify/Audits/Sociedades_Audit.lean",
+      "teorema_lean": "cve_lgs_art220_art407_acantilado_tercio_capital",
+      "comando_verificacion": "cd lean && lake build LexVerify.Audits.Sociedades_Audit",
+      "fecha_deteccion": "2026-12-19",
+      "estado": "verificado",
+      "recomendacion_legislativa": "Introducir una etapa obligatoria previa de alerta temprana y plazo de subsanación antes de configurar causal automática de disolución."
+    },
+    {
+      "cve_id": "LEGAL-CVE-2026-0027",
+      "titulo": "Asimetría de beneficios sociales de 20x entre régimen CAS (D.L. 1057 Art. 6°) y régimen laboral privado equivalente",
+      "severidad": "alta",
+      "categoria": "descalce_aritmetico",
+      "ley_id": "cas_1057",
+      "norma_oficial": "D.L. N.° 1057 mod. Ley N.° 31131",
+      "articulos_afectados": [
+        "Art. 5°",
+        "Art. 6°"
+      ],
+      "invariante_violado": "Equivalencia proporcional de beneficios anuales extraordinarios a igual remuneración y permanencia indeterminada",
+      "descripcion": "Aunque la Ley N.° 31131 convirtió los contratos CAS permanentes en indeterminados (Art. 5°), el Art. 6° mantiene aguinaldos presupuestales fijos (S/ 300.00 semestrales = S/ 600.00 anuales) sin CTS ni gratificaciones de sueldo completo. Para un servidor con remuneración de S/ 4,000.00, la brecha anual de beneficios frente al régimen privado (S/ 12,000.00) alcanza exactamente 20 veces.",
+      "contraejemplo": {
+        "remuneracion_mensual_centimos": 400000,
+        "beneficios_anuales_cas_centimos": 60000,
+        "beneficios_anuales_privado_centimos": 1200000,
+        "factor_asimetria": "20x"
+      },
+      "archivo_lean": "lean/LexVerify/Audits/CAS_Audit.lean",
+      "teorema_lean": "cve_cas_art6_asimetria_beneficios_vs_privado",
+      "comando_verificacion": "cd lean && lake build LexVerify.Audits.CAS_Audit",
+      "fecha_deteccion": "2026-12-19",
+      "estado": "verificado",
+      "recomendacion_legislativa": "Culminar el tránsito ordenado hacia escalas homologadas con beneficios proporcionales al sueldo o cálculo uniforme en UIT/porcentaje."
+    },
+    {
+      "cve_id": "LEGAL-CVE-2026-0028",
+      "titulo": "Colisión entre techo ambiental de 30,000 UIT (Ley 28611/30011 Art. 136°) y tope 10% sobre ingresos en fase preoperativa",
+      "severidad": "critica",
+      "categoria": "contradiccion",
+      "ley_id": "ambiente_28611",
+      "norma_oficial": "Ley N.° 28611 mod. Ley N.° 30011",
+      "articulos_afectados": [
+        "Art. 136° (num. 136.2)",
+        "Art. 137°"
+      ],
+      "invariante_violado": "Disuasión pecuniaria mínima positiva frente a infracciones ambientales muy graves",
+      "descripcion": "El Art. 136° elevó el tope de multas ambientales muy graves hasta 30,000 UIT (S/ 165,000,000.00 con UIT 2026). Sin embargo, al aplicar sin excepción alternativa el límite de no confiscatoriedad del 10% de los ingresos brutos anuales del ejercicio anterior (Art. 137°/SINEFA), cualquier proyecto en construcción o fase preoperativa con ingresos brutos iguales a S/ 0.00 colapsa su multa máxima exigible a S/ 0.00.",
+      "contraejemplo": {
+        "uit_2026_centimos": 550000,
+        "tope_30000_uit_centimos": 16500000000,
+        "ingresos_preoperativos_centimos": 0,
+        "multa_maxima_exigible_centimos": 0
+      },
+      "archivo_lean": "lean/LexVerify/Audits/Ambiente_Audit.lean",
+      "teorema_lean": "cve_lga_art136_colision_30000uit_vs_ingresos_cero_2026",
+      "comando_verificacion": "cd lean && lake build LexVerify.Audits.Ambiente_Audit",
+      "fecha_deteccion": "2026-12-19",
+      "estado": "verificado",
+      "recomendacion_legislativa": "Definir una base alternativa sobre el capital invertido o presupuesto del proyecto cuando el infractor carezca de ingresos operativos previos."
     }
   ]
 }

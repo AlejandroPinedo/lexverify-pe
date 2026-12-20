@@ -40,15 +40,15 @@
 ## Salida del Compilador (`lake build`)
 
 ```text
-✔ [3/18] Built LexVerify.Core.Basic (408ms)
-✔ [5/18] Built LexVerify.Core.Plazos (366ms)
-✔ [7/18] Built LexVerify.Core.Silencio (406ms)
+✔ [3/18] Built LexVerify.Core.Basic (405ms)
+✔ [5/18] Built LexVerify.Core.Plazos (378ms)
+✔ [7/18] Built LexVerify.Core.Silencio (378ms)
 ✔ [9/18] Built LexVerify.Core.UIT (267ms)
-✔ [11/18] Built LexVerify.Core (253ms)
-✔ [13/18] Built LexVerify.Laws.Contrataciones_32069.ContratosMenores (256ms)
-✔ [15/18] Built LexVerify.Laws.Contrataciones_32069 (264ms)
-✖ [17/18] Building LexVerify.Audits.Contrataciones_Audit (257ms)
-trace: .> LEAN_PATH=/private/var/folders/y9/l517gtzj3n3_m2f5kz_mf56r0000gp/T/lexverify-shadow-z_j370ky/lean/.lake/build/lib/lean /Users/herivera/.elan/toolchains/leanprover--lean4---v4.37.0/bin/lean /private/var/folders/y9/l517gtzj3n3_m2f5kz_mf56r0000gp/T/lexverify-shadow-z_j370ky/lean/LexVerify/Audits/Contrataciones_Audit.lean -o /private/var/folders/y9/l517gtzj3n3_m2f5kz_mf56r0000gp/T/lexverify-shadow-z_j370ky/lean/.lake/build/lib/lean/LexVerify/Audits/Contrataciones_Audit.olean -i /private/var/folders/y9/l517gtzj3n3_m2f5kz_mf56r0000gp/T/lexverify-shadow-z_j370ky/lean/.lake/build/lib/lean/LexVerify/Audits/Contrataciones_Audit.ilean -c /private/var/folders/y9/l517gtzj3n3_m2f5kz_mf56r0000gp/T/lexverify-shadow-z_j370ky/lean/.lake/build/ir/LexVerify/Audits/Contrataciones_Audit.c --setup /private/var/folders/y9/l517gtzj3n3_m2f5kz_mf56r0000gp/T/lexverify-shadow-z_j370ky/lean/.lake/build/ir/LexVerify/Audits/Contrataciones_Audit.setup.json --json
+✔ [11/18] Built LexVerify.Core (250ms)
+✔ [13/18] Built LexVerify.Laws.Contrataciones_32069.ContratosMenores (248ms)
+✔ [15/18] Built LexVerify.Laws.Contrataciones_32069 (242ms)
+✖ [17/18] Building LexVerify.Audits.Contrataciones_Audit (264ms)
+trace: .> LEAN_PATH=/private/var/folders/y9/l517gtzj3n3_m2f5kz_mf56r0000gp/T/lexverify-shadow-wlcfubtp/lean/.lake/build/lib/lean /Users/herivera/.elan/toolchains/leanprover--lean4---v4.37.0/bin/lean /private/var/folders/y9/l517gtzj3n3_m2f5kz_mf56r0000gp/T/lexverify-shadow-wlcfubtp/lean/LexVerify/Audits/Contrataciones_Audit.lean -o /private/var/folders/y9/l517gtzj3n3_m2f5kz_mf56r0000gp/T/lexverify-shadow-wlcfubtp/lean/.lake/build/lib/lean/LexVerify/Audits/Contrataciones_Audit.olean -i /private/var/folders/y9/l517gtzj3n3_m2f5kz_mf56r0000gp/T/lexverify-shadow-wlcfubtp/lean/.lake/build/lib/lean/LexVerify/Audits/Contrataciones_Audit.ilean -c /private/var/folders/y9/l517gtzj3n3_m2f5kz_mf56r0000gp/T/lexverify-shadow-wlcfubtp/lean/.lake/build/ir/LexVerify/Audits/Contrataciones_Audit.c --setup /private/var/folders/y9/l517gtzj3n3_m2f5kz_mf56r0000gp/T/lexverify-shadow-wlcfubtp/lean/.lake/build/ir/LexVerify/Audits/Contrataciones_Audit.setup.json --json
 error: LexVerify/Audits/Contrataciones_Audit.lean:22:61: unsolved goals
 uit monto : Nat
 h : monto ≤ 8 * uit

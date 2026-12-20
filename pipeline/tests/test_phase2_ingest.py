@@ -41,6 +41,12 @@ def test_laws_registry_validates_and_rejects_duplicate_ids() -> None:
         "ley_electoral_26859",
         "sistema_financiero_26702",
         "sbs_conducta_mercado_3274_2017",
+        "transparencia_27806",
+        "sst_29783",
+        "libre_competencia_1034",
+        "sociedades_26887",
+        "cas_1057",
+        "ambiente_28611",
     ]
 
     first = registry.laws[0]

@@ -1,0 +1,19 @@
+{
+  "amendment_id": "SIM-CAS-2026-016",
+  "norma_propuesta": "Proyecto de Modificatoria al D.L. N.° 1057 (Simulación) — Reducción del descanso vacacional CAS de 30 a 15 días (Art. 6°)",
+  "ley_afectada_id": "cas_1057",
+  "audit_module": "LexVerify.Audits.CAS_Audit",
+  "fecha_propuesta": "2026-12-19",
+  "descripcion": "Simula rebajar las vacaciones anuales del régimen CAS en el Art. 6° del D.L. N.° 1057 de 30 días naturales a 15 días naturales.",
+  "patches": [
+    {
+      "article_numero": "6",
+      "inciso_id": "1",
+      "texto_anterior": "Descanso vacacional remunerado de treinta (30) días naturales por año de servicios cumplido.",
+      "texto_nuevo": "Descanso vacacional remunerado de quince (15) días naturales por año de servicios cumplido.",
+      "lean_file": "lean/LexVerify/Laws/CAS_1057/RegimenCAS.lean",
+      "lean_target_snippet": "def vacacionesAnualesDiasArt6 : Nat := 30",
+      "lean_replacement_snippet": "def vacacionesAnualesDiasArt6 : Nat := 15"
+    }
+  ]
+}

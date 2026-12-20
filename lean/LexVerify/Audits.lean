@@ -15,4 +15,10 @@ import LexVerify.Audits.IGV_NRUS_Audit
 import LexVerify.Audits.LeyElectoral_Audit
 import LexVerify.Audits.SistemaFinanciero_Audit
 import LexVerify.Audits.ConductaMercado_SBS_Audit
+import LexVerify.Audits.Transparencia_Audit
+import LexVerify.Audits.SST_Audit
+import LexVerify.Audits.LibreCompetencia_Audit
+import LexVerify.Audits.Sociedades_Audit
+import LexVerify.Audits.CAS_Audit
+import LexVerify.Audits.Ambiente_Audit
 import LexVerify.Audits.CrossLaw_Audit

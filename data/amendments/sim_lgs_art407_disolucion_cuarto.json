@@ -1,0 +1,19 @@
+{
+  "amendment_id": "SIM-LGS-2026-015",
+  "norma_propuesta": "Proyecto de Modificatoria a la Ley N.° 26887 (Simulación) — Endurecimiento del umbral de disolución al cuarto del capital (Art. 407°)",
+  "ley_afectada_id": "sociedades_26887",
+  "audit_module": "LexVerify.Audits.Sociedades_Audit",
+  "fecha_propuesta": "2026-12-19",
+  "descripcion": "Simula modificar la causal de disolución del Art. 407° LGS de patrimonio neto inferior a la tercera parte (1/3) a inferior a la cuarta parte (1/4) del capital pagado.",
+  "patches": [
+    {
+      "article_numero": "407",
+      "inciso_id": "1",
+      "texto_anterior": "Constituye causal de disolución cuando las pérdidas reducen el patrimonio neto a cantidad inferior a la tercera parte (1/3) del capital pagado, salvo aumento o reducción de capital suficiente.",
+      "texto_nuevo": "Constituye causal de disolución cuando las pérdidas reducen el patrimonio neto a cantidad inferior a la cuarta parte (1/4) del capital pagado, salvo aumento o reducción de capital suficiente.",
+      "lean_file": "lean/LexVerify/Laws/Sociedades_26887/CapitalYPerdidas.lean",
+      "lean_target_snippet": "  decide (3 * patrimonioNeto < capital)",
+      "lean_replacement_snippet": "  decide (4 * patrimonioNeto < capital)"
+    }
+  ]
+}

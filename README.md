@@ -21,7 +21,7 @@ flowchart LR
   E --> G["web/ (React + TS + Tailwind Explorer)"]
 ```
 
-## Normas Auditadas (17 Leyes y Resoluciones en Lean 4)
+## Normas Auditadas (23 Leyes y Resoluciones en Lean 4)
 
 | ID | Norma Oficial | Módulo Lean 4 | Estado |
 | :--- | :--- | :--- | :--- |
@@ -42,8 +42,14 @@ flowchart LR
 | `ley_electoral_26859` | Ley N.° 26859 (Ley Orgánica de Elecciones) | `LexVerify.Laws.LeyElectoral_26859` | Formalizada y Auditada |
 | `sistema_financiero_26702` | Ley N.° 26702 + D.L. 1531 + D.L. 1646 (Sistema Financiero y SBS) | `LexVerify.Laws.SistemaFinanciero_26702` | Formalizada y Auditada |
 | `sbs_conducta_mercado_3274_2017` | Resolución SBS N.° 3274-2017 + Res. SBS 1870-2020 (Conducta de Mercado) | `LexVerify.Laws.ConductaMercado_SBS_3274` | Formalizada y Auditada |
+| `transparencia_27806` | D.S. N.° 021-2019-JUS (TUO Ley N.° 27806 — Transparencia) | `LexVerify.Laws.Transparencia_27806` | Formalizada y Auditada |
+| `sst_29783` | Ley N.° 29783 (Ley de Seguridad y Salud en el Trabajo) | `LexVerify.Laws.SST_29783` | Formalizada y Auditada |
+| `libre_competencia_1034` | D.S. N.° 030-2019-PCM (TUO D.L. N.° 1034 — Libre Competencia) | `LexVerify.Laws.LibreCompetencia_1034` | Formalizada y Auditada |
+| `sociedades_26887` | Ley N.° 26887 (Ley General de Sociedades) | `LexVerify.Laws.Sociedades_26887` | Formalizada y Auditada |
+| `cas_1057` | D.L. N.° 1057 mod. Ley N.° 31131 (Régimen Especial CAS) | `LexVerify.Laws.CAS_1057` | Formalizada y Auditada |
+| `ambiente_28611` | Ley N.° 28611 mod. Ley N.° 30011 (Ley General del Ambiente / OEFA) | `LexVerify.Laws.Ambiente_28611` | Formalizada y Auditada |
 
-## Catálogo de Legal CVEs Verificados (22)
+## Catálogo de Legal CVEs Verificados (28)
 
 Ver el índice completo en [reports/README.md](./reports/README.md):
 * `LEGAL-CVE-2026-0001`..`0003`: Colisión y vacío en Art. 225 LPAG + ventana asimétrica post Ley N.° 31603.
@@ -66,8 +72,14 @@ Ver el índice completo en [reports/README.md](./reports/README.md):
 * `LEGAL-CVE-2026-0020`: Fragilidad ante default único del 15% Tier 1 entre Art. 199° (Basilea III) y Art. 204° (D.L. 1646).
 * `LEGAL-CVE-2026-0021`: Acantilado de 2 cuotas en pago anticipado vs adelanto de cuotas (Resolución SBS N.° 3274-2017 Art. 29°).
 * `LEGAL-CVE-2026-0022`: Colisión entre preaviso de 45 días (Arts. 33°–34° Res. SBS 3274-2017) y excepción prudencial de 0 días.
+* `LEGAL-CVE-2026-0023`: Prórroga sin techo numérico en Art. 11° del TUO de Transparencia (D.S. N.° 021-2019-JUS).
+* `LEGAL-CVE-2026-0024`: Acantilado SST en 20 trabajadores: salto 4x en órgano y RISST obligatorio (Ley N.° 29783).
+* `LEGAL-CVE-2026-0025`: Intervalo sancionador vacío en infracciones muy graves del TUO D.L. 1034 (>1,000 UIT vs tope 12%).
+* `LEGAL-CVE-2026-0026`: Acantilado societario de disolución en 1/3 del capital pagado (Ley N.° 26887 Arts. 220° y 407°).
+* `LEGAL-CVE-2026-0027`: Asimetría salarial de 20x en beneficios anuales CAS vs régimen privado (D.L. 1057 Art. 6°).
+* `LEGAL-CVE-2026-0028`: Colisión entre techo de 30,000 UIT (Ley 28611/30011 Art. 136°) y límite 10% con ingresos cero.
 
-## Detector de Regresiones por Modificatorias (11 Simulaciones)
+## Detector de Regresiones por Modificatorias (17 Simulaciones)
 
 El detector aislado en `lean/` ([regression.py](./pipeline/verifier/regression.py)) evalúa propuestas de reforma en `data/amendments/*.json` y genera reportes Markdown en `reports/regressions/`:
 
@@ -76,7 +88,7 @@ cd pipeline
 .venv/bin/python -m verifier.regression --all --expect-regression --output-dir ../reports/regressions
 ```
 
-Cubre 11 simulaciones activas: TUO LIR Art. 46° (`SIM-DL-2026-001`), LPAG Art. 218° (`SIM-LEY-2026-002`), Constitución Art. 134° (`SIM-CONST-2026-003`), Contrataciones Ley 32069 (`SIM-CONTRAT-2026-004`), LPDP Art. 39° (`SIM-LPDP-2026-005`), Código Penal Art. 84° / Ley 31751 (`SIM-CP-2026-006`), CTS D.S. 001-97-TR (`SIM-CTS-2026-007`), Nuevo RUS / IGV (`SIM-NRUS-2026-008`), Ley Electoral Art. 20° (`SIM-LOE-2026-009`), Ley N.° 26702 Art. 199° (`SIM-SBS-2026-010`) y Res. SBS N.° 3274-2017 Art. 33° (`SIM-SBS-3274-2026-011`).
+Cubre 17 simulaciones activas en `data/amendments/*.json`, cubriendo LIR Art. 46°, LPAG Art. 218°, Constitución Art. 134°, Contrataciones Ley 32069, LPDP Art. 39°, Código Penal Art. 84°, CTS Art. 4°, Nuevo RUS Art. 7°, Ley Electoral Art. 20°, Ley N.° 26702 Art. 199°, Res. SBS 3274-2017 Art. 33°, Transparencia Art. 11°, SST Art. 29°, Libre Competencia Art. 46°, Sociedades Art. 407°, CAS Art. 6° y Ambiente Art. 136°.
 
 ## Configuración Local
 

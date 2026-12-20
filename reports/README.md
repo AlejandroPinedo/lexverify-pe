@@ -26,3 +26,9 @@ Inconsistencias normativas demostradas formalmente en Lean 4 sin `sorry`.
 | [LEGAL-CVE-2026-0020](./LEGAL-CVE-2026-0020.md) | `critica` | `descalce_aritmetico` | Ley N.° 26702 (mod. D.L. N.° 1531 y D.L. N.° 1646) | `cve_sbs_art199_vs_art204_fragilidad_exposicion_unica` | `verificado` |
 | [LEGAL-CVE-2026-0021](./LEGAL-CVE-2026-0021.md) | `alta` | `descalce_aritmetico` | Resolución SBS N.° 3274-2017 (Reglamento de Conducta de Mercado) | `cve_sbs3274_art29_acantilado_dos_cuotas` | `verificado` |
 | [LEGAL-CVE-2026-0022](./LEGAL-CVE-2026-0022.md) | `alta` | `contradiccion` | Resolución SBS N.° 3274-2017 y Art. 85° del Código del Consumidor | `cve_sbs3274_art33_colision_preaviso_45_vs_prudencial` | `verificado` |
+| [LEGAL-CVE-2026-0023](./LEGAL-CVE-2026-0023.md) | `alta` | `vacio_legal` | D.S. N.° 021-2019-JUS (TUO de la Ley N.° 27806) | `cve_transparencia_art11_prorroga_sin_techo` | `verificado` |
+| [LEGAL-CVE-2026-0024](./LEGAL-CVE-2026-0024.md) | `media` | `descalce_aritmetico` | Ley N.° 29783 (Ley de Seguridad y Salud en el Trabajo) | `cve_sst_art29_art34_acantilado_20_trabajadores` | `verificado` |
+| [LEGAL-CVE-2026-0025](./LEGAL-CVE-2026-0025.md) | `alta` | `contradiccion` | D.S. N.° 030-2019-PCM (TUO del D.L. N.° 1034) | `cve_dl1034_art46_intervalo_vacio_muy_grave_2026` | `verificado` |
+| [LEGAL-CVE-2026-0026](./LEGAL-CVE-2026-0026.md) | `alta` | `descalce_aritmetico` | Ley N.° 26887 (Ley General de Sociedades) | `cve_lgs_art220_art407_acantilado_tercio_capital` | `verificado` |
+| [LEGAL-CVE-2026-0027](./LEGAL-CVE-2026-0027.md) | `alta` | `descalce_aritmetico` | D.L. N.° 1057 mod. Ley N.° 31131 | `cve_cas_art6_asimetria_beneficios_vs_privado` | `verificado` |
+| [LEGAL-CVE-2026-0028](./LEGAL-CVE-2026-0028.md) | `critica` | `contradiccion` | Ley N.° 28611 mod. Ley N.° 30011 | `cve_lga_art136_colision_30000uit_vs_ingresos_cero_2026` | `verificado` |

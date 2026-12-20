@@ -16,4 +16,10 @@ import LexVerify.Laws.IGV_NRUS
 import LexVerify.Laws.LeyElectoral_26859
 import LexVerify.Laws.SistemaFinanciero_26702
 import LexVerify.Laws.ConductaMercado_SBS_3274
+import LexVerify.Laws.Transparencia_27806
+import LexVerify.Laws.SST_29783
+import LexVerify.Laws.LibreCompetencia_1034
+import LexVerify.Laws.Sociedades_26887
+import LexVerify.Laws.CAS_1057
+import LexVerify.Laws.Ambiente_28611
 import LexVerify.Audits

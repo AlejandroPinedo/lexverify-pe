@@ -1,0 +1,93 @@
+{
+  "schema_version": "1.0.0",
+  "metadata": {
+    "id": "sst_29783",
+    "codigo_oficial": "Ley N.° 29783 (Ley de Seguridad y Salud en el Trabajo)",
+    "titulo": "Ley de Seguridad y Salud en el Trabajo (Comité Paritario y RISST — Umbral 20 Trabajadores)",
+    "tipo": "ley",
+    "entidad_emisora": "Congreso de la República / MTPE / SUNAFIL",
+    "fecha_publicacion": "2011-08-20",
+    "fecha_vigencia": "2011-08-21",
+    "fecha_corte": "2026-12-19",
+    "fuente_oficial": "SPIJ / MTPE / Diario Oficial El Peruano",
+    "fuente_url": "https://spij.minjus.gob.pe/",
+    "archivo_raw": "data/raw/sst_ley_29783.txt"
+  },
+  "titulos": [
+    {
+      "numero": "I",
+      "titulo": "ORGANIZACIÓN DEL SISTEMA DE GESTIÓN DE SEGURIDAD Y SALUD EN EL TRABAJO",
+      "capitulos": [
+        {
+          "numero": "I",
+          "titulo": "COMITÉ PARITARIO Y REGLAMENTO INTERNO (UMBRAL DE 20 TRABAJADORES)",
+          "articulos": [
+            {
+              "numero": "29",
+              "epigrafe": "Comité y Supervisor de Seguridad y Salud en el Trabajo",
+              "texto": "La estructura orgánica de representación laboral en seguridad y salud depende del tamaño de la planilla del empleador:",
+              "incisos": [
+                {
+                  "id": "29.1",
+                  "label": "1.",
+                  "texto": "Los empleadores con veinte (20) o más trabajadores a su cargo constituyen obligatoriamente un Comité de Seguridad y Salud en el Trabajo conformado de forma paritaria (mínimo cuatro integrantes).",
+                  "sub_incisos": [],
+                  "modificatorias": []
+                },
+                {
+                  "id": "29.2",
+                  "label": "2.",
+                  "texto": "Los empleadores con menos de veinte (20) trabajadores designan únicamente un Supervisor de Seguridad y Salud en el Trabajo elegido por los trabajadores.",
+                  "sub_incisos": [],
+                  "modificatorias": []
+                }
+              ],
+              "fecha_vigencia": "2011-08-21",
+              "vigente": true,
+              "modificatorias": [],
+              "lean_symbol": "LexVerify.Laws.SST_29783.requiereComiteParitarioArt29"
+            },
+            {
+              "numero": "34",
+              "epigrafe": "Reglamento Interno de Seguridad y Salud en el Trabajo (RISST)",
+              "texto": "La obligatoriedad formal de elaborar y entregar el Reglamento Interno de Seguridad y Salud en el Trabajo sigue el mismo umbral numérico:",
+              "incisos": [
+                {
+                  "id": "34.1",
+                  "label": "1.",
+                  "texto": "Las empresas con veinte (20) o más trabajadores elaboran un Reglamento Interno de Seguridad y Salud en el Trabajo.",
+                  "sub_incisos": [],
+                  "modificatorias": []
+                }
+              ],
+              "fecha_vigencia": "2011-08-21",
+              "vigente": true,
+              "modificatorias": [],
+              "lean_symbol": "LexVerify.Laws.SST_29783.requiereRISSTArt34"
+            }
+          ]
+        }
+      ],
+      "articulos_directos": []
+    }
+  ],
+  "disposiciones_complementarias": [
+    {
+      "categoria": "final",
+      "numero": "PRIMERA",
+      "texto": "La contratación de un trabajador adicional que lleva la planilla de diecinueve (19) a veinte (20) trabajadores activa simultáneamente la exigencia de Comité Paritario y Reglamento Interno de Seguridad y Salud en el Trabajo.",
+      "fecha_vigencia": "2011-08-21"
+    }
+  ],
+  "historial_modificatorias": [
+    {
+      "norma_modificatoria": "Ley N.° 29783",
+      "articulo_modificatorio": "Arts. 29 y 34",
+      "fecha_publicacion": "2011-08-20",
+      "fecha_vigencia": "2011-08-21",
+      "tipo_cambio": "creacion",
+      "resumen": "Exige Comité Paritario SST y Reglamento Interno SST obligatorios desde 20 trabajadores.",
+      "fuente_url": null
+    }
+  ]
+}

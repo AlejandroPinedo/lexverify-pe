@@ -1,0 +1,19 @@
+{
+  "amendment_id": "SIM-SST-2026-013",
+  "norma_propuesta": "Proyecto de Modificatoria a la Ley N.° 29783 (Simulación) — Elevación del umbral de Comité Paritario SST a 50 trabajadores (Art. 29°)",
+  "ley_afectada_id": "sst_29783",
+  "audit_module": "LexVerify.Audits.SST_Audit",
+  "fecha_propuesta": "2026-12-19",
+  "descripcion": "Simula elevar el umbral de obligatoriedad del Comité Paritario SST y del RISST de 20 a 50 trabajadores en los Arts. 29° y 34° de la Ley N.° 29783.",
+  "patches": [
+    {
+      "article_numero": "29",
+      "inciso_id": "1",
+      "texto_anterior": "Los empleadores con veinte (20) o más trabajadores a su cargo constituyen obligatoriamente un Comité de Seguridad y Salud en el Trabajo conformado de forma paritaria (mínimo cuatro integrantes).",
+      "texto_nuevo": "Los empleadores con cincuenta (50) o más trabajadores a su cargo constituyen obligatoriamente un Comité de Seguridad y Salud en el Trabajo conformado de forma paritaria (mínimo cuatro integrantes).",
+      "lean_file": "lean/LexVerify/Laws/SST_29783/SeguridadTrabajo.lean",
+      "lean_target_snippet": "def umbralComiteSSTTrabajadores : Nat := 20",
+      "lean_replacement_snippet": "def umbralComiteSSTTrabajadores : Nat := 50"
+    }
+  ]
+}

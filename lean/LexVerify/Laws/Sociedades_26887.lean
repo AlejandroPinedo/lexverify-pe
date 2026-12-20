@@ -1,0 +1,1 @@
+import LexVerify.Laws.Sociedades_26887.CapitalYPerdidas

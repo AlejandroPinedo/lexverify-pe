@@ -1,0 +1,93 @@
+{
+  "schema_version": "1.0.0",
+  "metadata": {
+    "id": "transparencia_27806",
+    "codigo_oficial": "D.S. N.° 021-2019-JUS (TUO de la Ley N.° 27806)",
+    "titulo": "Texto Único Ordenado de la Ley de Transparencia y Acceso a la Información Pública",
+    "tipo": "tuo",
+    "entidad_emisora": "Ministerio de Justicia y Derechos Humanos / PCM",
+    "fecha_publicacion": "2019-12-11",
+    "fecha_vigencia": "2019-12-12",
+    "fecha_corte": "2026-12-19",
+    "fuente_oficial": "SPIJ / TTAIP / Diario Oficial El Peruano",
+    "fuente_url": "https://spij.minjus.gob.pe/",
+    "archivo_raw": "data/raw/transparencia_tuo_27806.txt"
+  },
+  "titulos": [
+    {
+      "numero": "I",
+      "titulo": "PROCEDIMIENTO DE ACCESO A LA INFORMACIÓN PÚBLICA",
+      "capitulos": [
+        {
+          "numero": "I",
+          "titulo": "PLAZOS DE ATENCIÓN, PRÓRROGA Y APELACIÓN",
+          "articulos": [
+            {
+              "numero": "11",
+              "epigrafe": "Procedimiento y plazos de entrega de información",
+              "texto": "La solicitud de acceso a la información pública presentada ante cualquier entidad estatal debe atenderse dentro de plazos perentorios:",
+              "incisos": [
+                {
+                  "id": "11.1",
+                  "label": "1.",
+                  "texto": "La entidad debe entregar la información requerida en un plazo máximo de diez (10) días hábiles contados desde la presentación.",
+                  "sub_incisos": [],
+                  "modificatorias": []
+                },
+                {
+                  "id": "11.2",
+                  "label": "2.",
+                  "texto": "Excepcionalmente, por imposibilidad material debidamente fundamentada, la entidad puede comunicar una prórroga por única vez dentro de los dos (2) días hábiles siguientes a la recepción, sin fijar un límite numérico máximo uniforme para dicha prórroga en la ley base.",
+                  "sub_incisos": [],
+                  "modificatorias": []
+                }
+              ],
+              "fecha_vigencia": "2019-12-12",
+              "vigente": true,
+              "modificatorias": [],
+              "lean_symbol": "LexVerify.Laws.Transparencia_27806.plazoEfectivoEntregaHabiles"
+            },
+            {
+              "numero": "13",
+              "epigrafe": "Denegatoria y recurso ante el Tribunal de Transparencia (TTAIP)",
+              "texto": "La denegatoria de acceso o falta de respuesta habilita al solicitante a impugnar administrativamente:",
+              "incisos": [
+                {
+                  "id": "13.1",
+                  "label": "1.",
+                  "texto": "El solicitante puede interponer recurso de apelación ante el Tribunal de Transparencia y Acceso a la Información Pública dentro de quince (15) días hábiles desde la denegatoria o vencimiento del plazo.",
+                  "sub_incisos": [],
+                  "modificatorias": []
+                }
+              ],
+              "fecha_vigencia": "2019-12-12",
+              "vigente": true,
+              "modificatorias": [],
+              "lean_symbol": "LexVerify.Laws.Transparencia_27806.plazoApelacionTTAIPHabiles"
+            }
+          ]
+        }
+      ],
+      "articulos_directos": []
+    }
+  ],
+  "disposiciones_complementarias": [
+    {
+      "categoria": "final",
+      "numero": "PRIMERA",
+      "texto": "Al no fijar el Art. 11° un techo numérico uniforme de días hábiles para la prórroga extraordinaria, la extensión unilateral puede superar el horizonte de impugnación ordinaria de quince días hábiles.",
+      "fecha_vigencia": "2019-12-12"
+    }
+  ],
+  "historial_modificatorias": [
+    {
+      "norma_modificatoria": "D.S. N.° 021-2019-JUS",
+      "articulo_modificatorio": "Arts. 11 y 13",
+      "fecha_publicacion": "2019-12-11",
+      "fecha_vigencia": "2019-12-12",
+      "tipo_cambio": "creacion",
+      "resumen": "Consolida plazo de entrega de 10 días hábiles, prórroga en 2 días hábiles sin techo numérico y apelación de 15 días.",
+      "fuente_url": null
+    }
+  ]
+}

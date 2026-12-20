@@ -699,3 +699,92 @@ export function evaluateSbs3274Preaviso(
     cumpleGarantia45Dias: preavisoEfectivoDias >= 45,
   };
 }
+
+export function evaluateTransparenciaArt11(diasProrroga: number): {
+  plazoOrdinarioHabiles: number;
+  plazoEfectivoHabiles: number;
+  superaApelacion15d: boolean;
+} {
+  const plazoOrdinarioHabiles = 10;
+  return {
+    plazoOrdinarioHabiles,
+    plazoEfectivoHabiles: plazoOrdinarioHabiles + Math.max(0, diasProrroga),
+    superaApelacion15d: plazoOrdinarioHabiles + Math.max(0, diasProrroga) > 15,
+  };
+}
+
+export function evaluateSstLey29783(trabajadores: number): {
+  requiereComiteParitario: boolean;
+  requiereRisst: boolean;
+  minimoMiembros: number;
+} {
+  const req = trabajadores >= 20;
+  return {
+    requiereComiteParitario: req,
+    requiereRisst: req,
+    minimoMiembros: req ? 4 : 1,
+  };
+}
+
+export function evaluateLibreCompetenciaArt46(
+  uitSoles: number,
+  ingresosMillonesSoles: number,
+): {
+  pisoMuyGraveSoles: number;
+  tope12PctSoles: number;
+  intervaloVacio: boolean;
+} {
+  const pisoMuyGraveSoles = 1000 * uitSoles;
+  const tope12PctSoles = ingresosMillonesSoles * 1_000_000 * 0.12;
+  return {
+    pisoMuyGraveSoles,
+    tope12PctSoles,
+    intervaloVacio: tope12PctSoles < pisoMuyGraveSoles,
+  };
+}
+
+export function evaluateSociedadesLey26887(
+  capitalSoles: number,
+  patrimonioNetoSoles: number,
+): {
+  reduccionObligatoriaArt220: boolean;
+  disolucionArt407: boolean;
+  umbralTercioSoles: number;
+} {
+  return {
+    reduccionObligatoriaArt220: 2 * patrimonioNetoSoles < capitalSoles,
+    disolucionArt407: 3 * patrimonioNetoSoles < capitalSoles,
+    umbralTercioSoles: capitalSoles / 3,
+  };
+}
+
+export function evaluateCasVsPrivado(remuneracionMensualSoles: number): {
+  beneficiosAnualesCasSoles: number;
+  beneficiosAnualesPrivadoSoles: number;
+  factorAsimetria: number;
+} {
+  const beneficiosAnualesCasSoles = 600;
+  const beneficiosAnualesPrivadoSoles = 3 * remuneracionMensualSoles;
+  return {
+    beneficiosAnualesCasSoles,
+    beneficiosAnualesPrivadoSoles,
+    factorAsimetria: beneficiosAnualesPrivadoSoles / beneficiosAnualesCasSoles,
+  };
+}
+
+export function evaluateAmbienteOefaArt136(
+  uitSoles: number,
+  ingresosAnualesSoles: number,
+): {
+  techo30000UitSoles: number;
+  tope10PctIngresosSoles: number;
+  multaMaximaExigibleSoles: number;
+} {
+  const techo30000UitSoles = 30000 * uitSoles;
+  const tope10PctIngresosSoles = ingresosAnualesSoles * 0.1;
+  return {
+    techo30000UitSoles,
+    tope10PctIngresosSoles,
+    multaMaximaExigibleSoles: Math.min(techo30000UitSoles, tope10PctIngresosSoles),
+  };
+}

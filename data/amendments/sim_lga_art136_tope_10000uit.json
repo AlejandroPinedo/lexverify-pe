@@ -1,0 +1,19 @@
+{
+  "amendment_id": "SIM-LGA-2026-017",
+  "norma_propuesta": "Proyecto de Modificatoria a la Ley N.° 28611 (Simulación) — Recorte del tope de multa ambiental OEFA de 30,000 UIT a 10,000 UIT (Art. 136°)",
+  "ley_afectada_id": "ambiente_28611",
+  "audit_module": "LexVerify.Audits.Ambiente_Audit",
+  "fecha_propuesta": "2026-12-19",
+  "descripcion": "Simula reducir el tope máximo estatutario por infracciones ambientales muy graves en el Art. 136° num. 136.2 (Ley N.° 30011) de 30,000 UIT a 10,000 UIT.",
+  "patches": [
+    {
+      "article_numero": "136",
+      "inciso_id": "1",
+      "texto_anterior": "Las multas coercitivas o administrativas por infracciones muy graves alcanzan un tope legal máximo de treinta mil (30,000) Unidades Impositivas Tributarias (UIT).",
+      "texto_nuevo": "Las multas coercitivas o administrativas por infracciones muy graves alcanzan un tope legal máximo de diez mil (10,000) Unidades Impositivas Tributarias (UIT).",
+      "lean_file": "lean/LexVerify/Laws/Ambiente_28611/SancionesOEFA.lean",
+      "lean_target_snippet": "def topeMultaAmbientalUITArt136 : Nat := 30000",
+      "lean_replacement_snippet": "def topeMultaAmbientalUITArt136 : Nat := 10000"
+    }
+  ]
+}

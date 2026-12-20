@@ -1,0 +1,100 @@
+{
+  "schema_version": "1.0.0",
+  "metadata": {
+    "id": "libre_competencia_1034",
+    "codigo_oficial": "D.S. N.° 030-2019-PCM (TUO del D.L. N.° 1034)",
+    "titulo": "TUO de la Ley de Represión de Conductas Anticompetitivas (Multas INDECOPI)",
+    "tipo": "tuo",
+    "entidad_emisora": "Presidencia del Consejo de Ministros / INDECOPI",
+    "fecha_publicacion": "2019-02-19",
+    "fecha_vigencia": "2019-02-20",
+    "fecha_corte": "2026-12-19",
+    "fuente_oficial": "SPIJ / INDECOPI / Diario Oficial El Peruano",
+    "fuente_url": "https://spij.minjus.gob.pe/",
+    "archivo_raw": "data/raw/libre_competencia_dl_1034.txt"
+  },
+  "titulos": [
+    {
+      "numero": "I",
+      "titulo": "RÉGIMEN SANCIONADOR EN LIBRE COMPETENCIA (INDECOPI)",
+      "capitulos": [
+        {
+          "numero": "I",
+          "titulo": "MULTAS POR GRAVEDAD Y TOPES SOBRE INGRESOS BRUTOS",
+          "articulos": [
+            {
+              "numero": "46",
+              "epigrafe": "Criterios y límites de las sanciones por conductas anticompetitivas",
+              "texto": "La Comisión de Defensa de la Libre Competencia del INDECOPI impone multas según la gravedad de la infracción y un límite porcentual sobre las ventas o ingresos brutos anuales:",
+              "incisos": [
+                {
+                  "id": "46.1",
+                  "label": "1.",
+                  "texto": "Infracción leve: multa de hasta quinientas (500) UIT, sin superar el ocho por ciento (8%) de las ventas o ingresos brutos anuales del infractor.",
+                  "sub_incisos": [],
+                  "modificatorias": []
+                },
+                {
+                  "id": "46.2",
+                  "label": "2.",
+                  "texto": "Infracción grave: multa de hasta mil (1,000) UIT, sin superar el diez por ciento (10%) de las ventas o ingresos brutos anuales.",
+                  "sub_incisos": [],
+                  "modificatorias": []
+                },
+                {
+                  "id": "46.3",
+                  "label": "3.",
+                  "texto": "Infracción muy grave: multa superior a mil (1,000) UIT, sin superar el doce por ciento (12%) de las ventas o ingresos brutos anuales.",
+                  "sub_incisos": [],
+                  "modificatorias": []
+                }
+              ],
+              "fecha_vigencia": "2019-02-20",
+              "vigente": true,
+              "modificatorias": [],
+              "lean_symbol": "LexVerify.Laws.LibreCompetencia_1034.intervaloMuyGraveVacioArt46"
+            },
+            {
+              "numero": "47",
+              "epigrafe": "Prohibición de confiscatoriedad y referencia de grupo económico",
+              "texto": "Los topes porcentuales sobre ingresos brutos operan como garantía de proporcionalidad para evitar sanciones que excedan la capacidad económica anual del agente.",
+              "incisos": [
+                {
+                  "id": "47.1",
+                  "label": "1.",
+                  "texto": "Cuando el doce por ciento (12%) de los ingresos anuales resulta inferior a mil (1,000) UIT en una infracción muy grave, la intersección entre piso en UIT y tope porcentual queda vacía.",
+                  "sub_incisos": [],
+                  "modificatorias": []
+                }
+              ],
+              "fecha_vigencia": "2019-02-20",
+              "vigente": true,
+              "modificatorias": [],
+              "lean_symbol": "LexVerify.Laws.LibreCompetencia_1034.topeIngresosCentimosArt46"
+            }
+          ]
+        }
+      ],
+      "articulos_directos": []
+    }
+  ],
+  "disposiciones_complementarias": [
+    {
+      "categoria": "final",
+      "numero": "PRIMERA",
+      "texto": "Para empresas con ingresos anuales de veinte millones de soles (S/ 20,000,000) con UIT 2026 de S/ 5,500, el tope del 12% (S/ 2,400,000) cae por debajo del piso muy grave de 1,000 UIT (S/ 5,500,000).",
+      "fecha_vigencia": "2019-02-20"
+    }
+  ],
+  "historial_modificatorias": [
+    {
+      "norma_modificatoria": "D.S. N.° 030-2019-PCM",
+      "articulo_modificatorio": "Art. 46",
+      "fecha_publicacion": "2019-02-19",
+      "fecha_vigencia": "2019-02-20",
+      "tipo_cambio": "creacion",
+      "resumen": "Fija multas de hasta 500 UIT (8%), 1,000 UIT (10%) y >1,000 UIT (12%) de ingresos brutos.",
+      "fuente_url": null
+    }
+  ]
+}

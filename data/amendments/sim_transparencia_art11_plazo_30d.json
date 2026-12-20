@@ -1,0 +1,19 @@
+{
+  "amendment_id": "SIM-TRANSP-2026-012",
+  "norma_propuesta": "Proyecto de Modificatoria al TUO Ley N.° 27806 (Simulación) — Ampliación del plazo ordinario de entrega a 30 días hábiles (Art. 11°)",
+  "ley_afectada_id": "transparencia_27806",
+  "audit_module": "LexVerify.Audits.Transparencia_Audit",
+  "fecha_propuesta": "2026-12-19",
+  "descripcion": "Simula ampliar el plazo ordinario de entrega de información pública del Art. 11° de 10 a 30 días hábiles, verificando qué invariantes de oportunidad se rompen.",
+  "patches": [
+    {
+      "article_numero": "11",
+      "inciso_id": "1",
+      "texto_anterior": "La entidad debe entregar la información requerida en un plazo máximo de diez (10) días hábiles contados desde la presentación.",
+      "texto_nuevo": "La entidad debe entregar la información requerida en un plazo máximo de treinta (30) días hábiles contados desde la presentación.",
+      "lean_file": "lean/LexVerify/Laws/Transparencia_27806/AccesoInformacion.lean",
+      "lean_target_snippet": "def plazoOrdinarioEntregaHabiles : Nat := 10",
+      "lean_replacement_snippet": "def plazoOrdinarioEntregaHabiles : Nat := 30"
+    }
+  ]
+}
