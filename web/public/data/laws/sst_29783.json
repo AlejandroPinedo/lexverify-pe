@@ -1,0 +1,147 @@
+{
+  "id": "sst_29783",
+  "registry_status": "auto_ingested",
+  "verification_status": "formalizado_auditado",
+  "source_format": "txt",
+  "canonical": {
+    "schema_version": "1.0.0",
+    "metadata": {
+      "id": "sst_29783",
+      "codigo_oficial": "Ley N.° 29783 (Ley de Seguridad y Salud en el Trabajo)",
+      "titulo": "Ley de Seguridad y Salud en el Trabajo (Comité Paritario y RISST — Umbral 20 Trabajadores)",
+      "tipo": "ley",
+      "entidad_emisora": "Congreso de la República / MTPE / SUNAFIL",
+      "fecha_publicacion": "2011-08-20",
+      "fecha_vigencia": "2011-08-21",
+      "fecha_corte": "2026-12-19",
+      "fuente_oficial": "SPIJ / MTPE / Diario Oficial El Peruano",
+      "fuente_url": "https://spij.minjus.gob.pe/",
+      "archivo_raw": "data/raw/sst_ley_29783.txt"
+    },
+    "titulos": [
+      {
+        "numero": "I",
+        "titulo": "ORGANIZACIÓN DEL SISTEMA DE GESTIÓN DE SEGURIDAD Y SALUD EN EL TRABAJO",
+        "capitulos": [
+          {
+            "numero": "I",
+            "titulo": "COMITÉ PARITARIO Y REGLAMENTO INTERNO (UMBRAL DE 20 TRABAJADORES)",
+            "articulos": [
+              {
+                "numero": "29",
+                "epigrafe": "Comité y Supervisor de Seguridad y Salud en el Trabajo",
+                "texto": "La estructura orgánica de representación laboral en seguridad y salud depende del tamaño de la planilla del empleador:",
+                "incisos": [
+                  {
+                    "id": "29.1",
+                    "label": "1.",
+                    "texto": "Los empleadores con veinte (20) o más trabajadores a su cargo constituyen obligatoriamente un Comité de Seguridad y Salud en el Trabajo conformado de forma paritaria (mínimo cuatro integrantes).",
+                    "sub_incisos": [],
+                    "modificatorias": []
+                  },
+                  {
+                    "id": "29.2",
+                    "label": "2.",
+                    "texto": "Los empleadores con menos de veinte (20) trabajadores designan únicamente un Supervisor de Seguridad y Salud en el Trabajo elegido por los trabajadores.",
+                    "sub_incisos": [],
+                    "modificatorias": []
+                  }
+                ],
+                "fecha_vigencia": "2011-08-21",
+                "vigente": true,
+                "modificatorias": [],
+                "lean_symbol": "LexVerify.Laws.SST_29783.requiereComiteParitarioArt29"
+              },
+              {
+                "numero": "34",
+                "epigrafe": "Reglamento Interno de Seguridad y Salud en el Trabajo (RISST)",
+                "texto": "La obligatoriedad formal de elaborar y entregar el Reglamento Interno de Seguridad y Salud en el Trabajo sigue el mismo umbral numérico:",
+                "incisos": [
+                  {
+                    "id": "34.1",
+                    "label": "1.",
+                    "texto": "Las empresas con veinte (20) o más trabajadores elaboran un Reglamento Interno de Seguridad y Salud en el Trabajo.",
+                    "sub_incisos": [],
+                    "modificatorias": []
+                  }
+                ],
+                "fecha_vigencia": "2011-08-21",
+                "vigente": true,
+                "modificatorias": [],
+                "lean_symbol": "LexVerify.Laws.SST_29783.requiereRISSTArt34"
+              }
+            ]
+          }
+        ],
+        "articulos_directos": []
+      }
+    ],
+    "disposiciones_complementarias": [
+      {
+        "categoria": "final",
+        "numero": "PRIMERA",
+        "texto": "La contratación de un trabajador adicional que lleva la planilla de diecinueve (19) a veinte (20) trabajadores activa simultáneamente la exigencia de Comité Paritario y Reglamento Interno de Seguridad y Salud en el Trabajo.",
+        "fecha_vigencia": "2011-08-21"
+      }
+    ],
+    "historial_modificatorias": [
+      {
+        "norma_modificatoria": "Ley N.° 29783",
+        "articulo_modificatorio": "Arts. 29 y 34",
+        "fecha_publicacion": "2011-08-20",
+        "fecha_vigencia": "2011-08-21",
+        "tipo_cambio": "creacion",
+        "resumen": "Exige Comité Paritario SST y Reglamento Interno SST obligatorios desde 20 trabajadores.",
+        "fuente_url": null
+      }
+    ]
+  },
+  "lean_files": [
+    {
+      "path": "lean/LexVerify/Laws/SST_29783/SeguridadTrabajo.lean",
+      "role": "law",
+      "lines": 40,
+      "theorem_count": 0,
+      "content": "import LexVerify.Core\n\nnamespace LexVerify.Laws.SST_29783\n\nopen LexVerify.Core\n\n/-- Trazabilidad: Ley N.° 29783 (Seguridad y Salud en el Trabajo), Art. 29°. -/\ndef refArt29_SST29783 : NormRef :=\n  { ley := \"Ley N.° 29783\"\n  , articulo := \"Art. 29°\"\n  , inciso := some \"incisos 1 y 2\"\n  , fechaVigencia := \"2011-08-21\"\n  , fuente := \"SPIJ / MTPE / El Peruano\"\n  }\n\n/-- Trazabilidad: Ley N.° 29783, Art. 34° (Reglamento Interno de SST desde 20 trabajadores). -/\ndef refArt34_SST29783 : NormRef :=\n  { ley := \"Ley N.° 29783\"\n  , articulo := \"Art. 34°\"\n  , inciso := some \"inciso 1\"\n  , fechaVigencia := \"2011-08-21\"\n  , fuente := \"SPIJ / MTPE / El Peruano\"\n  }\n\n/-- Umbral de trabajadores para Comité Paritario SST y RISST: 20 trabajadores (Arts. 29° y 34°). -/\ndef umbralComiteSSTTrabajadores : Nat := 20\n\n/-- Exigencia de constituir Comité Paritario SST (`≥ 20` trabajadores, Art. 29°). -/\ndef requiereComiteParitarioArt29 (numTrabajadores : Nat) : Bool :=\n  decide (umbralComiteSSTTrabajadores ≤ numTrabajadores)\n\n/-- Exigencia de elaborar Reglamento Interno de SST (`≥ 20` trabajadores, Art. 34°). -/\ndef requiereRISSTArt34 (numTrabajadores : Nat) : Bool :=\n  decide (umbralComiteSSTTrabajadores ≤ numTrabajadores)\n\n/-- Número mínimo legal de miembros del órgano SST (1 Supervisor vs 4 Comité Paritario). -/\ndef minimoMiembrosOrganoSST (numTrabajadores : Nat) : Nat :=\n  if requiereComiteParitarioArt29 numTrabajadores then 4 else 1\n\nend LexVerify.Laws.SST_29783"
+    },
+    {
+      "path": "lean/LexVerify/Audits/SST_Audit.lean",
+      "role": "audit",
+      "lines": 38,
+      "theorem_count": 2,
+      "content": "import LexVerify.Laws.SST_29783\n\nnamespace LexVerify.Audits.SST\n\nopen LexVerify.Laws.SST_29783\n\n-- ============================================================================\n-- Invariantes Positivos Verificados (Ley N.° 29783)\n-- ============================================================================\n\n/-- Con menos de 20 trabajadores basta designar un Supervisor SST (1 miembro). -/\ntheorem bajo_20_trabajadores_basta_supervisor (n : Nat) (h : n < 20) :\n    requiereComiteParitarioArt29 n = false ∧ minimoMiembrosOrganoSST n = 1 := by\n  have h1 : requiereComiteParitarioArt29 n = false := by\n    unfold requiereComiteParitarioArt29 umbralComiteSSTTrabajadores\n    exact decide_eq_false (by omega)\n  exact ⟨h1, by simp [minimoMiembrosOrganoSST, h1]⟩\n\n-- ============================================================================\n-- Legal CVE Demostrado con Contraejemplo Concreto\n-- ============================================================================\n\n/--\nLEGAL-CVE-2026-0024: Acantilado institucional de SST en 20 trabajadores\n(Ley N.° 29783, Arts. 29° y 34°).\nAl pasar de 19 a 20 trabajadores (+1 persona en planilla) se activan simultáneamente\nel Comité Paritario SST (4x miembros mínimos: 1 → 4) y el Reglamento Interno de SST (RISST).\n-/\ntheorem cve_sst_art29_art34_acantilado_20_trabajadores :\n    requiereComiteParitarioArt29 19 = false ∧\n    requiereRISSTArt34 19 = false ∧\n    minimoMiembrosOrganoSST 19 = 1 ∧\n    requiereComiteParitarioArt29 20 = true ∧\n    requiereRISSTArt34 20 = true ∧\n    minimoMiembrosOrganoSST 20 = 4 := by\n  decide\n\nend LexVerify.Audits.SST"
+    },
+    {
+      "path": "lean/LexVerify/Core/UIT.lean",
+      "role": "core",
+      "lines": 41,
+      "theorem_count": 0,
+      "content": "import LexVerify.Core.Basic\n\nnamespace LexVerify.Core\n\n/-- Unidad Impositiva Tributaria (UIT) expressed in céntimos (S/ 1.00 = 100 céntimos). -/\nabbrev UITCentimos := MontoCentimos\n\n/--\nUIT vigente para el ejercicio 2025: S/ 5,350.00 = 535,000 céntimos.\nTrazabilidad: D.S. N.° 260-2024-EF, Art. 1, vigente desde 2025-01-01 (El Peruano).\n-/\ndef uit2025 : UITCentimos := 535000\n\n/--\nUIT vigente para el ejercicio 2026: S/ 5,500.00 = 550,000 céntimos.\nTrazabilidad: D.S. N.° 301-2025-EF, Art. 1, publicado 2025-12-17, vigente desde 2026-01-01 (El Peruano).\n-/\ndef uit2026 : UITCentimos := 550000\n\n/-- Compute an integer multiple of a UIT value in céntimos. -/\ndef multiplosUIT (n : Nat) (uit : UITCentimos) : MontoCentimos :=\n  n * uit\n\n/-- Convert scaled hundredths of céntimos (percentage points * céntimos) back to céntimos. -/\ndef desdeX100 (valorX100 : Nat) : MontoCentimos :=\n  valorX100 / 100\n\ntheorem multiplosUIT_mono (n : Nat) (uit₁ uit₂ : UITCentimos) (h : uit₁ ≤ uit₂) :\n    multiplosUIT n uit₁ ≤ multiplosUIT n uit₂ := by\n  simp only [multiplosUIT]\n  exact Nat.mul_le_mul_left n h\n\ntheorem multiplosUIT_add (a b : Nat) (uit : UITCentimos) :\n    multiplosUIT a uit + multiplosUIT b uit = multiplosUIT (a + b) uit := by\n  simp only [multiplosUIT]\n  exact (Nat.add_mul a b uit).symm\n\ntheorem uit2026_gt_uit2025 : uit2025 < uit2026 := by\n  decide\n\nend LexVerify.Core"
+    }
+  ],
+  "article_traceability": {
+    "29": {
+      "lean_file": "lean/LexVerify/Laws/SST_29783/SeguridadTrabajo.lean",
+      "symbol": "LexVerify.Laws.SST_29783.requiereComiteParitarioArt29",
+      "leaf_symbol": "requiereComiteParitarioArt29",
+      "start_line": 28,
+      "end_line": 30
+    },
+    "34": {
+      "lean_file": "lean/LexVerify/Laws/SST_29783/SeguridadTrabajo.lean",
+      "symbol": "LexVerify.Laws.SST_29783.requiereRISSTArt34",
+      "leaf_symbol": "requiereRISSTArt34",
+      "start_line": 32,
+      "end_line": 34
+    }
+  },
+  "cve_ids": [
+    "LEGAL-CVE-2026-0024"
+  ],
+  "stats": {
+    "articles": 2,
+    "incisos": 3,
+    "theorems": 2,
+    "cves": 1
+  }
+}

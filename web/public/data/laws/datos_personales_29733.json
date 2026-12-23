@@ -1,0 +1,175 @@
+{
+  "id": "datos_personales_29733",
+  "registry_status": "auto_ingested",
+  "verification_status": "formalizado_auditado",
+  "source_format": "txt",
+  "canonical": {
+    "schema_version": "1.0.0",
+    "metadata": {
+      "id": "datos_personales_29733",
+      "codigo_oficial": "Ley N.° 29733 (Ley de Protección de Datos Personales)",
+      "titulo": "Ley de Protección de Datos Personales (Plazos ARCO y Escala de Multas)",
+      "tipo": "ley",
+      "entidad_emisora": "Congreso de la República",
+      "fecha_publicacion": "2011-07-03",
+      "fecha_vigencia": "2013-05-08",
+      "fecha_corte": "2026-12-16",
+      "fuente_oficial": "SPIJ / ANPDP / Diario Oficial El Peruano",
+      "fuente_url": "https://spij.minjus.gob.pe/",
+      "archivo_raw": "data/raw/datos_personales_ley_29733.txt"
+    },
+    "titulos": [
+      {
+        "numero": "I",
+        "titulo": "DERECHOS ARCO Y PROCEDIMIENTO ANTE LA AUTORIDAD",
+        "capitulos": [
+          {
+            "numero": "I",
+            "titulo": "PLAZOS DE ATENCIÓN Y RÉGIMEN SANCIONADOR",
+            "articulos": [
+              {
+                "numero": "20",
+                "epigrafe": "Plazos de atención de solicitudes del titular",
+                "texto": "El titular del banco de datos personales debe responder dentro de plazos máximos legales:",
+                "incisos": [
+                  {
+                    "id": "20.1",
+                    "label": "1.",
+                    "texto": "Para el derecho de información: ocho (8) días hábiles contados desde la presentación de la solicitud.",
+                    "sub_incisos": [],
+                    "modificatorias": []
+                  },
+                  {
+                    "id": "20.2",
+                    "label": "2.",
+                    "texto": "Para el derecho de acceso: veinte (20) días hábiles contados desde el día siguiente de la presentación.",
+                    "sub_incisos": [],
+                    "modificatorias": []
+                  },
+                  {
+                    "id": "20.3",
+                    "label": "3.",
+                    "texto": "Para los derechos de rectificación, cancelación y oposición: diez (10) días hábiles contados desde el día siguiente de la presentación.",
+                    "sub_incisos": [],
+                    "modificatorias": []
+                  }
+                ],
+                "fecha_vigencia": "2013-05-08",
+                "vigente": true,
+                "modificatorias": [],
+                "lean_symbol": "LexVerify.Laws.DatosPersonales_29733.plazoARCODiasHabiles"
+              },
+              {
+                "numero": "39",
+                "epigrafe": "Escala de multas y tope por ingresos brutos",
+                "texto": "Las infracciones administrativas son sancionadas por la Autoridad con multas según su gravedad y un límite máximo anual:",
+                "incisos": [
+                  {
+                    "id": "39.1",
+                    "label": "1.",
+                    "texto": "Infracciones leves: multa desde cero punto cinco (0.5) UIT hasta cinco (5) UIT.",
+                    "sub_incisos": [],
+                    "modificatorias": []
+                  },
+                  {
+                    "id": "39.2",
+                    "label": "2.",
+                    "texto": "Infracciones graves: multa mayor de cinco (5) UIT hasta cincuenta (50) UIT.",
+                    "sub_incisos": [],
+                    "modificatorias": []
+                  },
+                  {
+                    "id": "39.3",
+                    "label": "3.",
+                    "texto": "Infracciones muy graves: multa mayor de cincuenta (50) UIT hasta cien (100) UIT.",
+                    "sub_incisos": [],
+                    "modificatorias": []
+                  },
+                  {
+                    "id": "39.4",
+                    "label": "4.",
+                    "texto": "En ningún caso la multa impuesta podrá exceder del diez por ciento (10%) de los ingresos brutos anuales percibidos por el infractor en el ejercicio anterior.",
+                    "sub_incisos": [],
+                    "modificatorias": []
+                  }
+                ],
+                "fecha_vigencia": "2013-05-08",
+                "vigente": true,
+                "modificatorias": [],
+                "lean_symbol": "LexVerify.Laws.DatosPersonales_29733.intervaloMultaCentimosArt39"
+              }
+            ]
+          }
+        ],
+        "articulos_directos": []
+      }
+    ],
+    "disposiciones_complementarias": [
+      {
+        "categoria": "final",
+        "numero": "PRIMERA",
+        "texto": "Cuando el diez por ciento (10%) de los ingresos brutos anuales resulte inferior al piso mínimo de la escala, se requiere regla expresa de primacía para evitar intervalo sancionador vacío.",
+        "fecha_vigencia": "2013-05-08"
+      }
+    ],
+    "historial_modificatorias": [
+      {
+        "norma_modificatoria": "Ley N.° 29733",
+        "articulo_modificatorio": "Texto íntegro",
+        "fecha_publicacion": "2011-07-03",
+        "fecha_vigencia": "2013-05-08",
+        "tipo_cambio": "creacion",
+        "resumen": "Establece plazos ARCO y multas de 0.5 a 100 UIT con tope del 10% de ingresos brutos anuales.",
+        "fuente_url": null
+      }
+    ]
+  },
+  "lean_files": [
+    {
+      "path": "lean/LexVerify/Laws/DatosPersonales_29733/SancionesYARCO.lean",
+      "role": "law",
+      "lines": 74,
+      "theorem_count": 0,
+      "content": "import LexVerify.Core\n\nnamespace LexVerify.Laws.DatosPersonales_29733\n\nopen LexVerify.Core\n\n/-- Trazabilidad: Ley N.° 29733 (Protección de Datos Personales), Art. 20°. -/\ndef refArt20_LPDP : NormRef :=\n  { ley := \"Ley N.° 29733\"\n  , articulo := \"Art. 20°\"\n  , inciso := none\n  , fechaVigencia := \"2013-05-08\"\n  , fuente := \"SPIJ / ANPDP / El Peruano\"\n  }\n\n/-- Trazabilidad: Ley N.° 29733, Art. 39° (escala de multas y tope del 10% de ingresos brutos). -/\ndef refArt39_LPDP : NormRef :=\n  { ley := \"Ley N.° 29733\"\n  , articulo := \"Art. 39°\"\n  , inciso := some \"incisos 1-4\"\n  , fechaVigencia := \"2013-05-08\"\n  , fuente := \"SPIJ / ANPDP / El Peruano\"\n  }\n\n/-- Derechos ARCO del titular del dato personal (Art. 20°). -/\ninductive DerechoARCO where\n  | informacion\n  | acceso\n  | rectificacionCancelacionOposicion\n  deriving Repr, DecidableEq\n\n/-- Clasificación de infracciones administrativas en la LPDP (Art. 39°). -/\ninductive GravedadLPDP where\n  | leve\n  | grave\n  | muyGrave\n  deriving Repr, DecidableEq\n\n/-- Plazo máximo de respuesta en días hábiles según derecho ARCO (Art. 20°). -/\ndef plazoARCODiasHabiles : DerechoARCO → Nat\n  | .informacion => 8\n  | .acceso => 20\n  | .rectificacionCancelacionOposicion => 10\n\n/-- Piso mínimo legal de multa en céntimos según gravedad (Art. 39°). -/\ndef pisoMultaCentimosArt39 (uit : UITCentimos) : GravedadLPDP → MontoCentimos\n  | .leve => uit / 2\n  | .grave => multiplosUIT 5 uit\n  | .muyGrave => multiplosUIT 50 uit\n\n/-- Techo máximo nominal de escala en céntimos según gravedad (Art. 39°). -/\ndef techoEscalaCentimosArt39 (uit : UITCentimos) : GravedadLPDP → MontoCentimos\n  | .leve => multiplosUIT 5 uit\n  | .grave => multiplosUIT 50 uit\n  | .muyGrave => multiplosUIT 100 uit\n\n/-- Límite del 10% de los ingresos brutos anuales del ejercicio anterior (Art. 39° num. 4). -/\ndef topeIngresosBrutos10Pct (ingresosBrutosAnuales : MontoCentimos) : MontoCentimos :=\n  ingresosBrutosAnuales / 10\n\n/-- Intervalo efectivo `[piso, min(techoEscala, tope10%)]` resultante de Art. 39°. -/\ndef intervaloMultaCentimosArt39 (uit ingresosBrutosAnuales : MontoCentimos)\n    (g : GravedadLPDP) : MontoCentimos × MontoCentimos :=\n  let piso := pisoMultaCentimosArt39 uit g\n  let techo := min (techoEscalaCentimosArt39 uit g) (topeIngresosBrutos10Pct ingresosBrutosAnuales)\n  (piso, techo)\n\n/-- Determina si el tope de ingresos brutos vuelve vacío el intervalo sancionador (`techo < piso`). -/\ndef intervaloSancionEsVacioArt39 (uit ingresosBrutosAnuales : MontoCentimos)\n    (g : GravedadLPDP) : Bool :=\n  let par := intervaloMultaCentimosArt39 uit ingresosBrutosAnuales g\n  decide (par.2 < par.1)\n\nend LexVerify.Laws.DatosPersonales_29733"
+    },
+    {
+      "path": "lean/LexVerify/Audits/DatosPersonales_Audit.lean",
+      "role": "audit",
+      "lines": 42,
+      "theorem_count": 3,
+      "content": "import LexVerify.Laws.DatosPersonales_29733\n\nnamespace LexVerify.Audits.DatosPersonales\n\nopen LexVerify.Core\nopen LexVerify.Laws.DatosPersonales_29733\n\n-- ============================================================================\n-- Invariantes Positivos Verificados (Ley N.° 29733)\n-- ============================================================================\n\n/-- Todo derecho ARCO cuenta con un plazo positivo estricto en días hábiles (Art. 20°). -/\ntheorem plazo_arco_positivo (d : DerechoARCO) :\n    8 ≤ plazoARCODiasHabiles d := by\n  cases d <;> simp [plazoARCODiasHabiles]\n\n/-- El tope del 10% de ingresos brutos anuales nunca supera los propios ingresos. -/\ntheorem tope_10_pct_acotado (ingresos : Nat) :\n    10 * topeIngresosBrutos10Pct ingresos ≤ ingresos := by\n  unfold topeIngresosBrutos10Pct\n  dsimp only [MontoCentimos]\n  omega\n\n-- ============================================================================\n-- Legal CVE Demostrado con Contraejemplo Concreto\n-- ============================================================================\n\n/--\nLEGAL-CVE-2026-0013: Intervalo sancionador vacío en multas de protección de datos\n(Ley N.° 29733, Art. 39°).\nCon UIT 2026 = S/ 5,500.00 (550,000 céntimos), el piso mínimo de una infracción leve\nes 0.5 UIT = S/ 2,750.00 (275,000 céntimos). Si una microempresa tuvo ingresos brutos\nanuales de S/ 20,000.00 (2,000,000 céntimos), el tope del 10% equivale a S/ 2,000.00\n(200,000 céntimos), generando la contradicción `multa ∈ [2,750; 2,000]` (intervalo vacío).\n-/\ntheorem cve_lpdp_art39_intervalo_vacio_2026 :\n    (intervaloMultaCentimosArt39 uit2026 2000000 .leve).1 = 275000 ∧\n    (intervaloMultaCentimosArt39 uit2026 2000000 .leve).2 = 200000 ∧\n    intervaloSancionEsVacioArt39 uit2026 2000000 .leve = true := by\n  decide\n\nend LexVerify.Audits.DatosPersonales"
+    },
+    {
+      "path": "lean/LexVerify/Core/UIT.lean",
+      "role": "core",
+      "lines": 41,
+      "theorem_count": 0,
+      "content": "import LexVerify.Core.Basic\n\nnamespace LexVerify.Core\n\n/-- Unidad Impositiva Tributaria (UIT) expressed in céntimos (S/ 1.00 = 100 céntimos). -/\nabbrev UITCentimos := MontoCentimos\n\n/--\nUIT vigente para el ejercicio 2025: S/ 5,350.00 = 535,000 céntimos.\nTrazabilidad: D.S. N.° 260-2024-EF, Art. 1, vigente desde 2025-01-01 (El Peruano).\n-/\ndef uit2025 : UITCentimos := 535000\n\n/--\nUIT vigente para el ejercicio 2026: S/ 5,500.00 = 550,000 céntimos.\nTrazabilidad: D.S. N.° 301-2025-EF, Art. 1, publicado 2025-12-17, vigente desde 2026-01-01 (El Peruano).\n-/\ndef uit2026 : UITCentimos := 550000\n\n/-- Compute an integer multiple of a UIT value in céntimos. -/\ndef multiplosUIT (n : Nat) (uit : UITCentimos) : MontoCentimos :=\n  n * uit\n\n/-- Convert scaled hundredths of céntimos (percentage points * céntimos) back to céntimos. -/\ndef desdeX100 (valorX100 : Nat) : MontoCentimos :=\n  valorX100 / 100\n\ntheorem multiplosUIT_mono (n : Nat) (uit₁ uit₂ : UITCentimos) (h : uit₁ ≤ uit₂) :\n    multiplosUIT n uit₁ ≤ multiplosUIT n uit₂ := by\n  simp only [multiplosUIT]\n  exact Nat.mul_le_mul_left n h\n\ntheorem multiplosUIT_add (a b : Nat) (uit : UITCentimos) :\n    multiplosUIT a uit + multiplosUIT b uit = multiplosUIT (a + b) uit := by\n  simp only [multiplosUIT]\n  exact (Nat.add_mul a b uit).symm\n\ntheorem uit2026_gt_uit2025 : uit2025 < uit2026 := by\n  decide\n\nend LexVerify.Core"
+    }
+  ],
+  "article_traceability": {
+    "20": {
+      "lean_file": "lean/LexVerify/Laws/DatosPersonales_29733/SancionesYARCO.lean",
+      "symbol": "LexVerify.Laws.DatosPersonales_29733.plazoARCODiasHabiles",
+      "leaf_symbol": "plazoARCODiasHabiles",
+      "start_line": 39,
+      "end_line": 43
+    },
+    "39": {
+      "lean_file": "lean/LexVerify/Laws/DatosPersonales_29733/SancionesYARCO.lean",
+      "symbol": "LexVerify.Laws.DatosPersonales_29733.intervaloMultaCentimosArt39",
+      "leaf_symbol": "intervaloMultaCentimosArt39",
+      "start_line": 61,
+      "end_line": 66
+    }
+  },
+  "cve_ids": [
+    "LEGAL-CVE-2026-0013"
+  ],
+  "stats": {
+    "articles": 2,
+    "incisos": 7,
+    "theorems": 3,
+    "cves": 1
+  }
+}

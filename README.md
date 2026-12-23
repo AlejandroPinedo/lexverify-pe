@@ -55,7 +55,7 @@ flowchart LR
 | `municipalidades_27972` | Ley N.° 27972 (Ley Orgánica de Municipalidades) | `LexVerify.Laws.Municipalidades_27972` | Formalizada y Auditada |
 | `procesal_constitucional_31307` | Ley N.° 31307 (Nuevo Código Procesal Constitucional) | `LexVerify.Laws.ProcesalConstitucional_31307` | Formalizada y Auditada |
 
-## Catálogo de Legal CVEs Verificados (34)
+## Catálogo de Legal CVEs Verificados (35)
 
 Ver el índice completo en [reports/README.md](./reports/README.md):
 * `LEGAL-CVE-2026-0001`..`0003`: Colisión y vacío en Art. 225 LPAG + ventana asimétrica post Ley N.° 31603.
@@ -90,6 +90,15 @@ Ver el índice completo en [reports/README.md](./reports/README.md):
 * `LEGAL-CVE-2026-0032`: Acantilado etario a los 65 años y reemplazo del 10% en el SPP (D.S. 054-97-EF Arts. 30° y 41°).
 * `LEGAL-CVE-2026-0033`: Asimetría de redondeo entero en dos tercios (66% vs 71%) para vacancia municipal (Ley 27972 Art. 23°).
 * `LEGAL-CVE-2026-0034`: Asimetría temporal 2x (60 vs 30 días hábiles) en prescripción del amparo (Ley 31307 Art. 45°).
+* `LEGAL-CVE-2026-0035`: **Cross-Law:** Trampa de formalización MYPE al superar S/ 8,000/mes (acantilado NRUS → IGV 18% + tasa efectiva EsSalud >20% + salto indemnizatorio 2x).
+
+## Capacidades v2.0 (Escalado, Calculadoras y Watchdog)
+
+* **Calculadoras Ciudadanas (`web/` → pestaña *Calculadoras*):** Simulador gratuito en tiempo real de IR 5ta Categoría (2026), Gratificación + CTS + Despido MYPE/728, Reparto Electoral D'Hondt + Valla 5% (`CifraRepartidora.lean`) y Trampa Cross-Law.
+* **Arquitectura Web Lazy (`web/public/data/`):** Índice ligero (`index.json`) + 29 módulos cargados bajo demanda (`laws/*.json`), badges **Legal CVSS** deterministas y enlace **Lean 4 Web 1-Clic** hacia `live.lean-lang.org`.
+* **Pruebas de Paridad Lean ↔ TypeScript:** `npm run test:parity` verifica que las funciones de TypeScript reproduzcan los mismos valores y contraejemplos demostrados en Lean 4.
+* **Escalado Zero-Token & Google Colab:** Filtro heurístico (`python -m ingest.formalizability_filter`) + notebook `notebooks/colab_batch_formalizer.ipynb` para pre-filtrar normas extensas y compilar borradores Lean 4 fuera de tu máquina.
+* **Watchdog Legislativo (*El Peruano*):** `python -m ingest.el_peruano_monitor` + workflow semanal [weekly-monitor.yml](./.github/workflows/weekly-monitor.yml) que detecta normas modificadas y abre reportes automáticos.
 
 ## Detector de Regresiones por Modificatorias (23 Simulaciones)
 

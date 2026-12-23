@@ -20,14 +20,14 @@ def test_web_bundle_matches_exported_json() -> None:
 
 
 def test_web_bundle_traceability_and_cves() -> None:
-    """Verify all 29 laws, 34 Legal CVEs, 23 amendments, and Lean traceability ranges."""
+    """Verify all 29 laws, 35 Legal CVEs, 23 amendments, and Lean traceability ranges."""
     bundle = json.loads(BUNDLE_PATH.read_text(encoding="utf-8"))
     summary = bundle["summary"]
     assert summary["total_laws"] == 29
     assert summary["formalized_laws"] == 29
     assert summary["auto_ingested_laws"] == 27
     assert summary["total_articles"] == 78
-    assert summary["total_cves"] == 34
+    assert summary["total_cves"] == 35
     assert summary["sorry_count"] == 0
     assert len(bundle["amendments"]) == 23
     for amendment in bundle["amendments"]:

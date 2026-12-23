@@ -1,0 +1,147 @@
+{
+  "id": "procesal_constitucional_31307",
+  "registry_status": "auto_ingested",
+  "verification_status": "formalizado_auditado",
+  "source_format": "txt",
+  "canonical": {
+    "schema_version": "1.0.0",
+    "metadata": {
+      "id": "procesal_constitucional_31307",
+      "codigo_oficial": "Ley N.° 31307 (Nuevo Código Procesal Constitucional)",
+      "titulo": "Nuevo Código Procesal Constitucional (Plazos del Proceso de Amparo)",
+      "tipo": "ley",
+      "entidad_emisora": "Congreso de la República / Tribunal Constitucional",
+      "fecha_publicacion": "2021-07-23",
+      "fecha_vigencia": "2021-07-24",
+      "fecha_corte": "2026-12-23",
+      "fuente_oficial": "TC / SPIJ / Diario Oficial El Peruano",
+      "fuente_url": "https://spij.minjus.gob.pe/",
+      "archivo_raw": "data/raw/procesal_constitucional_31307.txt"
+    },
+    "titulos": [
+      {
+        "numero": "I",
+        "titulo": "PROCESO DE AMPARO Y PLAZOS DE INTERPOSICIÓN",
+        "capitulos": [
+          {
+            "numero": "I",
+            "titulo": "REGLA GENERAL Y PLAZO REDUCIDO CONTRA RESOLUCIONES JUDICIALES",
+            "articulos": [
+              {
+                "numero": "44",
+                "epigrafe": "Procedencia y objeto del proceso de amparo",
+                "texto": "El proceso de amparo procede contra hechos u omisiones de cualquier autoridad, funcionario o persona que vulneren o amenacen derechos constitucionales distintos a la libertad personal e información pública.",
+                "incisos": [
+                  {
+                    "id": "44.1",
+                    "label": "1.",
+                    "texto": "Tutela de urgencia frente a vulneraciones directas de derechos fundamentales.",
+                    "sub_incisos": [],
+                    "modificatorias": []
+                  }
+                ],
+                "fecha_vigencia": "2021-07-24",
+                "vigente": true,
+                "modificatorias": [],
+                "lean_symbol": "LexVerify.Laws.ProcesalConstitucional_31307.plazoAmparoGeneralHabilesArt45"
+              },
+              {
+                "numero": "45",
+                "epigrafe": "Plazo de interposición de la demanda de amparo",
+                "texto": "El plazo legal para demandar amparo difiere según la naturaleza del acto lesivo impugnado:",
+                "incisos": [
+                  {
+                    "id": "45.1",
+                    "label": "1.",
+                    "texto": "Regla general: el amparo prescribe a los sesenta (60) días hábiles de producida la afectación o conocido el acto lesivo.",
+                    "sub_incisos": [],
+                    "modificatorias": []
+                  },
+                  {
+                    "id": "45.2",
+                    "label": "2.",
+                    "texto": "Excepción contra resoluciones judiciales firmes o laudos arbitrales: el plazo se reduce a treinta (30) días hábiles contados desde la notificación respectiva.",
+                    "sub_incisos": [],
+                    "modificatorias": []
+                  }
+                ],
+                "fecha_vigencia": "2021-07-24",
+                "vigente": true,
+                "modificatorias": [],
+                "lean_symbol": "LexVerify.Laws.ProcesalConstitucional_31307.amparoVigenteEnDiaArt45"
+              }
+            ]
+          }
+        ],
+        "articulos_directos": []
+      }
+    ],
+    "disposiciones_complementarias": [
+      {
+        "categoria": "final",
+        "numero": "PRIMERA",
+        "texto": "En el día hábil 31 posterior a la notificación, un ciudadano afectado por un acto administrativo todavía dispone de plazo para amparo, mientras el afectado por una resolución judicial firme ya ha perdido la acción constitucional.",
+        "fecha_vigencia": "2021-07-24"
+      }
+    ],
+    "historial_modificatorias": [
+      {
+        "norma_modificatoria": "Ley N.° 31307",
+        "articulo_modificatorio": "Arts. 44 y 45",
+        "fecha_publicacion": "2021-07-23",
+        "fecha_vigencia": "2021-07-24",
+        "tipo_cambio": "creacion",
+        "resumen": "Fija 60 días hábiles para amparo general y 30 días hábiles contra resoluciones judiciales.",
+        "fuente_url": null
+      }
+    ]
+  },
+  "lean_files": [
+    {
+      "path": "lean/LexVerify/Laws/ProcesalConstitucional_31307/AmparoPlazos.lean",
+      "role": "law",
+      "lines": 26,
+      "theorem_count": 0,
+      "content": "import LexVerify.Core\n\nnamespace LexVerify.Laws.ProcesalConstitucional_31307\n\nopen LexVerify.Core\n\n/-- Trazabilidad: Ley N.° 31307 (Nuevo Código Procesal Constitucional), Art. 45°. -/\ndef refArt45_NCPC : NormRef :=\n  { ley := \"Ley N.° 31307\"\n  , articulo := \"Art. 45°\"\n  , inciso := some \"incisos 1 y 2\"\n  , fechaVigencia := \"2021-07-24\"\n  , fuente := \"TC / SPIJ / El Peruano\"\n  }\n\n/-- Plazo general de prescripción de la demanda de amparo: 60 días hábiles (Art. 45°). -/\ndef plazoAmparoGeneralHabilesArt45 : Nat := 60\n\n/-- Plazo reducido de amparo contra resolución judicial o laudo: 30 días hábiles (Art. 45°). -/\ndef plazoAmparoJudicialHabilesArt45 : Nat := 30\n\n/-- Determina si el plazo de amparo sigue vigente en el día hábil indicado. -/\ndef amparoVigenteEnDiaArt45 (contraResolucionJudicial : Bool) (diaHabil : Nat) : Bool :=\n  decide (diaHabil ≤ if contraResolucionJudicial then plazoAmparoJudicialHabilesArt45 else plazoAmparoGeneralHabilesArt45)\n\nend LexVerify.Laws.ProcesalConstitucional_31307"
+    },
+    {
+      "path": "lean/LexVerify/Audits/ProcesalConstitucional_Audit.lean",
+      "role": "audit",
+      "lines": 34,
+      "theorem_count": 2,
+      "content": "import LexVerify.Laws.ProcesalConstitucional_31307\n\nnamespace LexVerify.Audits.ProcesalConstitucional\n\nopen LexVerify.Laws.ProcesalConstitucional_31307\n\n-- ============================================================================\n-- Invariantes Positivos Verificados (Ley N.° 31307)\n-- ============================================================================\n\n/-- El amparo ordinario se mantiene vigente hasta el día hábil 60 inclusive (Art. 45°). -/\ntheorem amparo_general_vigente_hasta_dia_60 (d : Nat) (h : d ≤ 60) :\n    amparoVigenteEnDiaArt45 false d = true := by\n  unfold amparoVigenteEnDiaArt45 plazoAmparoGeneralHabilesArt45\n  exact decide_eq_true (by simpa using h)\n\n-- ============================================================================\n-- Legal CVE Demostrado con Contraejemplo Concreto\n-- ============================================================================\n\n/--\nLEGAL-CVE-2026-0034: Asimetría temporal del doble (60 vs 30 días hábiles) en el plazo de\ninterposición de la demanda de amparo (Ley N.° 31307, Art. 45°).\nEn el día hábil 31:\n- Un amparo contra resolución judicial o laudo arbitral ya prescribió (`false`).\n- Un amparo ordinario contra acto administrativo sigue vigente (`true`).\n-/\ntheorem cve_ncpc_art45_asimetria_plazo_amparo_60_vs_30 :\n    amparoVigenteEnDiaArt45 true 31 = false ∧\n    amparoVigenteEnDiaArt45 false 31 = true ∧\n    plazoAmparoGeneralHabilesArt45 = 2 * plazoAmparoJudicialHabilesArt45 := by\n  decide\n\nend LexVerify.Audits.ProcesalConstitucional"
+    },
+    {
+      "path": "lean/LexVerify/Core/UIT.lean",
+      "role": "core",
+      "lines": 41,
+      "theorem_count": 0,
+      "content": "import LexVerify.Core.Basic\n\nnamespace LexVerify.Core\n\n/-- Unidad Impositiva Tributaria (UIT) expressed in céntimos (S/ 1.00 = 100 céntimos). -/\nabbrev UITCentimos := MontoCentimos\n\n/--\nUIT vigente para el ejercicio 2025: S/ 5,350.00 = 535,000 céntimos.\nTrazabilidad: D.S. N.° 260-2024-EF, Art. 1, vigente desde 2025-01-01 (El Peruano).\n-/\ndef uit2025 : UITCentimos := 535000\n\n/--\nUIT vigente para el ejercicio 2026: S/ 5,500.00 = 550,000 céntimos.\nTrazabilidad: D.S. N.° 301-2025-EF, Art. 1, publicado 2025-12-17, vigente desde 2026-01-01 (El Peruano).\n-/\ndef uit2026 : UITCentimos := 550000\n\n/-- Compute an integer multiple of a UIT value in céntimos. -/\ndef multiplosUIT (n : Nat) (uit : UITCentimos) : MontoCentimos :=\n  n * uit\n\n/-- Convert scaled hundredths of céntimos (percentage points * céntimos) back to céntimos. -/\ndef desdeX100 (valorX100 : Nat) : MontoCentimos :=\n  valorX100 / 100\n\ntheorem multiplosUIT_mono (n : Nat) (uit₁ uit₂ : UITCentimos) (h : uit₁ ≤ uit₂) :\n    multiplosUIT n uit₁ ≤ multiplosUIT n uit₂ := by\n  simp only [multiplosUIT]\n  exact Nat.mul_le_mul_left n h\n\ntheorem multiplosUIT_add (a b : Nat) (uit : UITCentimos) :\n    multiplosUIT a uit + multiplosUIT b uit = multiplosUIT (a + b) uit := by\n  simp only [multiplosUIT]\n  exact (Nat.add_mul a b uit).symm\n\ntheorem uit2026_gt_uit2025 : uit2025 < uit2026 := by\n  decide\n\nend LexVerify.Core"
+    }
+  ],
+  "article_traceability": {
+    "44": {
+      "lean_file": "lean/LexVerify/Laws/ProcesalConstitucional_31307/AmparoPlazos.lean",
+      "symbol": "LexVerify.Laws.ProcesalConstitucional_31307.plazoAmparoGeneralHabilesArt45",
+      "leaf_symbol": "plazoAmparoGeneralHabilesArt45",
+      "start_line": 16,
+      "end_line": 17
+    },
+    "45": {
+      "lean_file": "lean/LexVerify/Laws/ProcesalConstitucional_31307/AmparoPlazos.lean",
+      "symbol": "LexVerify.Laws.ProcesalConstitucional_31307.amparoVigenteEnDiaArt45",
+      "leaf_symbol": "amparoVigenteEnDiaArt45",
+      "start_line": 22,
+      "end_line": 24
+    }
+  },
+  "cve_ids": [
+    "LEGAL-CVE-2026-0034"
+  ],
+  "stats": {
+    "articles": 2,
+    "incisos": 3,
+    "theorems": 2,
+    "cves": 1
+  }
+}

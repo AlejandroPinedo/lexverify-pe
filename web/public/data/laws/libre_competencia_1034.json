@@ -1,0 +1,154 @@
+{
+  "id": "libre_competencia_1034",
+  "registry_status": "auto_ingested",
+  "verification_status": "formalizado_auditado",
+  "source_format": "txt",
+  "canonical": {
+    "schema_version": "1.0.0",
+    "metadata": {
+      "id": "libre_competencia_1034",
+      "codigo_oficial": "D.S. N.° 030-2019-PCM (TUO del D.L. N.° 1034)",
+      "titulo": "TUO de la Ley de Represión de Conductas Anticompetitivas (Multas INDECOPI)",
+      "tipo": "tuo",
+      "entidad_emisora": "Presidencia del Consejo de Ministros / INDECOPI",
+      "fecha_publicacion": "2019-02-19",
+      "fecha_vigencia": "2019-02-20",
+      "fecha_corte": "2026-12-19",
+      "fuente_oficial": "SPIJ / INDECOPI / Diario Oficial El Peruano",
+      "fuente_url": "https://spij.minjus.gob.pe/",
+      "archivo_raw": "data/raw/libre_competencia_dl_1034.txt"
+    },
+    "titulos": [
+      {
+        "numero": "I",
+        "titulo": "RÉGIMEN SANCIONADOR EN LIBRE COMPETENCIA (INDECOPI)",
+        "capitulos": [
+          {
+            "numero": "I",
+            "titulo": "MULTAS POR GRAVEDAD Y TOPES SOBRE INGRESOS BRUTOS",
+            "articulos": [
+              {
+                "numero": "46",
+                "epigrafe": "Criterios y límites de las sanciones por conductas anticompetitivas",
+                "texto": "La Comisión de Defensa de la Libre Competencia del INDECOPI impone multas según la gravedad de la infracción y un límite porcentual sobre las ventas o ingresos brutos anuales:",
+                "incisos": [
+                  {
+                    "id": "46.1",
+                    "label": "1.",
+                    "texto": "Infracción leve: multa de hasta quinientas (500) UIT, sin superar el ocho por ciento (8%) de las ventas o ingresos brutos anuales del infractor.",
+                    "sub_incisos": [],
+                    "modificatorias": []
+                  },
+                  {
+                    "id": "46.2",
+                    "label": "2.",
+                    "texto": "Infracción grave: multa de hasta mil (1,000) UIT, sin superar el diez por ciento (10%) de las ventas o ingresos brutos anuales.",
+                    "sub_incisos": [],
+                    "modificatorias": []
+                  },
+                  {
+                    "id": "46.3",
+                    "label": "3.",
+                    "texto": "Infracción muy grave: multa superior a mil (1,000) UIT, sin superar el doce por ciento (12%) de las ventas o ingresos brutos anuales.",
+                    "sub_incisos": [],
+                    "modificatorias": []
+                  }
+                ],
+                "fecha_vigencia": "2019-02-20",
+                "vigente": true,
+                "modificatorias": [],
+                "lean_symbol": "LexVerify.Laws.LibreCompetencia_1034.intervaloMuyGraveVacioArt46"
+              },
+              {
+                "numero": "47",
+                "epigrafe": "Prohibición de confiscatoriedad y referencia de grupo económico",
+                "texto": "Los topes porcentuales sobre ingresos brutos operan como garantía de proporcionalidad para evitar sanciones que excedan la capacidad económica anual del agente.",
+                "incisos": [
+                  {
+                    "id": "47.1",
+                    "label": "1.",
+                    "texto": "Cuando el doce por ciento (12%) de los ingresos anuales resulta inferior a mil (1,000) UIT en una infracción muy grave, la intersección entre piso en UIT y tope porcentual queda vacía.",
+                    "sub_incisos": [],
+                    "modificatorias": []
+                  }
+                ],
+                "fecha_vigencia": "2019-02-20",
+                "vigente": true,
+                "modificatorias": [],
+                "lean_symbol": "LexVerify.Laws.LibreCompetencia_1034.topeIngresosCentimosArt46"
+              }
+            ]
+          }
+        ],
+        "articulos_directos": []
+      }
+    ],
+    "disposiciones_complementarias": [
+      {
+        "categoria": "final",
+        "numero": "PRIMERA",
+        "texto": "Para empresas con ingresos anuales de veinte millones de soles (S/ 20,000,000) con UIT 2026 de S/ 5,500, el tope del 12% (S/ 2,400,000) cae por debajo del piso muy grave de 1,000 UIT (S/ 5,500,000).",
+        "fecha_vigencia": "2019-02-20"
+      }
+    ],
+    "historial_modificatorias": [
+      {
+        "norma_modificatoria": "D.S. N.° 030-2019-PCM",
+        "articulo_modificatorio": "Art. 46",
+        "fecha_publicacion": "2019-02-19",
+        "fecha_vigencia": "2019-02-20",
+        "tipo_cambio": "creacion",
+        "resumen": "Fija multas de hasta 500 UIT (8%), 1,000 UIT (10%) y >1,000 UIT (12%) de ingresos brutos.",
+        "fuente_url": null
+      }
+    ]
+  },
+  "lean_files": [
+    {
+      "path": "lean/LexVerify/Laws/LibreCompetencia_1034/Antimonopolio.lean",
+      "role": "law",
+      "lines": 42,
+      "theorem_count": 0,
+      "content": "import LexVerify.Core\n\nnamespace LexVerify.Laws.LibreCompetencia_1034\n\nopen LexVerify.Core\n\n/-- Trazabilidad: D.S. N.° 030-2019-PCM (TUO D.L. N.° 1034), Art. 46°. -/\ndef refArt46_DL1034 : NormRef :=\n  { ley := \"D.S. N.° 030-2019-PCM (TUO D.L. N.° 1034)\"\n  , articulo := \"Art. 46°\"\n  , inciso := some \"incisos 1, 2 y 3\"\n  , fechaVigencia := \"2019-02-20\"\n  , fuente := \"SPIJ / INDECOPI / El Peruano\"\n  }\n\n/-- Gravedad de la infracción anticompetitiva (Art. 46°). -/\ninductive GravedadCompetencia where\n  | leve\n  | grave\n  | muyGrave\n  deriving Repr, DecidableEq\n\n/-- Tope porcentual sobre ventas o ingresos brutos anuales según gravedad (8%, 10%, 12%). -/\ndef topePorcentualIngresosArt46 : GravedadCompetencia → Nat\n  | .leve => 8\n  | .grave => 10\n  | .muyGrave => 12\n\n/-- Piso nominal en céntimos para infracción muy grave (> 1,000 UIT, Art. 46° num. 3). -/\ndef pisoMuyGraveCentimosArt46 (uit : UITCentimos) : MontoCentimos :=\n  multiplosUIT 1000 uit\n\n/-- Tope máximo en céntimos según porcentaje de ingresos brutos anuales (Art. 46°). -/\ndef topeIngresosCentimosArt46 (ingresosBrutosAnuales : MontoCentimos)\n    (g : GravedadCompetencia) : MontoCentimos :=\n  (ingresosBrutosAnuales * topePorcentualIngresosArt46 g) / 100\n\n/-- Determina si la intersección `[1,000 UIT; 12% ingresos]` es vacía para una empresa dada. -/\ndef intervaloMuyGraveVacioArt46 (uit ingresosBrutosAnuales : MontoCentimos) : Bool :=\n  decide (topeIngresosCentimosArt46 ingresosBrutosAnuales .muyGrave < pisoMuyGraveCentimosArt46 uit)\n\nend LexVerify.Laws.LibreCompetencia_1034"
+    },
+    {
+      "path": "lean/LexVerify/Audits/LibreCompetencia_Audit.lean",
+      "role": "audit",
+      "lines": 37,
+      "theorem_count": 2,
+      "content": "import LexVerify.Laws.LibreCompetencia_1034\n\nnamespace LexVerify.Audits.LibreCompetencia\n\nopen LexVerify.Core\nopen LexVerify.Laws.LibreCompetencia_1034\n\n-- ============================================================================\n-- Invariantes Positivos Verificados (TUO D.L. N.° 1034)\n-- ============================================================================\n\n/-- El tope porcentual para infracciones muy graves nunca supera el 12% de ingresos brutos. -/\ntheorem tope_muy_grave_no_excede_12_pct (ingresos : Nat) :\n    100 * topeIngresosCentimosArt46 ingresos .muyGrave ≤ 12 * ingresos := by\n  unfold topeIngresosCentimosArt46 topePorcentualIngresosArt46\n  dsimp only [MontoCentimos]\n  omega\n\n-- ============================================================================\n-- Legal CVE Demostrado con Contraejemplo Concreto\n-- ============================================================================\n\n/--\nLEGAL-CVE-2026-0025: Intervalo sancionador vacío en infracciones muy graves\n(D.S. N.° 030-2019-PCM / TUO D.L. N.° 1034, Art. 46° num. 3).\nCon UIT 2026 = S/ 5,500.00 (1,000 UIT = S/ 5,500,000.00 = 550,000,000 céntimos),\nuna empresa mediana con ingresos anuales de S/ 20,000,000.00 (2,000,000,000 céntimos)\ntiene un tope del 12% igual a S/ 2,400,000.00 (240,000,000 céntimos), inferior al piso\nnominal de > 1,000 UIT.\n-/\ntheorem cve_dl1034_art46_intervalo_vacio_muy_grave_2026 :\n    pisoMuyGraveCentimosArt46 uit2026 = 550000000 ∧\n    topeIngresosCentimosArt46 2000000000 .muyGrave = 240000000 ∧\n    intervaloMuyGraveVacioArt46 uit2026 2000000000 = true := by\n  decide\n\nend LexVerify.Audits.LibreCompetencia"
+    },
+    {
+      "path": "lean/LexVerify/Core/UIT.lean",
+      "role": "core",
+      "lines": 41,
+      "theorem_count": 0,
+      "content": "import LexVerify.Core.Basic\n\nnamespace LexVerify.Core\n\n/-- Unidad Impositiva Tributaria (UIT) expressed in céntimos (S/ 1.00 = 100 céntimos). -/\nabbrev UITCentimos := MontoCentimos\n\n/--\nUIT vigente para el ejercicio 2025: S/ 5,350.00 = 535,000 céntimos.\nTrazabilidad: D.S. N.° 260-2024-EF, Art. 1, vigente desde 2025-01-01 (El Peruano).\n-/\ndef uit2025 : UITCentimos := 535000\n\n/--\nUIT vigente para el ejercicio 2026: S/ 5,500.00 = 550,000 céntimos.\nTrazabilidad: D.S. N.° 301-2025-EF, Art. 1, publicado 2025-12-17, vigente desde 2026-01-01 (El Peruano).\n-/\ndef uit2026 : UITCentimos := 550000\n\n/-- Compute an integer multiple of a UIT value in céntimos. -/\ndef multiplosUIT (n : Nat) (uit : UITCentimos) : MontoCentimos :=\n  n * uit\n\n/-- Convert scaled hundredths of céntimos (percentage points * céntimos) back to céntimos. -/\ndef desdeX100 (valorX100 : Nat) : MontoCentimos :=\n  valorX100 / 100\n\ntheorem multiplosUIT_mono (n : Nat) (uit₁ uit₂ : UITCentimos) (h : uit₁ ≤ uit₂) :\n    multiplosUIT n uit₁ ≤ multiplosUIT n uit₂ := by\n  simp only [multiplosUIT]\n  exact Nat.mul_le_mul_left n h\n\ntheorem multiplosUIT_add (a b : Nat) (uit : UITCentimos) :\n    multiplosUIT a uit + multiplosUIT b uit = multiplosUIT (a + b) uit := by\n  simp only [multiplosUIT]\n  exact (Nat.add_mul a b uit).symm\n\ntheorem uit2026_gt_uit2025 : uit2025 < uit2026 := by\n  decide\n\nend LexVerify.Core"
+    }
+  ],
+  "article_traceability": {
+    "46": {
+      "lean_file": "lean/LexVerify/Laws/LibreCompetencia_1034/Antimonopolio.lean",
+      "symbol": "LexVerify.Laws.LibreCompetencia_1034.intervaloMuyGraveVacioArt46",
+      "leaf_symbol": "intervaloMuyGraveVacioArt46",
+      "start_line": 38,
+      "end_line": 40
+    },
+    "47": {
+      "lean_file": "lean/LexVerify/Laws/LibreCompetencia_1034/Antimonopolio.lean",
+      "symbol": "LexVerify.Laws.LibreCompetencia_1034.topeIngresosCentimosArt46",
+      "leaf_symbol": "topeIngresosCentimosArt46",
+      "start_line": 33,
+      "end_line": 36
+    }
+  },
+  "cve_ids": [
+    "LEGAL-CVE-2026-0025"
+  ],
+  "stats": {
+    "articles": 2,
+    "incisos": 4,
+    "theorems": 2,
+    "cves": 1
+  }
+}

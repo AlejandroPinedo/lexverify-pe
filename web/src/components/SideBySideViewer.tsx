@@ -7,6 +7,7 @@ interface SideBySideViewerProps {
   laws: LawBundleEntry[];
   selectedLawId: string;
   onSelectLawId: (lawId: string) => void;
+  loadingLaw?: boolean;
 }
 
 function collectArticles(law: LawBundleEntry): Array<{
@@ -53,6 +54,7 @@ export function SideBySideViewer({
   laws,
   selectedLawId,
   onSelectLawId,
+  loadingLaw = false,
 }: SideBySideViewerProps) {
   const currentLaw = useMemo(
     () => laws.find((l) => l.id === selectedLawId) ?? laws[0],
@@ -72,7 +74,7 @@ export function SideBySideViewer({
     setSelectedArticleNum(firstArt);
     const trace = firstArt ? currentLaw.article_traceability[firstArt] : undefined;
     setSelectedLeanPath(trace?.lean_file ?? currentLaw.lean_files[0]?.path ?? "");
-  }, [currentLaw.id]);
+  }, [currentLaw.id, flattenedArticles.length]);
 
   const activeTrace = selectedArticleNum
     ? currentLaw.article_traceability[selectedArticleNum]
@@ -126,6 +128,13 @@ export function SideBySideViewer({
           })}
         </div>
       </div>
+
+      {loadingLaw && flattenedArticles.length === 0 && (
+        <div className="rounded-xl border border-[#E5E2DA] bg-white px-4 py-3 font-mono text-xs text-[#6B7280] shadow-xs">
+          Descargando articulado canónico y módulos Lean 4 para{" "}
+          <span className="font-semibold text-[#111827]">{currentLaw.id}</span>...
+        </div>
+      )}
 
       <div className="grid gap-5 lg:grid-cols-2">
         <section className="flex flex-col rounded-xl border border-[#E5E2DA] bg-white shadow-xs">

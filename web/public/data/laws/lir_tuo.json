@@ -1,0 +1,255 @@
+{
+  "id": "lir_tuo",
+  "registry_status": "curated",
+  "verification_status": "formalizado_auditado",
+  "source_format": "curated_json",
+  "canonical": {
+    "schema_version": "1.0.0",
+    "metadata": {
+      "id": "lir_tuo",
+      "codigo_oficial": "D.S. N.° 179-2004-EF (TUO de la LIR)",
+      "titulo": "Texto Único Ordenado de la Ley del Impuesto a la Renta (Rentas de Quinta Categoría)",
+      "tipo": "tuo",
+      "entidad_emisora": "Ministerio de Economía y Finanzas",
+      "fecha_publicacion": "2004-12-08",
+      "fecha_vigencia": "2005-01-01",
+      "fecha_corte": "2026-12-16",
+      "fuente_oficial": "SUNAT / MEF / Diario Oficial El Peruano",
+      "fuente_url": "https://www.sunat.gob.pe/legislacion/renta/tuo.html",
+      "archivo_raw": "data/raw/lir_tuo_ds_179_2004_ef_quinta_cat.txt"
+    },
+    "titulos": [
+      {
+        "numero": "VI",
+        "titulo": "De la Renta Neta (Capítulo VI)",
+        "capitulos": [],
+        "articulos_directos": [
+          {
+            "numero": "46",
+            "epigrafe": "Deducciones de rentas de cuarta y quinta categorías",
+            "texto": "Establece la deducción fija anual de siete (7) UIT sobre las rentas de cuarta y quinta categorías y la deducción adicional de gastos personales sustentados de hasta tres (3) UIT por ejercicio gravable.",
+            "incisos": [
+              {
+                "id": "46.1",
+                "label": "Primer párrafo",
+                "texto": "De las rentas de cuarta y quinta categorías podrán deducirse anualmente, un monto fijo equivalente a siete (7) Unidades Impositivas Tributarias.",
+                "sub_incisos": [],
+                "modificatorias": []
+              },
+              {
+                "id": "46.2",
+                "label": "Segundo a penúltimo párrafo",
+                "texto": "Adicionalmente, se podrán deducir como gasto determinados importes pagados en el ejercicio gravable hasta un máximo conjunto de tres (3) UIT por ejercicio.",
+                "sub_incisos": [],
+                "modificatorias": []
+              }
+            ],
+            "fecha_vigencia": "2017-01-01",
+            "vigente": true,
+            "modificatorias": [
+              {
+                "norma_modificatoria": "Decreto Legislativo N.° 1258",
+                "articulo_modificatorio": "Artículo 3",
+                "fecha_publicacion": "2016-12-08",
+                "fecha_vigencia": "2017-01-01",
+                "tipo_cambio": "modificacion",
+                "resumen": "Incorpora la deducción adicional de hasta 3 UIT por gastos personales sustentados con comprobantes.",
+                "fuente_url": null
+              }
+            ],
+            "lean_symbol": "LexVerify.Laws.LIR_TUO.deduccionTotalArt46"
+          }
+        ]
+      },
+      {
+        "numero": "VIII",
+        "titulo": "De las Tasas del Impuesto (Capítulo VIII)",
+        "capitulos": [],
+        "articulos_directos": [
+          {
+            "numero": "53",
+            "epigrafe": "Escala progresiva acumulativa para rentas del trabajo",
+            "texto": "Determina el impuesto anual de personas naturales domiciliadas aplicando una escala progresiva acumulativa por tramos en UIT: hasta 5 UIT (8%), más de 5 hasta 20 UIT (14%), más de 20 hasta 35 UIT (17%), más de 35 hasta 45 UIT (20%), y más de 45 UIT (30%).",
+            "incisos": [
+              {
+                "id": "53.tramo1",
+                "label": "Tramo 1",
+                "texto": "Hasta 5 UIT: tasa de 8%.",
+                "sub_incisos": [],
+                "modificatorias": []
+              },
+              {
+                "id": "53.tramo2",
+                "label": "Tramo 2",
+                "texto": "Más de 5 UIT hasta 20 UIT: tasa de 14%.",
+                "sub_incisos": [],
+                "modificatorias": []
+              },
+              {
+                "id": "53.tramo3",
+                "label": "Tramo 3",
+                "texto": "Más de 20 UIT hasta 35 UIT: tasa de 17%.",
+                "sub_incisos": [],
+                "modificatorias": []
+              },
+              {
+                "id": "53.tramo4",
+                "label": "Tramo 4",
+                "texto": "Más de 35 UIT hasta 45 UIT: tasa de 20%.",
+                "sub_incisos": [],
+                "modificatorias": []
+              },
+              {
+                "id": "53.tramo5",
+                "label": "Tramo 5",
+                "texto": "Más de 45 UIT: tasa de 30%.",
+                "sub_incisos": [],
+                "modificatorias": []
+              }
+            ],
+            "fecha_vigencia": "2015-01-01",
+            "vigente": true,
+            "modificatorias": [
+              {
+                "norma_modificatoria": "Ley N.° 30296",
+                "articulo_modificatorio": "Artículo 1",
+                "fecha_publicacion": "2014-12-31",
+                "fecha_vigencia": "2015-01-01",
+                "tipo_cambio": "modificacion",
+                "resumen": "Introduce la escala progresiva acumulativa de 5 tramos (8%, 14%, 17%, 20%, 30%) desde el ejercicio 2015.",
+                "fuente_url": null
+              }
+            ],
+            "lean_symbol": "LexVerify.Laws.LIR_TUO.impuestoEscalaArt53X100"
+          }
+        ]
+      },
+      {
+        "numero": "X",
+        "titulo": "De los Responsables de la Retención del Impuesto (Capítulo X)",
+        "capitulos": [],
+        "articulos_directos": [
+          {
+            "numero": "75",
+            "epigrafe": "Retenciones mensuales por rentas de quinta categoría",
+            "texto": "Las entidades o empleadores que paguen rentas de quinta categoría retienen mensualmente un dozavo del impuesto proyectado anual aplicando únicamente la deducción del monto fijo (7 UIT) a que se refiere el primer párrafo del artículo 46°.",
+            "incisos": [
+              {
+                "id": "75.1",
+                "label": "Primer párrafo",
+                "texto": "El empleador disminuye la remuneración anual proyectada únicamente en el importe fijo del primer párrafo del artículo 46° (7 UIT), sin descontar la deducción adicional de hasta 3 UIT.",
+                "sub_incisos": [],
+                "modificatorias": []
+              }
+            ],
+            "fecha_vigencia": "2005-01-01",
+            "vigente": true,
+            "modificatorias": [],
+            "lean_symbol": "LexVerify.Laws.LIR_TUO.retencionAnualArt75X100"
+          }
+        ]
+      }
+    ],
+    "disposiciones_complementarias": [
+      {
+        "categoria": "final",
+        "numero": "D.S. N.° 301-2025-EF (Art. 1)",
+        "texto": "Fija el valor de la Unidad Impositiva Tributaria (UIT) para el ejercicio gravable 2026 en S/ 5,500.00 (550,000 céntimos).",
+        "fecha_vigencia": "2026-01-01"
+      }
+    ],
+    "historial_modificatorias": [
+      {
+        "norma_modificatoria": "Decreto Supremo N.° 179-2004-EF",
+        "articulo_modificatorio": "Texto íntegro TUO",
+        "fecha_publicacion": "2004-12-08",
+        "fecha_vigencia": "2005-01-01",
+        "tipo_cambio": "creacion",
+        "resumen": "Aprueba el Texto Único Ordenado de la Ley del Impuesto a la Renta.",
+        "fuente_url": null
+      },
+      {
+        "norma_modificatoria": "Ley N.° 30296",
+        "articulo_modificatorio": "Artículo 1",
+        "fecha_publicacion": "2014-12-31",
+        "fecha_vigencia": "2015-01-01",
+        "tipo_cambio": "modificacion",
+        "resumen": "Modifica el artículo 53° fijando los tramos de 8%, 14%, 17%, 20% y 30%.",
+        "fuente_url": null
+      },
+      {
+        "norma_modificatoria": "Decreto Legislativo N.° 1258",
+        "articulo_modificatorio": "Artículo 3",
+        "fecha_publicacion": "2016-12-08",
+        "fecha_vigencia": "2017-01-01",
+        "tipo_cambio": "modificacion",
+        "resumen": "Modifica el artículo 46° agregando la deducción adicional de hasta 3 UIT por gastos personales.",
+        "fuente_url": null
+      },
+      {
+        "norma_modificatoria": "Decreto Supremo N.° 301-2025-EF",
+        "articulo_modificatorio": "Artículo 1",
+        "fecha_publicacion": "2025-12-17",
+        "fecha_vigencia": "2026-01-01",
+        "tipo_cambio": "modificacion",
+        "resumen": "Aprueba la UIT 2026 en S/ 5,500.00.",
+        "fuente_url": null
+      }
+    ]
+  },
+  "lean_files": [
+    {
+      "path": "lean/LexVerify/Laws/LIR_TUO/QuintaCategoria.lean",
+      "role": "law",
+      "lines": 139,
+      "theorem_count": 0,
+      "content": "import LexVerify.Core\n\nnamespace LexVerify.Laws.LIR_TUO\n\nopen LexVerify.Core\n\n/-- Trazabilidad: D.S. N.° 179-2004-EF (TUO LIR), Art. 46°, mod. D.L. N.° 1258. -/\ndef refArt46_LIR : NormRef :=\n  { ley := \"D.S. N.° 179-2004-EF (mod. D.L. N.° 1258)\"\n  , articulo := \"Art. 46°\"\n  , inciso := some \"Párrafos 1 y 2\"\n  , fechaVigencia := \"2017-01-01\"\n  , fuente := \"SUNAT / El Peruano\"\n  }\n\n/-- Trazabilidad: D.S. N.° 179-2004-EF (TUO LIR), Art. 53°, mod. Ley N.° 30296. -/\ndef refArt53_LIR : NormRef :=\n  { ley := \"D.S. N.° 179-2004-EF (mod. Ley N.° 30296)\"\n  , articulo := \"Art. 53°\"\n  , inciso := none\n  , fechaVigencia := \"2015-01-01\"\n  , fuente := \"SUNAT / El Peruano\"\n  }\n\n/-- Trazabilidad: D.S. N.° 179-2004-EF (TUO LIR), Art. 75° (retenciones 5ta categoría). -/\ndef refArt75_LIR : NormRef :=\n  { ley := \"D.S. N.° 179-2004-EF (TUO LIR)\"\n  , articulo := \"Art. 75°\"\n  , inciso := some \"Párrafo 1\"\n  , fechaVigencia := \"2005-01-01\"\n  , fuente := \"SUNAT / El Peruano\"\n  }\n\n/-- Trazabilidad: D.S. N.° 301-2025-EF, Art. 1 (UIT 2026 = S/ 5,500.00). -/\ndef refDS301_2025_EF : NormRef :=\n  { ley := \"D.S. N.° 301-2025-EF\"\n  , articulo := \"Art. 1\"\n  , inciso := none\n  , fechaVigencia := \"2026-01-01\"\n  , fuente := \"MEF / El Peruano (2025-12-17)\"\n  }\n\n/--\nDeducción fija anual de 7 UIT para rentas de cuarta y quinta categorías.\nTrazabilidad: ley = D.S. N.° 179-2004-EF, articulo = Art. 46°, inciso = Párrafo 1,\nfecha_vigencia = 2005-01-01, fuente = SUNAT / El Peruano.\n-/\ndef deduccionFija7UIT (uit : UITCentimos) : MontoCentimos :=\n  multiplosUIT 7 uit\n\n/--\nDeducción adicional de gastos personales sustentados con tope de 3 UIT.\nTrazabilidad: ley = D.S. N.° 179-2004-EF (mod. D.L. N.° 1258), articulo = Art. 46°,\ninciso = Párrafo 2 a penúltimo, fecha_vigencia = 2017-01-01, fuente = SUNAT / El Peruano.\n-/\ndef deduccionAdicional3UIT (uit : UITCentimos) (gastos : MontoCentimos) : MontoCentimos :=\n  min gastos (multiplosUIT 3 uit)\n\n/--\nDeducción total anual aplicable en la determinación anual del Art. 46°.\nTrazabilidad: ley = D.S. N.° 179-2004-EF (mod. D.L. N.° 1258), articulo = Art. 46°,\ninciso = none, fecha_vigencia = 2017-01-01, fuente = SUNAT / El Peruano.\n-/\ndef deduccionTotalArt46 (uit : UITCentimos) (gastos : MontoCentimos) : MontoCentimos :=\n  deduccionFija7UIT uit + deduccionAdicional3UIT uit gastos\n\n/--\nRenta neta anual del trabajo tras aplicar las deducciones del Art. 46° (7 UIT + hasta 3 UIT).\nTrazabilidad: ley = D.S. N.° 179-2004-EF, articulo = Art. 46°, inciso = none,\nfecha_vigencia = 2017-01-01, fuente = SUNAT / El Peruano.\n-/\ndef rentaNetaAnual (uit : UITCentimos) (rentaBruta gastos : MontoCentimos) : MontoCentimos :=\n  rentaBruta - deduccionTotalArt46 uit gastos\n\n/--\nRenta neta anual proyectada por el empleador bajo el Art. 75° (solo deduce 7 UIT).\nTrazabilidad: ley = D.S. N.° 179-2004-EF, articulo = Art. 75°, inciso = Párrafo 1,\nfecha_vigencia = 2005-01-01, fuente = SUNAT / El Peruano.\n-/\ndef rentaNetaPlanillaArt75 (uit : UITCentimos) (rentaBruta : MontoCentimos) : MontoCentimos :=\n  rentaBruta - deduccionFija7UIT uit\n\n/-- Tramo 1 de la escala progresiva acumulativa (hasta 5 UIT -> 8%). -/\ndef tramo1 (uit : UITCentimos) (rn : MontoCentimos) : MontoCentimos :=\n  min rn (5 * uit)\n\n/-- Tramo 2 de la escala progresiva acumulativa (más de 5 UIT hasta 20 UIT -> 14%). -/\ndef tramo2 (uit : UITCentimos) (rn : MontoCentimos) : MontoCentimos :=\n  min (rn - 5 * uit) (15 * uit)\n\n/-- Tramo 3 de la escala progresiva acumulativa (más de 20 UIT hasta 35 UIT -> 17%). -/\ndef tramo3 (uit : UITCentimos) (rn : MontoCentimos) : MontoCentimos :=\n  min (rn - 20 * uit) (15 * uit)\n\n/-- Tramo 4 de la escala progresiva acumulativa (más de 35 UIT hasta 45 UIT -> 20%). -/\ndef tramo4 (uit : UITCentimos) (rn : MontoCentimos) : MontoCentimos :=\n  min (rn - 35 * uit) (10 * uit)\n\n/-- Tramo 5 de la escala progresiva acumulativa (más de 45 UIT -> 30%). -/\ndef tramo5 (uit : UITCentimos) (rn : MontoCentimos) : MontoCentimos :=\n  rn - 45 * uit\n\n/--\nImpuesto anual por tramos en centésimos de céntimo (escala x 100 para aritmética entera exacta).\nTrazabilidad: ley = D.S. N.° 179-2004-EF (mod. Ley N.° 30296), articulo = Art. 53°,\ninciso = none, fecha_vigencia = 2015-01-01, fuente = SUNAT / El Peruano.\n-/\ndef impuestoEscalaArt53X100 (uit : UITCentimos) (rn : MontoCentimos) : Nat :=\n  8 * tramo1 uit rn +\n  14 * tramo2 uit rn +\n  17 * tramo3 uit rn +\n  20 * tramo4 uit rn +\n  30 * tramo5 uit rn\n\n/--\nImpuesto anual de quinta categoría determinado considerando Art. 46° completo (en x100 céntimos).\nTrazabilidad: ley = D.S. N.° 179-2004-EF, articulo = Arts. 46° y 53°,\ninciso = none, fecha_vigencia = 2017-01-01, fuente = SUNAT / El Peruano.\n-/\ndef impuestoAnualQuintaX100 (uit rentaBruta gastos : Nat) : Nat :=\n  impuestoEscalaArt53X100 uit (rentaNetaAnual uit rentaBruta gastos)\n\n/--\nRetención anual proyectada en planilla según el Art. 75° (en x100 céntimos).\nTrazabilidad: ley = D.S. N.° 179-2004-EF, articulo = Arts. 75° y 53°,\ninciso = Párrafo 1, fecha_vigencia = 2005-01-01, fuente = SUNAT / El Peruano.\n-/\ndef retencionAnualArt75X100 (uit rentaBruta : Nat) : Nat :=\n  impuestoEscalaArt53X100 uit (rentaNetaPlanillaArt75 uit rentaBruta)\n\n/-- Impuesto anual de quinta categoría expresado en céntimos enteros. -/\ndef impuestoAnualQuintaCentimos (uit rentaBruta gastos : Nat) : MontoCentimos :=\n  desdeX100 (impuestoAnualQuintaX100 uit rentaBruta gastos)\n\n/-- Retención anual proyectada bajo el Art. 75° expresada en céntimos enteros. -/\ndef retencionAnualArt75Centimos (uit rentaBruta : Nat) : MontoCentimos :=\n  desdeX100 (retencionAnualArt75X100 uit rentaBruta)\n\nend LexVerify.Laws.LIR_TUO"
+    },
+    {
+      "path": "lean/LexVerify/Audits/LIR_Audit.lean",
+      "role": "audit",
+      "lines": 121,
+      "theorem_count": 11,
+      "content": "import LexVerify.Laws.LIR_TUO\n\nnamespace LexVerify.Audits.LIR\n\nopen LexVerify.Core\nopen LexVerify.Laws.LIR_TUO\n\n-- ============================================================================\n-- Lema Algebraico Auxiliar de la Escala Progresiva (Art. 53°)\n-- ============================================================================\n\n/--\nIdentidad algebraica exacta entre la suma por tramos acotados y la forma\ntelescópica marginal de saltos (+8%, +6%, +3%, +3%, +10%).\n-/\ntheorem impuesto_forma_marginal_equivalente (uit rn : Nat) :\n    impuestoEscalaArt53X100 uit rn =\n      8 * rn +\n      6 * (rn - 5 * uit) +\n      3 * (rn - 20 * uit) +\n      3 * (rn - 35 * uit) +\n      10 * (rn - 45 * uit) := by\n  unfold impuestoEscalaArt53X100 tramo1 tramo2 tramo3 tramo4 tramo5\n  omega\n\n-- ============================================================================\n-- Invariantes Positivos Verificados (TUO LIR - D.S. N.° 179-2004-EF)\n-- ============================================================================\n\n/-- Exhaustividad: los cinco tramos del Art. 53° particionan exactamente cualquier renta neta. -/\ntheorem tramos_art53_exhaustivos (uit rn : Nat) :\n    tramo1 uit rn + tramo2 uit rn + tramo3 uit rn + tramo4 uit rn + tramo5 uit rn = rn := by\n  unfold tramo1 tramo2 tramo3 tramo4 tramo5\n  dsimp only [MontoCentimos, UITCentimos]\n  omega\n\n/-- Acotación legal de la deducción total del Art. 46°: siempre entre 7 UIT y 10 UIT. -/\ntheorem deduccion_art46_acotada (uit g : Nat) :\n    7 * uit ≤ deduccionTotalArt46 uit g ∧ deduccionTotalArt46 uit g ≤ 10 * uit := by\n  unfold deduccionTotalArt46 deduccionFija7UIT deduccionAdicional3UIT multiplosUIT\n  dsimp only [MontoCentimos, UITCentimos]\n  omega\n\n/-- Inafectación bajo 7 UIT: si rentaBruta ≤ 7 UIT, el impuesto anual de 5ta categoría es 0. -/\ntheorem inafecto_hasta_7_uit (uit rb g : Nat) (h : rb ≤ 7 * uit) :\n    impuestoAnualQuintaX100 uit rb g = 0 := by\n  unfold impuestoAnualQuintaX100 rentaNetaAnual deduccionTotalArt46\n    deduccionFija7UIT deduccionAdicional3UIT multiplosUIT\n  rw [impuesto_forma_marginal_equivalente]\n  simp only [Nat.min_def]\n  omega\n\n/-- Monotonicidad: mayor renta neta nunca produce menor impuesto. -/\ntheorem impuesto_art53_monotono (uit r₁ r₂ : Nat) (h : r₁ ≤ r₂) :\n    impuestoEscalaArt53X100 uit r₁ ≤ impuestoEscalaArt53X100 uit r₂ := by\n  rw [impuesto_forma_marginal_equivalente, impuesto_forma_marginal_equivalente]\n  omega\n\n/-- Monotonicidad estricta: si sube la renta neta gravable, sube estrictamente el impuesto. -/\ntheorem impuesto_art53_estrictamente_monotono (uit r₁ r₂ : Nat) (h : r₁ < r₂) :\n    impuestoEscalaArt53X100 uit r₁ < impuestoEscalaArt53X100 uit r₂ := by\n  rw [impuesto_forma_marginal_equivalente, impuesto_forma_marginal_equivalente]\n  omega\n\n/-- Continuidad (Lipschitz con constante 30%): sin saltos discretos en los umbrales de UIT. -/\ntheorem impuesto_art53_continuo_lipschitz (uit r₁ r₂ : Nat) (h : r₁ ≤ r₂) :\n    impuestoEscalaArt53X100 uit r₂ - impuestoEscalaArt53X100 uit r₁ ≤ 30 * (r₂ - r₁) := by\n  rw [impuesto_forma_marginal_equivalente, impuesto_forma_marginal_equivalente]\n  omega\n\n/-- No-regresividad marginal: ganar más renta neta nunca reduce el ingreso disponible post-impuesto. -/\ntheorem ingreso_neto_monotono (uit r₁ r₂ : Nat) (h : r₁ ≤ r₂) :\n    100 * r₁ - impuestoEscalaArt53X100 uit r₁ ≤ 100 * r₂ - impuestoEscalaArt53X100 uit r₂ := by\n  rw [impuesto_forma_marginal_equivalente, impuesto_forma_marginal_equivalente]\n  omega\n\n/-- Estabilidad ante reajuste de la UIT: un incremento de la UIT nunca aumenta el impuesto para igual renta. -/\ntheorem impuesto_no_sube_si_sube_uit (uit₁ uit₂ rb g : Nat) (h : uit₁ ≤ uit₂) :\n    impuestoAnualQuintaX100 uit₂ rb g ≤ impuestoAnualQuintaX100 uit₁ rb g := by\n  unfold impuestoAnualQuintaX100 rentaNetaAnual deduccionTotalArt46\n    deduccionFija7UIT deduccionAdicional3UIT multiplosUIT\n  rw [impuesto_forma_marginal_equivalente, impuesto_forma_marginal_equivalente]\n  omega\n\n-- ============================================================================\n-- Legal CVE Demostrado con Contraejemplo Concreto\n-- ============================================================================\n\n/--\nLEGAL-CVE-2026-0004 (Teorema general): Descalce estructural de retención en\nexceso entre el Art. 75° (solo deduce 7 UIT en planilla) y el Art. 46°\n(deduce hasta 3 UIT adicionales en la liquidación anual).\nPara toda UIT > 0, renta bruta > 7 UIT y gastos deducibles > 0, la retención\nproyectada por el empleador supera estrictamente el impuesto real anual.\n-/\ntheorem cve_lir_sobre_retencion_art75_vs_art46 (uit rb g : Nat)\n    (hUit : 0 < uit) (hRb : 7 * uit < rb) (hG : 0 < g) :\n    impuestoAnualQuintaX100 uit rb g < retencionAnualArt75X100 uit rb := by\n  unfold impuestoAnualQuintaX100 retencionAnualArt75X100\n    rentaNetaAnual rentaNetaPlanillaArt75\n    deduccionTotalArt46 deduccionFija7UIT deduccionAdicional3UIT multiplosUIT\n  rw [impuesto_forma_marginal_equivalente, impuesto_forma_marginal_equivalente]\n  omega\n\n/--\nTestigo concreto 2026 (UIT = S/ 5,500.00 = 550,000 céntimos, D.S. N.° 301-2025-EF):\nTrabajador de 5ta categoría con remuneración bruta anual de S/ 100,000.00\n(10,000,000 céntimos) y gastos deducibles del Art. 46° equivalentes a 3 UIT\n(S/ 16,500.00 = 1,650,000 céntimos):\n- Retención en planilla (Art. 75°): S/ 6,960.00 (696,000 céntimos)\n- Impuesto real anual (Art. 46° + 53°): S/ 4,650.00 (465,000 céntimos)\n- Retención en exceso generada por la ley: S/ 2,310.00 (231,000 céntimos)\n-/\ntheorem cve_lir_contraejemplo_2026 :\n    retencionAnualArt75Centimos uit2026 10000000 = 696000 ∧\n    impuestoAnualQuintaCentimos uit2026 10000000 1650000 = 465000 ∧\n    retencionAnualArt75Centimos uit2026 10000000 -\n      impuestoAnualQuintaCentimos uit2026 10000000 1650000 = 231000 := by\n  decide\n\nend LexVerify.Audits.LIR"
+    },
+    {
+      "path": "lean/LexVerify/Core/UIT.lean",
+      "role": "core",
+      "lines": 41,
+      "theorem_count": 0,
+      "content": "import LexVerify.Core.Basic\n\nnamespace LexVerify.Core\n\n/-- Unidad Impositiva Tributaria (UIT) expressed in céntimos (S/ 1.00 = 100 céntimos). -/\nabbrev UITCentimos := MontoCentimos\n\n/--\nUIT vigente para el ejercicio 2025: S/ 5,350.00 = 535,000 céntimos.\nTrazabilidad: D.S. N.° 260-2024-EF, Art. 1, vigente desde 2025-01-01 (El Peruano).\n-/\ndef uit2025 : UITCentimos := 535000\n\n/--\nUIT vigente para el ejercicio 2026: S/ 5,500.00 = 550,000 céntimos.\nTrazabilidad: D.S. N.° 301-2025-EF, Art. 1, publicado 2025-12-17, vigente desde 2026-01-01 (El Peruano).\n-/\ndef uit2026 : UITCentimos := 550000\n\n/-- Compute an integer multiple of a UIT value in céntimos. -/\ndef multiplosUIT (n : Nat) (uit : UITCentimos) : MontoCentimos :=\n  n * uit\n\n/-- Convert scaled hundredths of céntimos (percentage points * céntimos) back to céntimos. -/\ndef desdeX100 (valorX100 : Nat) : MontoCentimos :=\n  valorX100 / 100\n\ntheorem multiplosUIT_mono (n : Nat) (uit₁ uit₂ : UITCentimos) (h : uit₁ ≤ uit₂) :\n    multiplosUIT n uit₁ ≤ multiplosUIT n uit₂ := by\n  simp only [multiplosUIT]\n  exact Nat.mul_le_mul_left n h\n\ntheorem multiplosUIT_add (a b : Nat) (uit : UITCentimos) :\n    multiplosUIT a uit + multiplosUIT b uit = multiplosUIT (a + b) uit := by\n  simp only [multiplosUIT]\n  exact (Nat.add_mul a b uit).symm\n\ntheorem uit2026_gt_uit2025 : uit2025 < uit2026 := by\n  decide\n\nend LexVerify.Core"
+    }
+  ],
+  "article_traceability": {
+    "46": {
+      "lean_file": "lean/LexVerify/Laws/LIR_TUO/QuintaCategoria.lean",
+      "symbol": "LexVerify.Laws.LIR_TUO.deduccionTotalArt46",
+      "leaf_symbol": "deduccionTotalArt46",
+      "start_line": 59,
+      "end_line": 65
+    },
+    "53": {
+      "lean_file": "lean/LexVerify/Laws/LIR_TUO/QuintaCategoria.lean",
+      "symbol": "LexVerify.Laws.LIR_TUO.impuestoEscalaArt53X100",
+      "leaf_symbol": "impuestoEscalaArt53X100",
+      "start_line": 103,
+      "end_line": 113
+    },
+    "75": {
+      "lean_file": "lean/LexVerify/Laws/LIR_TUO/QuintaCategoria.lean",
+      "symbol": "LexVerify.Laws.LIR_TUO.retencionAnualArt75X100",
+      "leaf_symbol": "retencionAnualArt75X100",
+      "start_line": 123,
+      "end_line": 129
+    }
+  },
+  "cve_ids": [
+    "LEGAL-CVE-2026-0004"
+  ],
+  "stats": {
+    "articles": 3,
+    "incisos": 8,
+    "theorems": 11,
+    "cves": 1
+  }
+}

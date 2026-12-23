@@ -1,0 +1,183 @@
+{
+  "id": "consumidor_29571",
+  "registry_status": "auto_ingested",
+  "verification_status": "formalizado_auditado",
+  "source_format": "txt",
+  "canonical": {
+    "schema_version": "1.0.0",
+    "metadata": {
+      "id": "consumidor_29571",
+      "codigo_oficial": "Ley N.° 29571 (mod. Ley N.° 31435)",
+      "titulo": "Código de Protección y Defensa del Consumidor",
+      "tipo": "ley",
+      "entidad_emisora": "Congreso de la República",
+      "fecha_publicacion": "2010-09-02",
+      "fecha_vigencia": "2010-10-02",
+      "fecha_corte": "2026-12-16",
+      "fuente_oficial": "SPIJ / INDECOPI / Diario Oficial El Peruano",
+      "fuente_url": "https://www.gob.pe/indecopi",
+      "archivo_raw": "data/raw/consumidor_ley_29571_y_31435.txt"
+    },
+    "titulos": [
+      {
+        "numero": "I",
+        "titulo": "DERECHOS DE LOS CONSUMIDORES Y RELACIÓN DE CONSUMO",
+        "capitulos": [
+          {
+            "numero": "III",
+            "titulo": "Protección de los Intereses Económicos",
+            "articulos": [
+              {
+                "numero": "24",
+                "epigrafe": "Servicio de atención de reclamos",
+                "texto": "Servicio de atención de reclamos",
+                "incisos": [
+                  {
+                    "id": "24.24.1",
+                    "label": "24.1",
+                    "texto": "Sin perjuicio del derecho de los consumidores de iniciar las acciones correspondientes ante las autoridades competentes, los proveedores están obligados a atender los reclamos presentados por sus consumidores y dar respuesta a los mismos en un plazo no mayor de quince (15) días hábiles improrrogables.",
+                    "sub_incisos": [],
+                    "modificatorias": []
+                  }
+                ],
+                "fecha_vigencia": "2010-10-02",
+                "vigente": true,
+                "modificatorias": [],
+                "lean_symbol": "LexVerify.Laws.Consumidor_29571.plazoRespuestaReclamoHabiles"
+              }
+            ]
+          }
+        ],
+        "articulos_directos": []
+      },
+      {
+        "numero": "V",
+        "titulo": "RESPONSABILIDAD Y SANCIONES",
+        "capitulos": [
+          {
+            "numero": "III",
+            "titulo": "Procedimiento Sancionador en Materia de Protección al Consumidor",
+            "articulos": [
+              {
+                "numero": "110",
+                "epigrafe": "Sanciones administrativas",
+                "texto": "El órgano resolutivo puede sancionar las infracciones administrativas a que se refiere el artículo 108 con amonestación y multas de hasta cuatrocientos cincuenta (450) Unidades Impositivas Tributarias (UIT), las cuales son calificadas de la siguiente manera:",
+                "incisos": [
+                  {
+                    "id": "110.1",
+                    "label": "1.",
+                    "texto": "Infracciones leves, con una amonestación o con una multa de hasta cincuenta (50) UIT.",
+                    "sub_incisos": [],
+                    "modificatorias": []
+                  },
+                  {
+                    "id": "110.2",
+                    "label": "2.",
+                    "texto": "Infracciones graves, con una multa de hasta ciento cincuenta (150) UIT.",
+                    "sub_incisos": [],
+                    "modificatorias": []
+                  },
+                  {
+                    "id": "110.3",
+                    "label": "3.",
+                    "texto": "Infracciones muy graves, con una multa de hasta cuatrocientos cincuenta (450) UIT.",
+                    "sub_incisos": [],
+                    "modificatorias": []
+                  },
+                  {
+                    "id": "110.4",
+                    "label": "4.",
+                    "texto": "En el caso de las microempresas, la multa no puede superar el diez por ciento (10%) de las ventas o ingresos brutos percibidos por el infractor, relativos a todas sus actividades económicas, correspondientes al ejercicio inmediato anterior al de la expedición de la resolución de primera instancia, siempre que se haya acreditado dichos ingresos, no se configure reincidencia y el caso no verse sobre la vida, salud o integridad de los consumidores.",
+                    "sub_incisos": [],
+                    "modificatorias": []
+                  }
+                ],
+                "fecha_vigencia": "2010-10-02",
+                "vigente": true,
+                "modificatorias": [],
+                "lean_symbol": "LexVerify.Laws.Consumidor_29571.multaMaximaArt110"
+              }
+            ]
+          }
+        ],
+        "articulos_directos": []
+      }
+    ],
+    "disposiciones_complementarias": [
+      {
+        "categoria": "final",
+        "numero": "PRIMERA",
+        "texto": "El presente Código entra en vigencia a los treinta (30) días calendario contados a partir del día siguiente de su publicación en el Diario Oficial El Peruano, siendo de aplicación supletoria las disposiciones de la Ley del Procedimiento Administrativo General.",
+        "fecha_vigencia": "2010-10-02"
+      }
+    ],
+    "historial_modificatorias": [
+      {
+        "norma_modificatoria": "Ley N.° 29571",
+        "articulo_modificatorio": "Texto original",
+        "fecha_publicacion": "2010-09-02",
+        "fecha_vigencia": "2010-10-02",
+        "tipo_cambio": "creacion",
+        "resumen": "Promulga el Código de Protección y Defensa del Consumidor.",
+        "fuente_url": null
+      },
+      {
+        "norma_modificatoria": "Ley N.° 31435",
+        "articulo_modificatorio": "Artículo Único (modifica Art. 24.1)",
+        "fecha_publicacion": "2022-03-22",
+        "fecha_vigencia": "2022-05-21",
+        "tipo_cambio": "modificacion",
+        "resumen": "Reduce el plazo de respuesta de reclamos de 30 días calendario prorrogables a 15 días hábiles improrrogables.",
+        "fuente_url": null
+      }
+    ]
+  },
+  "lean_files": [
+    {
+      "path": "lean/LexVerify/Laws/Consumidor_29571/SancionesYReclamos.lean",
+      "role": "law",
+      "lines": 69,
+      "theorem_count": 0,
+      "content": "import LexVerify.Core\n\nnamespace LexVerify.Laws.Consumidor_29571\n\nopen LexVerify.Core\n\n/-- Trazabilidad: Ley N.° 29571, Art. 24°, inc. 24.1 mod. Ley N.° 31435. -/\ndef refArt24_1_Consumidor : NormRef :=\n  { ley := \"Ley N.° 29571 (mod. Ley N.° 31435)\"\n  , articulo := \"Art. 24°\"\n  , inciso := some \"24.1\"\n  , fechaVigencia := \"2022-05-21\"\n  , fuente := \"SPIJ / INDECOPI / El Peruano\"\n  }\n\n/-- Trazabilidad: Ley N.° 29571, Art. 110° (sanciones administrativas y tope microempresa). -/\ndef refArt110_Consumidor : NormRef :=\n  { ley := \"Ley N.° 29571\"\n  , articulo := \"Art. 110°\"\n  , inciso := some \"1 - 4\"\n  , fechaVigencia := \"2010-10-02\"\n  , fuente := \"SPIJ / INDECOPI / El Peruano\"\n  }\n\n/--\nPlazo máximo improrrogable para responder reclamos de consumo tras la Ley N.° 31435.\nTrazabilidad: ley = Ley N.° 29571 (mod. Ley N.° 31435), articulo = Art. 24°,\ninciso = 24.1, fecha_vigencia = 2022-05-21, fuente = SPIJ / El Peruano.\n-/\ndef plazoRespuestaReclamoHabiles : Nat := 15\n\n/-- Verifica si el proveedor respondió dentro de los 15 días hábiles improrrogables. -/\ndef reclamoRespondidoEnPlazo (diasHabiles : Nat) : Bool :=\n  decide (diasHabiles ≤ plazoRespuestaReclamoHabiles)\n\n/-- Calificación de infracciones administrativas ante INDECOPI (Art. 110°). -/\ninductive GravedadConsumidor where\n  | leve\n  | grave\n  | muyGrave\n  deriving Repr, DecidableEq\n\n/-- Tope máximo de multa en UIT según gravedad de la infracción (Art. 110°, inc. 1-3). -/\ndef topeMultaUITArt110 : GravedadConsumidor → Nat\n  | .leve => 50\n  | .grave => 150\n  | .muyGrave => 450\n\n/-- Umbral de ventas anuales para calificación como microempresa (150 UIT, TUO Ley MYPE). -/\ndef limiteVentasMicroempresaUIT : Nat := 150\n\n/--\nMulta máxima legal aplicable bajo el Art. 110° considerando el tope del 10% de\ningresos brutos anuales cuando el proveedor califica como microempresa (≤ 150 UIT)\ny cumple las condiciones legales (ingresos acreditados, sin reincidencia ni afectación\na vida/salud/integridad).\nTrazabilidad: ley = Ley N.° 29571, articulo = Art. 110°, inciso = 1 - 4,\nfecha_vigencia = 2010-10-02, fuente = SPIJ / INDECOPI / El Peruano.\n-/\ndef multaMaximaArt110 (uit ingresosAnuales : MontoCentimos) (g : GravedadConsumidor)\n    (cumpleCondicionesTope : Bool) : MontoCentimos :=\n  let topeGeneral := multiplosUIT (topeMultaUITArt110 g) uit\n  let esMicro := decide (ingresosAnuales ≤ multiplosUIT limiteVentasMicroempresaUIT uit)\n  if esMicro && cumpleCondicionesTope then\n    min topeGeneral (ingresosAnuales / 10)\n  else\n    topeGeneral\n\nend LexVerify.Laws.Consumidor_29571"
+    },
+    {
+      "path": "lean/LexVerify/Audits/Consumidor_Audit.lean",
+      "role": "audit",
+      "lines": 54,
+      "theorem_count": 4,
+      "content": "import LexVerify.Laws.Consumidor_29571\n\nnamespace LexVerify.Audits.Consumidor\n\nopen LexVerify.Core\nopen LexVerify.Laws.Consumidor_29571\n\n-- ============================================================================\n-- Invariantes Positivos Verificados (Ley N.° 29571 / Ley N.° 31435)\n-- ============================================================================\n\n/-- Escala creciente de topes de multa en el Art. 110°: 50 < 150 < 450 UIT. -/\ntheorem topes_art110_crecientes :\n    topeMultaUITArt110 .leve < topeMultaUITArt110 .grave ∧\n    topeMultaUITArt110 .grave < topeMultaUITArt110 .muyGrave := by\n  decide\n\n/-- El plazo improrrogable de respuesta de reclamos (Ley 31435) vence exactamente tras el día 15. -/\ntheorem reclamo_ley31435_en_plazo_limite :\n    reclamoRespondidoEnPlazo 15 = true ∧ reclamoRespondidoEnPlazo 16 = false := by\n  decide\n\n/-- Cuando aplica el tope protector de microempresa, la multa nunca excede 10% de sus ingresos. -/\ntheorem tope_microempresa_acotado (uit ingresos : Nat) (g : GravedadConsumidor)\n    (hMicro : ingresos ≤ 150 * uit) :\n    multaMaximaArt110 uit ingresos g true ≤ ingresos / 10 := by\n  unfold multaMaximaArt110 multiplosUIT limiteVentasMicroempresaUIT\n  dsimp only [MontoCentimos, UITCentimos]\n  have hDec : decide (ingresos ≤ 150 * uit) = true := decide_eq_true hMicro\n  simp [hDec]\n  omega\n\n-- ============================================================================\n-- Legal CVE Demostrado con Contraejemplo Concreto\n-- ============================================================================\n\n/--\nLEGAL-CVE-2026-0007: Acantilado sancionador (\"cliff\") de 30x en el Art. 110° por\nel umbral rígido de microempresa (150 UIT). Con UIT 2026 = S/ 5,500.00:\n- Con ingresos anuales de 150 UIT exactas (S/ 825,000.00 = 82,500,000 céntimos),\n  la multa máxima por infracción muy grave tiene tope de 10% = S/ 82,500.00\n  (8,250,000 céntimos).\n- Ganar S/ 1.00 adicional (S/ 825,001.00 = 82,500,100 céntimos) hace perder la\n  condición de microempresa y dispara el tope máximo legal a 450 UIT =\n  S/ 2,475,000.00 (247,500,000 céntimos): un salto de 30 veces por S/ 1.00 de ventas.\n-/\ntheorem cve_consumidor_art110_acantilado_microempresa_2026 :\n    multaMaximaArt110 uit2026 82500000 .muyGrave true = 8250000 ∧\n    multaMaximaArt110 uit2026 82500100 .muyGrave true = 247500000 ∧\n    multaMaximaArt110 uit2026 82500100 .muyGrave true =\n      30 * multaMaximaArt110 uit2026 82500000 .muyGrave true := by\n  decide\n\nend LexVerify.Audits.Consumidor"
+    },
+    {
+      "path": "lean/LexVerify/Core/UIT.lean",
+      "role": "core",
+      "lines": 41,
+      "theorem_count": 0,
+      "content": "import LexVerify.Core.Basic\n\nnamespace LexVerify.Core\n\n/-- Unidad Impositiva Tributaria (UIT) expressed in céntimos (S/ 1.00 = 100 céntimos). -/\nabbrev UITCentimos := MontoCentimos\n\n/--\nUIT vigente para el ejercicio 2025: S/ 5,350.00 = 535,000 céntimos.\nTrazabilidad: D.S. N.° 260-2024-EF, Art. 1, vigente desde 2025-01-01 (El Peruano).\n-/\ndef uit2025 : UITCentimos := 535000\n\n/--\nUIT vigente para el ejercicio 2026: S/ 5,500.00 = 550,000 céntimos.\nTrazabilidad: D.S. N.° 301-2025-EF, Art. 1, publicado 2025-12-17, vigente desde 2026-01-01 (El Peruano).\n-/\ndef uit2026 : UITCentimos := 550000\n\n/-- Compute an integer multiple of a UIT value in céntimos. -/\ndef multiplosUIT (n : Nat) (uit : UITCentimos) : MontoCentimos :=\n  n * uit\n\n/-- Convert scaled hundredths of céntimos (percentage points * céntimos) back to céntimos. -/\ndef desdeX100 (valorX100 : Nat) : MontoCentimos :=\n  valorX100 / 100\n\ntheorem multiplosUIT_mono (n : Nat) (uit₁ uit₂ : UITCentimos) (h : uit₁ ≤ uit₂) :\n    multiplosUIT n uit₁ ≤ multiplosUIT n uit₂ := by\n  simp only [multiplosUIT]\n  exact Nat.mul_le_mul_left n h\n\ntheorem multiplosUIT_add (a b : Nat) (uit : UITCentimos) :\n    multiplosUIT a uit + multiplosUIT b uit = multiplosUIT (a + b) uit := by\n  simp only [multiplosUIT]\n  exact (Nat.add_mul a b uit).symm\n\ntheorem uit2026_gt_uit2025 : uit2025 < uit2026 := by\n  decide\n\nend LexVerify.Core"
+    }
+  ],
+  "article_traceability": {
+    "24": {
+      "lean_file": "lean/LexVerify/Laws/Consumidor_29571/SancionesYReclamos.lean",
+      "symbol": "LexVerify.Laws.Consumidor_29571.plazoRespuestaReclamoHabiles",
+      "leaf_symbol": "plazoRespuestaReclamoHabiles",
+      "start_line": 25,
+      "end_line": 30
+    },
+    "110": {
+      "lean_file": "lean/LexVerify/Laws/Consumidor_29571/SancionesYReclamos.lean",
+      "symbol": "LexVerify.Laws.Consumidor_29571.multaMaximaArt110",
+      "leaf_symbol": "multaMaximaArt110",
+      "start_line": 52,
+      "end_line": 67
+    }
+  },
+  "cve_ids": [
+    "LEGAL-CVE-2026-0007"
+  ],
+  "stats": {
+    "articles": 2,
+    "incisos": 5,
+    "theorems": 4,
+    "cves": 1
+  }
+}

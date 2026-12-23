@@ -1,0 +1,228 @@
+{
+  "id": "dl_728_lpcl",
+  "registry_status": "auto_ingested",
+  "verification_status": "formalizado_auditado",
+  "source_format": "html",
+  "canonical": {
+    "schema_version": "1.0.0",
+    "metadata": {
+      "id": "dl_728_lpcl",
+      "codigo_oficial": "D.S. N.° 003-97-TR (TUO del D.L. N.° 728)",
+      "titulo": "Texto Único Ordenado del Decreto Legislativo N.° 728, Ley de Productividad y Competitividad Laboral",
+      "tipo": "tuo",
+      "entidad_emisora": "Ministerio de Trabajo y Promoción Social",
+      "fecha_publicacion": "1997-03-27",
+      "fecha_vigencia": "1997-03-28",
+      "fecha_corte": "2026-12-16",
+      "fuente_oficial": "SPIJ / Diario Oficial El Peruano",
+      "fuente_url": "https://spij.minjus.gob.pe/",
+      "archivo_raw": "data/raw/dl_728_lpcl_ds_003_97_tr.html"
+    },
+    "titulos": [
+      {
+        "numero": "I",
+        "titulo": "DEL CONTRATO DE TRABAJO",
+        "capitulos": [
+          {
+            "numero": "II",
+            "titulo": "Del Período de Prueba",
+            "articulos": [
+              {
+                "numero": "10",
+                "epigrafe": "Período de prueba",
+                "texto": "El período de prueba es de tres meses, a cuyo término el trabajador alcanza derecho a la protección contra el despido arbitrario. Las partes pueden pactar un término mayor en caso las labores requieran de un período de capacitación o adaptación o que por su naturaleza o grado de responsabilidad tal prolongación pueda resultar justificada. La ampliación del período de prueba debe constar por escrito y no podrá exceder, en conjunto con el período inicial, de:",
+                "incisos": [
+                  {
+                    "id": "10.a",
+                    "label": "a)",
+                    "texto": "Seis meses en el caso de trabajadores calificados o de confianza;",
+                    "sub_incisos": [],
+                    "modificatorias": []
+                  },
+                  {
+                    "id": "10.b",
+                    "label": "b)",
+                    "texto": "Un año en el caso de personal de dirección.",
+                    "sub_incisos": [],
+                    "modificatorias": []
+                  }
+                ],
+                "fecha_vigencia": "1997-03-28",
+                "vigente": true,
+                "modificatorias": [],
+                "lean_symbol": "LexVerify.Laws.DL_728.periodoPruebaMeses"
+              }
+            ]
+          },
+          {
+            "numero": "IV",
+            "titulo": "De la Extinción",
+            "articulos": [
+              {
+                "numero": "22",
+                "epigrafe": "Causa justa de despido",
+                "texto": "Para el despido de un trabajador sujeto a régimen de la actividad privada, que labore cuatro o más horas diarias para un mismo empleador, es indispensable la existencia de causa justa contemplada en la ley y debidamente comprobada. La causa justa puede estar relacionada con la capacidad o con la conducta del trabajador.",
+                "incisos": [],
+                "fecha_vigencia": "1997-03-28",
+                "vigente": true,
+                "modificatorias": [],
+                "lean_symbol": null
+              },
+              {
+                "numero": "25",
+                "epigrafe": "Falta grave",
+                "texto": "Falta grave es la infracción por el trabajador de los deberes esenciales que emanan del contrato, de tal índole, que haga irrazonable la subsistencia de la relación. Son faltas graves:",
+                "incisos": [
+                  {
+                    "id": "25.a",
+                    "label": "a)",
+                    "texto": "El incumplimiento de las obligaciones de trabajo que supone el quebrantamiento de la buena fe laboral, la reiterada resistencia a las órdenes relacionadas con las labores, la reiterada paralización intempestiva de labores y la inobservancia del Reglamento Interno de Trabajo o del Reglamento de Seguridad e Higiene Industrial.",
+                    "sub_incisos": [],
+                    "modificatorias": []
+                  },
+                  {
+                    "id": "25.b",
+                    "label": "b)",
+                    "texto": "La disminución deliberada y reiterada en el rendimiento de las labores o del volumen o de la calidad de producción, verificada fehacientemente o con el concurso de los servicios inspectivos del Ministerio de Trabajo y Promoción del Empleo.",
+                    "sub_incisos": [],
+                    "modificatorias": []
+                  },
+                  {
+                    "id": "25.c",
+                    "label": "c)",
+                    "texto": "La apropiación consumada o frustrada de bienes o servicios del empleador o que se encuentran bajo su custodia, así como la retención o utilización indebidas de los mismos, en beneficio propio o de terceros, con prescindencia de su valor.",
+                    "sub_incisos": [],
+                    "modificatorias": []
+                  },
+                  {
+                    "id": "25.h",
+                    "label": "h)",
+                    "texto": "El abandono de trabajo por más de tres días consecutivos, las ausencias injustificadas por más de cinco días en un período de treinta días calendario o más de quince días en un período de ciento ochenta días calendario.",
+                    "sub_incisos": [],
+                    "modificatorias": []
+                  }
+                ],
+                "fecha_vigencia": "1997-03-28",
+                "vigente": true,
+                "modificatorias": [],
+                "lean_symbol": null
+              },
+              {
+                "numero": "34",
+                "epigrafe": "Despido arbitrario",
+                "texto": "El despido del trabajador fundado en causas relacionadas con su conducta o su capacidad no da lugar a indemnización. Si el despido es arbitrario por no haberse expresado causa o no poderse demostrar ésta en juicio, el trabajador tiene derecho al pago de la indemnización establecida en el Artículo 38, como única reparación por el daño sufrido.",
+                "incisos": [],
+                "fecha_vigencia": "1997-03-28",
+                "vigente": true,
+                "modificatorias": [],
+                "lean_symbol": "LexVerify.Laws.DL_728.indemnizacionDespidoArbitrario"
+              },
+              {
+                "numero": "36",
+                "epigrafe": "Plazo de caducidad",
+                "texto": "El plazo para accionar judicialmente en los casos de nulidad de despido, despido arbitrario y hostilidad caduca a los treinta días naturales de producido el hecho.",
+                "incisos": [],
+                "fecha_vigencia": "1997-03-28",
+                "vigente": true,
+                "modificatorias": [],
+                "lean_symbol": "LexVerify.Laws.DL_728.plazoCaducidadNaturales"
+              },
+              {
+                "numero": "38",
+                "epigrafe": "Indemnización por despido arbitrario",
+                "texto": "La indemnización por despido arbitrario es equivalente a una remuneración y media ordinaria mensual por cada año completo de servicios con un máximo de doce (12) remuneraciones. Las fracciones de año se abonan por dozavos y treintavos, según corresponda. Su abono procede superado el período de prueba.",
+                "incisos": [],
+                "fecha_vigencia": "1997-03-28",
+                "vigente": true,
+                "modificatorias": [],
+                "lean_symbol": "LexVerify.Laws.DL_728.indemnizacionDespidoArbitrario"
+              }
+            ]
+          }
+        ],
+        "articulos_directos": []
+      }
+    ],
+    "disposiciones_complementarias": [
+      {
+        "categoria": "final",
+        "numero": "PRIMERA",
+        "texto": "El presente Texto Único Ordenado entra en vigencia a partir del día siguiente de su publicación en el Diario Oficial El Peruano y sistematiza las normas de la Ley de Productividad y Competitividad Laboral.",
+        "fecha_vigencia": "1997-03-28"
+      }
+    ],
+    "historial_modificatorias": [
+      {
+        "norma_modificatoria": "Decreto Supremo N.° 003-97-TR",
+        "articulo_modificatorio": "Texto íntegro TUO",
+        "fecha_publicacion": "1997-03-27",
+        "fecha_vigencia": "1997-03-28",
+        "tipo_cambio": "creacion",
+        "resumen": "Aprueba el Texto Único Ordenado del Decreto Legislativo N.° 728, Ley de Productividad y Competitividad Laboral.",
+        "fuente_url": null
+      }
+    ]
+  },
+  "lean_files": [
+    {
+      "path": "lean/LexVerify/Laws/DL_728/Laboral.lean",
+      "role": "law",
+      "lines": 88,
+      "theorem_count": 0,
+      "content": "import LexVerify.Core\n\nnamespace LexVerify.Laws.DL_728\n\nopen LexVerify.Core\n\n/-- Trazabilidad: D.S. N.° 003-97-TR (TUO D.L. N.° 728), Art. 10°. -/\ndef refArt10_DL728 : NormRef :=\n  { ley := \"D.S. N.° 003-97-TR (TUO D.L. N.° 728)\"\n  , articulo := \"Art. 10°\"\n  , inciso := some \"a y b\"\n  , fechaVigencia := \"1997-03-28\"\n  , fuente := \"SPIJ / El Peruano\"\n  }\n\n/-- Trazabilidad: D.S. N.° 003-97-TR (TUO D.L. N.° 728), Art. 34°. -/\ndef refArt34_DL728 : NormRef :=\n  { ley := \"D.S. N.° 003-97-TR (TUO D.L. N.° 728)\"\n  , articulo := \"Art. 34°\"\n  , inciso := none\n  , fechaVigencia := \"1997-03-28\"\n  , fuente := \"SPIJ / El Peruano\"\n  }\n\n/-- Trazabilidad: D.S. N.° 003-97-TR (TUO D.L. N.° 728), Art. 36°. -/\ndef refArt36_DL728 : NormRef :=\n  { ley := \"D.S. N.° 003-97-TR (TUO D.L. N.° 728)\"\n  , articulo := \"Art. 36°\"\n  , inciso := none\n  , fechaVigencia := \"1997-03-28\"\n  , fuente := \"SPIJ / El Peruano\"\n  }\n\n/-- Trazabilidad: D.S. N.° 003-97-TR (TUO D.L. N.° 728), Art. 38°. -/\ndef refArt38_DL728 : NormRef :=\n  { ley := \"D.S. N.° 003-97-TR (TUO D.L. N.° 728)\"\n  , articulo := \"Art. 38°\"\n  , inciso := none\n  , fechaVigencia := \"1997-03-28\"\n  , fuente := \"SPIJ / El Peruano\"\n  }\n\n/-- Categoría laboral para determinar el tope máximo del período de prueba (Art. 10°). -/\ninductive CategoriaTrabajador where\n  | ordinario\n  | calificadoConfianza\n  | direccion\n  deriving Repr, DecidableEq\n\n/--\nDuración máxima del período de prueba en meses según categoría del trabajador.\nTrazabilidad: ley = D.S. N.° 003-97-TR, articulo = Art. 10°, inciso = a y b,\nfecha_vigencia = 1997-03-28, fuente = SPIJ / El Peruano.\n-/\ndef periodoPruebaMeses : CategoriaTrabajador → Nat\n  | .ordinario => 3\n  | .calificadoConfianza => 6\n  | .direccion => 12\n\n/--\nPlazo de caducidad para accionar por despido arbitrario, nulidad o hostilidad: 30 días naturales.\nTrazabilidad: ley = D.S. N.° 003-97-TR, articulo = Art. 36°, inciso = none,\nfecha_vigencia = 1997-03-28, fuente = SPIJ / El Peruano.\n-/\ndef plazoCaducidadNaturales : Nat := 30\n\n/--\nIndemnización por despido arbitrario: 1.5 remuneraciones mensuales por año completo\n(fracciones por dozavos = 3/24 por mes), con tope de 12 remuneraciones y sujeta a\nhaber superado el período de prueba.\nTrazabilidad: ley = D.S. N.° 003-97-TR, articulo = Arts. 34° y 38°, inciso = none,\nfecha_vigencia = 1997-03-28, fuente = SPIJ / El Peruano.\n-/\ndef indemnizacionDespidoArbitrario (remMes : MontoCentimos) (mesesServicio : Nat)\n    (superoPrueba : Bool) : MontoCentimos :=\n  if !superoPrueba then 0\n  else min ((3 * remMes * mesesServicio) / 24) (12 * remMes)\n\n/--\nCuenta los días hábiles semanales (lunes a viernes, sin feriados) contenidos en `n` días naturales.\nModela la divergencia frente al cómputo por días hábiles judiciales.\n-/\ndef diasHabilesEnPeriodo : Nat → Nat\n  | 0 => 0\n  | n + 1 =>\n      diasHabilesEnPeriodo n + (if esDiaHabilSemanal [] n then 1 else 0)\n\nend LexVerify.Laws.DL_728"
+    },
+    {
+      "path": "lean/LexVerify/Audits/DL_728_Audit.lean",
+      "role": "audit",
+      "lines": 53,
+      "theorem_count": 5,
+      "content": "import LexVerify.Laws.DL_728\n\nnamespace LexVerify.Audits.DL_728\n\nopen LexVerify.Core\nopen LexVerify.Laws.DL_728\n\n-- ============================================================================\n-- Invariantes Positivos Verificados (TUO D.L. N.° 728 - D.S. N.° 003-97-TR)\n-- ============================================================================\n\n/-- Jerarquía estricta del período de prueba: ordinario (3) < confianza (6) < dirección (12). -/\ntheorem periodo_prueba_orden_estricto :\n    periodoPruebaMeses .ordinario < periodoPruebaMeses .calificadoConfianza ∧\n    periodoPruebaMeses .calificadoConfianza < periodoPruebaMeses .direccion := by\n  decide\n\n/-- Durante el período de prueba no corresponde indemnización por despido arbitrario (Art. 38°). -/\ntheorem sin_indemnizacion_en_prueba (remMes meses : Nat) :\n    indemnizacionDespidoArbitrario remMes meses false = 0 := by\n  simp [indemnizacionDespidoArbitrario]\n\n/-- La indemnización por despido arbitrario nunca supera el tope de 12 remuneraciones (Art. 38°). -/\ntheorem indemnizacion_acotada_12_remuneraciones (remMes meses : Nat) (supero : Bool) :\n    indemnizacionDespidoArbitrario remMes meses supero ≤ 12 * remMes := by\n  unfold indemnizacionDespidoArbitrario\n  dsimp only [MontoCentimos]\n  cases supero <;> simp <;> omega\n\n/-- A los 8 años completos (96 meses), la fórmula alcanza exactamente el tope de 12 remuneraciones. -/\ntheorem indemnizacion_tope_en_8_anios (remMes : Nat) :\n    indemnizacionDespidoArbitrario remMes 96 true = 12 * remMes := by\n  unfold indemnizacionDespidoArbitrario\n  dsimp only [MontoCentimos]\n  simp only [Bool.not_true, Bool.false_eq_true, ↓reduceIte]\n  omega\n\n-- ============================================================================\n-- Legal CVE Demostrado con Contraejemplo Concreto\n-- ============================================================================\n\n/--\nLEGAL-CVE-2026-0005: Divergencia procesal del Art. 36° (30 días naturales) frente al\ncómputo por días hábiles judiciales. Un período de 30 días naturales contiene solo\n22 días hábiles semanales (aun sin feriados nacionales), reduciendo en al menos\n8 días hábiles el plazo real frente a procedimientos contados en días hábiles.\n-/\ntheorem cve_dl728_art36_divergencia_naturales_vs_habiles :\n    diasHabilesEnPeriodo plazoCaducidadNaturales = 22 ∧\n    diasHabilesEnPeriodo plazoCaducidadNaturales < 30 := by\n  decide\n\nend LexVerify.Audits.DL_728"
+    },
+    {
+      "path": "lean/LexVerify/Core/Plazos.lean",
+      "role": "core",
+      "lines": 55,
+      "theorem_count": 0,
+      "content": "namespace LexVerify.Core\n\n/-- Distinguishes business-day deadlines from calendar-day deadlines. -/\ninductive UnidadPlazo where\n  | diasHabiles\n  | diasCalendario\n  deriving Repr, DecidableEq\n\n/-- True iff `diasTranscurridos` strictly exceeds the statutory deadline `plazo`. -/\ndef plazoVencido (diasTranscurridos plazo : Nat) : Bool :=\n  decide (plazo < diasTranscurridos)\n\n/-- Weekly business-day predicate (`dia % 7 < 5` for Mon–Fri) excluding holidays in `feriados`. -/\ndef esDiaHabilSemanal (feriados : List Nat) (dia : Nat) : Bool :=\n  decide (dia % 7 < 5) && !feriados.contains dia\n\n/--\nAdvance `dia` up to `maxSalto` steps until `esHabil` holds.\nModels automatic extension of an inhabil deadline to the next business day.\n-/\ndef prorrogarSiInhabil (esHabil : Nat → Bool) (dia : Nat) : Nat → Nat\n  | 0 => dia\n  | maxSalto + 1 =>\n      if esHabil dia then dia\n      else prorrogarSiInhabil esHabil (dia + 1) maxSalto\n\ntheorem plazoVencido_mono (d₁ d₂ plazo : Nat) (h : d₁ ≤ d₂) :\n    plazoVencido d₁ plazo = true → plazoVencido d₂ plazo = true := by\n  simp only [plazoVencido, decide_eq_true_eq]\n  omega\n\ntheorem plazo_no_vencido_en_limite (plazo : Nat) :\n    plazoVencido plazo plazo = false := by\n  simp [plazoVencido]\n\ntheorem plazo_vencido_dia_siguiente (plazo : Nat) :\n    plazoVencido (plazo + 1) plazo = true := by\n  simp [plazoVencido]\n\ntheorem prorrogarSiInhabil_ge (esHabil : Nat → Bool) (dia maxSalto : Nat) :\n    dia ≤ prorrogarSiInhabil esHabil dia maxSalto := by\n  induction maxSalto generalizing dia with\n  | zero => simp [prorrogarSiInhabil]\n  | succ k ih =>\n      simp only [prorrogarSiInhabil]\n      split\n      · exact Nat.le_refl dia\n      · exact Nat.le_trans (Nat.le_succ dia) (ih (dia + 1))\n\ntheorem prorrogarSiInhabil_id_si_habil (esHabil : Nat → Bool) (dia maxSalto : Nat)\n    (h : esHabil dia = true) :\n    prorrogarSiInhabil esHabil dia (maxSalto + 1) = dia := by\n  simp [prorrogarSiInhabil, h]\n\nend LexVerify.Core"
+    }
+  ],
+  "article_traceability": {
+    "10": {
+      "lean_file": "lean/LexVerify/Laws/DL_728/Laboral.lean",
+      "symbol": "LexVerify.Laws.DL_728.periodoPruebaMeses",
+      "leaf_symbol": "periodoPruebaMeses",
+      "start_line": 50,
+      "end_line": 58
+    },
+    "34": {
+      "lean_file": "lean/LexVerify/Laws/DL_728/Laboral.lean",
+      "symbol": "LexVerify.Laws.DL_728.indemnizacionDespidoArbitrario",
+      "leaf_symbol": "indemnizacionDespidoArbitrario",
+      "start_line": 67,
+      "end_line": 77
+    },
+    "36": {
+      "lean_file": "lean/LexVerify/Laws/DL_728/Laboral.lean",
+      "symbol": "LexVerify.Laws.DL_728.plazoCaducidadNaturales",
+      "leaf_symbol": "plazoCaducidadNaturales",
+      "start_line": 60,
+      "end_line": 65
+    },
+    "38": {
+      "lean_file": "lean/LexVerify/Laws/DL_728/Laboral.lean",
+      "symbol": "LexVerify.Laws.DL_728.indemnizacionDespidoArbitrario",
+      "leaf_symbol": "indemnizacionDespidoArbitrario",
+      "start_line": 67,
+      "end_line": 77
+    }
+  },
+  "cve_ids": [
+    "LEGAL-CVE-2026-0005"
+  ],
+  "stats": {
+    "articles": 6,
+    "incisos": 6,
+    "theorems": 5,
+    "cves": 1
+  }
+}

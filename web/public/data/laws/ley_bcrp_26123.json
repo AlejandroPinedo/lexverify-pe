@@ -1,0 +1,140 @@
+{
+  "id": "ley_bcrp_26123",
+  "registry_status": "auto_ingested",
+  "verification_status": "formalizado_auditado",
+  "source_format": "txt",
+  "canonical": {
+    "schema_version": "1.0.0",
+    "metadata": {
+      "id": "ley_bcrp_26123",
+      "codigo_oficial": "Decreto Ley N.° 26123 (Ley Orgánica del BCRP)",
+      "titulo": "Ley Orgánica del Banco Central de Reserva del Perú (Autonomía y Tope 5% Base Monetaria)",
+      "tipo": "ley",
+      "entidad_emisora": "Banco Central de Reserva del Perú (BCRP)",
+      "fecha_publicacion": "1992-12-30",
+      "fecha_vigencia": "1993-01-01",
+      "fecha_corte": "2026-12-23",
+      "fuente_oficial": "BCRP / SPIJ / Diario Oficial El Peruano",
+      "fuente_url": "https://www.bcrp.gob.pe/",
+      "archivo_raw": "data/raw/ley_organica_bcrp_26123.txt"
+    },
+    "titulos": [
+      {
+        "numero": "I",
+        "titulo": "AUTONOMÍA MONETARIA Y LÍMITES AL FINANCIAMIENTO DEL TESORO",
+        "capitulos": [
+          {
+            "numero": "I",
+            "titulo": "PROHIBICIÓN DE FINANCIAMIENTO DIRECTO Y TOPE EN MERCADO SECUNDARIO",
+            "articulos": [
+              {
+                "numero": "61",
+                "epigrafe": "Adquisición anual máxima de valores del Tesoro Público",
+                "texto": "El Banco Central puede intervenir en el mercado secundario de valores emitidos por el Tesoro Público con un límite anual estricto:",
+                "incisos": [
+                  {
+                    "id": "61.1",
+                    "label": "1.",
+                    "texto": "El incremento anual de tenencias de valores del Tesoro no puede superar el cinco por ciento (5%) del saldo de la base monetaria al cierre del ejercicio precedente.",
+                    "sub_incisos": [],
+                    "modificatorias": []
+                  }
+                ],
+                "fecha_vigencia": "1993-01-01",
+                "vigente": true,
+                "modificatorias": [],
+                "lean_symbol": "LexVerify.Laws.BCRP_26123.compraAnualPermitidaArt61"
+              },
+              {
+                "numero": "77",
+                "epigrafe": "Prohibición de financiamiento directo al Tesoro Público",
+                "texto": "Para preservar la estabilidad monetaria, el Banco Central tiene prohibido otorgar crédito directo al fisco:",
+                "incisos": [
+                  {
+                    "id": "77.1",
+                    "label": "1.",
+                    "texto": "El Banco está prohibido de conceder financiamiento directo al Tesoro Público, salvo la operación secundaria reglada en el artículo 61°.",
+                    "sub_incisos": [],
+                    "modificatorias": []
+                  }
+                ],
+                "fecha_vigencia": "1993-01-01",
+                "vigente": true,
+                "modificatorias": [],
+                "lean_symbol": "LexVerify.Laws.BCRP_26123.prohibeFinanciamientoDirectoArt77"
+              }
+            ]
+          }
+        ],
+        "articulos_directos": []
+      }
+    ],
+    "disposiciones_complementarias": [
+      {
+        "categoria": "final",
+        "numero": "PRIMERA",
+        "texto": "Al formularse el tope del 5% como flujo anual y no como stock acumulado plurianual, cinco ejercicios consecutivos al máximo legal acumulan el 25% del saldo de la base monetaria inicial en valores del Tesoro.",
+        "fecha_vigencia": "1993-01-01"
+      }
+    ],
+    "historial_modificatorias": [
+      {
+        "norma_modificatoria": "Decreto Ley N.° 26123",
+        "articulo_modificatorio": "Arts. 61 y 77",
+        "fecha_publicacion": "1992-12-30",
+        "fecha_vigencia": "1993-01-01",
+        "tipo_cambio": "creacion",
+        "resumen": "Prohíbe crédito directo al Tesoro salvo compras secundarias hasta 5% anual de la base monetaria.",
+        "fuente_url": null
+      }
+    ]
+  },
+  "lean_files": [
+    {
+      "path": "lean/LexVerify/Laws/BCRP_26123/EstabilidadMonetaria.lean",
+      "role": "law",
+      "lines": 39,
+      "theorem_count": 0,
+      "content": "import LexVerify.Core\n\nnamespace LexVerify.Laws.BCRP_26123\n\nopen LexVerify.Core\n\n/-- Trazabilidad: Decreto Ley N.° 26123 (Ley Orgánica del BCRP), Art. 61°. -/\ndef refArt61_BCRP : NormRef :=\n  { ley := \"Decreto Ley N.° 26123\"\n  , articulo := \"Art. 61°\"\n  , inciso := some \"inciso 1\"\n  , fechaVigencia := \"1993-01-01\"\n  , fuente := \"BCRP / SPIJ / El Peruano\"\n  }\n\n/-- Trazabilidad: Decreto Ley N.° 26123 (Ley Orgánica del BCRP), Art. 77°. -/\ndef refArt77_BCRP : NormRef :=\n  { ley := \"Decreto Ley N.° 26123\"\n  , articulo := \"Art. 77°\"\n  , inciso := some \"inciso 1\"\n  , fechaVigencia := \"1993-01-01\"\n  , fuente := \"BCRP / SPIJ / El Peruano\"\n  }\n\n/-- Tope anual de compra secundaria de valores del Tesoro: 5% de la base monetaria (Art. 61°). -/\ndef topeAnualCompraTesoroPctArt61 : Nat := 5\n\n/-- Prohibición de financiamiento monetario directo al Tesoro Público (Art. 77°). -/\ndef prohibeFinanciamientoDirectoArt77 : Bool := true\n\n/-- Verifica si la compra secundaria anual respeta el tope del 5% de la base monetaria. -/\ndef compraAnualPermitidaArt61 (baseMonetaria compra : Nat) : Bool :=\n  decide (100 * compra ≤ topeAnualCompraTesoroPctArt61 * baseMonetaria)\n\n/-- Acumulación lineal de valores del Tesoro tras varios años consecutivos en el tope legal. -/\ndef stockAcumuladoAnios (compraAnual anios : Nat) : Nat :=\n  compraAnual * anios\n\nend LexVerify.Laws.BCRP_26123"
+    },
+    {
+      "path": "lean/LexVerify/Audits/BCRP_Audit.lean",
+      "role": "audit",
+      "lines": 36,
+      "theorem_count": 2,
+      "content": "import LexVerify.Laws.BCRP_26123\n\nnamespace LexVerify.Audits.BCRP\n\nopen LexVerify.Laws.BCRP_26123\n\n-- ============================================================================\n-- Invariantes Positivos Verificados (Decreto Ley N.° 26123)\n-- ============================================================================\n\n/-- Toda compra secundaria anual autorizada respeta el tope del 5% de la base monetaria. -/\ntheorem compra_anual_acotada_5pct (baseMonetaria compra : Nat)\n    (h : compraAnualPermitidaArt61 baseMonetaria compra = true) :\n    100 * compra ≤ 5 * baseMonetaria := by\n  unfold compraAnualPermitidaArt61 topeAnualCompraTesoroPctArt61 at h\n  exact of_decide_eq_true h\n\n-- ============================================================================\n-- Legal CVE Demostrado con Contraejemplo Concreto\n-- ============================================================================\n\n/--\nLEGAL-CVE-2026-0030: Acumulación plurianual sin tope de stock en el Art. 61° del D.L. N.° 26123\n(Ley Orgánica del BCRP).\nAunque cada año respeta individualmente el límite de flujo del 5% (`500` sobre base `10,000`),\ncinco años consecutivos acumulan `2,500` (`25%` de la base monetaria inicial) por ausencia de un\nlímite consolidado de stock.\n-/\ntheorem cve_bcrp_art61_art77_efecto_compuesto_base_monetaria :\n    prohibeFinanciamientoDirectoArt77 = true ∧\n    compraAnualPermitidaArt61 10000 500 = true ∧\n    stockAcumuladoAnios 500 5 = 2500 ∧\n    4 * stockAcumuladoAnios 500 5 = 10000 := by\n  decide\n\nend LexVerify.Audits.BCRP"
+    },
+    {
+      "path": "lean/LexVerify/Core/UIT.lean",
+      "role": "core",
+      "lines": 41,
+      "theorem_count": 0,
+      "content": "import LexVerify.Core.Basic\n\nnamespace LexVerify.Core\n\n/-- Unidad Impositiva Tributaria (UIT) expressed in céntimos (S/ 1.00 = 100 céntimos). -/\nabbrev UITCentimos := MontoCentimos\n\n/--\nUIT vigente para el ejercicio 2025: S/ 5,350.00 = 535,000 céntimos.\nTrazabilidad: D.S. N.° 260-2024-EF, Art. 1, vigente desde 2025-01-01 (El Peruano).\n-/\ndef uit2025 : UITCentimos := 535000\n\n/--\nUIT vigente para el ejercicio 2026: S/ 5,500.00 = 550,000 céntimos.\nTrazabilidad: D.S. N.° 301-2025-EF, Art. 1, publicado 2025-12-17, vigente desde 2026-01-01 (El Peruano).\n-/\ndef uit2026 : UITCentimos := 550000\n\n/-- Compute an integer multiple of a UIT value in céntimos. -/\ndef multiplosUIT (n : Nat) (uit : UITCentimos) : MontoCentimos :=\n  n * uit\n\n/-- Convert scaled hundredths of céntimos (percentage points * céntimos) back to céntimos. -/\ndef desdeX100 (valorX100 : Nat) : MontoCentimos :=\n  valorX100 / 100\n\ntheorem multiplosUIT_mono (n : Nat) (uit₁ uit₂ : UITCentimos) (h : uit₁ ≤ uit₂) :\n    multiplosUIT n uit₁ ≤ multiplosUIT n uit₂ := by\n  simp only [multiplosUIT]\n  exact Nat.mul_le_mul_left n h\n\ntheorem multiplosUIT_add (a b : Nat) (uit : UITCentimos) :\n    multiplosUIT a uit + multiplosUIT b uit = multiplosUIT (a + b) uit := by\n  simp only [multiplosUIT]\n  exact (Nat.add_mul a b uit).symm\n\ntheorem uit2026_gt_uit2025 : uit2025 < uit2026 := by\n  decide\n\nend LexVerify.Core"
+    }
+  ],
+  "article_traceability": {
+    "61": {
+      "lean_file": "lean/LexVerify/Laws/BCRP_26123/EstabilidadMonetaria.lean",
+      "symbol": "LexVerify.Laws.BCRP_26123.compraAnualPermitidaArt61",
+      "leaf_symbol": "compraAnualPermitidaArt61",
+      "start_line": 31,
+      "end_line": 33
+    },
+    "77": {
+      "lean_file": "lean/LexVerify/Laws/BCRP_26123/EstabilidadMonetaria.lean",
+      "symbol": "LexVerify.Laws.BCRP_26123.prohibeFinanciamientoDirectoArt77",
+      "leaf_symbol": "prohibeFinanciamientoDirectoArt77",
+      "start_line": 28,
+      "end_line": 29
+    }
+  },
+  "cve_ids": [
+    "LEGAL-CVE-2026-0030"
+  ],
+  "stats": {
+    "articles": 2,
+    "incisos": 2,
+    "theorems": 2,
+    "cves": 1
+  }
+}

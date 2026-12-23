@@ -931,6 +931,32 @@
       "fecha_deteccion": "2026-12-23",
       "estado": "verificado",
       "recomendacion_legislativa": "Unificar el plazo del proceso de amparo en 60 días hábiles o habilitar cómputo uniforme desde la notificación fehaciente de agotamiento."
+    },
+    {
+      "cve_id": "LEGAL-CVE-2026-0035",
+      "titulo": "Trampa sistémica Cross-Law de formalización MYPE: salto >28x Nuevo RUS→IGV + tasa EsSalud >20% + 2x indemnización MYPE",
+      "severidad": "critica",
+      "categoria": "descalce_aritmetico",
+      "ley_id": "cross_law",
+      "norma_oficial": "D.L. N.° 937 + D.S. 055-99-EF + Ley N.° 26790 (EsSalud) + D.S. 013-2013-PRODUCE (MYPE)",
+      "articulos_afectados": [
+        "Art. 7° (Nuevo RUS) y Art. 17° (IGV)",
+        "Art. 6° (Ley N.° 26790)",
+        "Art. 5° y Art. 56° (TUO MYPE)"
+      ],
+      "invariante_violado": "Progresividad marginal combinada de tributos y sobrecostos laborales en la formalización MYPE",
+      "descripcion": "Una microempresa que supera simultáneamente los umbrales legales de transición enfrenta un bloqueo triple demostrado formalmente: (1) S/ 1.00 sobre S/ 8,000 dispara >28x la obligación bruta de Nuevo RUS a IGV 18%; (2) un contrato part-time de S/ 500.00 soporta 20.34% de aporte efectivo EsSalud sobre piso RMV (tasa >18% universal para todo sueldo < RMV/2); y (3) cruzar 150 UIT duplica inmediatamente la indemnización por despido de 10 a 20 días/año.",
+      "contraejemplo": {
+        "nrus_8000_vs_8001": "S/ 50.00 -> S/ 1,440.18 (> 28x)",
+        "essalud_part_time_500": "S/ 101.70 (20.34% > 20%)",
+        "mype_indemnizacion_150_uit": "10 -> 20 días/año (2x)"
+      },
+      "archivo_lean": "lean/LexVerify/Audits/CrossLaw_Laboral_Tributario_Audit.lean",
+      "teorema_lean": "cve_crosslaw_trampa_formalizacion_mype_2026",
+      "comando_verificacion": "cd lean && lake build LexVerify.Audits.CrossLaw_Laboral_Tributario_Audit",
+      "fecha_deteccion": "2026-12-23",
+      "estado": "verificado",
+      "recomendacion_legislativa": "Crear una pasarela tributaria-laboral unificada de crecimiento gradual que acople el crédito fiscal presunto con aportes proporcionales a la jornada."
     }
   ]
 }

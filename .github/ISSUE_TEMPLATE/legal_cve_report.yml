@@ -1,0 +1,34 @@
+name: Reportar Sospecha de Legal CVE
+description: Reporta una posible contradicción, vacío legal o error aritmético/de plazo en una norma peruana.
+title: "[Legal CVE?] "
+labels: ["legal-cve", "triage"]
+body:
+  - type: input
+    id: law
+    attributes:
+      label: Norma y Artículos afectados
+      description: Ej. Ley N.° 27444, Art. 225° / Resolución SBS N.° 3274-2017, Art. 29°
+      placeholder: "Ley N.° ... Art. ..."
+    validations:
+      required: true
+  - type: textarea
+    id: contradiction
+    attributes:
+      label: Descripción de la inconsistencia
+      description: Explica qué artículos chocan, qué vacío existe o qué salto discreto ocurre.
+    validations:
+      required: true
+  - type: textarea
+    id: counterexample
+    attributes:
+      label: Contraejemplo numérico o temporal concreto
+      description: Ej. S/ 8,000 vs S/ 8,001, Día 16 vs Día 20, Edad 64 vs 65 años.
+    validations:
+      required: true
+  - type: input
+    id: source_url
+    attributes:
+      label: Enlace oficial (SPIJ / El Peruano / SBS)
+      placeholder: "https://spij.minjus.gob.pe/..."
+    validations:
+      required: false

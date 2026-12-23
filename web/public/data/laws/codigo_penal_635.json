@@ -1,0 +1,172 @@
+{
+  "id": "codigo_penal_635",
+  "registry_status": "auto_ingested",
+  "verification_status": "formalizado_auditado",
+  "source_format": "txt",
+  "canonical": {
+    "schema_version": "1.0.0",
+    "metadata": {
+      "id": "codigo_penal_635",
+      "codigo_oficial": "Decreto Legislativo N.° 635 (Código Penal mod. Ley N.° 31751)",
+      "titulo": "Código Penal Peruano (Prescripción Ordinaria, Extraordinaria y Tope de Suspensión)",
+      "tipo": "decreto_legislativo",
+      "entidad_emisora": "Congreso de la República / Poder Ejecutivo",
+      "fecha_publicacion": "1991-04-08",
+      "fecha_vigencia": "2023-05-26",
+      "fecha_corte": "2026-12-16",
+      "fuente_oficial": "SPIJ / Diario Oficial El Peruano",
+      "fuente_url": "https://spij.minjus.gob.pe/",
+      "archivo_raw": "data/raw/codigo_penal_dl_635_y_ley_31751.txt"
+    },
+    "titulos": [
+      {
+        "numero": "I",
+        "titulo": "EXTINCIÓN DE LA ACCIÓN PENAL",
+        "capitulos": [
+          {
+            "numero": "I",
+            "titulo": "PRESCRIPCIÓN ORDINARIA, EXTRAORDINARIA Y SUSPENSIÓN",
+            "articulos": [
+              {
+                "numero": "80",
+                "epigrafe": "Plazos de prescripción de la acción penal",
+                "texto": "La acción penal prescribe en un tiempo igual al máximo de la pena privativa de libertad fijada por la ley para el delito, con tope ordinario de veinte (20) años.",
+                "incisos": [
+                  {
+                    "id": "80.1",
+                    "label": "1.",
+                    "texto": "El plazo ordinario equivale al máximo legal de la pena para el tipo penal.",
+                    "sub_incisos": [],
+                    "modificatorias": []
+                  },
+                  {
+                    "id": "80.2",
+                    "label": "2.",
+                    "texto": "En ningún caso el plazo ordinario excede los veinte (20) años para pena temporal.",
+                    "sub_incisos": [],
+                    "modificatorias": []
+                  }
+                ],
+                "fecha_vigencia": "2023-05-26",
+                "vigente": true,
+                "modificatorias": [],
+                "lean_symbol": "LexVerify.Laws.CodigoPenal_635.prescripcionOrdinariaMesesArt80"
+              },
+              {
+                "numero": "83",
+                "epigrafe": "Prescripción extraordinaria de la acción penal",
+                "texto": "La acción penal prescribe, en todo caso, cuando el tiempo transcurrido sobrepasa en una mitad al plazo ordinario de prescripción.",
+                "incisos": [
+                  {
+                    "id": "83.1",
+                    "label": "1.",
+                    "texto": "El plazo extraordinario equivale al plazo ordinario multiplicado por tres medios (1.5x).",
+                    "sub_incisos": [],
+                    "modificatorias": []
+                  }
+                ],
+                "fecha_vigencia": "2023-05-26",
+                "vigente": true,
+                "modificatorias": [],
+                "lean_symbol": "LexVerify.Laws.CodigoPenal_635.prescripcionExtraordinariaMesesArt83"
+              },
+              {
+                "numero": "84",
+                "epigrafe": "Suspensión de la prescripción con tope máximo (Ley N.° 31751)",
+                "texto": "Si el comienzo o la continuación del proceso penal depende de cualquier cuestión que deba resolverse en otro procedimiento o por formalización aplicable, se suspende la prescripción con un límite máximo.",
+                "incisos": [
+                  {
+                    "id": "84.1",
+                    "label": "1.",
+                    "texto": "Conforme a la Ley N.° 31751, la suspensión de la prescripción no podrá prolongarse más allá de un (1) año.",
+                    "sub_incisos": [],
+                    "modificatorias": []
+                  }
+                ],
+                "fecha_vigencia": "2023-05-26",
+                "vigente": true,
+                "modificatorias": [],
+                "lean_symbol": "LexVerify.Laws.CodigoPenal_635.techoTotalConSuspensionMesesArt84"
+              }
+            ]
+          }
+        ],
+        "articulos_directos": []
+      }
+    ],
+    "disposiciones_complementarias": [
+      {
+        "categoria": "final",
+        "numero": "PRIMERA",
+        "texto": "Para delitos con pena máxima baja (por ejemplo, dos años), la suma del plazo extraordinario más el tope único de un año puede provocar extinción antes de concluir etapas procesales ordinarias.",
+        "fecha_vigencia": "2023-05-26"
+      }
+    ],
+    "historial_modificatorias": [
+      {
+        "norma_modificatoria": "Ley N.° 31751",
+        "articulo_modificatorio": "Art. 84",
+        "fecha_publicacion": "2023-05-25",
+        "fecha_vigencia": "2023-05-26",
+        "tipo_cambio": "modificacion",
+        "resumen": "Limita la suspensión de la prescripción penal a un máximo de un (1) año.",
+        "fuente_url": null
+      }
+    ]
+  },
+  "lean_files": [
+    {
+      "path": "lean/LexVerify/Laws/CodigoPenal_635/PrescripcionPenal.lean",
+      "role": "law",
+      "lines": 53,
+      "theorem_count": 0,
+      "content": "import LexVerify.Core\n\nnamespace LexVerify.Laws.CodigoPenal_635\n\nopen LexVerify.Core\n\n/-- Trazabilidad: Decreto Legislativo N.° 635 (Código Penal), Art. 80°. -/\ndef refArt80_CP : NormRef :=\n  { ley := \"Decreto Legislativo N.° 635\"\n  , articulo := \"Art. 80°\"\n  , inciso := none\n  , fechaVigencia := \"1991-04-08\"\n  , fuente := \"SPIJ / El Peruano\"\n  }\n\n/-- Trazabilidad: Código Penal, Art. 83° (prescripción extraordinaria = 1.5x ordinaria). -/\ndef refArt83_CP : NormRef :=\n  { ley := \"Decreto Legislativo N.° 635\"\n  , articulo := \"Art. 83°\"\n  , inciso := none\n  , fechaVigencia := \"1991-04-08\"\n  , fuente := \"SPIJ / El Peruano\"\n  }\n\n/-- Trazabilidad: Código Penal, Art. 84° modificado por Ley N.° 31751 (tope 1 año de suspensión). -/\ndef refArt84_CP_Ley31751 : NormRef :=\n  { ley := \"Ley N.° 31751 (mod. D.L. N.° 635)\"\n  , articulo := \"Art. 84°\"\n  , inciso := none\n  , fechaVigencia := \"2023-05-26\"\n  , fuente := \"SPIJ / El Peruano\"\n  }\n\n/-- Tope máximo ordinario para pena temporal: 20 años = 240 meses (Art. 80°). -/\ndef topeOrdinarioMesesArt80 : Nat := 240\n\n/-- Tope legal único de suspensión incorporado por la Ley N.° 31751: 1 año = 12 meses. -/\ndef topeSuspensionMesesLey31751 : Nat := 12\n\n/-- Plazo ordinario de prescripción penal en meses (Art. 80° CP). -/\ndef prescripcionOrdinariaMesesArt80 (penaMaximaAnios : Nat) : Nat :=\n  min (penaMaximaAnios * 12) topeOrdinarioMesesArt80\n\n/-- Plazo extraordinario de prescripción penal en meses: 1.5x el ordinario (Art. 83° CP). -/\ndef prescripcionExtraordinariaMesesArt83 (penaMaximaAnios : Nat) : Nat :=\n  (prescripcionOrdinariaMesesArt80 penaMaximaAnios * 3) / 2\n\n/-- Tiempo total máximo de persecución penal sumando el tope de suspensión de 12 meses (Art. 84°). -/\ndef techoTotalConSuspensionMesesArt84 (penaMaximaAnios suspensionRequeridaMeses : Nat) : Nat :=\n  prescripcionExtraordinariaMesesArt83 penaMaximaAnios +\n    min suspensionRequeridaMeses topeSuspensionMesesLey31751\n\nend LexVerify.Laws.CodigoPenal_635"
+    },
+    {
+      "path": "lean/LexVerify/Audits/CodigoPenal_Audit.lean",
+      "role": "audit",
+      "lines": 44,
+      "theorem_count": 3,
+      "content": "import LexVerify.Laws.CodigoPenal_635\n\nnamespace LexVerify.Audits.CodigoPenal\n\nopen LexVerify.Laws.CodigoPenal_635\n\n-- ============================================================================\n-- Invariantes Positivos Verificados (Código Penal Arts. 80°, 83°, 84°)\n-- ============================================================================\n\n/-- El plazo ordinario de prescripción nunca supera los 20 años (240 meses) para pena temporal. -/\ntheorem ordinaria_nunca_excede_240_meses (penaMaximaAnios : Nat) :\n    prescripcionOrdinariaMesesArt80 penaMaximaAnios ≤ 240 := by\n  unfold prescripcionOrdinariaMesesArt80 topeOrdinarioMesesArt80\n  omega\n\n/-- La prescripción extraordinaria (1.5x) nunca excede 30 años (360 meses). -/\ntheorem extraordinaria_acotada_360_meses (penaMaximaAnios : Nat) :\n    prescripcionExtraordinariaMesesArt83 penaMaximaAnios ≤ 360 := by\n  unfold prescripcionExtraordinariaMesesArt83 prescripcionOrdinariaMesesArt80 topeOrdinarioMesesArt80\n  omega\n\n-- ============================================================================\n-- Legal CVE Demostrado con Contraejemplo Concreto\n-- ============================================================================\n\n/--\nLEGAL-CVE-2026-0015: Extinción anticipada por tope de suspensión de 1 año (Ley N.° 31751,\nmod. Art. 84° CP).\nPara un delito con pena máxima de 2 años (24 meses):\n- Prescripción ordinaria (Art. 80°): 24 meses (2 años).\n- Prescripción extraordinaria (Art. 83°): 36 meses (3 años).\n- Tope único de suspensión (Ley N.° 31751): +12 meses (1 año), aunque el proceso demore 24 meses.\nEl techo máximo absoluto de persecución es 48 meses (4 años), por debajo de una duración\nprocesal de 60 meses (5 años), forzando la prescripción automática de la acción penal.\n-/\ntheorem cve_cp_art84_tope_suspension_ley31751 :\n    prescripcionOrdinariaMesesArt80 2 = 24 ∧\n    prescripcionExtraordinariaMesesArt83 2 = 36 ∧\n    techoTotalConSuspensionMesesArt84 2 24 = 48 ∧\n    techoTotalConSuspensionMesesArt84 2 24 < 60 := by\n  decide\n\nend LexVerify.Audits.CodigoPenal"
+    },
+    {
+      "path": "lean/LexVerify/Core/UIT.lean",
+      "role": "core",
+      "lines": 41,
+      "theorem_count": 0,
+      "content": "import LexVerify.Core.Basic\n\nnamespace LexVerify.Core\n\n/-- Unidad Impositiva Tributaria (UIT) expressed in céntimos (S/ 1.00 = 100 céntimos). -/\nabbrev UITCentimos := MontoCentimos\n\n/--\nUIT vigente para el ejercicio 2025: S/ 5,350.00 = 535,000 céntimos.\nTrazabilidad: D.S. N.° 260-2024-EF, Art. 1, vigente desde 2025-01-01 (El Peruano).\n-/\ndef uit2025 : UITCentimos := 535000\n\n/--\nUIT vigente para el ejercicio 2026: S/ 5,500.00 = 550,000 céntimos.\nTrazabilidad: D.S. N.° 301-2025-EF, Art. 1, publicado 2025-12-17, vigente desde 2026-01-01 (El Peruano).\n-/\ndef uit2026 : UITCentimos := 550000\n\n/-- Compute an integer multiple of a UIT value in céntimos. -/\ndef multiplosUIT (n : Nat) (uit : UITCentimos) : MontoCentimos :=\n  n * uit\n\n/-- Convert scaled hundredths of céntimos (percentage points * céntimos) back to céntimos. -/\ndef desdeX100 (valorX100 : Nat) : MontoCentimos :=\n  valorX100 / 100\n\ntheorem multiplosUIT_mono (n : Nat) (uit₁ uit₂ : UITCentimos) (h : uit₁ ≤ uit₂) :\n    multiplosUIT n uit₁ ≤ multiplosUIT n uit₂ := by\n  simp only [multiplosUIT]\n  exact Nat.mul_le_mul_left n h\n\ntheorem multiplosUIT_add (a b : Nat) (uit : UITCentimos) :\n    multiplosUIT a uit + multiplosUIT b uit = multiplosUIT (a + b) uit := by\n  simp only [multiplosUIT]\n  exact (Nat.add_mul a b uit).symm\n\ntheorem uit2026_gt_uit2025 : uit2025 < uit2026 := by\n  decide\n\nend LexVerify.Core"
+    }
+  ],
+  "article_traceability": {
+    "80": {
+      "lean_file": "lean/LexVerify/Laws/CodigoPenal_635/PrescripcionPenal.lean",
+      "symbol": "LexVerify.Laws.CodigoPenal_635.prescripcionOrdinariaMesesArt80",
+      "leaf_symbol": "prescripcionOrdinariaMesesArt80",
+      "start_line": 40,
+      "end_line": 42
+    },
+    "83": {
+      "lean_file": "lean/LexVerify/Laws/CodigoPenal_635/PrescripcionPenal.lean",
+      "symbol": "LexVerify.Laws.CodigoPenal_635.prescripcionExtraordinariaMesesArt83",
+      "leaf_symbol": "prescripcionExtraordinariaMesesArt83",
+      "start_line": 44,
+      "end_line": 46
+    },
+    "84": {
+      "lean_file": "lean/LexVerify/Laws/CodigoPenal_635/PrescripcionPenal.lean",
+      "symbol": "LexVerify.Laws.CodigoPenal_635.techoTotalConSuspensionMesesArt84",
+      "leaf_symbol": "techoTotalConSuspensionMesesArt84",
+      "start_line": 48,
+      "end_line": 51
+    }
+  },
+  "cve_ids": [
+    "LEGAL-CVE-2026-0015"
+  ],
+  "stats": {
+    "articles": 3,
+    "incisos": 4,
+    "theorems": 3,
+    "cves": 1
+  }
+}

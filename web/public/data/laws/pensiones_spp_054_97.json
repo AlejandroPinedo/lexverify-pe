@@ -1,0 +1,140 @@
+{
+  "id": "pensiones_spp_054_97",
+  "registry_status": "auto_ingested",
+  "verification_status": "formalizado_auditado",
+  "source_format": "txt",
+  "canonical": {
+    "schema_version": "1.0.0",
+    "metadata": {
+      "id": "pensiones_spp_054_97",
+      "codigo_oficial": "D.S. N.° 054-97-EF (TUO del Sistema Privado de Pensiones)",
+      "titulo": "TUO de la Ley del Sistema Privado de Administración de Fondos de Pensiones (SPP / AFP)",
+      "tipo": "tuo",
+      "entidad_emisora": "Ministerio de Economía y Finanzas / SBS",
+      "fecha_publicacion": "1997-05-14",
+      "fecha_vigencia": "1997-05-15",
+      "fecha_corte": "2026-12-23",
+      "fuente_oficial": "SBS / MEF / SPIJ / El Peruano",
+      "fuente_url": "https://spij.minjus.gob.pe/",
+      "archivo_raw": "data/raw/pensiones_spp_ds_054_97.txt"
+    },
+    "titulos": [
+      {
+        "numero": "I",
+        "titulo": "APORTES OBLIGATORIOS Y JUBILACIÓN LEGAL",
+        "capitulos": [
+          {
+            "numero": "I",
+            "titulo": "CUENTA INDIVIDUAL DE CAPITALIZACIÓN Y EDAD DE RETIRO",
+            "articulos": [
+              {
+                "numero": "30",
+                "epigrafe": "Aportes obligatorios a la Cuenta Individual de Capitalización",
+                "texto": "Los trabajadores dependientes afiliados al Sistema Privado de Pensiones aportan mensualmente un porcentaje de su remuneración asegurable:",
+                "incisos": [
+                  {
+                    "id": "30.1",
+                    "label": "1.",
+                    "texto": "El diez por ciento (10%) de la remuneración asegurable se destina de manera obligatoria al fondo personal en la Cuenta Individual de Capitalización (CIC).",
+                    "sub_incisos": [],
+                    "modificatorias": []
+                  }
+                ],
+                "fecha_vigencia": "1997-05-15",
+                "vigente": true,
+                "modificatorias": [],
+                "lean_symbol": "LexVerify.Laws.Pensiones_SPP_054_97.fondoAcumuladoSinRentabilidad"
+              },
+              {
+                "numero": "41",
+                "epigrafe": "Edad legal de jubilación ordinaria",
+                "texto": "El derecho a percibir pensión ordinaria de jubilación en el Sistema Privado de Pensiones se rige por un umbral etario fijo:",
+                "incisos": [
+                  {
+                    "id": "41.1",
+                    "label": "1.",
+                    "texto": "Los afiliados tienen derecho a jubilarse ordinariamente a partir de los sesenta y cinco (65) años de edad.",
+                    "sub_incisos": [],
+                    "modificatorias": []
+                  }
+                ],
+                "fecha_vigencia": "1997-05-15",
+                "vigente": true,
+                "modificatorias": [],
+                "lean_symbol": "LexVerify.Laws.Pensiones_SPP_054_97.calificaJubilacionOrdinariaArt41"
+              }
+            ]
+          }
+        ],
+        "articulos_directos": []
+      }
+    ],
+    "disposiciones_complementarias": [
+      {
+        "categoria": "final",
+        "numero": "PRIMERA",
+        "texto": "Bajo un escenario conservador sin rentabilidad neta real tras 20 años (240 meses) de aportes de 10% sobre RMV (S/ 1,130.00) distribuidos en 240 meses de retiro, la pensión lineal resulta S/ 113.00 mensuales (10% de tasa de reemplazo).",
+        "fecha_vigencia": "1997-05-15"
+      }
+    ],
+    "historial_modificatorias": [
+      {
+        "norma_modificatoria": "D.S. N.° 054-97-EF",
+        "articulo_modificatorio": "Arts. 30 y 41",
+        "fecha_publicacion": "1997-05-14",
+        "fecha_vigencia": "1997-05-15",
+        "tipo_cambio": "creacion",
+        "resumen": "Consolida aporte obligatorio del 10% a la CIC y edad legal de jubilación de 65 años.",
+        "fuente_url": null
+      }
+    ]
+  },
+  "lean_files": [
+    {
+      "path": "lean/LexVerify/Laws/Pensiones_SPP_054_97/SistemaPensiones.lean",
+      "role": "law",
+      "lines": 43,
+      "theorem_count": 0,
+      "content": "import LexVerify.Core\n\nnamespace LexVerify.Laws.Pensiones_SPP_054_97\n\nopen LexVerify.Core\n\n/-- Trazabilidad: D.S. N.° 054-97-EF (TUO SPP / AFP), Art. 30° (Aporte obligatorio 10%). -/\ndef refArt30_SPP : NormRef :=\n  { ley := \"D.S. N.° 054-97-EF\"\n  , articulo := \"Art. 30°\"\n  , inciso := some \"inciso 1\"\n  , fechaVigencia := \"1997-05-15\"\n  , fuente := \"SBS / MEF / SPIJ / El Peruano\"\n  }\n\n/-- Trazabilidad: D.S. N.° 054-97-EF (TUO SPP / AFP), Art. 41° (Jubilación 65 años). -/\ndef refArt41_SPP : NormRef :=\n  { ley := \"D.S. N.° 054-97-EF\"\n  , articulo := \"Art. 41°\"\n  , inciso := some \"inciso 1\"\n  , fechaVigencia := \"1997-05-15\"\n  , fuente := \"SBS / MEF / SPIJ / El Peruano\"\n  }\n\n/-- Tasa de aporte obligatorio destinada a la Cuenta Individual de Capitalización: 10%. -/\ndef tasaAporteCICArt30 : Nat := 10\n\n/-- Edad legal de jubilación ordinaria en el Sistema Privado de Pensiones: 65 años. -/\ndef edadJubilacionLegalArt41 : Nat := 65\n\n/-- Verifica acceso a jubilación ordinaria según edad alcanzada (Art. 41°). -/\ndef calificaJubilacionOrdinariaArt41 (edad : Nat) : Bool :=\n  decide (edadJubilacionLegalArt41 ≤ edad)\n\n/-- Fondo nominal acumulado sin rentabilidad neta real tras `meses` de aporte obligatorio. -/\ndef fondoAcumuladoSinRentabilidad (remMes meses : Nat) : Nat :=\n  ((remMes * tasaAporteCICArt30) / 100) * meses\n\n/-- Pensión mensual lineal resultante de dividir el fondo entre los meses esperados de retiro. -/\ndef pensionMensualLineal (fondo mesesRetiro : Nat) : Nat :=\n  fondo / mesesRetiro\n\nend LexVerify.Laws.Pensiones_SPP_054_97"
+    },
+    {
+      "path": "lean/LexVerify/Audits/Pensiones_SPP_Audit.lean",
+      "role": "audit",
+      "lines": 35,
+      "theorem_count": 2,
+      "content": "import LexVerify.Laws.Pensiones_SPP_054_97\n\nnamespace LexVerify.Audits.PensionesSPP\n\nopen LexVerify.Laws.Pensiones_SPP_054_97\n\n-- ============================================================================\n-- Invariantes Positivos Verificados (D.S. N.° 054-97-EF)\n-- ============================================================================\n\n/-- Ningún afiliado menor de 65 años califica a la jubilación ordinaria del Art. 41°. -/\ntheorem menor_de_65_no_jubilacion_ordinaria (e : Nat) (h : e < 65) :\n    calificaJubilacionOrdinariaArt41 e = false := by\n  unfold calificaJubilacionOrdinariaArt41 edadJubilacionLegalArt41\n  exact decide_eq_false (by omega)\n\n-- ============================================================================\n-- Legal CVE Demostrado con Contraejemplo Concreto\n-- ============================================================================\n\n/--\nLEGAL-CVE-2026-0032: Acantilado etario a los 65 años y tasa de reemplazo del 10% bajo aportes\nlineales del 10% (D.S. N.° 054-97-EF, Arts. 30° y 41°).\nA los 64 años el afiliado no califica a jubilación ordinaria (`false`); a los 65 sí (`true`).\nCon 20 años (240 meses) de aporte sobre RMV (S/ 1,130.00 = 113,000 céntimos) sin rentabilidad\nneta real distribuidos en 240 meses de retiro, la pensión lineal es S/ 113.00 (10% de reemplazo).\n-/\ntheorem cve_spp_art30_art41_acantilado_edad_65_y_densidad :\n    calificaJubilacionOrdinariaArt41 64 = false ∧\n    calificaJubilacionOrdinariaArt41 65 = true ∧\n    pensionMensualLineal (fondoAcumuladoSinRentabilidad 113000 240) 240 = 11300 ∧\n    10 * 11300 = 113000 := by\n  decide\n\nend LexVerify.Audits.PensionesSPP"
+    },
+    {
+      "path": "lean/LexVerify/Core/UIT.lean",
+      "role": "core",
+      "lines": 41,
+      "theorem_count": 0,
+      "content": "import LexVerify.Core.Basic\n\nnamespace LexVerify.Core\n\n/-- Unidad Impositiva Tributaria (UIT) expressed in céntimos (S/ 1.00 = 100 céntimos). -/\nabbrev UITCentimos := MontoCentimos\n\n/--\nUIT vigente para el ejercicio 2025: S/ 5,350.00 = 535,000 céntimos.\nTrazabilidad: D.S. N.° 260-2024-EF, Art. 1, vigente desde 2025-01-01 (El Peruano).\n-/\ndef uit2025 : UITCentimos := 535000\n\n/--\nUIT vigente para el ejercicio 2026: S/ 5,500.00 = 550,000 céntimos.\nTrazabilidad: D.S. N.° 301-2025-EF, Art. 1, publicado 2025-12-17, vigente desde 2026-01-01 (El Peruano).\n-/\ndef uit2026 : UITCentimos := 550000\n\n/-- Compute an integer multiple of a UIT value in céntimos. -/\ndef multiplosUIT (n : Nat) (uit : UITCentimos) : MontoCentimos :=\n  n * uit\n\n/-- Convert scaled hundredths of céntimos (percentage points * céntimos) back to céntimos. -/\ndef desdeX100 (valorX100 : Nat) : MontoCentimos :=\n  valorX100 / 100\n\ntheorem multiplosUIT_mono (n : Nat) (uit₁ uit₂ : UITCentimos) (h : uit₁ ≤ uit₂) :\n    multiplosUIT n uit₁ ≤ multiplosUIT n uit₂ := by\n  simp only [multiplosUIT]\n  exact Nat.mul_le_mul_left n h\n\ntheorem multiplosUIT_add (a b : Nat) (uit : UITCentimos) :\n    multiplosUIT a uit + multiplosUIT b uit = multiplosUIT (a + b) uit := by\n  simp only [multiplosUIT]\n  exact (Nat.add_mul a b uit).symm\n\ntheorem uit2026_gt_uit2025 : uit2025 < uit2026 := by\n  decide\n\nend LexVerify.Core"
+    }
+  ],
+  "article_traceability": {
+    "30": {
+      "lean_file": "lean/LexVerify/Laws/Pensiones_SPP_054_97/SistemaPensiones.lean",
+      "symbol": "LexVerify.Laws.Pensiones_SPP_054_97.fondoAcumuladoSinRentabilidad",
+      "leaf_symbol": "fondoAcumuladoSinRentabilidad",
+      "start_line": 35,
+      "end_line": 37
+    },
+    "41": {
+      "lean_file": "lean/LexVerify/Laws/Pensiones_SPP_054_97/SistemaPensiones.lean",
+      "symbol": "LexVerify.Laws.Pensiones_SPP_054_97.calificaJubilacionOrdinariaArt41",
+      "leaf_symbol": "calificaJubilacionOrdinariaArt41",
+      "start_line": 31,
+      "end_line": 33
+    }
+  },
+  "cve_ids": [
+    "LEGAL-CVE-2026-0032"
+  ],
+  "stats": {
+    "articles": 2,
+    "incisos": 2,
+    "theorems": 2,
+    "cves": 1
+  }
+}

@@ -41,6 +41,10 @@ jobs:
         working-directory: pipeline
         run: python -m verifier.monitor_report --output-md /tmp/monitor-report.md
 
+      - name: Run El Peruano legislative watchdog
+        working-directory: pipeline
+        run: python -m ingest.el_peruano_monitor --live --soft-fail --output-md /tmp/watchdog-report.md
+
       - name: Open GitHub Issue on verification regression
         if: failure()
         uses: actions/github-script@v7

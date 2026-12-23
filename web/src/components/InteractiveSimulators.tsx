@@ -33,6 +33,7 @@ import {
   evaluatePensionesSppArt41,
   evaluateMunicipalidadVacanciaArt23,
   evaluateAmparoArt45,
+  evaluateCrossLawTrampaFormalizacion,
   type ConsumidorGravedad,
   type LpdpGravedad,
   type RntGravedad,
@@ -153,6 +154,8 @@ export function InteractiveSimulators({ activeCveId }: SimulatorProps) {
   const [sppMesesAporte, setSppMesesAporte] = useState(240);
   const [lomMiembros, setLomMiembros] = useState(7);
   const [ncpcDiaHabil, setNcpcDiaHabil] = useState(31);
+  const [crossVentasMesSoles, setCrossVentasMesSoles] = useState(8001);
+  const [crossRemPartTimeSoles, setCrossRemPartTimeSoles] = useState(500);
 
   useEffect(() => {
     if (activeCveId === "LEGAL-CVE-2026-0001") {
@@ -250,6 +253,9 @@ export function InteractiveSimulators({ activeCveId }: SimulatorProps) {
       setLomMiembros(7);
     } else if (activeCveId === "LEGAL-CVE-2026-0034") {
       setNcpcDiaHabil(31);
+    } else if (activeCveId === "LEGAL-CVE-2026-0035") {
+      setCrossVentasMesSoles(8001);
+      setCrossRemPartTimeSoles(500);
     }
   }, [activeCveId]);
 
@@ -2425,6 +2431,96 @@ export function InteractiveSimulators({ activeCveId }: SimulatorProps) {
             <p className="text-[#6B7280]">Amparo General (60 días)</p>
             <p className="mt-1 font-mono font-bold text-emerald-700">
               {res.amparoGeneralVigente ? "VIGENTE" : "PRESCRITO"}
+            </p>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (activeCveId === "LEGAL-CVE-2026-0035") {
+    const res = evaluateCrossLawTrampaFormalizacion(
+      crossVentasMesSoles,
+      crossRemPartTimeSoles,
+    );
+    return (
+      <div className="space-y-4 rounded-xl border border-[#E5E2DA] bg-[#F8F7F4] p-5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 className="text-sm font-bold text-[#111827]">
+              Simulador Interactivo — Cross-Law: Trampa de Formalización MYPE (NRUS + EsSalud + MYPE)
+            </h3>
+            <p className="text-xs text-[#6B7280]">
+              Muestra la colisión simultánea entre el acantilado Nuevo RUS/IGV (S/ 8,001), el piso EsSalud (S/ 1,130) y la duplicación de indemnización MYPE.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => {
+              setCrossVentasMesSoles(8001);
+              setCrossRemPartTimeSoles(500);
+            }}
+            className="inline-flex items-center gap-1 rounded border border-[#991B1B]/30 bg-white px-2.5 py-1 text-xs font-medium text-[#991B1B]"
+          >
+            <RotateCcw className="h-3 w-3" />
+            Contraejemplo S/ 8,001 + S/ 500
+          </button>
+        </div>
+
+        <div className="grid gap-3 sm:grid-cols-2">
+          <div className="rounded-lg border border-[#E5E2DA] bg-white p-3">
+            <div className="flex justify-between text-xs">
+              <span>Ventas mensuales de MYPE</span>
+              <span className="font-mono font-bold">
+                S/ {crossVentasMesSoles.toLocaleString("es-PE")}
+              </span>
+            </div>
+            <input
+              type="range"
+              min={1000}
+              max={100000}
+              step={100}
+              value={crossVentasMesSoles}
+              onChange={(e) => setCrossVentasMesSoles(Number(e.target.value))}
+              className="mt-2 w-full accent-[#0F172A]"
+            />
+          </div>
+          <div className="rounded-lg border border-[#E5E2DA] bg-white p-3">
+            <div className="flex justify-between text-xs">
+              <span>Remuneración part-time mensual</span>
+              <span className="font-mono font-bold">
+                S/ {crossRemPartTimeSoles.toLocaleString("es-PE")}
+              </span>
+            </div>
+            <input
+              type="range"
+              min={300}
+              max={2500}
+              step={25}
+              value={crossRemPartTimeSoles}
+              onChange={(e) => setCrossRemPartTimeSoles(Number(e.target.value))}
+              className="mt-2 w-full accent-[#0F172A]"
+            />
+          </div>
+        </div>
+
+        <div className="grid gap-3 sm:grid-cols-3 text-xs">
+          <div className="rounded-lg border border-[#E5E2DA] bg-white p-3">
+            <p className="text-[#6B7280]">Tributo Mensual (NRUS vs IGV 18%)</p>
+            <p className="mt-1 font-mono font-bold text-[#991B1B]">
+              S/ {res.obligacionTributariaMensualSoles.toFixed(2)} ({res.factorSaltoNrusVsCat2.toFixed(1)}x vs Cat. 2)
+            </p>
+          </div>
+          <div className="rounded-lg border border-[#E5E2DA] bg-white p-3">
+            <p className="text-[#6B7280]">EsSalud Part-Time (Piso RMV S/ 1,130)</p>
+            <p className="mt-1 font-mono font-bold text-[#991B1B]">
+              S/ {res.aporteEssaludSoles.toFixed(2)} ({res.tasaEfectivaEssaludPct.toFixed(2)}% efectivo)
+            </p>
+          </div>
+          <div className="rounded-lg border border-[#E5E2DA] bg-white p-3">
+            <p className="text-[#6B7280]">Indemnización Despido MYPE</p>
+            <p className="mt-1 font-mono font-bold text-[#111827]">
+              {res.tasaIndemnizacionMypeDiasAnio} días / año
             </p>
           </div>
         </div>

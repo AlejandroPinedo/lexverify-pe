@@ -1,0 +1,26 @@
+name: Solicitar Formalización de Nueva Ley Peruana
+description: Propón una nueva norma peruana para ingesta canónica y verificación formal en Lean 4.
+title: "[Nueva Ley] "
+labels: ["new-law", "enhancement"]
+body:
+  - type: input
+    id: norm_name
+    attributes:
+      label: Número y título oficial de la norma
+      placeholder: "Ley N.° ..., Decreto Legislativo N.° ..., Resolución ..."
+    validations:
+      required: true
+  - type: textarea
+    id: key_articles
+    attributes:
+      label: Artículos prioritarios con reglas cuantitativas o de estado
+      description: Indica artículos que contengan plazos, UIT, porcentajes, multas, topes o quórums.
+    validations:
+      required: true
+  - type: textarea
+    id: invariants
+    attributes:
+      label: Invariantes esperados a demostrar
+      description: Ej. "La multa no debe exceder el X% de ingresos", "No deben existir intervalos vacíos".
+    validations:
+      required: false

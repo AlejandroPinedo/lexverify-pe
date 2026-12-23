@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
-import { Check, Copy, Download, ShieldAlert, Terminal } from "lucide-react";
+import { Check, Copy, Download, ExternalLink, ShieldAlert, Terminal } from "lucide-react";
+import { computeLegalCvss } from "../lib/legalSimulators";
 import type { CveBundleEntry, CveSeverity, LawBundleEntry } from "../types/lexverify";
 import { InteractiveSimulators } from "./InteractiveSimulators";
 import { LeanCodeBlock } from "./LeanCodeBlock";
@@ -170,10 +171,30 @@ export function CveExplorerView({
                   <span className="rounded-full border border-[#065F46]/25 bg-[#065F46]/10 px-2.5 py-0.5 font-mono text-xs font-medium text-[#065F46]">
                     Estado: {activeCve.estado}
                   </span>
+                  <span className="rounded-full border border-slate-300 bg-slate-100 px-2.5 py-0.5 font-mono text-xs font-semibold text-slate-900">
+                    Legal CVSS{" "}
+                    {computeLegalCvss(
+                      activeCve.severidad,
+                      activeCve.categoria,
+                      activeCve.ley_id === "cross_law",
+                    ).toFixed(1)}{" "}
+                    / 10
+                  </span>
                 </div>
 
                 {activeCve.markdown_report && (
-                  <div className="flex gap-1.5">
+                  <div className="flex flex-wrap gap-1.5">
+                    <a
+                      href={`https://live.lean-lang.org/#code=${encodeURIComponent(
+                        `-- ${activeCve.cve_id}: ${activeCve.titulo}\n-- Módulo: ${activeCve.archivo_lean} · Teorema: ${activeCve.teorema_lean}\n${activeCve.lean_proof_excerpt.code}`,
+                      )}`}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1 rounded-lg border border-indigo-200 bg-indigo-50 px-2.5 py-1 text-xs font-medium text-indigo-900 hover:bg-indigo-100"
+                    >
+                      <ExternalLink className="h-3.5 w-3.5" />
+                      <span>Lean 4 Web</span>
+                    </a>
                     <button
                       type="button"
                       onClick={handleCopyMarkdown}

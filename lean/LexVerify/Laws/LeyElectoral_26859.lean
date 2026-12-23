@@ -1,1 +1,2 @@
 import LexVerify.Laws.LeyElectoral_26859.VallaElectoral
+import LexVerify.Laws.LeyElectoral_26859.CifraRepartidora

@@ -38,3 +38,4 @@ Inconsistencias normativas demostradas formalmente en Lean 4 sin `sorry`.
 | [LEGAL-CVE-2026-0032](./LEGAL-CVE-2026-0032.md) | `alta` | `descalce_aritmetico` | D.S. N.° 054-97-EF (TUO del Sistema Privado de Pensiones) | `cve_spp_art30_art41_acantilado_edad_65_y_densidad` | `verificado` |
 | [LEGAL-CVE-2026-0033](./LEGAL-CVE-2026-0033.md) | `media` | `descalce_aritmetico` | Ley N.° 27972 (Ley Orgánica de Municipalidades) | `cve_lom_art23_asimetria_redondeo_dos_tercios` | `verificado` |
 | [LEGAL-CVE-2026-0034](./LEGAL-CVE-2026-0034.md) | `alta` | `error_plazo` | Ley N.° 31307 (Nuevo Código Procesal Constitucional) | `cve_ncpc_art45_asimetria_plazo_amparo_60_vs_30` | `verificado` |
+| [LEGAL-CVE-2026-0035](./LEGAL-CVE-2026-0035.md) | `critica` | `descalce_aritmetico` | D.L. N.° 937 + D.S. 055-99-EF + Ley N.° 26790 (EsSalud) + D.S. 013-2013-PRODUCE (MYPE) | `cve_crosslaw_trampa_formalizacion_mype_2026` | `verificado` |

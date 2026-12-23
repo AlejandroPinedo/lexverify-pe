@@ -1,0 +1,157 @@
+{
+  "id": "constitucion_1993",
+  "registry_status": "auto_ingested",
+  "verification_status": "formalizado_auditado",
+  "source_format": "txt",
+  "canonical": {
+    "schema_version": "1.0.0",
+    "metadata": {
+      "id": "constitucion_1993",
+      "codigo_oficial": "Constitución Política del Perú (1993)",
+      "titulo": "Constitución Política del Perú — Equilibrio Ejecutivo-Legislativo",
+      "tipo": "otro",
+      "entidad_emisora": "Congreso Constituyente Democrático",
+      "fecha_publicacion": "1993-12-30",
+      "fecha_vigencia": "1993-12-31",
+      "fecha_corte": "2026-12-16",
+      "fuente_oficial": "SPIJ / Congreso de la República / El Peruano",
+      "fuente_url": "https://www.congreso.gob.pe/",
+      "archivo_raw": "data/raw/constitucion_1993_equilibrio_poderes.txt"
+    },
+    "titulos": [
+      {
+        "numero": "IV",
+        "titulo": "DE LA ESTRUCTURA DEL ESTADO",
+        "capitulos": [
+          {
+            "numero": "IV",
+            "titulo": "Poder Ejecutivo",
+            "articulos": [
+              {
+                "numero": "113",
+                "epigrafe": "Vacancia de la Presidencia de la República",
+                "texto": "Regula las causales de vacancia presidencial (incluyendo permanente incapacidad moral o física declarada por el Congreso). Conforme al artículo 89-A del Reglamento del Congreso, la aprobación de la vacancia requiere votación calificada de dos tercios del número legal de miembros (87 de 130 congresistas).",
+                "incisos": [],
+                "fecha_vigencia": "1993-12-31",
+                "vigente": true,
+                "modificatorias": [],
+                "lean_symbol": "LexVerify.Laws.Constitucion_1993.puedeVacarPresidenteArt113"
+              }
+            ]
+          },
+          {
+            "numero": "VI",
+            "titulo": "De las Relaciones con el Poder Legislativo",
+            "articulos": [
+              {
+                "numero": "132",
+                "epigrafe": "Voto de censura o rechazo de cuestión de confianza",
+                "texto": "El Congreso hace efectiva la responsabilidad política del Consejo de Ministros o de los ministros mediante el voto de censura o el rechazo de la cuestión de confianza, aprobado por más de la mitad del número legal de miembros del Congreso (66 de 130 congresistas).",
+                "incisos": [],
+                "fecha_vigencia": "1993-12-31",
+                "vigente": true,
+                "modificatorias": [],
+                "lean_symbol": "LexVerify.Laws.Constitucion_1993.puedeCensurarGabineteArt132"
+              },
+              {
+                "numero": "133",
+                "epigrafe": "Crisis total del gabinete",
+                "texto": "Si la cuestión de confianza es rehusada o el Presidente del Consejo de Ministros es censurado, se produce la crisis total del gabinete.",
+                "incisos": [],
+                "fecha_vigencia": "1993-12-31",
+                "vigente": true,
+                "modificatorias": [],
+                "lean_symbol": "LexVerify.Laws.Constitucion_1993.aplicarCensura"
+              },
+              {
+                "numero": "134",
+                "epigrafe": "Disolución del Congreso",
+                "texto": "El Presidente de la República puede disolver el Congreso cuando éste haya censurado o negado confianza a dos (2) Consejos de Ministros. No procede la disolución durante el último año del mandato parlamentario (año 5) ni bajo estado de sitio.",
+                "incisos": [],
+                "fecha_vigencia": "1993-12-31",
+                "vigente": true,
+                "modificatorias": [],
+                "lean_symbol": "LexVerify.Laws.Constitucion_1993.puedeDisolverCongresoArt134"
+              }
+            ]
+          }
+        ],
+        "articulos_directos": []
+      }
+    ],
+    "disposiciones_complementarias": [
+      {
+        "categoria": "final",
+        "numero": "PRIMERA",
+        "texto": "El equilibrio entre la facultad de disolución presidencial (Art. 134°) y las facultades parlamentarias de censura (Art. 132°) y vacancia (Art. 113°) rige durante todo el período constitucional de cinco años.",
+        "fecha_vigencia": "1993-12-31"
+      }
+    ],
+    "historial_modificatorias": [
+      {
+        "norma_modificatoria": "Constitución Política del Perú de 1993",
+        "articulo_modificatorio": "Arts. 113°, 132°, 133° y 134°",
+        "fecha_publicacion": "1993-12-30",
+        "fecha_vigencia": "1993-12-31",
+        "tipo_cambio": "creacion",
+        "resumen": "Establece el régimen de vacancia presidencial, censura ministerial y disolución del Congreso.",
+        "fuente_url": null
+      }
+    ]
+  },
+  "lean_files": [
+    {
+      "path": "lean/LexVerify/Laws/Constitucion_1993/EquilibrioPoderes.lean",
+      "role": "law",
+      "lines": 81,
+      "theorem_count": 0,
+      "content": "import LexVerify.Core\n\nnamespace LexVerify.Laws.Constitucion_1993\n\nopen LexVerify.Core\n\n/-- Trazabilidad: Constitución Política del Perú (1993), Art. 113° y Art. 89-A Regl. Congreso. -/\ndef refArt113_Const : NormRef :=\n  { ley := \"Constitución Política del Perú (1993)\"\n  , articulo := \"Art. 113°\"\n  , inciso := none\n  , fechaVigencia := \"1993-12-31\"\n  , fuente := \"SPIJ / Congreso / El Peruano\"\n  }\n\n/-- Trazabilidad: Constitución Política del Perú (1993), Art. 132° y Art. 133°. -/\ndef refArt132_Const : NormRef :=\n  { ley := \"Constitución Política del Perú (1993)\"\n  , articulo := \"Arts. 132° y 133°\"\n  , inciso := none\n  , fechaVigencia := \"1993-12-31\"\n  , fuente := \"SPIJ / Congreso / El Peruano\"\n  }\n\n/-- Trazabilidad: Constitución Política del Perú (1993), Art. 134°. -/\ndef refArt134_Const : NormRef :=\n  { ley := \"Constitución Política del Perú (1993)\"\n  , articulo := \"Art. 134°\"\n  , inciso := none\n  , fechaVigencia := \"1993-12-31\"\n  , fuente := \"SPIJ / Congreso / El Peruano\"\n  }\n\n/-- Número legal de congresistas (130) para el cómputo de quórums constitucionales. -/\ndef numeroLegalCongresistas : Nat := 130\n\n/-- Mayoría absoluta requerida para censura o rechazo de confianza (Art. 132°): 66 votos. -/\ndef votosMayoriaAbsolutaCensura : Nat := 66\n\n/-- Dos tercios requeridos para vacancia presidencial (Art. 89-A Regl. Congreso): 87 votos. -/\ndef votosVacanciaPresidencial : Nat := 87\n\n/-- Máquina de estados formal del equilibrio Ejecutivo-Legislativo (Arts. 113°, 132°–134°). -/\nstructure EstadoConstitucional where\n  anioMandato : Nat\n  enEstadoDeSitio : Bool\n  gabinetesCensurados : Nat\n  congresoDisuelto : Bool\n  presidenteVacado : Bool\n  deriving Repr, DecidableEq\n\n/--\nVerifica si el Presidente está habilitado para disolver el Congreso según el Art. 134°:\n- Al menos 2 Consejos de Ministros censurados/negados\n- No encontrarse en el último año del mandato parlamentario (`anioMandato < 5`)\n- No encontrarse bajo estado de sitio\n-/\ndef puedeDisolverCongresoArt134 (s : EstadoConstitucional) : Bool :=\n  !s.congresoDisuelto &&\n  !s.presidenteVacado &&\n  !s.enEstadoDeSitio &&\n  decide (s.anioMandato < 5) &&\n  decide (2 ≤ s.gabinetesCensurados)\n\n/-- Verifica si el Congreso puede censurar al gabinete conforme al Art. 132° (≥ 66 votos). -/\ndef puedeCensurarGabineteArt132 (s : EstadoConstitucional) (votos : Nat) : Bool :=\n  !s.congresoDisuelto &&\n  !s.presidenteVacado &&\n  decide (votosMayoriaAbsolutaCensura ≤ votos)\n\n/-- Verifica si el Congreso puede declarar la vacancia presidencial conforme al Art. 113° (≥ 87 votos). -/\ndef puedeVacarPresidenteArt113 (s : EstadoConstitucional) (votos : Nat) : Bool :=\n  !s.congresoDisuelto &&\n  !s.presidenteVacado &&\n  decide (votosVacanciaPresidencial ≤ votos)\n\n/-- Transición de estado tras censura o rechazo de cuestión de confianza (Art. 133°). -/\ndef aplicarCensura (s : EstadoConstitucional) : EstadoConstitucional :=\n  { s with gabinetesCensurados := s.gabinetesCensurados + 1 }\n\nend LexVerify.Laws.Constitucion_1993"
+    },
+    {
+      "path": "lean/LexVerify/Audits/Constitucion_Audit.lean",
+      "role": "audit",
+      "lines": 60,
+      "theorem_count": 4,
+      "content": "import LexVerify.Laws.Constitucion_1993\n\nnamespace LexVerify.Audits.Constitucion\n\nopen LexVerify.Laws.Constitucion_1993\n\n-- ============================================================================\n-- Invariantes Positivos de Seguridad (Constitución 1993, Arts. 113°, 132°–134°)\n-- ============================================================================\n\n/-- Bajo estado de sitio el Congreso no puede ser disuelto en ningún supuesto (Art. 134°). -/\ntheorem no_disolucion_en_estado_sitio (s : EstadoConstitucional)\n    (hSitio : s.enEstadoDeSitio = true) :\n    puedeDisolverCongresoArt134 s = false := by\n  simp [puedeDisolverCongresoArt134, hSitio]\n\n/-- Con solo una censura o cuestión de confianza negada no procede la disolución (Art. 134°). -/\ntheorem no_disolucion_con_una_censura (s : EstadoConstitucional)\n    (hCens : s.gabinetesCensurados = 1) :\n    puedeDisolverCongresoArt134 s = false := by\n  simp [puedeDisolverCongresoArt134, hCens]\n\n/-- En los años 1 a 4, tras 2 censuras y fuera de estado de sitio, procede la disolución. -/\ntheorem disolucion_habilitada_en_anio_4_tras_2_censuras :\n    let s0 : EstadoConstitucional :=\n      { anioMandato := 4\n      , enEstadoDeSitio := false\n      , gabinetesCensurados := 0\n      , congresoDisuelto := false\n      , presidenteVacado := false\n      }\n    puedeDisolverCongresoArt134 (aplicarCensura (aplicarCensura s0)) = true := by\n  decide\n\n-- ============================================================================\n-- Legal CVE Demostrado con Contraejemplo Concreto\n-- ============================================================================\n\n/-- Testigo concreto: Año 5 del mandato con 2 gabinetes censurados, sin estado de sitio. -/\ndef estadoAnio5DosCensuras : EstadoConstitucional :=\n  { anioMandato := 5\n  , enEstadoDeSitio := false\n  , gabinetesCensurados := 2\n  , congresoDisuelto := false\n  , presidenteVacado := false\n  }\n\n/--\nLEGAL-CVE-2026-0010: Asimetría constitucional de contrapesos en el último año (Art. 134°).\nDurante el año 5, aun tras censurar a dos Consejos de Ministros, el Presidente pierde\nla facultad de disolución del Congreso, mientras el Congreso conserva intactas sus\nfacultades de censura (66 votos, Art. 132°) y vacancia presidencial (87 votos, Art. 113°).\n-/\ntheorem cve_constitucion_art134_asimetria_anio5 :\n    puedeDisolverCongresoArt134 estadoAnio5DosCensuras = false ∧\n    puedeCensurarGabineteArt132 estadoAnio5DosCensuras 66 = true ∧\n    puedeVacarPresidenteArt113 estadoAnio5DosCensuras 87 = true := by\n  decide\n\nend LexVerify.Audits.Constitucion"
+    }
+  ],
+  "article_traceability": {
+    "113": {
+      "lean_file": "lean/LexVerify/Laws/Constitucion_1993/EquilibrioPoderes.lean",
+      "symbol": "LexVerify.Laws.Constitucion_1993.puedeVacarPresidenteArt113",
+      "leaf_symbol": "puedeVacarPresidenteArt113",
+      "start_line": 71,
+      "end_line": 75
+    },
+    "132": {
+      "lean_file": "lean/LexVerify/Laws/Constitucion_1993/EquilibrioPoderes.lean",
+      "symbol": "LexVerify.Laws.Constitucion_1993.puedeCensurarGabineteArt132",
+      "leaf_symbol": "puedeCensurarGabineteArt132",
+      "start_line": 65,
+      "end_line": 69
+    },
+    "133": {
+      "lean_file": "lean/LexVerify/Laws/Constitucion_1993/EquilibrioPoderes.lean",
+      "symbol": "LexVerify.Laws.Constitucion_1993.aplicarCensura",
+      "leaf_symbol": "aplicarCensura",
+      "start_line": 77,
+      "end_line": 79
+    },
+    "134": {
+      "lean_file": "lean/LexVerify/Laws/Constitucion_1993/EquilibrioPoderes.lean",
+      "symbol": "LexVerify.Laws.Constitucion_1993.puedeDisolverCongresoArt134",
+      "leaf_symbol": "puedeDisolverCongresoArt134",
+      "start_line": 52,
+      "end_line": 63
+    }
+  },
+  "cve_ids": [
+    "LEGAL-CVE-2026-0010"
+  ],
+  "stats": {
+    "articles": 4,
+    "incisos": 0,
+    "theorems": 4,
+    "cves": 1
+  }
+}

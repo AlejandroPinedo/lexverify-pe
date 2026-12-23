@@ -35,4 +35,20 @@ theorem cve_loe_art20_paradoja_fragmentacion_5pct :
     superaValla5PctArt20 100 2100 = false := by
   decide
 
+/-- El método D'Hondt asigna exactamente el total de escaños solicitados (Art. 30° LOE). -/
+theorem dhondt_asigna_total_escanos :
+    (asignarEscanosDHondt [500, 300, 200] 5).sum = 5 ∧
+    asignarEscanosDHondt [500, 300, 200] 5 = [3, 1, 1] := by
+  decide
+
+/--
+Aplicar la valla del 5% (Art. 20°) antes de D'Hondt (Art. 30°) transfiere el escaño de una
+lista minoritaria con 4.5% (45 votos de 1,000) directamente a la lista mayoritaria.
+-/
+theorem valla_5pct_transfiere_escanos_a_lista_mayor :
+    let votos := [500, 250, 205, 45]
+    asignarEscanosDHondt votos 24 = [12, 6, 5, 1] ∧
+    asignarEscanosDHondt (filtrarPorValla5Pct votos) 24 = [13, 6, 5, 0] := by
+  decide
+
 end LexVerify.Audits.LeyElectoral

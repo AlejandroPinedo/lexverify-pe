@@ -7,6 +7,7 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "build:pages": "tsc -b && vite build --mode pages",
+    "test:parity": "node --experimental-strip-types scripts/test_parity.ts",
     "preview": "vite preview"
   },
   "dependencies": {

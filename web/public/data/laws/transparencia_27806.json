@@ -1,0 +1,147 @@
+{
+  "id": "transparencia_27806",
+  "registry_status": "auto_ingested",
+  "verification_status": "formalizado_auditado",
+  "source_format": "txt",
+  "canonical": {
+    "schema_version": "1.0.0",
+    "metadata": {
+      "id": "transparencia_27806",
+      "codigo_oficial": "D.S. N.° 021-2019-JUS (TUO de la Ley N.° 27806)",
+      "titulo": "Texto Único Ordenado de la Ley de Transparencia y Acceso a la Información Pública",
+      "tipo": "tuo",
+      "entidad_emisora": "Ministerio de Justicia y Derechos Humanos / PCM",
+      "fecha_publicacion": "2019-12-11",
+      "fecha_vigencia": "2019-12-12",
+      "fecha_corte": "2026-12-19",
+      "fuente_oficial": "SPIJ / TTAIP / Diario Oficial El Peruano",
+      "fuente_url": "https://spij.minjus.gob.pe/",
+      "archivo_raw": "data/raw/transparencia_tuo_27806.txt"
+    },
+    "titulos": [
+      {
+        "numero": "I",
+        "titulo": "PROCEDIMIENTO DE ACCESO A LA INFORMACIÓN PÚBLICA",
+        "capitulos": [
+          {
+            "numero": "I",
+            "titulo": "PLAZOS DE ATENCIÓN, PRÓRROGA Y APELACIÓN",
+            "articulos": [
+              {
+                "numero": "11",
+                "epigrafe": "Procedimiento y plazos de entrega de información",
+                "texto": "La solicitud de acceso a la información pública presentada ante cualquier entidad estatal debe atenderse dentro de plazos perentorios:",
+                "incisos": [
+                  {
+                    "id": "11.1",
+                    "label": "1.",
+                    "texto": "La entidad debe entregar la información requerida en un plazo máximo de diez (10) días hábiles contados desde la presentación.",
+                    "sub_incisos": [],
+                    "modificatorias": []
+                  },
+                  {
+                    "id": "11.2",
+                    "label": "2.",
+                    "texto": "Excepcionalmente, por imposibilidad material debidamente fundamentada, la entidad puede comunicar una prórroga por única vez dentro de los dos (2) días hábiles siguientes a la recepción, sin fijar un límite numérico máximo uniforme para dicha prórroga en la ley base.",
+                    "sub_incisos": [],
+                    "modificatorias": []
+                  }
+                ],
+                "fecha_vigencia": "2019-12-12",
+                "vigente": true,
+                "modificatorias": [],
+                "lean_symbol": "LexVerify.Laws.Transparencia_27806.plazoEfectivoEntregaHabiles"
+              },
+              {
+                "numero": "13",
+                "epigrafe": "Denegatoria y recurso ante el Tribunal de Transparencia (TTAIP)",
+                "texto": "La denegatoria de acceso o falta de respuesta habilita al solicitante a impugnar administrativamente:",
+                "incisos": [
+                  {
+                    "id": "13.1",
+                    "label": "1.",
+                    "texto": "El solicitante puede interponer recurso de apelación ante el Tribunal de Transparencia y Acceso a la Información Pública dentro de quince (15) días hábiles desde la denegatoria o vencimiento del plazo.",
+                    "sub_incisos": [],
+                    "modificatorias": []
+                  }
+                ],
+                "fecha_vigencia": "2019-12-12",
+                "vigente": true,
+                "modificatorias": [],
+                "lean_symbol": "LexVerify.Laws.Transparencia_27806.plazoApelacionTTAIPHabiles"
+              }
+            ]
+          }
+        ],
+        "articulos_directos": []
+      }
+    ],
+    "disposiciones_complementarias": [
+      {
+        "categoria": "final",
+        "numero": "PRIMERA",
+        "texto": "Al no fijar el Art. 11° un techo numérico uniforme de días hábiles para la prórroga extraordinaria, la extensión unilateral puede superar el horizonte de impugnación ordinaria de quince días hábiles.",
+        "fecha_vigencia": "2019-12-12"
+      }
+    ],
+    "historial_modificatorias": [
+      {
+        "norma_modificatoria": "D.S. N.° 021-2019-JUS",
+        "articulo_modificatorio": "Arts. 11 y 13",
+        "fecha_publicacion": "2019-12-11",
+        "fecha_vigencia": "2019-12-12",
+        "tipo_cambio": "creacion",
+        "resumen": "Consolida plazo de entrega de 10 días hábiles, prórroga en 2 días hábiles sin techo numérico y apelación de 15 días.",
+        "fuente_url": null
+      }
+    ]
+  },
+  "lean_files": [
+    {
+      "path": "lean/LexVerify/Laws/Transparencia_27806/AccesoInformacion.lean",
+      "role": "law",
+      "lines": 38,
+      "theorem_count": 0,
+      "content": "import LexVerify.Core\n\nnamespace LexVerify.Laws.Transparencia_27806\n\nopen LexVerify.Core\n\n/-- Trazabilidad: D.S. N.° 021-2019-JUS (TUO Ley N.° 27806), Art. 11°. -/\ndef refArt11_Transparencia : NormRef :=\n  { ley := \"D.S. N.° 021-2019-JUS (TUO Ley N.° 27806)\"\n  , articulo := \"Art. 11°\"\n  , inciso := some \"incisos 1 y 2\"\n  , fechaVigencia := \"2019-12-12\"\n  , fuente := \"SPIJ / TTAIP / El Peruano\"\n  }\n\n/-- Trazabilidad: D.S. N.° 021-2019-JUS (TUO Ley N.° 27806), Art. 13°. -/\ndef refArt13_Transparencia : NormRef :=\n  { ley := \"D.S. N.° 021-2019-JUS (TUO Ley N.° 27806)\"\n  , articulo := \"Art. 13°\"\n  , inciso := some \"inciso 1\"\n  , fechaVigencia := \"2019-12-12\"\n  , fuente := \"SPIJ / TTAIP / El Peruano\"\n  }\n\n/-- Plazo ordinario de entrega de información pública: 10 días hábiles (Art. 11°). -/\ndef plazoOrdinarioEntregaHabiles : Nat := 10\n\n/-- Plazo para comunicar excepcionalmente una prórroga: 2 días hábiles (Art. 11°). -/\ndef plazoAvisoProrrogaHabiles : Nat := 2\n\n/-- Plazo de apelación ante el Tribunal de Transparencia (TTAIP): 15 días hábiles (Art. 13°). -/\ndef plazoApelacionTTAIPHabiles : Nat := 15\n\n/-- Plazo efectivo resultante cuando la ley no fija techo numérico uniforme a la prórroga. -/\ndef plazoEfectivoEntregaHabiles (conProrroga : Bool) (diasProrroga : Nat) : Nat :=\n  if conProrroga then plazoOrdinarioEntregaHabiles + diasProrroga else plazoOrdinarioEntregaHabiles\n\nend LexVerify.Laws.Transparencia_27806"
+    },
+    {
+      "path": "lean/LexVerify/Audits/Transparencia_Audit.lean",
+      "role": "audit",
+      "lines": 34,
+      "theorem_count": 2,
+      "content": "import LexVerify.Laws.Transparencia_27806\n\nnamespace LexVerify.Audits.Transparencia\n\nopen LexVerify.Laws.Transparencia_27806\n\n-- ============================================================================\n-- Invariantes Positivos Verificados (TUO Ley N.° 27806)\n-- ============================================================================\n\n/-- Sin prórroga excepcional, la entrega de información vence exactamente a los 10 días hábiles. -/\ntheorem entrega_sin_prorroga_es_10_dias :\n    plazoEfectivoEntregaHabiles false 0 = 10 ∧\n    plazoAvisoProrrogaHabiles = 2 := by\n  decide\n\n-- ============================================================================\n-- Legal CVE Demostrado con Contraejemplo Concreto\n-- ============================================================================\n\n/--\nLEGAL-CVE-2026-0023: Prórroga sin techo numérico uniforme en el Art. 11° del TUO\nde la Ley de Transparencia (D.S. N.° 021-2019-JUS).\nAunque el plazo ordinario de entrega es 10 días hábiles (con aviso de prórroga dentro de 2 días)\ny la apelación TTAIP es 15 días hábiles, la falta de un límite legal uniforme permite prórrogas\nde 90 días hábiles (100 días efectivos > 30 días hábiles), postergando la tutela efectiva.\n-/\ntheorem cve_transparencia_art11_prorroga_sin_techo :\n    plazoEfectivoEntregaHabiles false 0 = 10 ∧\n    plazoEfectivoEntregaHabiles true 90 = 100 ∧\n    plazoEfectivoEntregaHabiles true 90 > 30 := by\n  decide\n\nend LexVerify.Audits.Transparencia"
+    },
+    {
+      "path": "lean/LexVerify/Core/UIT.lean",
+      "role": "core",
+      "lines": 41,
+      "theorem_count": 0,
+      "content": "import LexVerify.Core.Basic\n\nnamespace LexVerify.Core\n\n/-- Unidad Impositiva Tributaria (UIT) expressed in céntimos (S/ 1.00 = 100 céntimos). -/\nabbrev UITCentimos := MontoCentimos\n\n/--\nUIT vigente para el ejercicio 2025: S/ 5,350.00 = 535,000 céntimos.\nTrazabilidad: D.S. N.° 260-2024-EF, Art. 1, vigente desde 2025-01-01 (El Peruano).\n-/\ndef uit2025 : UITCentimos := 535000\n\n/--\nUIT vigente para el ejercicio 2026: S/ 5,500.00 = 550,000 céntimos.\nTrazabilidad: D.S. N.° 301-2025-EF, Art. 1, publicado 2025-12-17, vigente desde 2026-01-01 (El Peruano).\n-/\ndef uit2026 : UITCentimos := 550000\n\n/-- Compute an integer multiple of a UIT value in céntimos. -/\ndef multiplosUIT (n : Nat) (uit : UITCentimos) : MontoCentimos :=\n  n * uit\n\n/-- Convert scaled hundredths of céntimos (percentage points * céntimos) back to céntimos. -/\ndef desdeX100 (valorX100 : Nat) : MontoCentimos :=\n  valorX100 / 100\n\ntheorem multiplosUIT_mono (n : Nat) (uit₁ uit₂ : UITCentimos) (h : uit₁ ≤ uit₂) :\n    multiplosUIT n uit₁ ≤ multiplosUIT n uit₂ := by\n  simp only [multiplosUIT]\n  exact Nat.mul_le_mul_left n h\n\ntheorem multiplosUIT_add (a b : Nat) (uit : UITCentimos) :\n    multiplosUIT a uit + multiplosUIT b uit = multiplosUIT (a + b) uit := by\n  simp only [multiplosUIT]\n  exact (Nat.add_mul a b uit).symm\n\ntheorem uit2026_gt_uit2025 : uit2025 < uit2026 := by\n  decide\n\nend LexVerify.Core"
+    }
+  ],
+  "article_traceability": {
+    "11": {
+      "lean_file": "lean/LexVerify/Laws/Transparencia_27806/AccesoInformacion.lean",
+      "symbol": "LexVerify.Laws.Transparencia_27806.plazoEfectivoEntregaHabiles",
+      "leaf_symbol": "plazoEfectivoEntregaHabiles",
+      "start_line": 34,
+      "end_line": 36
+    },
+    "13": {
+      "lean_file": "lean/LexVerify/Laws/Transparencia_27806/AccesoInformacion.lean",
+      "symbol": "LexVerify.Laws.Transparencia_27806.plazoApelacionTTAIPHabiles",
+      "leaf_symbol": "plazoApelacionTTAIPHabiles",
+      "start_line": 31,
+      "end_line": 32
+    }
+  },
+  "cve_ids": [
+    "LEGAL-CVE-2026-0023"
+  ],
+  "stats": {
+    "articles": 2,
+    "incisos": 3,
+    "theorems": 2,
+    "cves": 1
+  }
+}

@@ -1,0 +1,154 @@
+{
+  "id": "cas_1057",
+  "registry_status": "auto_ingested",
+  "verification_status": "formalizado_auditado",
+  "source_format": "txt",
+  "canonical": {
+    "schema_version": "1.0.0",
+    "metadata": {
+      "id": "cas_1057",
+      "codigo_oficial": "D.L. N.° 1057 mod. Ley N.° 31131 (Régimen CAS)",
+      "titulo": "Régimen Especial de Contratación Administrativa de Servicios (Vacaciones, Aguinaldos e Indeterminación)",
+      "tipo": "decreto_legislativo",
+      "entidad_emisora": "Poder Ejecutivo / Congreso de la República / SERVIR",
+      "fecha_publicacion": "2008-06-28",
+      "fecha_vigencia": "2021-03-10",
+      "fecha_corte": "2026-12-19",
+      "fuente_oficial": "SPIJ / SERVIR / Diario Oficial El Peruano",
+      "fuente_url": "https://spij.minjus.gob.pe/",
+      "archivo_raw": "data/raw/cas_dl_1057_y_ley_31131.txt"
+    },
+    "titulos": [
+      {
+        "numero": "I",
+        "titulo": "NATURALEZA DEL CONTRATO Y BENEFICIOS DEL RÉGIMEN CAS",
+        "capitulos": [
+          {
+            "numero": "I",
+            "titulo": "INDETERMINACIÓN LABORAL, VACACIONES Y AGUINALDOS",
+            "articulos": [
+              {
+                "numero": "5",
+                "epigrafe": "Duración indeterminada del contrato CAS (Ley N.° 31131)",
+                "texto": "El contrato administrativo de servicios adquiere permanencia ordinaria tras la modificatoria de la Ley N.° 31131:",
+                "incisos": [
+                  {
+                    "id": "5.1",
+                    "label": "1.",
+                    "texto": "El contrato CAS es de tiempo indeterminado, salvo que se utilice para labores de necesidad transitoria o de suplencia.",
+                    "sub_incisos": [],
+                    "modificatorias": []
+                  }
+                ],
+                "fecha_vigencia": "2021-03-10",
+                "vigente": true,
+                "modificatorias": [],
+                "lean_symbol": "LexVerify.Laws.CAS_1057.vacacionesAnualesDiasArt6"
+              },
+              {
+                "numero": "6",
+                "epigrafe": "Contenido mínimo de beneficios económicos y descanso anual",
+                "texto": "El contrato administrativo de servicios otorga al trabajador un conjunto taxativo de derechos laborales:",
+                "incisos": [
+                  {
+                    "id": "6.1",
+                    "label": "1.",
+                    "texto": "Descanso vacacional remunerado de treinta (30) días naturales por año de servicios cumplido.",
+                    "sub_incisos": [],
+                    "modificatorias": []
+                  },
+                  {
+                    "id": "6.2",
+                    "label": "2.",
+                    "texto": "Aguinaldos por Fiestas Patrias y Navidad por el monto fijo que establezca anualmente la Ley de Presupuesto del Sector Público (S/ 300.00 semestrales como referencia presupuestal ordinaria).",
+                    "sub_incisos": [],
+                    "modificatorias": []
+                  },
+                  {
+                    "id": "6.3",
+                    "label": "3.",
+                    "texto": "El régimen CAS no otorga Compensación por Tiempo de Servicios (CTS) ni gratificaciones equivalentes al 100% de la remuneración mensual del régimen privado.",
+                    "sub_incisos": [],
+                    "modificatorias": []
+                  }
+                ],
+                "fecha_vigencia": "2021-03-10",
+                "vigente": true,
+                "modificatorias": [],
+                "lean_symbol": "LexVerify.Laws.CAS_1057.beneficiosAnualesCASCentimos"
+              }
+            ]
+          }
+        ],
+        "articulos_directos": []
+      }
+    ],
+    "disposiciones_complementarias": [
+      {
+        "categoria": "final",
+        "numero": "PRIMERA",
+        "texto": "Para un trabajador con remuneración mensual de S/ 4,000.00, los aguinaldos CAS referenciales suman S/ 600.00 anuales frente a S/ 12,000.00 (1 sueldo de CTS + 2 sueldos de gratificación) en el régimen privado, generando una brecha de veinte veces.",
+        "fecha_vigencia": "2021-03-10"
+      }
+    ],
+    "historial_modificatorias": [
+      {
+        "norma_modificatoria": "Ley N.° 31131",
+        "articulo_modificatorio": "Art. 5 D.L. 1057",
+        "fecha_publicacion": "2021-03-09",
+        "fecha_vigencia": "2021-03-10",
+        "tipo_cambio": "modificacion",
+        "resumen": "Establece el carácter indeterminado de los contratos CAS permanentes manteniendo aguinaldos presupuestales fijos.",
+        "fuente_url": null
+      }
+    ]
+  },
+  "lean_files": [
+    {
+      "path": "lean/LexVerify/Laws/CAS_1057/RegimenCAS.lean",
+      "role": "law",
+      "lines": 39,
+      "theorem_count": 0,
+      "content": "import LexVerify.Core\n\nnamespace LexVerify.Laws.CAS_1057\n\nopen LexVerify.Core\n\n/-- Trazabilidad: D.L. N.° 1057 mod. Ley N.° 31131, Art. 5° (Contrato indeterminado). -/\ndef refArt5_CAS : NormRef :=\n  { ley := \"D.L. N.° 1057 (mod. Ley N.° 31131)\"\n  , articulo := \"Art. 5°\"\n  , inciso := some \"inciso 1\"\n  , fechaVigencia := \"2021-03-10\"\n  , fuente := \"SPIJ / SERVIR / El Peruano\"\n  }\n\n/-- Trazabilidad: D.L. N.° 1057, Art. 6° (Vacaciones 30 días y aguinaldos fijos). -/\ndef refArt6_CAS : NormRef :=\n  { ley := \"D.L. N.° 1057\"\n  , articulo := \"Art. 6°\"\n  , inciso := some \"incisos 1, 2 y 3\"\n  , fechaVigencia := \"2012-04-07\"\n  , fuente := \"SPIJ / SERVIR / El Peruano\"\n  }\n\n/-- Descanso vacacional anual remunerado en el régimen CAS: 30 días naturales (Art. 6°). -/\ndef vacacionesAnualesDiasArt6 : Nat := 30\n\n/-- Aguinaldo presupuestal referencial por semestre: S/ 300.00 = 30,000 céntimos. -/\ndef aguinaldoFijoSemestralCentimos : MontoCentimos := 30000\n\n/-- Beneficios extraordinarios anuales CAS (2 aguinaldos de S/ 300 = S/ 600, sin CTS ni grati). -/\ndef beneficiosAnualesCASCentimos : MontoCentimos :=\n  2 * aguinaldoFijoSemestralCentimos\n\n/-- Referencia equivalente en régimen privado (1 sueldo CTS + 2 sueldos gratificación). -/\ndef beneficiosAnualesPrivadoRefCentimos (remuneracionMensual : MontoCentimos) : MontoCentimos :=\n  3 * remuneracionMensual\n\nend LexVerify.Laws.CAS_1057"
+    },
+    {
+      "path": "lean/LexVerify/Audits/CAS_Audit.lean",
+      "role": "audit",
+      "lines": 34,
+      "theorem_count": 2,
+      "content": "import LexVerify.Laws.CAS_1057\n\nnamespace LexVerify.Audits.CAS\n\nopen LexVerify.Laws.CAS_1057\n\n-- ============================================================================\n-- Invariantes Positivos Verificados (D.L. N.° 1057 / Ley N.° 31131)\n-- ============================================================================\n\n/-- El trabajador CAS tiene derecho a un mínimo de 30 días naturales de vacaciones anuales. -/\ntheorem vacaciones_cas_minimo_30_dias :\n    30 ≤ vacacionesAnualesDiasArt6 := by\n  decide\n\n-- ============================================================================\n-- Legal CVE Demostrado con Contraejemplo Concreto\n-- ============================================================================\n\n/--\nLEGAL-CVE-2026-0027: Asimetría salarial de 20x en beneficios anuales CAS frente al régimen\nprivado equivalente (D.L. N.° 1057 mod. Ley N.° 31131, Art. 6°).\nPara un servidor con remuneración mensual de S/ 4,000.00 (400,000 céntimos):\n- En CAS percibe 2 aguinaldos referenciales fijos = S/ 600.00 anuales (60,000 céntimos), sin CTS.\n- En el régimen privado equivalente percibe S/ 12,000.00 anuales (1 sueldo CTS + 2 gratificaciones),\n  produciendo una brecha exacta de 20x para funciones equivalentes.\n-/\ntheorem cve_cas_art6_asimetria_beneficios_vs_privado :\n    beneficiosAnualesCASCentimos = 60000 ∧\n    beneficiosAnualesPrivadoRefCentimos 400000 = 1200000 ∧\n    20 * beneficiosAnualesCASCentimos = beneficiosAnualesPrivadoRefCentimos 400000 := by\n  decide\n\nend LexVerify.Audits.CAS"
+    },
+    {
+      "path": "lean/LexVerify/Core/UIT.lean",
+      "role": "core",
+      "lines": 41,
+      "theorem_count": 0,
+      "content": "import LexVerify.Core.Basic\n\nnamespace LexVerify.Core\n\n/-- Unidad Impositiva Tributaria (UIT) expressed in céntimos (S/ 1.00 = 100 céntimos). -/\nabbrev UITCentimos := MontoCentimos\n\n/--\nUIT vigente para el ejercicio 2025: S/ 5,350.00 = 535,000 céntimos.\nTrazabilidad: D.S. N.° 260-2024-EF, Art. 1, vigente desde 2025-01-01 (El Peruano).\n-/\ndef uit2025 : UITCentimos := 535000\n\n/--\nUIT vigente para el ejercicio 2026: S/ 5,500.00 = 550,000 céntimos.\nTrazabilidad: D.S. N.° 301-2025-EF, Art. 1, publicado 2025-12-17, vigente desde 2026-01-01 (El Peruano).\n-/\ndef uit2026 : UITCentimos := 550000\n\n/-- Compute an integer multiple of a UIT value in céntimos. -/\ndef multiplosUIT (n : Nat) (uit : UITCentimos) : MontoCentimos :=\n  n * uit\n\n/-- Convert scaled hundredths of céntimos (percentage points * céntimos) back to céntimos. -/\ndef desdeX100 (valorX100 : Nat) : MontoCentimos :=\n  valorX100 / 100\n\ntheorem multiplosUIT_mono (n : Nat) (uit₁ uit₂ : UITCentimos) (h : uit₁ ≤ uit₂) :\n    multiplosUIT n uit₁ ≤ multiplosUIT n uit₂ := by\n  simp only [multiplosUIT]\n  exact Nat.mul_le_mul_left n h\n\ntheorem multiplosUIT_add (a b : Nat) (uit : UITCentimos) :\n    multiplosUIT a uit + multiplosUIT b uit = multiplosUIT (a + b) uit := by\n  simp only [multiplosUIT]\n  exact (Nat.add_mul a b uit).symm\n\ntheorem uit2026_gt_uit2025 : uit2025 < uit2026 := by\n  decide\n\nend LexVerify.Core"
+    }
+  ],
+  "article_traceability": {
+    "5": {
+      "lean_file": "lean/LexVerify/Laws/CAS_1057/RegimenCAS.lean",
+      "symbol": "LexVerify.Laws.CAS_1057.vacacionesAnualesDiasArt6",
+      "leaf_symbol": "vacacionesAnualesDiasArt6",
+      "start_line": 25,
+      "end_line": 26
+    },
+    "6": {
+      "lean_file": "lean/LexVerify/Laws/CAS_1057/RegimenCAS.lean",
+      "symbol": "LexVerify.Laws.CAS_1057.beneficiosAnualesCASCentimos",
+      "leaf_symbol": "beneficiosAnualesCASCentimos",
+      "start_line": 31,
+      "end_line": 33
+    }
+  },
+  "cve_ids": [
+    "LEGAL-CVE-2026-0027"
+  ],
+  "stats": {
+    "articles": 2,
+    "incisos": 4,
+    "theorems": 2,
+    "cves": 1
+  }
+}

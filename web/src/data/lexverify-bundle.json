@@ -6,8 +6,8 @@
     "formalized_laws": 29,
     "auto_ingested_laws": 27,
     "total_articles": 78,
-    "total_cves": 34,
-    "total_theorems": 95,
+    "total_cves": 35,
+    "total_theorems": 97,
     "sorry_count": 0
   },
   "laws": [
@@ -2884,9 +2884,9 @@
         {
           "path": "lean/LexVerify/Audits/LeyElectoral_Audit.lean",
           "role": "audit",
-          "lines": 38,
-          "theorem_count": 2,
-          "content": "import LexVerify.Laws.LeyElectoral_26859\n\nnamespace LexVerify.Audits.LeyElectoral\n\nopen LexVerify.Laws.LeyElectoral_26859\n\n-- ============================================================================\n-- Invariantes Positivos Verificados (Ley N.° 26859)\n-- ============================================================================\n\n/-- Toda votación que alcanza >50% en primera vuelta presidencial supera automáticamente el 5%. -/\ntheorem primera_vuelta_implica_supera_valla (votos total : Nat)\n    (h : ganaEnPrimeraVueltaArt111 votos total = true) :\n    superaValla5PctArt20 votos total = true := by\n  unfold ganaEnPrimeraVueltaArt111 at h\n  unfold superaValla5PctArt20\n  have hp : 0 < total ∧ 2 * votos > total := of_decide_eq_true h\n  exact decide_eq_true ⟨hp.1, by omega⟩\n\n-- ============================================================================\n-- Legal CVE Demostrado con Contraejemplo Concreto\n-- ============================================================================\n\n/--\nLEGAL-CVE-2026-0018: Exclusión total en la barrera del 5% por fragmentación multipartidaria\n(Ley N.° 26859, Art. 20°).\nCon 21 listas que obtienen 100 votos válidos cada una (total 2,100 votos válidos = 4.76% c/u):\n- El 100% de los votos válidos emitidos (2,100) se concentra en esas 21 listas.\n- Exactamente 0 listas alcanzan la valla porcentual del 5% nacional (`20 * 100 < 2,100`),\n  dejando un vacío de asignación en el criterio porcentual puro sin regla de respaldo.\n-/\ntheorem cve_loe_art20_paradoja_fragmentacion_5pct :\n    cuantasSuperanVallaArt20 (List.replicate 21 100) 2100 = 0 ∧\n    (List.replicate 21 100).sum = 2100 ∧\n    superaValla5PctArt20 100 2100 = false := by\n  decide\n\nend LexVerify.Audits.LeyElectoral"
+          "lines": 54,
+          "theorem_count": 4,
+          "content": "import LexVerify.Laws.LeyElectoral_26859\n\nnamespace LexVerify.Audits.LeyElectoral\n\nopen LexVerify.Laws.LeyElectoral_26859\n\n-- ============================================================================\n-- Invariantes Positivos Verificados (Ley N.° 26859)\n-- ============================================================================\n\n/-- Toda votación que alcanza >50% en primera vuelta presidencial supera automáticamente el 5%. -/\ntheorem primera_vuelta_implica_supera_valla (votos total : Nat)\n    (h : ganaEnPrimeraVueltaArt111 votos total = true) :\n    superaValla5PctArt20 votos total = true := by\n  unfold ganaEnPrimeraVueltaArt111 at h\n  unfold superaValla5PctArt20\n  have hp : 0 < total ∧ 2 * votos > total := of_decide_eq_true h\n  exact decide_eq_true ⟨hp.1, by omega⟩\n\n-- ============================================================================\n-- Legal CVE Demostrado con Contraejemplo Concreto\n-- ============================================================================\n\n/--\nLEGAL-CVE-2026-0018: Exclusión total en la barrera del 5% por fragmentación multipartidaria\n(Ley N.° 26859, Art. 20°).\nCon 21 listas que obtienen 100 votos válidos cada una (total 2,100 votos válidos = 4.76% c/u):\n- El 100% de los votos válidos emitidos (2,100) se concentra en esas 21 listas.\n- Exactamente 0 listas alcanzan la valla porcentual del 5% nacional (`20 * 100 < 2,100`),\n  dejando un vacío de asignación en el criterio porcentual puro sin regla de respaldo.\n-/\ntheorem cve_loe_art20_paradoja_fragmentacion_5pct :\n    cuantasSuperanVallaArt20 (List.replicate 21 100) 2100 = 0 ∧\n    (List.replicate 21 100).sum = 2100 ∧\n    superaValla5PctArt20 100 2100 = false := by\n  decide\n\n/-- El método D'Hondt asigna exactamente el total de escaños solicitados (Art. 30° LOE). -/\ntheorem dhondt_asigna_total_escanos :\n    (asignarEscanosDHondt [500, 300, 200] 5).sum = 5 ∧\n    asignarEscanosDHondt [500, 300, 200] 5 = [3, 1, 1] := by\n  decide\n\n/--\nAplicar la valla del 5% (Art. 20°) antes de D'Hondt (Art. 30°) transfiere el escaño de una\nlista minoritaria con 4.5% (45 votos de 1,000) directamente a la lista mayoritaria.\n-/\ntheorem valla_5pct_transfiere_escanos_a_lista_mayor :\n    let votos := [500, 250, 205, 45]\n    asignarEscanosDHondt votos 24 = [12, 6, 5, 1] ∧\n    asignarEscanosDHondt (filtrarPorValla5Pct votos) 24 = [13, 6, 5, 0] := by\n  decide\n\nend LexVerify.Audits.LeyElectoral"
         },
         {
           "path": "lean/LexVerify/Core/UIT.lean",
@@ -2918,7 +2918,7 @@
       "stats": {
         "articles": 2,
         "incisos": 4,
-        "theorems": 2,
+        "theorems": 4,
         "cves": 1
       }
     },
@@ -6321,6 +6321,40 @@
         "code": "/--\nLEGAL-CVE-2026-0034: Asimetría temporal del doble (60 vs 30 días hábiles) en el plazo de\ninterposición de la demanda de amparo (Ley N.° 31307, Art. 45°).\nEn el día hábil 31:\n- Un amparo contra resolución judicial o laudo arbitral ya prescribió (`false`).\n- Un amparo ordinario contra acto administrativo sigue vigente (`true`).\n-/\ntheorem cve_ncpc_art45_asimetria_plazo_amparo_60_vs_30 :\n    amparoVigenteEnDiaArt45 true 31 = false ∧\n    amparoVigenteEnDiaArt45 false 31 = true ∧\n    plazoAmparoGeneralHabilesArt45 = 2 * plazoAmparoJudicialHabilesArt45 := by\n  decide"
       },
       "markdown_report": "# LEGAL-CVE-2026-0034: Asimetría temporal 2x (60 vs 30 días hábiles) en la prescripción del amparo (Ley N.° 31307 Art. 45°)\n\n| Campo | Valor |\n| :--- | :--- |\n| **ID** | `LEGAL-CVE-2026-0034` |\n| **Estado** | `verificado` |\n| **Severidad** | Alta (`alta`) |\n| **Categoría** | `error_plazo` |\n| **Norma Oficial** | Ley N.° 31307 (Nuevo Código Procesal Constitucional) |\n| **Fecha de Detección** | `2026-12-23` |\n\n## Artículos Afectados\n\n- Art. 44°\n- Art. 45°\n\n## Invariante Violado\n\nIgualdad de plazo hábil para tutelar derechos fundamentales equivalentes en sede de amparo\n\n## Descripción del Hallazgo\n\nEl artículo 45° otorga 60 días hábiles para demandar amparo frente a actos administrativos o de particulares, pero reduce el plazo exactamente a la mitad (30 días hábiles) cuando el acto lesivo proviene de una resolución judicial firme o laudo arbitral. En el día hábil 31 una demanda sigue vigente y la otra ya prescribió.\n\n## Contraejemplo Verificado\n\n| Parámetro / Resultado | Valor |\n| :--- | :--- |\n| `dia_habil_evaluado` | `31` |\n| `amparo_general_plazo` | `60` |\n| `amparo_general_vigente_dia_31` | `True` |\n| `amparo_judicial_plazo` | `30` |\n| `amparo_judicial_vigente_dia_31` | `False` |\n\n## Prueba Formal en Lean 4\n\n- **Archivo:** `lean/LexVerify/Audits/ProcesalConstitucional_Audit.lean`\n- **Teorema:** `cve_ncpc_art45_asimetria_plazo_amparo_60_vs_30`\n- **Reproducibilidad:**\n\n```bash\ncd lean && lake build LexVerify.Audits.ProcesalConstitucional_Audit\n```\n\n## Recomendación Legislativa\n\nUnificar el plazo del proceso de amparo en 60 días hábiles o habilitar cómputo uniforme desde la notificación fehaciente de agotamiento.\n"
+    },
+    {
+      "cve_id": "LEGAL-CVE-2026-0035",
+      "titulo": "Trampa sistémica Cross-Law de formalización MYPE: salto >28x Nuevo RUS→IGV + tasa EsSalud >20% + 2x indemnización MYPE",
+      "severidad": "critica",
+      "categoria": "descalce_aritmetico",
+      "ley_id": "cross_law",
+      "norma_oficial": "D.L. N.° 937 + D.S. 055-99-EF + Ley N.° 26790 (EsSalud) + D.S. 013-2013-PRODUCE (MYPE)",
+      "articulos_afectados": [
+        "Art. 7° (Nuevo RUS) y Art. 17° (IGV)",
+        "Art. 6° (Ley N.° 26790)",
+        "Art. 5° y Art. 56° (TUO MYPE)"
+      ],
+      "invariante_violado": "Progresividad marginal combinada de tributos y sobrecostos laborales en la formalización MYPE",
+      "descripcion": "Una microempresa que supera simultáneamente los umbrales legales de transición enfrenta un bloqueo triple demostrado formalmente: (1) S/ 1.00 sobre S/ 8,000 dispara >28x la obligación bruta de Nuevo RUS a IGV 18%; (2) un contrato part-time de S/ 500.00 soporta 20.34% de aporte efectivo EsSalud sobre piso RMV (tasa >18% universal para todo sueldo < RMV/2); y (3) cruzar 150 UIT duplica inmediatamente la indemnización por despido de 10 a 20 días/año.",
+      "contraejemplo": {
+        "nrus_8000_vs_8001": "S/ 50.00 -> S/ 1,440.18 (> 28x)",
+        "essalud_part_time_500": "S/ 101.70 (20.34% > 20%)",
+        "mype_indemnizacion_150_uit": "10 -> 20 días/año (2x)"
+      },
+      "archivo_lean": "lean/LexVerify/Audits/CrossLaw_Laboral_Tributario_Audit.lean",
+      "teorema_lean": "cve_crosslaw_trampa_formalizacion_mype_2026",
+      "comando_verificacion": "cd lean && lake build LexVerify.Audits.CrossLaw_Laboral_Tributario_Audit",
+      "fecha_deteccion": "2026-12-23",
+      "estado": "verificado",
+      "recomendacion_legislativa": "Crear una pasarela tributaria-laboral unificada de crecimiento gradual que acople el crédito fiscal presunto con aportes proporcionales a la jornada.",
+      "lean_proof_excerpt": {
+        "file": "lean/LexVerify/Audits/CrossLaw_Laboral_Tributario_Audit.lean",
+        "theorem_name": "cve_crosslaw_trampa_formalizacion_mype_2026",
+        "start_line": 49,
+        "end_line": 60,
+        "code": "/--\nLEGAL-CVE-2026-0035: Trampa sistémica de formalización MYPE al cruzar simultáneamente\ntres regímenes peruanos (D.L. 937 + D.S. 055-99-EF, Ley 26790 EsSalud y D.S. 013-2013-PRODUCE):\n1. Salir del Nuevo RUS por S/ 1.00 (`S/ 8,000 → S/ 8,001`) multiplica `> 28x` la obligación bruta.\n2. Contratar part-time por `S/ 500.00` impone una tasa efectiva EsSalud `> 20%` sobre el salario real.\n3. Cruzar 150 UIT de ventas duplica inmediatamente (`2x`) la indemnización por despido (`10 → 20` días/año).\n-/\ntheorem cve_crosslaw_trampa_formalizacion_mype_2026 :\n    obligacionMensualBrutaCentimos 800100 > 28 * obligacionMensualBrutaCentimos 800000 ∧\n    100 * aporteMensualEsSaludCentimosArt6 50000 113000 > 20 * 50000 ∧\n    indemnizacionDiariaPorAnio .pequenaEmpresa = 2 * indemnizacionDiariaPorAnio .microempresa := by\n  decide"
+      },
+      "markdown_report": "# LEGAL-CVE-2026-0035: Trampa sistémica Cross-Law de formalización MYPE: salto >28x Nuevo RUS→IGV + tasa EsSalud >20% + 2x indemnización MYPE\n\n| Campo | Valor |\n| :--- | :--- |\n| **ID** | `LEGAL-CVE-2026-0035` |\n| **Estado** | `verificado` |\n| **Severidad** | Crítica (`critica`) |\n| **Categoría** | `descalce_aritmetico` |\n| **Norma Oficial** | D.L. N.° 937 + D.S. 055-99-EF + Ley N.° 26790 (EsSalud) + D.S. 013-2013-PRODUCE (MYPE) |\n| **Fecha de Detección** | `2026-12-23` |\n\n## Artículos Afectados\n\n- Art. 7° (Nuevo RUS) y Art. 17° (IGV)\n- Art. 6° (Ley N.° 26790)\n- Art. 5° y Art. 56° (TUO MYPE)\n\n## Invariante Violado\n\nProgresividad marginal combinada de tributos y sobrecostos laborales en la formalización MYPE\n\n## Descripción del Hallazgo\n\nUna microempresa que supera simultáneamente los umbrales legales de transición enfrenta un bloqueo triple demostrado formalmente: (1) S/ 1.00 sobre S/ 8,000 dispara >28x la obligación bruta de Nuevo RUS a IGV 18%; (2) un contrato part-time de S/ 500.00 soporta 20.34% de aporte efectivo EsSalud sobre piso RMV (tasa >18% universal para todo sueldo < RMV/2); y (3) cruzar 150 UIT duplica inmediatamente la indemnización por despido de 10 a 20 días/año.\n\n## Contraejemplo Verificado\n\n| Parámetro / Resultado | Valor |\n| :--- | :--- |\n| `nrus_8000_vs_8001` | `S/ 50.00 -> S/ 1,440.18 (> 28x)` |\n| `essalud_part_time_500` | `S/ 101.70 (20.34% > 20%)` |\n| `mype_indemnizacion_150_uit` | `10 -> 20 días/año (2x)` |\n\n## Prueba Formal en Lean 4\n\n- **Archivo:** `lean/LexVerify/Audits/CrossLaw_Laboral_Tributario_Audit.lean`\n- **Teorema:** `cve_crosslaw_trampa_formalizacion_mype_2026`\n- **Reproducibilidad:**\n\n```bash\ncd lean && lake build LexVerify.Audits.CrossLaw_Laboral_Tributario_Audit\n```\n\n## Recomendación Legislativa\n\nCrear una pasarela tributaria-laboral unificada de crecimiento gradual que acople el crédito fiscal presunto con aportes proporcionales a la jornada.\n"
     }
   ],
   "amendments": [

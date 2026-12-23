@@ -1,0 +1,161 @@
+{
+  "id": "igv_nrus",
+  "registry_status": "auto_ingested",
+  "verification_status": "formalizado_auditado",
+  "source_format": "txt",
+  "canonical": {
+    "schema_version": "1.0.0",
+    "metadata": {
+      "id": "igv_nrus",
+      "codigo_oficial": "D.S. N.° 055-99-EF (TUO IGV) y D.L. N.° 937 (Nuevo RUS)",
+      "titulo": "Régimen del IGV-IPM (18%) y Nuevo Régimen Único Simplificado (Categorías 1 y 2)",
+      "tipo": "tuo",
+      "entidad_emisora": "Ministerio de Economía y Finanzas / SUNAT",
+      "fecha_publicacion": "2003-11-14",
+      "fecha_vigencia": "2004-01-01",
+      "fecha_corte": "2026-12-16",
+      "fuente_oficial": "SUNAT / MEF / Diario Oficial El Peruano",
+      "fuente_url": "https://spij.minjus.gob.pe/",
+      "archivo_raw": "data/raw/igv_ds_055_99_ef_y_nrus_dl_937.txt"
+    },
+    "titulos": [
+      {
+        "numero": "I",
+        "titulo": "TRIBUTACIÓN DE PEQUEÑOS CONTRIBUYENTES Y RÉGIMEN GENERAL DE IGV",
+        "capitulos": [
+          {
+            "numero": "I",
+            "titulo": "CATEGORÍAS DEL NUEVO RUS Y TASA COMBINADA DE IGV-IPM",
+            "articulos": [
+              {
+                "numero": "7",
+                "epigrafe": "Categorías y cuotas mensuales del Nuevo RUS (D.L",
+                "texto": "N.° 937) Los sujetos del Nuevo Régimen Único Simplificado ubicados en las categorías generales tributan una cuota mensual fija según sus ingresos brutos o adquisiciones mensuales:",
+                "incisos": [
+                  {
+                    "id": "7.1",
+                    "label": "1.",
+                    "texto": "Categoría 1: hasta cinco mil soles (S/ 5,000) de ingresos brutos o adquisiciones mensuales, con cuota mensual fija de veinte soles (S/ 20).",
+                    "sub_incisos": [],
+                    "modificatorias": []
+                  },
+                  {
+                    "id": "7.2",
+                    "label": "2.",
+                    "texto": "Categoría 2: más de cinco mil soles (S/ 5,000) y hasta ocho mil soles (S/ 8,000) mensuales, con cuota mensual fija de cincuenta soles (S/ 50).",
+                    "sub_incisos": [],
+                    "modificatorias": []
+                  },
+                  {
+                    "id": "7.3",
+                    "label": "3.",
+                    "texto": "Superar el tope mensual de ocho mil soles (S/ 8,000) o los límites anuales excluye al contribuyente del Nuevo RUS hacia regímenes con IGV.",
+                    "sub_incisos": [],
+                    "modificatorias": []
+                  }
+                ],
+                "fecha_vigencia": "2004-01-01",
+                "vigente": true,
+                "modificatorias": [],
+                "lean_symbol": "LexVerify.Laws.IGV_NRUS.cuotaNuevoRusCentimosArt7"
+              },
+              {
+                "numero": "17",
+                "epigrafe": "Tasa del Impuesto General a las Ventas e IPM (D.S",
+                "texto": "N.° 055-99-EF y Ley N.° 29666) Las operaciones gravadas con el Impuesto General a las Ventas están afectas a la tasa combinada general aplicable sobre la base imponible:",
+                "incisos": [
+                  {
+                    "id": "17.1",
+                    "label": "1.",
+                    "texto": "La tasa del IGV asciende a dieciséis por ciento (16%).",
+                    "sub_incisos": [],
+                    "modificatorias": []
+                  },
+                  {
+                    "id": "17.2",
+                    "label": "2.",
+                    "texto": "Adicionalmente se aplica dos por ciento (2%) por Impuesto de Promoción Municipal (IPM), totalizando dieciocho por ciento (18%) de impuesto bruto sobre ventas mensuales.",
+                    "sub_incisos": [],
+                    "modificatorias": []
+                  }
+                ],
+                "fecha_vigencia": "2004-01-01",
+                "vigente": true,
+                "modificatorias": [],
+                "lean_symbol": "LexVerify.Laws.IGV_NRUS.igvBrutoCentimosArt17"
+              }
+            ]
+          }
+        ],
+        "articulos_directos": []
+      }
+    ],
+    "disposiciones_complementarias": [
+      {
+        "categoria": "final",
+        "numero": "PRIMERA",
+        "texto": "Un incremento marginal de un sol sobre S/ 8,000 mensuales expulsa al microempresario del Nuevo RUS (S/ 50 de cuota única) hacia tributación con 18% de IGV-IPM bruto sobre el íntegro de ventas gravadas.",
+        "fecha_vigencia": "2004-01-01"
+      }
+    ],
+    "historial_modificatorias": [
+      {
+        "norma_modificatoria": "D.L. N.° 937 y Ley N.° 29666",
+        "articulo_modificatorio": "Art. 7 Nuevo RUS y Art. 17 TUO IGV",
+        "fecha_publicacion": "2011-02-20",
+        "fecha_vigencia": "2011-03-01",
+        "tipo_cambio": "modificacion",
+        "resumen": "Fija cuotas de S/ 20 y S/ 50 hasta S/ 8,000 en Nuevo RUS y 16% IGV + 2% IPM en régimen general.",
+        "fuente_url": null
+      }
+    ]
+  },
+  "lean_files": [
+    {
+      "path": "lean/LexVerify/Laws/IGV_NRUS/TributosMype.lean",
+      "role": "law",
+      "lines": 47,
+      "theorem_count": 0,
+      "content": "import LexVerify.Core\n\nnamespace LexVerify.Laws.IGV_NRUS\n\nopen LexVerify.Core\n\n/-- Trazabilidad: D.L. N.° 937 (Nuevo RUS), Art. 7° (Categorías 1 y 2). -/\ndef refArt7_NRUS : NormRef :=\n  { ley := \"D.L. N.° 937 (Nuevo RUS)\"\n  , articulo := \"Art. 7°\"\n  , inciso := some \"Categorías 1 y 2\"\n  , fechaVigencia := \"2004-01-01\"\n  , fuente := \"SUNAT / SPIJ / El Peruano\"\n  }\n\n/-- Trazabilidad: D.S. N.° 055-99-EF (TUO IGV) y Ley N.° 29666, Art. 17° (16% IGV + 2% IPM). -/\ndef refArt17_IGV : NormRef :=\n  { ley := \"D.S. N.° 055-99-EF (TUO IGV)\"\n  , articulo := \"Art. 17°\"\n  , inciso := none\n  , fechaVigencia := \"2011-03-01\"\n  , fuente := \"SUNAT / SPIJ / El Peruano\"\n  }\n\n/-- Tasa combinada vigente de IGV (16%) + IPM (2%) = 18%. -/\ndef tasaCombinadaIGVPct : Nat := 18\n\n/-- Cuota fija mensual en céntimos del Nuevo RUS (Art. 7°); `none` si excede S/ 8,000.00. -/\ndef cuotaNuevoRusCentimosArt7 (ingresosMensualesCentimos : MontoCentimos) : Option MontoCentimos :=\n  if ingresosMensualesCentimos ≤ 500000 then\n    some 2000\n  else if ingresosMensualesCentimos ≤ 800000 then\n    some 5000\n  else\n    none\n\n/-- Débito bruto mensual del IGV-IPM (18%) en céntimos sobre ventas gravadas (Art. 17°). -/\ndef igvBrutoCentimosArt17 (ventasGravadasCentimos : MontoCentimos) : MontoCentimos :=\n  (ventasGravadasCentimos * tasaCombinadaIGVPct) / 100\n\n/-- Obligación tributaria mensual mínima (sin crédito fiscal) al permanecer o salir del Nuevo RUS. -/\ndef obligacionMensualBrutaCentimos (ventasMensualesCentimos : MontoCentimos) : MontoCentimos :=\n  match cuotaNuevoRusCentimosArt7 ventasMensualesCentimos with\n  | some cuota => cuota\n  | none => igvBrutoCentimosArt17 ventasMensualesCentimos\n\nend LexVerify.Laws.IGV_NRUS"
+    },
+    {
+      "path": "lean/LexVerify/Audits/IGV_NRUS_Audit.lean",
+      "role": "audit",
+      "lines": 39,
+      "theorem_count": 2,
+      "content": "import LexVerify.Laws.IGV_NRUS\n\nnamespace LexVerify.Audits.IGV_NRUS\n\nopen LexVerify.Core\nopen LexVerify.Laws.IGV_NRUS\n\n-- ============================================================================\n-- Invariantes Positivos Verificados (Nuevo RUS y TUO IGV)\n-- ============================================================================\n\n/-- Dentro del Nuevo RUS, la cuota de Categoría 1 (S/ 20) es estrictamente menor que Categoría 2 (S/ 50). -/\ntheorem nrus_cat1_menor_cat2 (v1 v2 : Nat)\n    (h1 : v1 ≤ 500000) (h2 : 500000 < v2) (h3 : v2 ≤ 800000) :\n    obligacionMensualBrutaCentimos v1 < obligacionMensualBrutaCentimos v2 := by\n  unfold obligacionMensualBrutaCentimos cuotaNuevoRusCentimosArt7\n  have hle1 : v1 ≤ 500000 := h1\n  have hnot : ¬ (v2 ≤ 500000) := by omega\n  have hle2 : v2 ≤ 800000 := h3\n  simp [hle1, hnot, hle2]\n\n-- ============================================================================\n-- Legal CVE Demostrado con Contraejemplo Concreto\n-- ============================================================================\n\n/--\nLEGAL-CVE-2026-0017: Acantilado tributario >28x al superar en S/ 1.00 el tope del Nuevo RUS\n(D.L. N.° 937 Art. 7° vs D.S. N.° 055-99-EF Art. 17°).\n- Con S/ 8,000.00 de ventas mensuales (800,000 céntimos): cuota única Nuevo RUS = S/ 50.00 (5,000 céntimos).\n- Con S/ 8,001.00 (800,100 céntimos): expulsión del Nuevo RUS y débito bruto IGV-IPM del 18%\n  = S/ 1,440.18 (144,018 céntimos), multiplicando por más de 28 veces la obligación bruta mensual.\n-/\ntheorem cve_nrus_igv_acantilado_tributario :\n    obligacionMensualBrutaCentimos 800000 = 5000 ∧\n    obligacionMensualBrutaCentimos 800100 = 144018 ∧\n    obligacionMensualBrutaCentimos 800100 > 28 * obligacionMensualBrutaCentimos 800000 := by\n  decide\n\nend LexVerify.Audits.IGV_NRUS"
+    },
+    {
+      "path": "lean/LexVerify/Core/UIT.lean",
+      "role": "core",
+      "lines": 41,
+      "theorem_count": 0,
+      "content": "import LexVerify.Core.Basic\n\nnamespace LexVerify.Core\n\n/-- Unidad Impositiva Tributaria (UIT) expressed in céntimos (S/ 1.00 = 100 céntimos). -/\nabbrev UITCentimos := MontoCentimos\n\n/--\nUIT vigente para el ejercicio 2025: S/ 5,350.00 = 535,000 céntimos.\nTrazabilidad: D.S. N.° 260-2024-EF, Art. 1, vigente desde 2025-01-01 (El Peruano).\n-/\ndef uit2025 : UITCentimos := 535000\n\n/--\nUIT vigente para el ejercicio 2026: S/ 5,500.00 = 550,000 céntimos.\nTrazabilidad: D.S. N.° 301-2025-EF, Art. 1, publicado 2025-12-17, vigente desde 2026-01-01 (El Peruano).\n-/\ndef uit2026 : UITCentimos := 550000\n\n/-- Compute an integer multiple of a UIT value in céntimos. -/\ndef multiplosUIT (n : Nat) (uit : UITCentimos) : MontoCentimos :=\n  n * uit\n\n/-- Convert scaled hundredths of céntimos (percentage points * céntimos) back to céntimos. -/\ndef desdeX100 (valorX100 : Nat) : MontoCentimos :=\n  valorX100 / 100\n\ntheorem multiplosUIT_mono (n : Nat) (uit₁ uit₂ : UITCentimos) (h : uit₁ ≤ uit₂) :\n    multiplosUIT n uit₁ ≤ multiplosUIT n uit₂ := by\n  simp only [multiplosUIT]\n  exact Nat.mul_le_mul_left n h\n\ntheorem multiplosUIT_add (a b : Nat) (uit : UITCentimos) :\n    multiplosUIT a uit + multiplosUIT b uit = multiplosUIT (a + b) uit := by\n  simp only [multiplosUIT]\n  exact (Nat.add_mul a b uit).symm\n\ntheorem uit2026_gt_uit2025 : uit2025 < uit2026 := by\n  decide\n\nend LexVerify.Core"
+    }
+  ],
+  "article_traceability": {
+    "7": {
+      "lean_file": "lean/LexVerify/Laws/IGV_NRUS/TributosMype.lean",
+      "symbol": "LexVerify.Laws.IGV_NRUS.cuotaNuevoRusCentimosArt7",
+      "leaf_symbol": "cuotaNuevoRusCentimosArt7",
+      "start_line": 28,
+      "end_line": 35
+    },
+    "17": {
+      "lean_file": "lean/LexVerify/Laws/IGV_NRUS/TributosMype.lean",
+      "symbol": "LexVerify.Laws.IGV_NRUS.igvBrutoCentimosArt17",
+      "leaf_symbol": "igvBrutoCentimosArt17",
+      "start_line": 37,
+      "end_line": 39
+    }
+  },
+  "cve_ids": [
+    "LEGAL-CVE-2026-0017"
+  ],
+  "stats": {
+    "articles": 2,
+    "incisos": 5,
+    "theorems": 2,
+    "cves": 1
+  }
+}

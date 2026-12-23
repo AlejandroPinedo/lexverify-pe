@@ -1,0 +1,189 @@
+{
+  "id": "codigo_tributario",
+  "registry_status": "auto_ingested",
+  "verification_status": "formalizado_auditado",
+  "source_format": "txt",
+  "canonical": {
+    "schema_version": "1.0.0",
+    "metadata": {
+      "id": "codigo_tributario",
+      "codigo_oficial": "D.S. N.° 133-2013-EF (TUO del Código Tributario)",
+      "titulo": "Texto Único Ordenado del Código Tributario",
+      "tipo": "tuo",
+      "entidad_emisora": "Ministerio de Economía y Finanzas",
+      "fecha_publicacion": "2013-06-22",
+      "fecha_vigencia": "2013-06-23",
+      "fecha_corte": "2026-12-16",
+      "fuente_oficial": "SUNAT / MEF / Diario Oficial El Peruano",
+      "fuente_url": "https://www.sunat.gob.pe/legislacion/codigo/",
+      "archivo_raw": "data/raw/codigo_tributario_ds_133_2013_ef.txt"
+    },
+    "titulos": [
+      {
+        "numero": "I",
+        "titulo": "LA OBLIGACIÓN TRIBUTARIA",
+        "capitulos": [
+          {
+            "numero": "IV",
+            "titulo": "Prescripción",
+            "articulos": [
+              {
+                "numero": "43",
+                "epigrafe": "Plazos de prescripción",
+                "texto": "La acción de la Administración Tributaria para determinar la obligación tributaria, así como la acción para exigir su pago y aplicar sanciones prescribe a los cuatro (4) años, y a los seis (6) años para quienes no hayan presentado la declaración respectiva. Dichas acciones prescriben a los diez (10) años cuando el Agente de retención o percepción no ha pagado el tributo retenido o percibido.",
+                "incisos": [
+                  {
+                    "id": "43.1",
+                    "label": "1.",
+                    "texto": "Cuatro (4) años para determinar la obligación tributaria, exigir su pago y aplicar sanciones respecto de contribuyentes que presentaron la declaración respectiva.",
+                    "sub_incisos": [],
+                    "modificatorias": []
+                  },
+                  {
+                    "id": "43.2",
+                    "label": "2.",
+                    "texto": "Seis (6) años para determinar la obligación tributaria, exigir su pago y aplicar sanciones respecto de quienes no hayan presentado la declaración respectiva.",
+                    "sub_incisos": [],
+                    "modificatorias": []
+                  },
+                  {
+                    "id": "43.3",
+                    "label": "3.",
+                    "texto": "Diez (10) años cuando el agente de retención o percepción no ha pagado el tributo retenido o percibido.",
+                    "sub_incisos": [],
+                    "modificatorias": []
+                  },
+                  {
+                    "id": "43.4",
+                    "label": "4.",
+                    "texto": "Cuatro (4) años para la acción del contribuyente para solicitar o efectuar la compensación, así como para solicitar la devolución de pagos indebidos o en exceso.",
+                    "sub_incisos": [],
+                    "modificatorias": []
+                  }
+                ],
+                "fecha_vigencia": "2013-06-23",
+                "vigente": true,
+                "modificatorias": [],
+                "lean_symbol": "LexVerify.Laws.CodigoTributario.plazoPrescripcionSunatAnios"
+              }
+            ]
+          }
+        ],
+        "articulos_directos": []
+      },
+      {
+        "numero": "III",
+        "titulo": "PROCEDIMIENTO CONTENCIOSO TRIBUTARIO",
+        "capitulos": [
+          {
+            "numero": "II",
+            "titulo": "Reclamación",
+            "articulos": [
+              {
+                "numero": "137",
+                "epigrafe": "Requisitos de admisibilidad",
+                "texto": "La reclamación se iniciará de acuerdo a los requisitos y condiciones siguientes: tratándose de Resoluciones de Determinación, Resoluciones de Multa u otros actos reclamables, deberá presentarse en el término improrrogable de veinte (20) días hábiles computados desde el día hábil siguiente a aquél en que se notificó el acto o resolución recurrida.",
+                "incisos": [],
+                "fecha_vigencia": "2013-06-23",
+                "vigente": true,
+                "modificatorias": [],
+                "lean_symbol": "LexVerify.Laws.CodigoTributario.plazoReclamacionHabiles"
+              }
+            ]
+          },
+          {
+            "numero": "III",
+            "titulo": "Apelación y Queja",
+            "articulos": [
+              {
+                "numero": "146",
+                "epigrafe": "Requisitos de la apelación",
+                "texto": "La apelación de la resolución ante el Tribunal Fiscal deberá formularse dentro de los quince (15) días hábiles siguientes a aquél en que se efectuó su notificación. La Administración Tributaria notificará al apelante para que dentro del término de quince (15) días hábiles subsane las omisiones que pudieran existir cuando el recurso de apelación no cumpla con los requisitos para su admisión a trámite.",
+                "incisos": [],
+                "fecha_vigencia": "2013-06-23",
+                "vigente": true,
+                "modificatorias": [],
+                "lean_symbol": "LexVerify.Laws.CodigoTributario.plazoApelacionTFHabiles"
+              }
+            ]
+          }
+        ],
+        "articulos_directos": []
+      }
+    ],
+    "disposiciones_complementarias": [
+      {
+        "categoria": "final",
+        "numero": "PRIMERA",
+        "texto": "En lo no previsto expresamente en el presente Código Tributario o en otras normas tributarias, podrán aplicarse supletoriamente los principios del Derecho Tributario y, en su defecto, los principios generales del Derecho Administrativo.",
+        "fecha_vigencia": "2013-06-23"
+      }
+    ],
+    "historial_modificatorias": [
+      {
+        "norma_modificatoria": "Decreto Supremo N.° 133-2013-EF",
+        "articulo_modificatorio": "Texto íntegro TUO",
+        "fecha_publicacion": "2013-06-22",
+        "fecha_vigencia": "2013-06-23",
+        "tipo_cambio": "creacion",
+        "resumen": "Aprueba el Texto Único Ordenado del Código Tributario.",
+        "fuente_url": null
+      }
+    ]
+  },
+  "lean_files": [
+    {
+      "path": "lean/LexVerify/Laws/CodigoTributario/PrescripcionYRecursos.lean",
+      "role": "law",
+      "lines": 70,
+      "theorem_count": 0,
+      "content": "import LexVerify.Core\n\nnamespace LexVerify.Laws.CodigoTributario\n\nopen LexVerify.Core\n\n/-- Trazabilidad: D.S. N.° 133-2013-EF (TUO Código Tributario), Art. 43°. -/\ndef refArt43_CT : NormRef :=\n  { ley := \"D.S. N.° 133-2013-EF (TUO Código Tributario)\"\n  , articulo := \"Art. 43°\"\n  , inciso := some \"1 - 4\"\n  , fechaVigencia := \"2013-06-23\"\n  , fuente := \"SUNAT / MEF / El Peruano\"\n  }\n\n/-- Trazabilidad: D.S. N.° 133-2013-EF (TUO Código Tributario), Art. 137°. -/\ndef refArt137_CT : NormRef :=\n  { ley := \"D.S. N.° 133-2013-EF (TUO Código Tributario)\"\n  , articulo := \"Art. 137°\"\n  , inciso := none\n  , fechaVigencia := \"2013-06-23\"\n  , fuente := \"SUNAT / MEF / El Peruano\"\n  }\n\n/-- Trazabilidad: D.S. N.° 133-2013-EF (TUO Código Tributario), Art. 146°. -/\ndef refArt146_CT : NormRef :=\n  { ley := \"D.S. N.° 133-2013-EF (TUO Código Tributario)\"\n  , articulo := \"Art. 146°\"\n  , inciso := none\n  , fechaVigencia := \"2013-06-23\"\n  , fuente := \"SUNAT / MEF / El Peruano\"\n  }\n\n/--\nPlazo de prescripción (en años) de la acción de la Administración Tributaria\npara determinar, exigir pago y aplicar sanciones (Art. 43° inc. 1-3).\nTrazabilidad: ley = D.S. N.° 133-2013-EF, articulo = Art. 43°, inciso = 1 - 3,\nfecha_vigencia = 2013-06-23, fuente = SUNAT / El Peruano.\n-/\ndef plazoPrescripcionSunatAnios (presentoDeclaracion esAgenteRetencionNoPago : Bool) : Nat :=\n  if esAgenteRetencionNoPago then 10\n  else if presentoDeclaracion then 4\n  else 6\n\n/--\nPlazo de prescripción (en años) del contribuyente para solicitar compensación o devolución.\nTrazabilidad: ley = D.S. N.° 133-2013-EF, articulo = Art. 43°, inciso = 4,\nfecha_vigencia = 2013-06-23, fuente = SUNAT / El Peruano.\n-/\ndef plazoPrescripcionDevolucionAnios : Nat := 4\n\n/--\nPlazo improrrogable para interponer recurso de reclamación tributaria: 20 días hábiles.\nTrazabilidad: ley = D.S. N.° 133-2013-EF, articulo = Art. 137°, inciso = none,\nfecha_vigencia = 2013-06-23, fuente = SUNAT / El Peruano.\n-/\ndef plazoReclamacionHabiles : Nat := 20\n\n/--\nPlazo para formular apelación ante el Tribunal Fiscal y subsanar omisiones: 15 días hábiles.\nTrazabilidad: ley = D.S. N.° 133-2013-EF, articulo = Art. 146°, inciso = none,\nfecha_vigencia = 2013-06-23, fuente = SUNAT / El Peruano.\n-/\ndef plazoApelacionTFHabiles : Nat := 15\n\n/-- Verdadero si el número de años transcurridos supera el plazo legal de prescripción. -/\ndef prescritoEnAnio (aniosTranscurridos plazoAnios : Nat) : Bool :=\n  decide (plazoAnios < aniosTranscurridos)\n\nend LexVerify.Laws.CodigoTributario"
+    },
+    {
+      "path": "lean/LexVerify/Audits/CodigoTributario_Audit.lean",
+      "role": "audit",
+      "lines": 45,
+      "theorem_count": 4,
+      "content": "import LexVerify.Laws.CodigoTributario\n\nnamespace LexVerify.Audits.CodigoTributario\n\nopen LexVerify.Laws.CodigoTributario\n\n-- ============================================================================\n-- Invariantes Positivos Verificados (TUO Código Tributario - D.S. 133-2013-EF)\n-- ============================================================================\n\n/-- Todos los plazos de prescripción del Art. 43° se encuentran entre 4 y 10 años. -/\ntheorem prescripcion_art43_acotada (decl agente : Bool) :\n    4 ≤ plazoPrescripcionSunatAnios decl agente ∧\n    plazoPrescripcionSunatAnios decl agente ≤ 10 := by\n  cases decl <;> cases agente <;> decide\n\n/-- Jerarquía de prescripción SUNAT: con DDJJ (4) < sin DDJJ (6) < agente retenedor (10). -/\ntheorem prescripcion_art43_jerarquia :\n    plazoPrescripcionSunatAnios true false < plazoPrescripcionSunatAnios false false ∧\n    plazoPrescripcionSunatAnios false false < plazoPrescripcionSunatAnios true true := by\n  decide\n\n/-- El plazo de reclamación (20 días hábiles, Art. 137°) es mayor que el de apelación (15, Art. 146°). -/\ntheorem reclamacion_mayor_que_apelacion :\n    plazoApelacionTFHabiles < plazoReclamacionHabiles := by\n  decide\n\n-- ============================================================================\n-- Legal CVE Demostrado con Contraejemplo Concreto\n-- ============================================================================\n\n/--\nLEGAL-CVE-2026-0008: Asimetría estructural de prescripción en el Art. 43°.\nAl año 5, la acción del contribuyente para solicitar devolución o compensación\nde pagos indebidos o en exceso (4 años, inc. 4) ya prescribió, mientras la\nAdministración Tributaria conserva facultad vigente de cobro y sanción en los\nsupuestos de 6 años (sin declaración, inc. 2) y 10 años (retención no pagada, inc. 3).\n-/\ntheorem cve_ct_art43_asimetria_prescripcion :\n    prescritoEnAnio 5 plazoPrescripcionDevolucionAnios = true ∧\n    prescritoEnAnio 5 (plazoPrescripcionSunatAnios false false) = false ∧\n    prescritoEnAnio 5 (plazoPrescripcionSunatAnios true true) = false := by\n  decide\n\nend LexVerify.Audits.CodigoTributario"
+    },
+    {
+      "path": "lean/LexVerify/Core/Plazos.lean",
+      "role": "core",
+      "lines": 55,
+      "theorem_count": 0,
+      "content": "namespace LexVerify.Core\n\n/-- Distinguishes business-day deadlines from calendar-day deadlines. -/\ninductive UnidadPlazo where\n  | diasHabiles\n  | diasCalendario\n  deriving Repr, DecidableEq\n\n/-- True iff `diasTranscurridos` strictly exceeds the statutory deadline `plazo`. -/\ndef plazoVencido (diasTranscurridos plazo : Nat) : Bool :=\n  decide (plazo < diasTranscurridos)\n\n/-- Weekly business-day predicate (`dia % 7 < 5` for Mon–Fri) excluding holidays in `feriados`. -/\ndef esDiaHabilSemanal (feriados : List Nat) (dia : Nat) : Bool :=\n  decide (dia % 7 < 5) && !feriados.contains dia\n\n/--\nAdvance `dia` up to `maxSalto` steps until `esHabil` holds.\nModels automatic extension of an inhabil deadline to the next business day.\n-/\ndef prorrogarSiInhabil (esHabil : Nat → Bool) (dia : Nat) : Nat → Nat\n  | 0 => dia\n  | maxSalto + 1 =>\n      if esHabil dia then dia\n      else prorrogarSiInhabil esHabil (dia + 1) maxSalto\n\ntheorem plazoVencido_mono (d₁ d₂ plazo : Nat) (h : d₁ ≤ d₂) :\n    plazoVencido d₁ plazo = true → plazoVencido d₂ plazo = true := by\n  simp only [plazoVencido, decide_eq_true_eq]\n  omega\n\ntheorem plazo_no_vencido_en_limite (plazo : Nat) :\n    plazoVencido plazo plazo = false := by\n  simp [plazoVencido]\n\ntheorem plazo_vencido_dia_siguiente (plazo : Nat) :\n    plazoVencido (plazo + 1) plazo = true := by\n  simp [plazoVencido]\n\ntheorem prorrogarSiInhabil_ge (esHabil : Nat → Bool) (dia maxSalto : Nat) :\n    dia ≤ prorrogarSiInhabil esHabil dia maxSalto := by\n  induction maxSalto generalizing dia with\n  | zero => simp [prorrogarSiInhabil]\n  | succ k ih =>\n      simp only [prorrogarSiInhabil]\n      split\n      · exact Nat.le_refl dia\n      · exact Nat.le_trans (Nat.le_succ dia) (ih (dia + 1))\n\ntheorem prorrogarSiInhabil_id_si_habil (esHabil : Nat → Bool) (dia maxSalto : Nat)\n    (h : esHabil dia = true) :\n    prorrogarSiInhabil esHabil dia (maxSalto + 1) = dia := by\n  simp [prorrogarSiInhabil, h]\n\nend LexVerify.Core"
+    }
+  ],
+  "article_traceability": {
+    "43": {
+      "lean_file": "lean/LexVerify/Laws/CodigoTributario/PrescripcionYRecursos.lean",
+      "symbol": "LexVerify.Laws.CodigoTributario.plazoPrescripcionSunatAnios",
+      "leaf_symbol": "plazoPrescripcionSunatAnios",
+      "start_line": 34,
+      "end_line": 43
+    },
+    "137": {
+      "lean_file": "lean/LexVerify/Laws/CodigoTributario/PrescripcionYRecursos.lean",
+      "symbol": "LexVerify.Laws.CodigoTributario.plazoReclamacionHabiles",
+      "leaf_symbol": "plazoReclamacionHabiles",
+      "start_line": 52,
+      "end_line": 57
+    },
+    "146": {
+      "lean_file": "lean/LexVerify/Laws/CodigoTributario/PrescripcionYRecursos.lean",
+      "symbol": "LexVerify.Laws.CodigoTributario.plazoApelacionTFHabiles",
+      "leaf_symbol": "plazoApelacionTFHabiles",
+      "start_line": 59,
+      "end_line": 64
+    }
+  },
+  "cve_ids": [
+    "LEGAL-CVE-2026-0008"
+  ],
+  "stats": {
+    "articles": 3,
+    "incisos": 4,
+    "theorems": 4,
+    "cves": 1
+  }
+}

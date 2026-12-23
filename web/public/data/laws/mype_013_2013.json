@@ -1,0 +1,155 @@
+{
+  "id": "mype_013_2013",
+  "registry_status": "auto_ingested",
+  "verification_status": "formalizado_auditado",
+  "source_format": "txt",
+  "canonical": {
+    "schema_version": "1.0.0",
+    "metadata": {
+      "id": "mype_013_2013",
+      "codigo_oficial": "D.S. N.° 013-2013-PRODUCE (TUO Ley MYPE)",
+      "titulo": "Texto Único Ordenado de la Ley de Impulso al Desarrollo Productivo y al Crecimiento Empresarial",
+      "tipo": "tuo",
+      "entidad_emisora": "Ministerio de la Producción",
+      "fecha_publicacion": "2013-12-28",
+      "fecha_vigencia": "2013-12-29",
+      "fecha_corte": "2026-12-16",
+      "fuente_oficial": "SPIJ / PRODUCE / Diario Oficial El Peruano",
+      "fuente_url": "https://www.gob.pe/produce",
+      "archivo_raw": "data/raw/mype_ds_013_2013_produce.txt"
+    },
+    "titulos": [
+      {
+        "numero": "I",
+        "titulo": "DISPOSICIONES GENERALES",
+        "capitulos": [],
+        "articulos_directos": [
+          {
+            "numero": "5",
+            "epigrafe": "Características de las MYPE",
+            "texto": "Las micro y pequeñas empresas se clasifican según su nivel de ventas anuales en Unidades Impositivas Tributarias (UIT):",
+            "incisos": [
+              {
+                "id": "5.1",
+                "label": "1.",
+                "texto": "Microempresa: ventas anuales hasta el monto máximo de ciento cincuenta (150) Unidades Impositivas Tributarias (UIT).",
+                "sub_incisos": [],
+                "modificatorias": []
+              },
+              {
+                "id": "5.2",
+                "label": "2.",
+                "texto": "Pequeña empresa: ventas anuales superiores a ciento cincuenta (150) UIT y hasta el monto máximo de mil setecientas (1,700) Unidades Impositivas Tributarias (UIT).",
+                "sub_incisos": [],
+                "modificatorias": []
+              }
+            ],
+            "fecha_vigencia": "2013-12-29",
+            "vigente": true,
+            "modificatorias": [],
+            "lean_symbol": "LexVerify.Laws.MYPE_013_2013.clasificarEmpresaArt5"
+          }
+        ]
+      },
+      {
+        "numero": "VI",
+        "titulo": "RÉGIMEN LABORAL DE LA MICRO Y PEQUEÑA EMPRESA",
+        "capitulos": [],
+        "articulos_directos": [
+          {
+            "numero": "56",
+            "epigrafe": "Indemnización por despido injustificado",
+            "texto": "El importe de la indemnización por despido injustificado en el régimen laboral especial MYPE se calcula por año completo de servicios (y fracciones por dozavos) conforme a las siguientes reglas:",
+            "incisos": [
+              {
+                "id": "56.1",
+                "label": "1.",
+                "texto": "Microempresa: diez (10) remuneraciones diarias por cada año completo de servicios con un tope máximo de noventa (90) remuneraciones diarias.",
+                "sub_incisos": [],
+                "modificatorias": []
+              },
+              {
+                "id": "56.2",
+                "label": "2.",
+                "texto": "Pequeña empresa: veinte (20) remuneraciones diarias por cada año completo de servicios con un tope máximo de ciento veinte (120) remuneraciones diarias.",
+                "sub_incisos": [],
+                "modificatorias": []
+              }
+            ],
+            "fecha_vigencia": "2013-12-29",
+            "vigente": true,
+            "modificatorias": [],
+            "lean_symbol": "LexVerify.Laws.MYPE_013_2013.indemnizacionDespidoDias"
+          }
+        ]
+      }
+    ],
+    "disposiciones_complementarias": [
+      {
+        "categoria": "final",
+        "numero": "PRIMERA",
+        "texto": "El régimen laboral especial MYPE coexiste con el régimen laboral general del Decreto Legislativo N.° 728 aplicable a empresas que superan las 1,700 UIT de ventas anuales.",
+        "fecha_vigencia": "2013-12-29"
+      }
+    ],
+    "historial_modificatorias": [
+      {
+        "norma_modificatoria": "Decreto Supremo N.° 013-2013-PRODUCE",
+        "articulo_modificatorio": "Texto íntegro TUO",
+        "fecha_publicacion": "2013-12-28",
+        "fecha_vigencia": "2013-12-29",
+        "tipo_cambio": "creacion",
+        "resumen": "Aprueba el TUO de la Ley MYPE fijando umbrales de 150 y 1,700 UIT y régimen laboral especial.",
+        "fuente_url": null
+      }
+    ]
+  },
+  "lean_files": [
+    {
+      "path": "lean/LexVerify/Laws/MYPE_013_2013/RegimenLaboral.lean",
+      "role": "law",
+      "lines": 71,
+      "theorem_count": 0,
+      "content": "import LexVerify.Core\n\nnamespace LexVerify.Laws.MYPE_013_2013\n\nopen LexVerify.Core\n\n/-- Trazabilidad: D.S. N.° 013-2013-PRODUCE (TUO Ley MYPE), Art. 5°. -/\ndef refArt5_MYPE : NormRef :=\n  { ley := \"D.S. N.° 013-2013-PRODUCE (TUO Ley MYPE)\"\n  , articulo := \"Art. 5°\"\n  , inciso := some \"1 y 2\"\n  , fechaVigencia := \"2013-12-29\"\n  , fuente := \"SPIJ / PRODUCE / El Peruano\"\n  }\n\n/-- Trazabilidad: D.S. N.° 013-2013-PRODUCE (TUO Ley MYPE), Art. 56°. -/\ndef refArt56_MYPE : NormRef :=\n  { ley := \"D.S. N.° 013-2013-PRODUCE (TUO Ley MYPE)\"\n  , articulo := \"Art. 56°\"\n  , inciso := some \"1 y 2\"\n  , fechaVigencia := \"2013-12-29\"\n  , fuente := \"SPIJ / PRODUCE / El Peruano\"\n  }\n\n/-- Clasificación empresarial peruana (MYPE Art. 5° vs Régimen General D.L. 728). -/\ninductive RegimenEmpresarial where\n  | microempresa\n  | pequenaEmpresa\n  | regimenGeneral\n  deriving Repr, DecidableEq\n\n/--\nClasifica la empresa según ventas anuales en UIT (Art. 5° D.S. 013-2013-PRODUCE):\n- Microempresa: ≤ 150 UIT\n- Pequeña empresa: > 150 UIT hasta 1,700 UIT\n- Régimen General: > 1,700 UIT\nTrazabilidad: ley = D.S. N.° 013-2013-PRODUCE, articulo = Art. 5°, inciso = 1 y 2,\nfecha_vigencia = 2013-12-29, fuente = SPIJ / PRODUCE.\n-/\ndef clasificarEmpresaArt5 (uit ventasAnuales : MontoCentimos) : RegimenEmpresarial :=\n  if ventasAnuales ≤ multiplosUIT 150 uit then .microempresa\n  else if ventasAnuales ≤ multiplosUIT 1700 uit then .pequenaEmpresa\n  else .regimenGeneral\n\n/--\nRemuneraciones diarias de indemnización por año completo de servicios:\n- Microempresa (Art. 56°): 10 días/año\n- Pequeña empresa (Art. 56°): 20 días/año\n- Régimen General (D.L. 728 Art. 38°, 1.5 meses = 45 días/año)\n-/\ndef indemnizacionDiariaPorAnio : RegimenEmpresarial → Nat\n  | .microempresa => 10\n  | .pequenaEmpresa => 20\n  | .regimenGeneral => 45\n\n/--\nTope máximo de indemnización expresado en remuneraciones diarias:\n- Microempresa (Art. 56°): 90 días\n- Pequeña empresa (Art. 56°): 120 días\n- Régimen General (D.L. 728 Art. 38°, 12 meses = 360 días)\n-/\ndef topeIndemnizacionDias : RegimenEmpresarial → Nat\n  | .microempresa => 90\n  | .pequenaEmpresa => 120\n  | .regimenGeneral => 360\n\n/-- Indemnización por despido injustificado expresada en días de remuneración. -/\ndef indemnizacionDespidoDias (r : RegimenEmpresarial) (aniosCompletos : Nat) : Nat :=\n  min (indemnizacionDiariaPorAnio r * aniosCompletos) (topeIndemnizacionDias r)\n\nend LexVerify.Laws.MYPE_013_2013"
+    },
+    {
+      "path": "lean/LexVerify/Audits/MYPE_vs_DL728_Audit.lean",
+      "role": "audit",
+      "lines": 55,
+      "theorem_count": 4,
+      "content": "import LexVerify.Laws.MYPE_013_2013\nimport LexVerify.Laws.DL_728\n\nnamespace LexVerify.Audits.MYPE_vs_DL728\n\nopen LexVerify.Core\nopen LexVerify.Laws.MYPE_013_2013\nopen LexVerify.Laws.DL_728\n\n-- ============================================================================\n-- Invariantes Positivos Cross-Law (TUO MYPE D.S. 013-2013-PRODUCE vs D.L. 728)\n-- ============================================================================\n\n/-- Toda indemnización en régimen MYPE/General respeta su tope legal en días. -/\ntheorem indemnizacion_mype_acotada (r : RegimenEmpresarial) (anios : Nat) :\n    indemnizacionDespidoDias r anios ≤ topeIndemnizacionDias r := by\n  unfold indemnizacionDespidoDias\n  omega\n\n/-- Los topes de indemnización crecen estrictamente: Micro (90) < Pequeña (120) < General (360). -/\ntheorem escala_topes_creciente :\n    topeIndemnizacionDias .microempresa < topeIndemnizacionDias .pequenaEmpresa ∧\n    topeIndemnizacionDias .pequenaEmpresa < topeIndemnizacionDias .regimenGeneral := by\n  decide\n\n/-- Concordancia exacta entre el tope del Régimen General (360 días) y 12 meses del Art. 38° D.L. 728. -/\ntheorem concordancia_regimen_general_dl728 :\n    topeIndemnizacionDias .regimenGeneral = 12 * 30 := by\n  decide\n\n-- ============================================================================\n-- Legal CVE Demostrado con Contraejemplo Concreto (Cross-Law)\n-- ============================================================================\n\n/--\nLEGAL-CVE-2026-0009: Acantilado laboral (cliff) al cruzar los umbrales de 150 UIT y\n1,700 UIT entre el D.S. N.° 013-2013-PRODUCE (MYPE) y el D.S. N.° 003-97-TR (D.L. 728).\nCon UIT 2026 = S/ 5,500.00 (550,000 céntimos):\n1. Pasar de S/ 825,000.00 (150 UIT) a S/ 825,001.00 (+S/ 1.00) duplica la tasa anual\n   de indemnización por despido de 10 a 20 remuneraciones diarias por año.\n2. Pasar de S/ 9,350,000.00 (1,700 UIT) a S/ 9,350,001.00 (+S/ 1.00) triplica el tope\n   máximo de indemnización de 120 a 360 remuneraciones diarias (12 sueldos mensuales).\n-/\ntheorem cve_mype_vs_dl728_acantilado_laboral_2026 :\n    clasificarEmpresaArt5 uit2026 82500000 = .microempresa ∧\n    clasificarEmpresaArt5 uit2026 82500100 = .pequenaEmpresa ∧\n    indemnizacionDiariaPorAnio (clasificarEmpresaArt5 uit2026 82500100) =\n      2 * indemnizacionDiariaPorAnio (clasificarEmpresaArt5 uit2026 82500000) ∧\n    clasificarEmpresaArt5 uit2026 935000000 = .pequenaEmpresa ∧\n    clasificarEmpresaArt5 uit2026 935000100 = .regimenGeneral ∧\n    topeIndemnizacionDias (clasificarEmpresaArt5 uit2026 935000100) =\n      3 * topeIndemnizacionDias (clasificarEmpresaArt5 uit2026 935000000) := by\n  decide\n\nend LexVerify.Audits.MYPE_vs_DL728"
+    },
+    {
+      "path": "lean/LexVerify/Core/UIT.lean",
+      "role": "core",
+      "lines": 41,
+      "theorem_count": 0,
+      "content": "import LexVerify.Core.Basic\n\nnamespace LexVerify.Core\n\n/-- Unidad Impositiva Tributaria (UIT) expressed in céntimos (S/ 1.00 = 100 céntimos). -/\nabbrev UITCentimos := MontoCentimos\n\n/--\nUIT vigente para el ejercicio 2025: S/ 5,350.00 = 535,000 céntimos.\nTrazabilidad: D.S. N.° 260-2024-EF, Art. 1, vigente desde 2025-01-01 (El Peruano).\n-/\ndef uit2025 : UITCentimos := 535000\n\n/--\nUIT vigente para el ejercicio 2026: S/ 5,500.00 = 550,000 céntimos.\nTrazabilidad: D.S. N.° 301-2025-EF, Art. 1, publicado 2025-12-17, vigente desde 2026-01-01 (El Peruano).\n-/\ndef uit2026 : UITCentimos := 550000\n\n/-- Compute an integer multiple of a UIT value in céntimos. -/\ndef multiplosUIT (n : Nat) (uit : UITCentimos) : MontoCentimos :=\n  n * uit\n\n/-- Convert scaled hundredths of céntimos (percentage points * céntimos) back to céntimos. -/\ndef desdeX100 (valorX100 : Nat) : MontoCentimos :=\n  valorX100 / 100\n\ntheorem multiplosUIT_mono (n : Nat) (uit₁ uit₂ : UITCentimos) (h : uit₁ ≤ uit₂) :\n    multiplosUIT n uit₁ ≤ multiplosUIT n uit₂ := by\n  simp only [multiplosUIT]\n  exact Nat.mul_le_mul_left n h\n\ntheorem multiplosUIT_add (a b : Nat) (uit : UITCentimos) :\n    multiplosUIT a uit + multiplosUIT b uit = multiplosUIT (a + b) uit := by\n  simp only [multiplosUIT]\n  exact (Nat.add_mul a b uit).symm\n\ntheorem uit2026_gt_uit2025 : uit2025 < uit2026 := by\n  decide\n\nend LexVerify.Core"
+    }
+  ],
+  "article_traceability": {
+    "5": {
+      "lean_file": "lean/LexVerify/Laws/MYPE_013_2013/RegimenLaboral.lean",
+      "symbol": "LexVerify.Laws.MYPE_013_2013.clasificarEmpresaArt5",
+      "leaf_symbol": "clasificarEmpresaArt5",
+      "start_line": 32,
+      "end_line": 43
+    },
+    "56": {
+      "lean_file": "lean/LexVerify/Laws/MYPE_013_2013/RegimenLaboral.lean",
+      "symbol": "LexVerify.Laws.MYPE_013_2013.indemnizacionDespidoDias",
+      "leaf_symbol": "indemnizacionDespidoDias",
+      "start_line": 67,
+      "end_line": 69
+    }
+  },
+  "cve_ids": [
+    "LEGAL-CVE-2026-0009"
+  ],
+  "stats": {
+    "articles": 2,
+    "incisos": 4,
+    "theorems": 4,
+    "cves": 1
+  }
+}

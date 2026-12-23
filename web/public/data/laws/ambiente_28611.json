@@ -1,0 +1,140 @@
+{
+  "id": "ambiente_28611",
+  "registry_status": "auto_ingested",
+  "verification_status": "formalizado_auditado",
+  "source_format": "txt",
+  "canonical": {
+    "schema_version": "1.0.0",
+    "metadata": {
+      "id": "ambiente_28611",
+      "codigo_oficial": "Ley N.° 28611 mod. Ley N.° 30011 (Ley General del Ambiente)",
+      "titulo": "Ley General del Ambiente (Tope Sancionador de 30,000 UIT y Límite OEFA del 10%)",
+      "tipo": "ley",
+      "entidad_emisora": "Congreso de la República / MINAM / OEFA",
+      "fecha_publicacion": "2005-10-13",
+      "fecha_vigencia": "2013-04-27",
+      "fecha_corte": "2026-12-19",
+      "fuente_oficial": "SPIJ / OEFA / MINAM / El Peruano",
+      "fuente_url": "https://spij.minjus.gob.pe/",
+      "archivo_raw": "data/raw/ambiente_ley_28611_y_30011.txt"
+    },
+    "titulos": [
+      {
+        "numero": "I",
+        "titulo": "FISCALIZACIÓN AMBIENTAL Y RÉGIMEN DE SANCIONES",
+        "capitulos": [
+          {
+            "numero": "I",
+            "titulo": "TOPES DE MULTA EN UIT Y PRINCIPIO DE NO CONFISCATORIEDAD",
+            "articulos": [
+              {
+                "numero": "136",
+                "epigrafe": "Sanciones y tope máximo ambiental de 30,000 UIT (Ley N.° 30011)",
+                "texto": "Las infracciones a la legislación ambiental son sancionadas por la autoridad ambiental competente con medidas correctivas y multas pecuniarias:",
+                "incisos": [
+                  {
+                    "id": "136.1",
+                    "label": "1.",
+                    "texto": "Las multas coercitivas o administrativas por infracciones muy graves alcanzan un tope legal máximo de treinta mil (30,000) Unidades Impositivas Tributarias (UIT).",
+                    "sub_incisos": [],
+                    "modificatorias": []
+                  }
+                ],
+                "fecha_vigencia": "2013-04-27",
+                "vigente": true,
+                "modificatorias": [],
+                "lean_symbol": "LexVerify.Laws.Ambiente_28611.topeLegalMultaCentimosArt136"
+              },
+              {
+                "numero": "137",
+                "epigrafe": "Regla de razonabilidad y límite de ingresos brutos anuales",
+                "texto": "La graduación de multas ambientales respeta límites de proporcionalidad vinculados a la capacidad económica del administrado conforme a los reglamentos del SINEFA:",
+                "incisos": [
+                  {
+                    "id": "137.1",
+                    "label": "1.",
+                    "texto": "En la práctica sancionadora del OEFA la multa final no debe exceder el tope de diez por ciento (10%) de los ingresos brutos anuales percibidos en el ejercicio anterior por el infractor.",
+                    "sub_incisos": [],
+                    "modificatorias": []
+                  }
+                ],
+                "fecha_vigencia": "2013-04-27",
+                "vigente": true,
+                "modificatorias": [],
+                "lean_symbol": "LexVerify.Laws.Ambiente_28611.multaMaximaAplicableOEFA"
+              }
+            ]
+          }
+        ],
+        "articulos_directos": []
+      }
+    ],
+    "disposiciones_complementarias": [
+      {
+        "categoria": "final",
+        "numero": "PRIMERA",
+        "texto": "La coexistencia entre el techo estatutario de 30,000 UIT (S/ 165,000,000 con UIT 2026) y el tope de no confiscatoriedad del 10% sobre ingresos colapsa a cero cuando una empresa infractora en etapa preoperativa registra ingresos brutos anuales iguales a cero.",
+        "fecha_vigencia": "2013-04-27"
+      }
+    ],
+    "historial_modificatorias": [
+      {
+        "norma_modificatoria": "Ley N.° 30011",
+        "articulo_modificatorio": "Art. 136 num. 136.2",
+        "fecha_publicacion": "2013-04-26",
+        "fecha_vigencia": "2013-04-27",
+        "tipo_cambio": "modificacion",
+        "resumen": "Eleva el tope máximo de multas ambientales a 30,000 UIT en infracciones muy graves.",
+        "fuente_url": null
+      }
+    ]
+  },
+  "lean_files": [
+    {
+      "path": "lean/LexVerify/Laws/Ambiente_28611/SancionesOEFA.lean",
+      "role": "law",
+      "lines": 40,
+      "theorem_count": 0,
+      "content": "import LexVerify.Core\n\nnamespace LexVerify.Laws.Ambiente_28611\n\nopen LexVerify.Core\n\n/-- Trazabilidad: Ley N.° 28611 mod. Ley N.° 30011, Art. 136° (Tope 30,000 UIT). -/\ndef refArt136_Ambiente : NormRef :=\n  { ley := \"Ley N.° 28611 (mod. Ley N.° 30011)\"\n  , articulo := \"Art. 136°\"\n  , inciso := some \"numeral 136.2\"\n  , fechaVigencia := \"2013-04-27\"\n  , fuente := \"SPIJ / OEFA / MINAM / El Peruano\"\n  }\n\n/-- Trazabilidad: Ley N.° 28611, Art. 137° (Razonabilidad y límite del 10% sobre ingresos). -/\ndef refArt137_Ambiente : NormRef :=\n  { ley := \"Ley N.° 28611\"\n  , articulo := \"Art. 137°\"\n  , inciso := some \"inciso 1\"\n  , fechaVigencia := \"2005-10-15\"\n  , fuente := \"SPIJ / OEFA / MINAM / El Peruano\"\n  }\n\n/-- Tope legal máximo en UIT para multas ambientales muy graves: 30,000 UIT (Ley N.° 30011). -/\ndef topeMultaAmbientalUITArt136 : Nat := 30000\n\n/-- Tope estatutario de multa ambiental en céntimos (Art. 136°). -/\ndef topeLegalMultaCentimosArt136 (uit : UITCentimos) : MontoCentimos :=\n  multiplosUIT topeMultaAmbientalUITArt136 uit\n\n/-- Tope de no confiscatoriedad aplicado sobre ingresos brutos anuales: 10% (Art. 137° / SINEFA). -/\ndef topeNoConfiscatorio10Pct (ingresosBrutosAnuales : MontoCentimos) : MontoCentimos :=\n  ingresosBrutosAnuales / 10\n\n/-- Multa máxima exigible tras intersectar el techo estatutario y el límite del 10% sobre ingresos. -/\ndef multaMaximaAplicableOEFA (uit ingresosBrutosAnuales : MontoCentimos) : MontoCentimos :=\n  min (topeLegalMultaCentimosArt136 uit) (topeNoConfiscatorio10Pct ingresosBrutosAnuales)\n\nend LexVerify.Laws.Ambiente_28611"
+    },
+    {
+      "path": "lean/LexVerify/Audits/Ambiente_Audit.lean",
+      "role": "audit",
+      "lines": 36,
+      "theorem_count": 2,
+      "content": "import LexVerify.Laws.Ambiente_28611\n\nnamespace LexVerify.Audits.Ambiente\n\nopen LexVerify.Core\nopen LexVerify.Laws.Ambiente_28611\n\n-- ============================================================================\n-- Invariantes Positivos Verificados (Ley N.° 28611 / Ley N.° 30011)\n-- ============================================================================\n\n/-- Ninguna multa OEFA puede superar el techo estatutario de 30,000 UIT (Art. 136°). -/\ntheorem multa_oefa_no_excede_30000_uit (uit ingresos : Nat) :\n    multaMaximaAplicableOEFA uit ingresos ≤ 30000 * uit := by\n  unfold multaMaximaAplicableOEFA topeLegalMultaCentimosArt136\n    topeMultaAmbientalUITArt136 multiplosUIT\n  dsimp only [MontoCentimos, UITCentimos]\n  omega\n\n-- ============================================================================\n-- Legal CVE Demostrado con Contraejemplo Concreto\n-- ============================================================================\n\n/--\nLEGAL-CVE-2026-0028: Colisión entre el techo ambiental de 30,000 UIT (Ley N.° 28611 Art. 136°\nmod. Ley N.° 30011) y el tope del 10% de ingresos brutos en fase preoperativa.\nCon UIT 2026 = S/ 5,500.00, 30,000 UIT ascienden a S/ 165,000,000.00 (16,500,000,000 céntimos),\npero para un titular en construcción sin ventas previas (`ingresos = 0`), la intersección con\nel tope de no confiscatoriedad colapsa la multa exigible a S/ 0.00 sin piso alternativo.\n-/\ntheorem cve_lga_art136_colision_30000uit_vs_ingresos_cero_2026 :\n    topeLegalMultaCentimosArt136 uit2026 = 16500000000 ∧\n    multaMaximaAplicableOEFA uit2026 0 = 0 := by\n  decide\n\nend LexVerify.Audits.Ambiente"
+    },
+    {
+      "path": "lean/LexVerify/Core/UIT.lean",
+      "role": "core",
+      "lines": 41,
+      "theorem_count": 0,
+      "content": "import LexVerify.Core.Basic\n\nnamespace LexVerify.Core\n\n/-- Unidad Impositiva Tributaria (UIT) expressed in céntimos (S/ 1.00 = 100 céntimos). -/\nabbrev UITCentimos := MontoCentimos\n\n/--\nUIT vigente para el ejercicio 2025: S/ 5,350.00 = 535,000 céntimos.\nTrazabilidad: D.S. N.° 260-2024-EF, Art. 1, vigente desde 2025-01-01 (El Peruano).\n-/\ndef uit2025 : UITCentimos := 535000\n\n/--\nUIT vigente para el ejercicio 2026: S/ 5,500.00 = 550,000 céntimos.\nTrazabilidad: D.S. N.° 301-2025-EF, Art. 1, publicado 2025-12-17, vigente desde 2026-01-01 (El Peruano).\n-/\ndef uit2026 : UITCentimos := 550000\n\n/-- Compute an integer multiple of a UIT value in céntimos. -/\ndef multiplosUIT (n : Nat) (uit : UITCentimos) : MontoCentimos :=\n  n * uit\n\n/-- Convert scaled hundredths of céntimos (percentage points * céntimos) back to céntimos. -/\ndef desdeX100 (valorX100 : Nat) : MontoCentimos :=\n  valorX100 / 100\n\ntheorem multiplosUIT_mono (n : Nat) (uit₁ uit₂ : UITCentimos) (h : uit₁ ≤ uit₂) :\n    multiplosUIT n uit₁ ≤ multiplosUIT n uit₂ := by\n  simp only [multiplosUIT]\n  exact Nat.mul_le_mul_left n h\n\ntheorem multiplosUIT_add (a b : Nat) (uit : UITCentimos) :\n    multiplosUIT a uit + multiplosUIT b uit = multiplosUIT (a + b) uit := by\n  simp only [multiplosUIT]\n  exact (Nat.add_mul a b uit).symm\n\ntheorem uit2026_gt_uit2025 : uit2025 < uit2026 := by\n  decide\n\nend LexVerify.Core"
+    }
+  ],
+  "article_traceability": {
+    "136": {
+      "lean_file": "lean/LexVerify/Laws/Ambiente_28611/SancionesOEFA.lean",
+      "symbol": "LexVerify.Laws.Ambiente_28611.topeLegalMultaCentimosArt136",
+      "leaf_symbol": "topeLegalMultaCentimosArt136",
+      "start_line": 28,
+      "end_line": 30
+    },
+    "137": {
+      "lean_file": "lean/LexVerify/Laws/Ambiente_28611/SancionesOEFA.lean",
+      "symbol": "LexVerify.Laws.Ambiente_28611.multaMaximaAplicableOEFA",
+      "leaf_symbol": "multaMaximaAplicableOEFA",
+      "start_line": 36,
+      "end_line": 38
+    }
+  },
+  "cve_ids": [
+    "LEGAL-CVE-2026-0028"
+  ],
+  "stats": {
+    "articles": 2,
+    "incisos": 2,
+    "theorems": 2,
+    "cves": 1
+  }
+}

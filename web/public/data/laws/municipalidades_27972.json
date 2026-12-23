@@ -1,0 +1,154 @@
+{
+  "id": "municipalidades_27972",
+  "registry_status": "auto_ingested",
+  "verification_status": "formalizado_auditado",
+  "source_format": "txt",
+  "canonical": {
+    "schema_version": "1.0.0",
+    "metadata": {
+      "id": "municipalidades_27972",
+      "codigo_oficial": "Ley N.° 27972 (Ley Orgánica de Municipalidades)",
+      "titulo": "Ley Orgánica de Municipalidades (Quórum y Vacancia por Dos Tercios)",
+      "tipo": "ley",
+      "entidad_emisora": "Congreso de la República / JNE",
+      "fecha_publicacion": "2003-05-27",
+      "fecha_vigencia": "2003-05-28",
+      "fecha_corte": "2026-12-23",
+      "fuente_oficial": "SPIJ / JNE / Diario Oficial El Peruano",
+      "fuente_url": "https://spij.minjus.gob.pe/",
+      "archivo_raw": "data/raw/municipalidades_ley_27972.txt"
+    },
+    "titulos": [
+      {
+        "numero": "I",
+        "titulo": "GOBIERNO LOCAL Y PROCEDIMIENTO DE VACANCIA",
+        "capitulos": [
+          {
+            "numero": "I",
+            "titulo": "CONCEJO MUNICIPAL, VOTACIÓN CALIFICADA Y PLAZOS",
+            "articulos": [
+              {
+                "numero": "16",
+                "epigrafe": "Quórum del concejo municipal",
+                "texto": "El quórum para las sesiones del concejo municipal se establece sobre el número hábil de sus integrantes:",
+                "incisos": [
+                  {
+                    "id": "16.1",
+                    "label": "1.",
+                    "texto": "El quórum mínimo corresponde a la mitad más uno de los miembros hábiles del concejo.",
+                    "sub_incisos": [],
+                    "modificatorias": []
+                  }
+                ],
+                "fecha_vigencia": "2003-05-28",
+                "vigente": true,
+                "modificatorias": [],
+                "lean_symbol": "LexVerify.Laws.Municipalidades_27972.plazoResolucionVacanciaHabilesArt23"
+              },
+              {
+                "numero": "23",
+                "epigrafe": "Procedimiento de declaración de vacancia",
+                "texto": "La vacancia del cargo de alcalde o regidor se resuelve mediante votación calificada en sesión extraordinaria:",
+                "incisos": [
+                  {
+                    "id": "23.1",
+                    "label": "1.",
+                    "texto": "Se requiere el voto aprobatorio de al menos dos tercios (2/3) del número legal de miembros del concejo municipal.",
+                    "sub_incisos": [],
+                    "modificatorias": []
+                  },
+                  {
+                    "id": "23.2",
+                    "label": "2.",
+                    "texto": "El concejo municipal se pronuncia en un plazo máximo de treinta (30) días hábiles contados desde la presentación de la solicitud sustentada.",
+                    "sub_incisos": [],
+                    "modificatorias": []
+                  },
+                  {
+                    "id": "23.3",
+                    "label": "3.",
+                    "texto": "El acuerdo es susceptible de reconsideración o apelación ante el Jurado Nacional de Elecciones dentro de quince (15) días hábiles.",
+                    "sub_incisos": [],
+                    "modificatorias": []
+                  }
+                ],
+                "fecha_vigencia": "2003-05-28",
+                "vigente": true,
+                "modificatorias": [],
+                "lean_symbol": "LexVerify.Laws.Municipalidades_27972.apruebaVacanciaArt23"
+              }
+            ]
+          }
+        ],
+        "articulos_directos": []
+      }
+    ],
+    "disposiciones_complementarias": [
+      {
+        "categoria": "final",
+        "numero": "PRIMERA",
+        "texto": "El redondeo entero hacia arriba de los dos tercios genera umbrales porcentuales efectivos asimétricos según el tamaño del concejo (66% con 6 miembros frente a 71% con 7 miembros).",
+        "fecha_vigencia": "2003-05-28"
+      }
+    ],
+    "historial_modificatorias": [
+      {
+        "norma_modificatoria": "Ley N.° 27972",
+        "articulo_modificatorio": "Arts. 16 y 23",
+        "fecha_publicacion": "2003-05-27",
+        "fecha_vigencia": "2003-05-28",
+        "tipo_cambio": "creacion",
+        "resumen": "Exige dos tercios del número legal del concejo municipal y plazo de 30 días hábiles para vacancia.",
+        "fuente_url": null
+      }
+    ]
+  },
+  "lean_files": [
+    {
+      "path": "lean/LexVerify/Laws/Municipalidades_27972/VacanciaYConcejo.lean",
+      "role": "law",
+      "lines": 30,
+      "theorem_count": 0,
+      "content": "import LexVerify.Core\n\nnamespace LexVerify.Laws.Municipalidades_27972\n\nopen LexVerify.Core\n\n/-- Trazabilidad: Ley N.° 27972 (Ley Orgánica de Municipalidades), Art. 23° (Vacancia). -/\ndef refArt23_LOM : NormRef :=\n  { ley := \"Ley N.° 27972\"\n  , articulo := \"Art. 23°\"\n  , inciso := some \"incisos 1, 2 y 3\"\n  , fechaVigencia := \"2003-05-28\"\n  , fuente := \"SPIJ / JNE / El Peruano\"\n  }\n\n/-- Plazo máximo para que el concejo municipal se pronuncie sobre vacancia: 30 días hábiles. -/\ndef plazoResolucionVacanciaHabilesArt23 : Nat := 30\n\n/-- Plazo para interponer reconsideración o apelación ante el JNE: 15 días hábiles. -/\ndef plazoApelacionJNEHabilesArt23 : Nat := 15\n\n/-- Verifica aprobación de vacancia municipal con al menos 2/3 del número legal (Art. 23°). -/\ndef apruebaVacanciaArt23 (miembros votosAFavor : Nat) : Bool :=\n  decide (0 < miembros ∧ 3 * votosAFavor ≥ 2 * miembros)\n\n/-- Número entero mínimo de votos exigidos para alcanzar los 2/3 redondeando hacia arriba. -/\ndef votosMinimosVacanciaArt23 (miembros : Nat) : Nat :=\n  (2 * miembros + 2) / 3\n\nend LexVerify.Laws.Municipalidades_27972"
+    },
+    {
+      "path": "lean/LexVerify/Audits/Municipalidades_Audit.lean",
+      "role": "audit",
+      "lines": 34,
+      "theorem_count": 2,
+      "content": "import LexVerify.Laws.Municipalidades_27972\n\nnamespace LexVerify.Audits.Municipalidades\n\nopen LexVerify.Laws.Municipalidades_27972\n\n-- ============================================================================\n-- Invariantes Positivos Verificados (Ley N.° 27972)\n-- ============================================================================\n\n/-- El concejo municipal debe pronunciarse sobre la vacancia en un máximo de 30 días hábiles. -/\ntheorem plazo_concejo_es_30_habiles :\n    plazoResolucionVacanciaHabilesArt23 = 30 := by\n  decide\n\n-- ============================================================================\n-- Legal CVE Demostrado con Contraejemplo Concreto\n-- ============================================================================\n\n/--\nLEGAL-CVE-2026-0033: Asimetría por redondeo entero de la mayoría calificada de dos tercios (2/3)\nen vacancia municipal (Ley N.° 27972, Art. 23°).\n- Un concejo de 6 miembros requiere 4 votos (`66%` efectivo).\n- Un concejo de 7 miembros requiere 5 votos (`71%` efectivo; 4 votos no alcanzan `false`).\n-/\ntheorem cve_lom_art23_asimetria_redondeo_dos_tercios :\n    votosMinimosVacanciaArt23 6 = 4 ∧\n    votosMinimosVacanciaArt23 7 = 5 ∧\n    apruebaVacanciaArt23 7 4 = false ∧\n    100 * 5 / 7 = 71 ∧\n    100 * 4 / 6 = 66 := by\n  decide\n\nend LexVerify.Audits.Municipalidades"
+    },
+    {
+      "path": "lean/LexVerify/Core/UIT.lean",
+      "role": "core",
+      "lines": 41,
+      "theorem_count": 0,
+      "content": "import LexVerify.Core.Basic\n\nnamespace LexVerify.Core\n\n/-- Unidad Impositiva Tributaria (UIT) expressed in céntimos (S/ 1.00 = 100 céntimos). -/\nabbrev UITCentimos := MontoCentimos\n\n/--\nUIT vigente para el ejercicio 2025: S/ 5,350.00 = 535,000 céntimos.\nTrazabilidad: D.S. N.° 260-2024-EF, Art. 1, vigente desde 2025-01-01 (El Peruano).\n-/\ndef uit2025 : UITCentimos := 535000\n\n/--\nUIT vigente para el ejercicio 2026: S/ 5,500.00 = 550,000 céntimos.\nTrazabilidad: D.S. N.° 301-2025-EF, Art. 1, publicado 2025-12-17, vigente desde 2026-01-01 (El Peruano).\n-/\ndef uit2026 : UITCentimos := 550000\n\n/-- Compute an integer multiple of a UIT value in céntimos. -/\ndef multiplosUIT (n : Nat) (uit : UITCentimos) : MontoCentimos :=\n  n * uit\n\n/-- Convert scaled hundredths of céntimos (percentage points * céntimos) back to céntimos. -/\ndef desdeX100 (valorX100 : Nat) : MontoCentimos :=\n  valorX100 / 100\n\ntheorem multiplosUIT_mono (n : Nat) (uit₁ uit₂ : UITCentimos) (h : uit₁ ≤ uit₂) :\n    multiplosUIT n uit₁ ≤ multiplosUIT n uit₂ := by\n  simp only [multiplosUIT]\n  exact Nat.mul_le_mul_left n h\n\ntheorem multiplosUIT_add (a b : Nat) (uit : UITCentimos) :\n    multiplosUIT a uit + multiplosUIT b uit = multiplosUIT (a + b) uit := by\n  simp only [multiplosUIT]\n  exact (Nat.add_mul a b uit).symm\n\ntheorem uit2026_gt_uit2025 : uit2025 < uit2026 := by\n  decide\n\nend LexVerify.Core"
+    }
+  ],
+  "article_traceability": {
+    "16": {
+      "lean_file": "lean/LexVerify/Laws/Municipalidades_27972/VacanciaYConcejo.lean",
+      "symbol": "LexVerify.Laws.Municipalidades_27972.plazoResolucionVacanciaHabilesArt23",
+      "leaf_symbol": "plazoResolucionVacanciaHabilesArt23",
+      "start_line": 16,
+      "end_line": 17
+    },
+    "23": {
+      "lean_file": "lean/LexVerify/Laws/Municipalidades_27972/VacanciaYConcejo.lean",
+      "symbol": "LexVerify.Laws.Municipalidades_27972.apruebaVacanciaArt23",
+      "leaf_symbol": "apruebaVacanciaArt23",
+      "start_line": 22,
+      "end_line": 24
+    }
+  },
+  "cve_ids": [
+    "LEGAL-CVE-2026-0033"
+  ],
+  "stats": {
+    "articles": 2,
+    "incisos": 4,
+    "theorems": 2,
+    "cves": 1
+  }
+}

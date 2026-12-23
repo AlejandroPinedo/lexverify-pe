@@ -879,3 +879,102 @@ export function evaluateAmparoArt45(diaHabil: number): {
     amparoJudicialVigente: diaHabil <= 30,
   };
 }
+
+export interface DhondtPartyAllocation {
+  name: string;
+  votes: number;
+  voteSharePct: number;
+  passedThreshold: boolean;
+  seats: number;
+}
+
+export function calculateDhondtSeats(
+  parties: Array<{ name: string; votes: number }>,
+  totalSeats: number,
+  thresholdPct = 5,
+): DhondtPartyAllocation[] {
+  const totalVotes = parties.reduce((acc, p) => acc + Math.max(0, p.votes), 0);
+  const effectiveVotes = parties.map((p) => {
+    const share = totalVotes > 0 ? (p.votes / totalVotes) * 100 : 0;
+    const passed = totalVotes > 0 && share >= thresholdPct;
+    return passed ? Math.max(0, p.votes) : 0;
+  });
+
+  const seats = new Array<number>(parties.length).fill(0);
+  const sumEffective = effectiveVotes.reduce((a, b) => a + b, 0);
+
+  if (sumEffective > 0) {
+    for (let k = 0; k < totalSeats; k++) {
+      let bestIdx = 0;
+      let bestV = effectiveVotes[0] ?? 0;
+      let bestS = seats[0] ?? 0;
+      for (let idx = 1; idx < effectiveVotes.length; idx++) {
+        const v = effectiveVotes[idx] ?? 0;
+        const s = seats[idx] ?? 0;
+        if (v * (bestS + 1) > bestV * (s + 1)) {
+          bestIdx = idx;
+          bestV = v;
+          bestS = s;
+        }
+      }
+      seats[bestIdx] = (seats[bestIdx] ?? 0) + 1;
+    }
+  }
+
+  return parties.map((p, idx) => {
+    const share = totalVotes > 0 ? (p.votes / totalVotes) * 100 : 0;
+    return {
+      name: p.name,
+      votes: p.votes,
+      voteSharePct: share,
+      passedThreshold: totalVotes > 0 && share >= thresholdPct,
+      seats: seats[idx] ?? 0,
+    };
+  });
+}
+
+export function evaluateCrossLawTrampaFormalizacion(
+  ventasMensualesSoles: number,
+  remPartTimeSoles: number,
+): {
+  obligacionTributariaMensualSoles: number;
+  factorSaltoNrusVsCat2: number;
+  aporteEssaludSoles: number;
+  tasaEfectivaEssaludPct: number;
+  tasaIndemnizacionMypeDiasAnio: number;
+} {
+  const tax = evaluateIgvNrus(ventasMensualesSoles);
+  const health = evaluateEsSaludArt6(remPartTimeSoles, 1130);
+  const ventasAnualesSoles = ventasMensualesSoles * 12;
+  const tasaIndemnizacionMypeDiasAnio = ventasAnualesSoles > 825000 ? 20 : 10;
+  return {
+    obligacionTributariaMensualSoles: tax.obligacionMensualSoles,
+    factorSaltoNrusVsCat2: tax.factorSaltoVsCat2,
+    aporteEssaludSoles: health.aporteSoles,
+    tasaEfectivaEssaludPct: health.tasaEfectivaPct,
+    tasaIndemnizacionMypeDiasAnio,
+  };
+}
+
+export function computeLegalCvss(
+  severity: "critica" | "alta" | "media" | "baja",
+  category: string,
+  isCrossLaw: boolean,
+): number {
+  const baseBySeverity =
+    severity === "critica"
+      ? 9.0
+      : severity === "alta"
+        ? 7.5
+        : severity === "media"
+          ? 5.5
+          : 3.5;
+  const categoryAdj =
+    category === "contradiccion" || category === "regresion_modificatoria"
+      ? 0.4
+      : category === "descalce_aritmetico"
+        ? 0.3
+        : 0.1;
+  const crossLawAdj = isCrossLaw ? 0.5 : 0;
+  return Math.min(10, Math.round((baseBySeverity + categoryAdj + crossLawAdj) * 10) / 10);
+}

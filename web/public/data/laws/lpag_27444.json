@@ -1,0 +1,404 @@
+{
+  "id": "lpag_27444",
+  "registry_status": "curated",
+  "verification_status": "formalizado_auditado",
+  "source_format": "curated_json",
+  "canonical": {
+    "schema_version": "1.0.0",
+    "metadata": {
+      "id": "lpag_27444",
+      "codigo_oficial": "D.S. N.° 004-2019-JUS (TUO de la Ley N.° 27444)",
+      "titulo": "Texto Único Ordenado de la Ley N.° 27444, Ley del Procedimiento Administrativo General",
+      "tipo": "tuo",
+      "entidad_emisora": "Ministerio de Justicia y Derechos Humanos",
+      "fecha_publicacion": "2019-01-25",
+      "fecha_vigencia": "2019-01-26",
+      "fecha_corte": "2026-12-16",
+      "fuente_oficial": "SPIJ / Diario Oficial El Peruano",
+      "fuente_url": "https://spij.minjus.gob.pe/",
+      "archivo_raw": "data/raw/lpag_27444_tuo_2019_y_ley_31603.txt"
+    },
+    "titulos": [
+      {
+        "numero": "I",
+        "titulo": "Del régimen jurídico de los actos administrativos",
+        "capitulos": [
+          {
+            "numero": "III",
+            "titulo": "Eficacia de los actos administrativos",
+            "articulos": [
+              {
+                "numero": "24",
+                "epigrafe": "Plazo y contenido para efectuar la notificación",
+                "texto": "Regula el plazo máximo de cinco (5) días hábiles desde la expedición del acto para practicar la notificación al administrado.",
+                "incisos": [
+                  {
+                    "id": "24.1",
+                    "label": "24.1",
+                    "texto": "Toda notificación deberá practicarse a más tardar dentro del plazo de cinco (5) días, a partir de la expedición del acto que se notifique.",
+                    "sub_incisos": [],
+                    "modificatorias": []
+                  }
+                ],
+                "fecha_vigencia": "2019-01-26",
+                "vigente": true,
+                "modificatorias": [],
+                "lean_symbol": "LexVerify.Laws.LPAG_27444.plazoNotificacionHabiles"
+              }
+            ]
+          }
+        ],
+        "articulos_directos": []
+      },
+      {
+        "numero": "II",
+        "titulo": "Del procedimiento administrativo",
+        "capitulos": [
+          {
+            "numero": "I",
+            "titulo": "Disposiciones Generales",
+            "articulos": [
+              {
+                "numero": "35",
+                "epigrafe": "Procedimiento de evaluación previa con silencio positivo",
+                "texto": "Establece los supuestos generales y recursivos de procedencia del silencio administrativo positivo.",
+                "incisos": [
+                  {
+                    "id": "35.1",
+                    "label": "35.1",
+                    "texto": "Los procedimientos de evaluación previa están sujetos a silencio positivo, cuando se trate de algunos de los siguientes supuestos:",
+                    "sub_incisos": [
+                      {
+                        "id": "35.1.1",
+                        "label": "1.-",
+                        "texto": "Todos los procedimientos a instancia de parte no sujetos al silencio administrativo negativo taxativo contemplado en el artículo 38.",
+                        "sub_incisos": [],
+                        "modificatorias": []
+                      },
+                      {
+                        "id": "35.1.2",
+                        "label": "2.-",
+                        "texto": "Recursos destinados a cuestionar la desestimación de una solicitud cuando el particular haya optado por la aplicación del silencio administrativo negativo.",
+                        "sub_incisos": [],
+                        "modificatorias": []
+                      }
+                    ],
+                    "modificatorias": []
+                  }
+                ],
+                "fecha_vigencia": "2019-01-26",
+                "vigente": true,
+                "modificatorias": [],
+                "lean_symbol": "LexVerify.Laws.LPAG_27444.aplicaPositivoArt35_1_2"
+              },
+              {
+                "numero": "38",
+                "epigrafe": "Procedimientos de evaluación previa con silencio negativo",
+                "texto": "Delimita los supuestos excepcionales en los que aplica el silencio administrativo negativo por afectación significativa al interés público y bienes jurídicos protegidos.",
+                "incisos": [
+                  {
+                    "id": "38.1",
+                    "label": "38.1",
+                    "texto": "Excepcionalmente, el silencio negativo es aplicable cuando la petición puede afectar significativamente el interés público e incida en bienes jurídicos tutelados (salud, medio ambiente, recursos naturales, seguridad ciudadana, sistema financiero, etc.).",
+                    "sub_incisos": [],
+                    "modificatorias": []
+                  },
+                  {
+                    "id": "38.2",
+                    "label": "38.2",
+                    "texto": "Adicionalmente, procede la aplicación de silencio administrativo negativo en aquellos casos en los que se interponga un recurso administrativo contra la desestimación de una solicitud o contra la estimación de una solicitud formulada por un tercero, cuando se afecte los bienes jurídicos tutelados enumerados en el párrafo precedente.",
+                    "sub_incisos": [],
+                    "modificatorias": []
+                  }
+                ],
+                "fecha_vigencia": "2019-01-26",
+                "vigente": true,
+                "modificatorias": [],
+                "lean_symbol": "LexVerify.Laws.LPAG_27444.aplicaNegativoArt38_2"
+              },
+              {
+                "numero": "39",
+                "epigrafe": "Plazo máximo del procedimiento administrativo de evaluación previa",
+                "texto": "El plazo desde el inicio de un procedimiento de evaluación previa hasta la emisión de la resolución respectiva no puede exceder de treinta (30) días hábiles, salvo ley o decreto legislativo que establezca duración mayor.",
+                "incisos": [],
+                "fecha_vigencia": "2019-01-26",
+                "vigente": true,
+                "modificatorias": [],
+                "lean_symbol": "LexVerify.Laws.LPAG_27444.plazoMaximoProcedimientoHabiles"
+              }
+            ]
+          },
+          {
+            "numero": "IV",
+            "titulo": "Plazos y Términos",
+            "articulos": [
+              {
+                "numero": "145",
+                "epigrafe": "Transcurso del plazo",
+                "texto": "Define el cómputo de plazos en días hábiles consecutivos y la prórroga automática al primer día hábil siguiente cuando el vencimiento cae en día inhábil.",
+                "incisos": [
+                  {
+                    "id": "145.1",
+                    "label": "145.1",
+                    "texto": "Cuando el plazo es señalado por días, se entenderá por hábiles consecutivos, excluyendo del cómputo los no laborables del servicio y feriados nacionales o regionales.",
+                    "sub_incisos": [],
+                    "modificatorias": []
+                  },
+                  {
+                    "id": "145.2",
+                    "label": "145.2",
+                    "texto": "Cuando el último día del plazo es inhábil o no funciona la atención al público en horario normal, se entiende prorrogado al primer día hábil siguiente.",
+                    "sub_incisos": [],
+                    "modificatorias": []
+                  }
+                ],
+                "fecha_vigencia": "2019-01-26",
+                "vigente": true,
+                "modificatorias": [],
+                "lean_symbol": "LexVerify.Core.prorrogarSiInhabil"
+              }
+            ]
+          },
+          {
+            "numero": "VIII",
+            "titulo": "Fin del Procedimiento",
+            "articulos": [
+              {
+                "numero": "199",
+                "epigrafe": "Efectos del silencio administrativo",
+                "texto": "Regula los efectos sustantivos y procedimentales del silencio administrativo positivo y negativo, incluyendo la adición del plazo de notificación y la regla en procedimientos sancionadores.",
+                "incisos": [
+                  {
+                    "id": "199.1",
+                    "label": "199.1",
+                    "texto": "Los procedimientos sujetos a silencio positivo quedan automáticamente aprobados si transcurrido el plazo máximo, más el plazo del numeral 24.1 del artículo 24, la entidad no hubiere notificado su pronunciamiento.",
+                    "sub_incisos": [],
+                    "modificatorias": []
+                  },
+                  {
+                    "id": "199.3",
+                    "label": "199.3",
+                    "texto": "El silencio administrativo negativo habilita al administrado a interponer los recursos administrativos y acciones judiciales pertinentes.",
+                    "sub_incisos": [],
+                    "modificatorias": []
+                  },
+                  {
+                    "id": "199.4",
+                    "label": "199.4",
+                    "texto": "Aun cuando opere el silencio administrativo negativo, la administración mantiene la obligación de resolver bajo responsabilidad hasta que el asunto se someta a jurisdicción o se interponga recurso.",
+                    "sub_incisos": [],
+                    "modificatorias": []
+                  },
+                  {
+                    "id": "199.6",
+                    "label": "199.6",
+                    "texto": "En los procedimientos sancionadores, los recursos contra sanciones están sujetos a silencio negativo; cuando el administrado opte por silencio negativo, aplica silencio positivo en siguientes instancias.",
+                    "sub_incisos": [],
+                    "modificatorias": []
+                  }
+                ],
+                "fecha_vigencia": "2019-01-26",
+                "vigente": true,
+                "modificatorias": [],
+                "lean_symbol": "LexVerify.Laws.LPAG_27444.estadoSilencioEnDia"
+              }
+            ]
+          }
+        ],
+        "articulos_directos": []
+      },
+      {
+        "numero": "III",
+        "titulo": "De la revisión de los actos en vía administrativa",
+        "capitulos": [
+          {
+            "numero": "II",
+            "titulo": "Recursos Administrativos",
+            "articulos": [
+              {
+                "numero": "218",
+                "epigrafe": "Recursos administrativos",
+                "texto": "Establece los recursos administrativos de reconsideración y apelación, el plazo perentorio de interposición de 15 días hábiles y los plazos máximos de resolución.",
+                "incisos": [
+                  {
+                    "id": "218.1",
+                    "label": "218.1",
+                    "texto": "Los recursos administrativos son: a) Recurso de reconsideración; b) Recurso de apelación (y revisión solo cuando ley expresa lo disponga).",
+                    "sub_incisos": [],
+                    "modificatorias": []
+                  },
+                  {
+                    "id": "218.2",
+                    "label": "218.2",
+                    "texto": "El término para la interposición de los recursos es de quince (15) días perentorios, y deberán resolverse en el plazo de treinta (30) días, con excepción del recurso de reconsideración que se resuelve en el plazo de quince (15) días.",
+                    "sub_incisos": [],
+                    "modificatorias": []
+                  }
+                ],
+                "fecha_vigencia": "2022-11-06",
+                "vigente": true,
+                "modificatorias": [
+                  {
+                    "norma_modificatoria": "Ley N.° 31603",
+                    "articulo_modificatorio": "Artículo Único (modifica Art. 207 de la Ley 27444)",
+                    "fecha_publicacion": "2022-11-05",
+                    "fecha_vigencia": "2022-11-06",
+                    "tipo_cambio": "modificacion",
+                    "resumen": "Reduce de 30 a 15 días hábiles el plazo máximo para resolver el recurso de reconsideración.",
+                    "fuente_url": null
+                  }
+                ],
+                "lean_symbol": "LexVerify.Laws.LPAG_27444.plazoResolucionRecurso"
+              },
+              {
+                "numero": "225",
+                "epigrafe": "Silencio administrativo en materia de recursos",
+                "texto": "El silencio administrativo en materia de recursos se regirá por lo dispuesto por el artículo 38 y el numeral 2) del párrafo 35.1 del artículo 35.",
+                "incisos": [],
+                "fecha_vigencia": "2019-01-26",
+                "vigente": true,
+                "modificatorias": [],
+                "lean_symbol": "LexVerify.Laws.LPAG_27444.evaluarSilencioRecursoArt225"
+              }
+            ]
+          }
+        ],
+        "articulos_directos": []
+      }
+    ],
+    "disposiciones_complementarias": [
+      {
+        "categoria": "final",
+        "numero": "ÚNICA (Ley N.° 31603)",
+        "texto": "El Poder Ejecutivo adecúa el TUO de la Ley 27444 aprobado por D.S. 004-2019-JUS a lo dispuesto por la Ley 31603 en un plazo máximo de treinta (30) días hábiles.",
+        "fecha_vigencia": "2022-11-06"
+      }
+    ],
+    "historial_modificatorias": [
+      {
+        "norma_modificatoria": "Decreto Supremo N.° 004-2019-JUS",
+        "articulo_modificatorio": "Texto íntegro TUO",
+        "fecha_publicacion": "2019-01-25",
+        "fecha_vigencia": "2019-01-26",
+        "tipo_cambio": "creacion",
+        "resumen": "Aprueba el Texto Único Ordenado de la Ley N.° 27444, Ley del Procedimiento Administrativo General.",
+        "fuente_url": null
+      },
+      {
+        "norma_modificatoria": "Ley N.° 31603",
+        "articulo_modificatorio": "Artículo Único",
+        "fecha_publicacion": "2022-11-05",
+        "fecha_vigencia": "2022-11-06",
+        "tipo_cambio": "modificacion",
+        "resumen": "Modifica el plazo de resolución del recurso de reconsideración de 30 días hábiles a 15 días hábiles.",
+        "fuente_url": null
+      }
+    ]
+  },
+  "lean_files": [
+    {
+      "path": "lean/LexVerify/Laws/LPAG_27444/Plazos.lean",
+      "role": "law",
+      "lines": 118,
+      "theorem_count": 0,
+      "content": "import LexVerify.Core\n\nnamespace LexVerify.Laws.LPAG_27444\n\nopen LexVerify.Core\n\n/-- Trazabilidad: D.S. N.° 004-2019-JUS (TUO Ley 27444), Art. 24, inc. 24.1. -/\ndef refArt24_1 : NormRef :=\n  { ley := \"D.S. N.° 004-2019-JUS (TUO Ley N.° 27444)\"\n  , articulo := \"Art. 24\"\n  , inciso := some \"24.1\"\n  , fechaVigencia := \"2019-01-26\"\n  , fuente := \"SPIJ / El Peruano\"\n  }\n\n/-- Trazabilidad: D.S. N.° 004-2019-JUS (TUO Ley 27444), Art. 39. -/\ndef refArt39 : NormRef :=\n  { ley := \"D.S. N.° 004-2019-JUS (TUO Ley N.° 27444)\"\n  , articulo := \"Art. 39\"\n  , inciso := none\n  , fechaVigencia := \"2019-01-26\"\n  , fuente := \"SPIJ / El Peruano\"\n  }\n\n/-- Trazabilidad: D.S. N.° 004-2019-JUS (TUO Ley 27444), Art. 145, inc. 145.1. -/\ndef refArt145_1 : NormRef :=\n  { ley := \"D.S. N.° 004-2019-JUS (TUO Ley N.° 27444)\"\n  , articulo := \"Art. 145\"\n  , inciso := some \"145.1\"\n  , fechaVigencia := \"2019-01-26\"\n  , fuente := \"SPIJ / El Peruano\"\n  }\n\n/-- Trazabilidad: D.S. N.° 004-2019-JUS (TUO Ley 27444), Art. 145, inc. 145.2. -/\ndef refArt145_2 : NormRef :=\n  { ley := \"D.S. N.° 004-2019-JUS (TUO Ley N.° 27444)\"\n  , articulo := \"Art. 145\"\n  , inciso := some \"145.2\"\n  , fechaVigencia := \"2019-01-26\"\n  , fuente := \"SPIJ / El Peruano\"\n  }\n\n/-- Trazabilidad: D.S. N.° 004-2019-JUS, Art. 218, inc. 218.2 mod. Ley N.° 31603. -/\ndef refArt218_2 : NormRef :=\n  { ley := \"D.S. N.° 004-2019-JUS (mod. Ley N.° 31603)\"\n  , articulo := \"Art. 218\"\n  , inciso := some \"218.2\"\n  , fechaVigencia := \"2022-11-06\"\n  , fuente := \"SPIJ / El Peruano (Ley N.° 31603, 2022-11-05)\"\n  }\n\n/--\nPlazo máximo para practicar la notificación: 5 días hábiles desde la expedición.\nTrazabilidad: ley = D.S. N.° 004-2019-JUS, articulo = Art. 24, inciso = 24.1,\nfecha_vigencia = 2019-01-26, fuente = SPIJ / El Peruano.\n-/\ndef plazoNotificacionHabiles : Nat := 5\n\n/--\nPlazo máximo del procedimiento de evaluación previa: 30 días hábiles.\nTrazabilidad: ley = D.S. N.° 004-2019-JUS, articulo = Art. 39, inciso = none,\nfecha_vigencia = 2019-01-26, fuente = SPIJ / El Peruano.\n-/\ndef plazoMaximoProcedimientoHabiles : Nat := 30\n\n/--\nTérmino perentorio para interponer recursos administrativos: 15 días hábiles.\nTrazabilidad: ley = D.S. N.° 004-2019-JUS, articulo = Art. 218, inciso = 218.2,\nfecha_vigencia = 2022-11-06, fuente = SPIJ / El Peruano.\n-/\ndef plazoInterposicionRecursoHabiles : Nat := 15\n\n/--\nRecursos administrativos ordinarios previstos en el Art. 218.1.\nTrazabilidad: ley = D.S. N.° 004-2019-JUS, articulo = Art. 218, inciso = 218.1,\nfecha_vigencia = 2019-01-26, fuente = SPIJ / El Peruano.\n-/\ninductive TipoRecurso where\n  | reconsideracion\n  | apelacion\n  deriving Repr, DecidableEq\n\n/--\nPlazo máximo para resolver recursos tras la Ley N.° 31603:\n- Reconsideración: 15 días hábiles (antes 30).\n- Apelación: 30 días hábiles.\nTrazabilidad: ley = Ley N.° 31603 / D.S. N.° 004-2019-JUS, articulo = Art. 218,\ninciso = 218.2, fecha_vigencia = 2022-11-06, fuente = El Peruano.\n-/\ndef plazoResolucionRecurso : TipoRecurso → Nat\n  | .reconsideracion => 15\n  | .apelacion => 30\n\n/--\nPlazo efectivo para configurar silencio positivo: plazo máximo + plazo de notificación (Art. 24.1).\nTrazabilidad: ley = D.S. N.° 004-2019-JUS, articulo = Art. 199, inciso = 199.1,\nfecha_vigencia = 2019-01-26, fuente = SPIJ / El Peruano.\n-/\ndef plazoEfectivoSilencioPositivo (plazoBase : Nat) : Nat :=\n  plazoBase + plazoNotificacionHabiles\n\n/--\nPlazo efectivo para habilitar silencio negativo: vencimiento del plazo base sin notificación adicional.\nTrazabilidad: ley = D.S. N.° 004-2019-JUS, articulo = Art. 199, inciso = 199.3,\nfecha_vigencia = 2019-01-26, fuente = SPIJ / El Peruano.\n-/\ndef plazoEfectivoSilencioNegativo (plazoBase : Nat) : Nat :=\n  plazoBase\n\n/--\nVerifica si el recurso fue interpuesto dentro del plazo perentorio de 15 días hábiles.\nTrazabilidad: ley = D.S. N.° 004-2019-JUS, articulo = Art. 218, inciso = 218.2,\nfecha_vigencia = 2022-11-06, fuente = SPIJ / El Peruano.\n-/\ndef recursoEnPlazo (diasDesdeNotificacion : Nat) : Bool :=\n  decide (diasDesdeNotificacion ≤ plazoInterposicionRecursoHabiles)\n\nend LexVerify.Laws.LPAG_27444"
+    },
+    {
+      "path": "lean/LexVerify/Laws/LPAG_27444/Silencio.lean",
+      "role": "law",
+      "lines": 164,
+      "theorem_count": 0,
+      "content": "import LexVerify.Core\nimport LexVerify.Laws.LPAG_27444.Plazos\n\nnamespace LexVerify.Laws.LPAG_27444\n\nopen LexVerify.Core\n\n/-- Trazabilidad: D.S. N.° 004-2019-JUS (TUO Ley 27444), Art. 35, inc. 35.1.1. -/\ndef refArt35_1_1 : NormRef :=\n  { ley := \"D.S. N.° 004-2019-JUS (TUO Ley N.° 27444)\"\n  , articulo := \"Art. 35\"\n  , inciso := some \"35.1.1\"\n  , fechaVigencia := \"2019-01-26\"\n  , fuente := \"SPIJ / El Peruano\"\n  }\n\n/-- Trazabilidad: D.S. N.° 004-2019-JUS (TUO Ley 27444), Art. 35, inc. 35.1.2. -/\ndef refArt35_1_2 : NormRef :=\n  { ley := \"D.S. N.° 004-2019-JUS (TUO Ley N.° 27444)\"\n  , articulo := \"Art. 35\"\n  , inciso := some \"35.1.2\"\n  , fechaVigencia := \"2019-01-26\"\n  , fuente := \"SPIJ / El Peruano\"\n  }\n\n/-- Trazabilidad: D.S. N.° 004-2019-JUS (TUO Ley 27444), Art. 38, inc. 38.1. -/\ndef refArt38_1 : NormRef :=\n  { ley := \"D.S. N.° 004-2019-JUS (TUO Ley N.° 27444)\"\n  , articulo := \"Art. 38\"\n  , inciso := some \"38.1\"\n  , fechaVigencia := \"2019-01-26\"\n  , fuente := \"SPIJ / El Peruano\"\n  }\n\n/-- Trazabilidad: D.S. N.° 004-2019-JUS (TUO Ley N.° 27444), Art. 38, inc. 38.2. -/\ndef refArt38_2 : NormRef :=\n  { ley := \"D.S. N.° 004-2019-JUS (TUO Ley N.° 27444)\"\n  , articulo := \"Art. 38\"\n  , inciso := some \"38.2\"\n  , fechaVigencia := \"2019-01-26\"\n  , fuente := \"SPIJ / El Peruano\"\n  }\n\n/-- Trazabilidad: D.S. N.° 004-2019-JUS (TUO Ley 27444), Art. 199, inc. 199.1. -/\ndef refArt199_1 : NormRef :=\n  { ley := \"D.S. N.° 004-2019-JUS (TUO Ley N.° 27444)\"\n  , articulo := \"Art. 199\"\n  , inciso := some \"199.1\"\n  , fechaVigencia := \"2019-01-26\"\n  , fuente := \"SPIJ / El Peruano\"\n  }\n\n/-- Trazabilidad: D.S. N.° 004-2019-JUS (TUO Ley 27444), Art. 199, inc. 199.3. -/\ndef refArt199_3 : NormRef :=\n  { ley := \"D.S. N.° 004-2019-JUS (TUO Ley N.° 27444)\"\n  , articulo := \"Art. 199\"\n  , inciso := some \"199.3\"\n  , fechaVigencia := \"2019-01-26\"\n  , fuente := \"SPIJ / El Peruano\"\n  }\n\n/-- Trazabilidad: D.S. N.° 004-2019-JUS (TUO Ley 27444), Art. 199, inc. 199.6. -/\ndef refArt199_6 : NormRef :=\n  { ley := \"D.S. N.° 004-2019-JUS (TUO Ley N.° 27444)\"\n  , articulo := \"Art. 199\"\n  , inciso := some \"199.6\"\n  , fechaVigencia := \"2019-01-26\"\n  , fuente := \"SPIJ / El Peruano\"\n  }\n\n/-- Trazabilidad: D.S. N.° 004-2019-JUS (TUO Ley 27444), Art. 225. -/\ndef refArt225 : NormRef :=\n  { ley := \"D.S. N.° 004-2019-JUS (TUO Ley N.° 27444)\"\n  , articulo := \"Art. 225\"\n  , inciso := none\n  , fechaVigencia := \"2019-01-26\"\n  , fuente := \"SPIJ / El Peruano\"\n  }\n\n/-- Caracterización normativa de un recurso administrativo para evaluar el silencio aplicable. -/\nstructure CasoRecurso where\n  recurso : TipoRecurso\n  esSancionador : Bool\n  optoSilencioNegativoPrevio : Bool\n  afectaInteresPublicoArt38_1 : Bool\n  esContraDesestimacion : Bool\n  deriving Repr, DecidableEq\n\n/--\nRegla de silencio administrativo en primera instancia (Art. 35.1.1 vs Art. 38.1).\nTrazabilidad: ley = D.S. N.° 004-2019-JUS, articulo = Arts. 35 y 38,\ninciso = 35.1.1 / 38.1, fecha_vigencia = 2019-01-26, fuente = SPIJ / El Peruano.\n-/\ndef evaluarSilencioPrimeraInstancia (afectaArt38_1 : Bool) : TipoSilencio :=\n  if afectaArt38_1 then .negativo else .positivo\n\n/--\nSupuesto de silencio positivo en recursos: impugnación de desestimación tras optar por silencio negativo.\nTrazabilidad: ley = D.S. N.° 004-2019-JUS, articulo = Art. 35, inciso = 35.1.2,\nfecha_vigencia = 2019-01-26, fuente = SPIJ / El Peruano.\n-/\ndef aplicaPositivoArt35_1_2 (c : CasoRecurso) : Bool :=\n  c.esContraDesestimacion && c.optoSilencioNegativoPrevio\n\n/--\nSupuesto de silencio negativo en recursos cuando incide en bienes jurídicos protegidos del Art. 38.1.\nTrazabilidad: ley = D.S. N.° 004-2019-JUS, articulo = Art. 38, inciso = 38.2,\nfecha_vigencia = 2019-01-26, fuente = SPIJ / El Peruano.\n-/\ndef aplicaNegativoArt38_2 (c : CasoRecurso) : Bool :=\n  c.esContraDesestimacion && c.afectaInteresPublicoArt38_1\n\n/--\nEn procedimientos sancionadores, el recurso inicial contra sanción queda sujeto a silencio negativo.\nTrazabilidad: ley = D.S. N.° 004-2019-JUS, articulo = Art. 199, inciso = 199.6,\nfecha_vigencia = 2019-01-26, fuente = SPIJ / El Peruano.\n-/\ndef aplicaNegativoArt199_6 (c : CasoRecurso) : Bool :=\n  c.esSancionador && !c.optoSilencioNegativoPrevio\n\n/--\nEn procedimientos sancionadores, si el administrado ya optó por silencio negativo, aplica silencio positivo en siguientes instancias.\nTrazabilidad: ley = D.S. N.° 004-2019-JUS, articulo = Art. 199, inciso = 199.6,\nfecha_vigencia = 2019-01-26, fuente = SPIJ / El Peruano.\n-/\ndef aplicaPositivoArt199_6 (c : CasoRecurso) : Bool :=\n  c.esSancionador && c.optoSilencioNegativoPrevio\n\n/--\nEvaluación literal del Art. 225 (remisión conjunta a Art. 38 y Art. 35.1.2 sin regla de precedencia).\nTrazabilidad: ley = D.S. N.° 004-2019-JUS, articulo = Art. 225, inciso = none,\nfecha_vigencia = 2019-01-26, fuente = SPIJ / El Peruano.\n-/\ndef evaluarSilencioRecursoArt225 (c : CasoRecurso) : ResultadoNormativo TipoSilencio :=\n  match aplicaPositivoArt35_1_2 c, aplicaNegativoArt38_2 c with\n  | true, false => .valido .positivo\n  | false, true => .valido .negativo\n  | true, true =>\n      .contradiccion\n        \"Colisión entre Art. 35.1.2 (silencio positivo por opción previa) y Art. 38.2 (silencio negativo por interés público) en la remisión del Art. 225.\"\n  | false, false =>\n      .vacioLegal\n        \"Vacío en Art. 225: la remisión a Art. 38.2 y Art. 35.1.2 no cubre recursos contra resolución expresa favorable ni casos sin opción previa fuera del Art. 38.1.\"\n\n/--\nDetermina el estado del silencio administrativo en un día hábil transcurrido dado.\nTrazabilidad: ley = D.S. N.° 004-2019-JUS, articulo = Art. 199 y Art. 24,\ninciso = 199.1 / 199.3 / 24.1, fecha_vigencia = 2019-01-26, fuente = SPIJ / El Peruano.\n-/\ndef estadoSilencioEnDia (tipo : TipoSilencio) (plazoBase diasTranscurridos : Nat) :\n    ResultadoSilencio :=\n  match tipo with\n  | .positivo =>\n      if plazoVencido diasTranscurridos (plazoEfectivoSilencioPositivo plazoBase) then\n        .aprobadoPorSilencioPositivo\n      else\n        .pendiente\n  | .negativo =>\n      if plazoVencido diasTranscurridos (plazoEfectivoSilencioNegativo plazoBase) then\n        .habilitadoSilencioNegativo\n      else\n        .pendiente\n\nend LexVerify.Laws.LPAG_27444"
+    },
+    {
+      "path": "lean/LexVerify/Audits/LPAG_Audit.lean",
+      "role": "audit",
+      "lines": 113,
+      "theorem_count": 7,
+      "content": "import LexVerify.Laws.LPAG_27444\n\nnamespace LexVerify.Audits.LPAG\n\nopen LexVerify.Core\nopen LexVerify.Laws.LPAG_27444\n\n-- ============================================================================\n-- Invariantes Positivos Verificados (LPAG - D.S. N.° 004-2019-JUS)\n-- ============================================================================\n\n/-- En primera instancia, la regla general (Art. 35.1.1) y la excepción (Art. 38.1) son excluyentes. -/\ntheorem primera_instancia_sin_contradiccion (afectaArt38_1 : Bool) :\n    evaluarSilencioPrimeraInstancia afectaArt38_1 = .positivo ↔ afectaArt38_1 = false := by\n  cases afectaArt38_1 <;> simp [evaluarSilencioPrimeraInstancia]\n\n/-- En procedimientos sancionadores (Art. 199.6), el régimen de silencio en recursos es exhaustivo y excluyente. -/\ntheorem sancionador_art199_6_exhaustivo_y_excluyente (c : CasoRecurso)\n    (hSanc : c.esSancionador = true) :\n    aplicaNegativoArt199_6 c = true ↔ aplicaPositivoArt199_6 c = false := by\n  simp [aplicaNegativoArt199_6, aplicaPositivoArt199_6, hSanc]\n\n/-- La Ley N.° 31603 redujo el plazo de resolución de reconsideración estrictamente por debajo del de apelación. -/\ntheorem reconsideracion_ley31603_menor_que_apelacion :\n    plazoResolucionRecurso .reconsideracion < plazoResolucionRecurso .apelacion := by\n  decide\n\n-- ============================================================================\n-- Legal CVEs Demostrados con Contraejemplo Concreto\n-- ============================================================================\n\n/--\nTestigo concreto para LEGAL-CVE-2026-0001:\nRecurso de apelación contra la denegatoria ficta (opción por silencio negativo)\nde un procedimiento que incide en bienes jurídicos protegidos del Art. 38.1\n(p. ej. medio ambiente o salud pública).\n-/\ndef casoColisionArt225 : CasoRecurso :=\n  { recurso := .apelacion\n  , esSancionador := false\n  , optoSilencioNegativoPrevio := true\n  , afectaInteresPublicoArt38_1 := true\n  , esContraDesestimacion := true\n  }\n\n/--\nLEGAL-CVE-2026-0001: Contradicción normativa en la remisión del Art. 225.\nDispara simultáneamente silencio positivo (Art. 35.1.2) y silencio negativo (Art. 38.2)\nsin regla legal de precedencia en el propio Art. 225.\n-/\ntheorem cve_lpag_art225_contradiccion :\n    aplicaPositivoArt35_1_2 casoColisionArt225 = true ∧\n    aplicaNegativoArt38_2 casoColisionArt225 = true ∧\n    ∃ msg, evaluarSilencioRecursoArt225 casoColisionArt225 = .contradiccion msg := by\n  refine ⟨by decide, by decide, ?_⟩\n  exact ⟨_, rfl⟩\n\n/--\nTestigo concreto para LEGAL-CVE-2026-0002:\nRecurso interpuesto contra una resolución expresa estimatoria (favorable a un\ntercero) que NO afecta los bienes jurídicos del Art. 38.1, o recurso contra\nresolución expresa desestimatoria sin opción previa de silencio negativo y sin\nafectación al Art. 38.1.\n-/\ndef casoVacioArt225 : CasoRecurso :=\n  { recurso := .reconsideracion\n  , esSancionador := false\n  , optoSilencioNegativoPrevio := false\n  , afectaInteresPublicoArt38_1 := false\n  , esContraDesestimacion := true\n  }\n\n/--\nLEGAL-CVE-2026-0002: Vacío legal de cobertura en el Art. 225.\nLa remisión exclusiva al Art. 38 y al Art. 35.1.2 deja sin regla de silencio\nadministrativo a recursos ordinarios contra resoluciones expresas fuera del Art. 38.1.\n-/\ntheorem cve_lpag_art225_vacio_legal :\n    aplicaPositivoArt35_1_2 casoVacioArt225 = false ∧\n    aplicaNegativoArt38_2 casoVacioArt225 = false ∧\n    ∃ msg, evaluarSilencioRecursoArt225 casoVacioArt225 = .vacioLegal msg := by\n  refine ⟨by decide, by decide, ?_⟩\n  exact ⟨_, rfl⟩\n\n/--\nLEGAL-CVE-2026-0003 (Teorema general): Ventana asimétrica de 5 días hábiles\nentre el silencio negativo (Art. 199.3, vence en `plazoBase`) y el silencio\npositivo (Art. 199.1 + Art. 24.1, vence en `plazoBase + 5`).\n-/\ntheorem cve_lpag_asimetria_plazo_silencio (plazoBase d : Nat)\n    (h1 : plazoBase < d)\n    (h2 : d ≤ plazoBase + plazoNotificacionHabiles) :\n    estadoSilencioEnDia .negativo plazoBase d = .habilitadoSilencioNegativo ∧\n    estadoSilencioEnDia .positivo plazoBase d = .pendiente := by\n  simp only [estadoSilencioEnDia, plazoVencido, plazoEfectivoSilencioNegativo,\n    plazoEfectivoSilencioPositivo]\n  have hPos : ¬ (plazoBase + plazoNotificacionHabiles < d) := by omega\n  simp [h1, hPos]\n\n/--\nTestigo concreto para LEGAL-CVE-2026-0003 tras la Ley N.° 31603:\nEn un recurso de reconsideración (plazo = 15 días hábiles), al día hábil 16\nel silencio negativo ya se encuentra habilitado pero el positivo sigue pendiente\nhasta el día 21 (15 + 5 días de notificación del Art. 24.1).\n-/\ntheorem cve_lpag_asimetria_reconsideracion_dia16 :\n    estadoSilencioEnDia .negativo (plazoResolucionRecurso .reconsideracion) 16 =\n      .habilitadoSilencioNegativo ∧\n    estadoSilencioEnDia .positivo (plazoResolucionRecurso .reconsideracion) 16 =\n      .pendiente := by\n  decide\n\nend LexVerify.Audits.LPAG"
+    },
+    {
+      "path": "lean/LexVerify/Audits/CrossLaw_Audit.lean",
+      "role": "audit",
+      "lines": 34,
+      "theorem_count": 1,
+      "content": "import LexVerify.Laws.LPAG_27444\nimport LexVerify.Laws.CodigoTributario\nimport LexVerify.Laws.DL_728\nimport LexVerify.Laws.Consumidor_29571\n\nnamespace LexVerify.Audits.CrossLaw\n\nopen LexVerify.Laws.LPAG_27444\nopen LexVerify.Laws.CodigoTributario\nopen LexVerify.Laws.DL_728\nopen LexVerify.Laws.Consumidor_29571\n\n-- ============================================================================\n-- Auditoría Sistémica Cross-Law (Coherencia entre 4 Regímenes Peruanos)\n-- ============================================================================\n\n/--\nLEGAL-CVE-2026-0012: Fragmentación heterogénea de plazos impugnatorios y de respuesta\nentre cuatro regímenes legales peruanos (LPAG, Código Tributario, D.L. 728 y Consumo):\n- 15 días hábiles: Recursos LPAG (Art. 218.2), Apelación Tributaria (Art. 146°),\n  y Respuesta a Reclamos de Consumo (Ley 31435, Art. 24.1).\n- 20 días hábiles: Reclamación Tributaria ante SUNAT (Art. 137°).\n- 22 días hábiles semanales equivalentes: Caducidad Laboral D.L. 728 (30 días naturales, Art. 36°).\n- 30 días hábiles: Apelación LPAG (Art. 218.2).\n-/\ntheorem cve_crosslaw_fragmentacion_plazos_impugnacion :\n    plazoApelacionTFHabiles = plazoInterposicionRecursoHabiles ∧\n    plazoInterposicionRecursoHabiles = plazoRespuestaReclamoHabiles ∧\n    plazoInterposicionRecursoHabiles < plazoReclamacionHabiles ∧\n    plazoReclamacionHabiles < diasHabilesEnPeriodo plazoCaducidadNaturales ∧\n    diasHabilesEnPeriodo plazoCaducidadNaturales < plazoResolucionRecurso .apelacion := by\n  decide\n\nend LexVerify.Audits.CrossLaw"
+    },
+    {
+      "path": "lean/LexVerify/Core/Plazos.lean",
+      "role": "core",
+      "lines": 55,
+      "theorem_count": 0,
+      "content": "namespace LexVerify.Core\n\n/-- Distinguishes business-day deadlines from calendar-day deadlines. -/\ninductive UnidadPlazo where\n  | diasHabiles\n  | diasCalendario\n  deriving Repr, DecidableEq\n\n/-- True iff `diasTranscurridos` strictly exceeds the statutory deadline `plazo`. -/\ndef plazoVencido (diasTranscurridos plazo : Nat) : Bool :=\n  decide (plazo < diasTranscurridos)\n\n/-- Weekly business-day predicate (`dia % 7 < 5` for Mon–Fri) excluding holidays in `feriados`. -/\ndef esDiaHabilSemanal (feriados : List Nat) (dia : Nat) : Bool :=\n  decide (dia % 7 < 5) && !feriados.contains dia\n\n/--\nAdvance `dia` up to `maxSalto` steps until `esHabil` holds.\nModels automatic extension of an inhabil deadline to the next business day.\n-/\ndef prorrogarSiInhabil (esHabil : Nat → Bool) (dia : Nat) : Nat → Nat\n  | 0 => dia\n  | maxSalto + 1 =>\n      if esHabil dia then dia\n      else prorrogarSiInhabil esHabil (dia + 1) maxSalto\n\ntheorem plazoVencido_mono (d₁ d₂ plazo : Nat) (h : d₁ ≤ d₂) :\n    plazoVencido d₁ plazo = true → plazoVencido d₂ plazo = true := by\n  simp only [plazoVencido, decide_eq_true_eq]\n  omega\n\ntheorem plazo_no_vencido_en_limite (plazo : Nat) :\n    plazoVencido plazo plazo = false := by\n  simp [plazoVencido]\n\ntheorem plazo_vencido_dia_siguiente (plazo : Nat) :\n    plazoVencido (plazo + 1) plazo = true := by\n  simp [plazoVencido]\n\ntheorem prorrogarSiInhabil_ge (esHabil : Nat → Bool) (dia maxSalto : Nat) :\n    dia ≤ prorrogarSiInhabil esHabil dia maxSalto := by\n  induction maxSalto generalizing dia with\n  | zero => simp [prorrogarSiInhabil]\n  | succ k ih =>\n      simp only [prorrogarSiInhabil]\n      split\n      · exact Nat.le_refl dia\n      · exact Nat.le_trans (Nat.le_succ dia) (ih (dia + 1))\n\ntheorem prorrogarSiInhabil_id_si_habil (esHabil : Nat → Bool) (dia maxSalto : Nat)\n    (h : esHabil dia = true) :\n    prorrogarSiInhabil esHabil dia (maxSalto + 1) = dia := by\n  simp [prorrogarSiInhabil, h]\n\nend LexVerify.Core"
+    }
+  ],
+  "article_traceability": {
+    "24": {
+      "lean_file": "lean/LexVerify/Laws/LPAG_27444/Plazos.lean",
+      "symbol": "LexVerify.Laws.LPAG_27444.plazoNotificacionHabiles",
+      "leaf_symbol": "plazoNotificacionHabiles",
+      "start_line": 52,
+      "end_line": 57
+    },
+    "35": {
+      "lean_file": "lean/LexVerify/Laws/LPAG_27444/Silencio.lean",
+      "symbol": "LexVerify.Laws.LPAG_27444.aplicaPositivoArt35_1_2",
+      "leaf_symbol": "aplicaPositivoArt35_1_2",
+      "start_line": 97,
+      "end_line": 103
+    },
+    "38": {
+      "lean_file": "lean/LexVerify/Laws/LPAG_27444/Silencio.lean",
+      "symbol": "LexVerify.Laws.LPAG_27444.aplicaNegativoArt38_2",
+      "leaf_symbol": "aplicaNegativoArt38_2",
+      "start_line": 105,
+      "end_line": 111
+    },
+    "39": {
+      "lean_file": "lean/LexVerify/Laws/LPAG_27444/Plazos.lean",
+      "symbol": "LexVerify.Laws.LPAG_27444.plazoMaximoProcedimientoHabiles",
+      "leaf_symbol": "plazoMaximoProcedimientoHabiles",
+      "start_line": 59,
+      "end_line": 64
+    },
+    "145": {
+      "lean_file": "lean/LexVerify/Core/Plazos.lean",
+      "symbol": "LexVerify.Core.prorrogarSiInhabil",
+      "leaf_symbol": "prorrogarSiInhabil",
+      "start_line": 17,
+      "end_line": 25
+    },
+    "199": {
+      "lean_file": "lean/LexVerify/Laws/LPAG_27444/Silencio.lean",
+      "symbol": "LexVerify.Laws.LPAG_27444.estadoSilencioEnDia",
+      "leaf_symbol": "estadoSilencioEnDia",
+      "start_line": 145,
+      "end_line": 162
+    },
+    "218": {
+      "lean_file": "lean/LexVerify/Laws/LPAG_27444/Plazos.lean",
+      "symbol": "LexVerify.Laws.LPAG_27444.plazoResolucionRecurso",
+      "leaf_symbol": "plazoResolucionRecurso",
+      "start_line": 83,
+      "end_line": 92
+    },
+    "225": {
+      "lean_file": "lean/LexVerify/Laws/LPAG_27444/Silencio.lean",
+      "symbol": "LexVerify.Laws.LPAG_27444.evaluarSilencioRecursoArt225",
+      "leaf_symbol": "evaluarSilencioRecursoArt225",
+      "start_line": 129,
+      "end_line": 143
+    }
+  },
+  "cve_ids": [
+    "LEGAL-CVE-2026-0001",
+    "LEGAL-CVE-2026-0002",
+    "LEGAL-CVE-2026-0003"
+  ],
+  "stats": {
+    "articles": 8,
+    "incisos": 12,
+    "theorems": 8,
+    "cves": 3
+  }
+}

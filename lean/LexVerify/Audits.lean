@@ -28,3 +28,4 @@ import LexVerify.Audits.Pensiones_SPP_Audit
 import LexVerify.Audits.Municipalidades_Audit
 import LexVerify.Audits.ProcesalConstitucional_Audit
 import LexVerify.Audits.CrossLaw_Audit
+import LexVerify.Audits.CrossLaw_Laboral_Tributario_Audit

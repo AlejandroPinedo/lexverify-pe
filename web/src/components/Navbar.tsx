@@ -1,6 +1,6 @@
-import { BookOpen, Columns2, GitCompareArrows, Scale, ShieldAlert } from "lucide-react";
+import { BookOpen, Calculator, Columns2, GitCompareArrows, Scale, ShieldAlert } from "lucide-react";
 
-export type AppTab = "catalog" | "viewer" | "cves" | "regressions";
+export type AppTab = "catalog" | "viewer" | "cves" | "regressions" | "calculators";
 
 interface NavbarProps {
   activeTab: AppTab;
@@ -42,6 +42,7 @@ export function Navbar({
       badge: amendmentCount,
       badgeTone: "amber",
     },
+    { id: "calculators", label: "Calculadoras", icon: Calculator },
   ];
 
   return (

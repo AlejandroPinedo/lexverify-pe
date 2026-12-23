@@ -1,0 +1,147 @@
+{
+  "id": "responsabilidad_fiscal_1276",
+  "registry_status": "auto_ingested",
+  "verification_status": "formalizado_auditado",
+  "source_format": "txt",
+  "canonical": {
+    "schema_version": "1.0.0",
+    "metadata": {
+      "id": "responsabilidad_fiscal_1276",
+      "codigo_oficial": "Decreto Legislativo N.° 1276 (Responsabilidad y Transparencia Fiscal)",
+      "titulo": "Marco de Responsabilidad y Transparencia Fiscal del Sector Público No Financiero",
+      "tipo": "decreto_legislativo",
+      "entidad_emisora": "Ministerio de Economía y Finanzas / Poder Ejecutivo",
+      "fecha_publicacion": "2016-12-23",
+      "fecha_vigencia": "2016-12-24",
+      "fecha_corte": "2026-12-23",
+      "fuente_oficial": "SPIJ / MEF / Consejo Fiscal / El Peruano",
+      "fuente_url": "https://www.mef.gob.pe/",
+      "archivo_raw": "data/raw/responsabilidad_fiscal_dl_1276.txt"
+    },
+    "titulos": [
+      {
+        "numero": "I",
+        "titulo": "REGLAS MACROFISCALES DEL SECTOR PÚBLICO NO FINANCIERO",
+        "capitulos": [
+          {
+            "numero": "I",
+            "titulo": "TECHOS DE DEUDA PÚBLICA Y DÉFICIT FISCAL ANUAL",
+            "articulos": [
+              {
+                "numero": "6",
+                "epigrafe": "Reglas macrofiscales obligatorias del SPNF",
+                "texto": "La política fiscal del Sector Público No Financiero se sujeta a reglas numéricas permanentes expresadas como porcentaje del PBI:",
+                "incisos": [
+                  {
+                    "id": "6.1",
+                    "label": "1.",
+                    "texto": "La deuda bruta total del Sector Público No Financiero no debe ser mayor al treinta por ciento (30%) del Producto Bruto Interno (PBI).",
+                    "sub_incisos": [],
+                    "modificatorias": []
+                  },
+                  {
+                    "id": "6.2",
+                    "label": "2.",
+                    "texto": "El déficit fiscal anual del Sector Público No Financiero no debe ser mayor al uno por ciento (1%) del PBI.",
+                    "sub_incisos": [],
+                    "modificatorias": []
+                  }
+                ],
+                "fecha_vigencia": "2016-12-24",
+                "vigente": true,
+                "modificatorias": [],
+                "lean_symbol": "LexVerify.Laws.ResponsabilidadFiscal_1276.cumpleReglaDeudaArt6"
+              },
+              {
+                "numero": "7",
+                "epigrafe": "Cláusulas de excepción y convergencia",
+                "texto": "En casos de desastre o recesión severa pueden suspenderse temporalmente las reglas macrofiscales mediante ley o norma expresa.",
+                "incisos": [
+                  {
+                    "id": "7.1",
+                    "label": "1.",
+                    "texto": "Debe establecerse una trayectoria anual de retorno hacia el techo del 30% de deuda y 1% de déficit.",
+                    "sub_incisos": [],
+                    "modificatorias": []
+                  }
+                ],
+                "fecha_vigencia": "2016-12-24",
+                "vigente": true,
+                "modificatorias": [],
+                "lean_symbol": "LexVerify.Laws.ResponsabilidadFiscal_1276.cumpleReglaDeficitArt6"
+              }
+            ]
+          }
+        ],
+        "articulos_directos": []
+      }
+    ],
+    "disposiciones_complementarias": [
+      {
+        "categoria": "final",
+        "numero": "PRIMERA",
+        "texto": "Cuando la deuda ya se encuentra exactamente en el tope del 30% del PBI, incurrir en un déficit anual permitido del 1% del PBI eleva el cociente a 31%, violando la regla de deuda pese a cumplir la regla de déficit.",
+        "fecha_vigencia": "2016-12-24"
+      }
+    ],
+    "historial_modificatorias": [
+      {
+        "norma_modificatoria": "Decreto Legislativo N.° 1276",
+        "articulo_modificatorio": "Arts. 6 y 7",
+        "fecha_publicacion": "2016-12-23",
+        "fecha_vigencia": "2016-12-24",
+        "tipo_cambio": "creacion",
+        "resumen": "Establece reglas macrofiscales de deuda ≤ 30% del PBI y déficit fiscal anual ≤ 1% del PBI.",
+        "fuente_url": null
+      }
+    ]
+  },
+  "lean_files": [
+    {
+      "path": "lean/LexVerify/Laws/ResponsabilidadFiscal_1276/ReglasMacrofiscales.lean",
+      "role": "law",
+      "lines": 30,
+      "theorem_count": 0,
+      "content": "import LexVerify.Core\n\nnamespace LexVerify.Laws.ResponsabilidadFiscal_1276\n\nopen LexVerify.Core\n\n/-- Trazabilidad: Decreto Legislativo N.° 1276, Art. 6° (Reglas macrofiscales SPNF). -/\ndef refArt6_DL1276 : NormRef :=\n  { ley := \"Decreto Legislativo N.° 1276\"\n  , articulo := \"Art. 6°\"\n  , inciso := some \"incisos 1 y 2\"\n  , fechaVigencia := \"2016-12-24\"\n  , fuente := \"SPIJ / MEF / Consejo Fiscal / El Peruano\"\n  }\n\n/-- Techo legal de deuda pública bruta del SPNF como porcentaje del PBI: 30% (Art. 6°). -/\ndef techoDeudaPctPBIArt6 : Nat := 30\n\n/-- Techo legal de déficit fiscal anual del SPNF como porcentaje del PBI: 1% (Art. 6°). -/\ndef techoDeficitPctPBIArt6 : Nat := 1\n\n/-- Verifica cumplimiento de la regla de deuda pública (`100 * deuda ≤ 30 * pbi`). -/\ndef cumpleReglaDeudaArt6 (pbi deuda : Nat) : Bool :=\n  decide (0 < pbi ∧ 100 * deuda ≤ techoDeudaPctPBIArt6 * pbi)\n\n/-- Verifica cumplimiento de la regla de déficit anual (`100 * deficit ≤ 1 * pbi`). -/\ndef cumpleReglaDeficitArt6 (pbi deficit : Nat) : Bool :=\n  decide (0 < pbi ∧ 100 * deficit ≤ techoDeficitPctPBIArt6 * pbi)\n\nend LexVerify.Laws.ResponsabilidadFiscal_1276"
+    },
+    {
+      "path": "lean/LexVerify/Audits/ResponsabilidadFiscal_Audit.lean",
+      "role": "audit",
+      "lines": 36,
+      "theorem_count": 2,
+      "content": "import LexVerify.Laws.ResponsabilidadFiscal_1276\n\nnamespace LexVerify.Audits.ResponsabilidadFiscal\n\nopen LexVerify.Laws.ResponsabilidadFiscal_1276\n\n-- ============================================================================\n-- Invariantes Positivos Verificados (D.L. N.° 1276)\n-- ============================================================================\n\n/-- Cumplir la regla de deuda pública garantiza que esta no supere el 30% del PBI. -/\ntheorem deuda_cumplida_acotada_30pct (pbi deuda : Nat)\n    (h : cumpleReglaDeudaArt6 pbi deuda = true) :\n    100 * deuda ≤ 30 * pbi := by\n  unfold cumpleReglaDeudaArt6 techoDeudaPctPBIArt6 at h\n  exact (of_decide_eq_true h).2\n\n-- ============================================================================\n-- Legal CVE Demostrado con Contraejemplo Concreto\n-- ============================================================================\n\n/--\nLEGAL-CVE-2026-0029: Inconsistencia dinámica entre la regla de déficit anual (≤ 1% del PBI)\ny el techo de deuda pública (≤ 30% del PBI) en el Art. 6° del D.L. N.° 1276.\nCon PBI = 1,000, deuda = 300 (30.0% exacto) y déficit anual = 10 (1.0% permitido):\n- Ambas reglas se cumplen de manera aislada (`cumpleReglaDeudaArt6 = true`,\n  `cumpleReglaDeficitArt6 = true`).\n- Al cierre del ejercicio, la deuda acumulada (`300 + 10 = 310`, 31.0%) viola la regla de deuda.\n-/\ntheorem cve_dl1276_art6_deriva_deuda_con_deficit_1pct :\n    cumpleReglaDeudaArt6 1000 300 = true ∧\n    cumpleReglaDeficitArt6 1000 10 = true ∧\n    cumpleReglaDeudaArt6 1000 (300 + 10) = false := by\n  decide\n\nend LexVerify.Audits.ResponsabilidadFiscal"
+    },
+    {
+      "path": "lean/LexVerify/Core/UIT.lean",
+      "role": "core",
+      "lines": 41,
+      "theorem_count": 0,
+      "content": "import LexVerify.Core.Basic\n\nnamespace LexVerify.Core\n\n/-- Unidad Impositiva Tributaria (UIT) expressed in céntimos (S/ 1.00 = 100 céntimos). -/\nabbrev UITCentimos := MontoCentimos\n\n/--\nUIT vigente para el ejercicio 2025: S/ 5,350.00 = 535,000 céntimos.\nTrazabilidad: D.S. N.° 260-2024-EF, Art. 1, vigente desde 2025-01-01 (El Peruano).\n-/\ndef uit2025 : UITCentimos := 535000\n\n/--\nUIT vigente para el ejercicio 2026: S/ 5,500.00 = 550,000 céntimos.\nTrazabilidad: D.S. N.° 301-2025-EF, Art. 1, publicado 2025-12-17, vigente desde 2026-01-01 (El Peruano).\n-/\ndef uit2026 : UITCentimos := 550000\n\n/-- Compute an integer multiple of a UIT value in céntimos. -/\ndef multiplosUIT (n : Nat) (uit : UITCentimos) : MontoCentimos :=\n  n * uit\n\n/-- Convert scaled hundredths of céntimos (percentage points * céntimos) back to céntimos. -/\ndef desdeX100 (valorX100 : Nat) : MontoCentimos :=\n  valorX100 / 100\n\ntheorem multiplosUIT_mono (n : Nat) (uit₁ uit₂ : UITCentimos) (h : uit₁ ≤ uit₂) :\n    multiplosUIT n uit₁ ≤ multiplosUIT n uit₂ := by\n  simp only [multiplosUIT]\n  exact Nat.mul_le_mul_left n h\n\ntheorem multiplosUIT_add (a b : Nat) (uit : UITCentimos) :\n    multiplosUIT a uit + multiplosUIT b uit = multiplosUIT (a + b) uit := by\n  simp only [multiplosUIT]\n  exact (Nat.add_mul a b uit).symm\n\ntheorem uit2026_gt_uit2025 : uit2025 < uit2026 := by\n  decide\n\nend LexVerify.Core"
+    }
+  ],
+  "article_traceability": {
+    "6": {
+      "lean_file": "lean/LexVerify/Laws/ResponsabilidadFiscal_1276/ReglasMacrofiscales.lean",
+      "symbol": "LexVerify.Laws.ResponsabilidadFiscal_1276.cumpleReglaDeudaArt6",
+      "leaf_symbol": "cumpleReglaDeudaArt6",
+      "start_line": 22,
+      "end_line": 24
+    },
+    "7": {
+      "lean_file": "lean/LexVerify/Laws/ResponsabilidadFiscal_1276/ReglasMacrofiscales.lean",
+      "symbol": "LexVerify.Laws.ResponsabilidadFiscal_1276.cumpleReglaDeficitArt6",
+      "leaf_symbol": "cumpleReglaDeficitArt6",
+      "start_line": 26,
+      "end_line": 28
+    }
+  },
+  "cve_ids": [
+    "LEGAL-CVE-2026-0029"
+  ],
+  "stats": {
+    "articles": 2,
+    "incisos": 3,
+    "theorems": 2,
+    "cves": 1
+  }
+}

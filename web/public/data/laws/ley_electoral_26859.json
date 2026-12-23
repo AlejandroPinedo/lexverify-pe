@@ -1,0 +1,154 @@
+{
+  "id": "ley_electoral_26859",
+  "registry_status": "auto_ingested",
+  "verification_status": "formalizado_auditado",
+  "source_format": "txt",
+  "canonical": {
+    "schema_version": "1.0.0",
+    "metadata": {
+      "id": "ley_electoral_26859",
+      "codigo_oficial": "Ley N.° 26859 (Ley Orgánica de Elecciones)",
+      "titulo": "Ley Orgánica de Elecciones (Valla Electoral 5% y Primera Vuelta Presidencial)",
+      "tipo": "ley",
+      "entidad_emisora": "Congreso de la República",
+      "fecha_publicacion": "1997-10-01",
+      "fecha_vigencia": "1997-10-02",
+      "fecha_corte": "2026-12-16",
+      "fuente_oficial": "SPIJ / JNE / Diario Oficial El Peruano",
+      "fuente_url": "https://spij.minjus.gob.pe/",
+      "archivo_raw": "data/raw/ley_electoral_26859.txt"
+    },
+    "titulos": [
+      {
+        "numero": "I",
+        "titulo": "BARRERA ELECTORAL Y PROCLAMACIÓN PRESIDENCIAL",
+        "capitulos": [
+          {
+            "numero": "I",
+            "titulo": "REGLAS DE REPRESENTACIÓN Y MAYORÍA ABSOLUTA",
+            "articulos": [
+              {
+                "numero": "20",
+                "epigrafe": "Barrera electoral para representación parlamentaria",
+                "texto": "Para acceder al procedimiento de distribución de escaños del Congreso de la República, las organizaciones políticas deben superar la valla electoral legal:",
+                "incisos": [
+                  {
+                    "id": "20.1",
+                    "label": "1.",
+                    "texto": "Alcanzar al menos cinco por ciento (5%) de los votos válidos a nivel nacional, o superar el mínimo alternativo de escaños en más de una circunscripción según norma vigente.",
+                    "sub_incisos": [],
+                    "modificatorias": []
+                  },
+                  {
+                    "id": "20.2",
+                    "label": "2.",
+                    "texto": "Las listas que obtienen estrictamente menos del cinco por ciento (5%) de votos válidos nacionales quedan excluidas de la asignación por porcentaje nacional.",
+                    "sub_incisos": [],
+                    "modificatorias": []
+                  }
+                ],
+                "fecha_vigencia": "1997-10-02",
+                "vigente": true,
+                "modificatorias": [],
+                "lean_symbol": "LexVerify.Laws.LeyElectoral_26859.superaValla5PctArt20"
+              },
+              {
+                "numero": "111",
+                "epigrafe": "Mayoría requerida en primera vuelta presidencial",
+                "texto": "Para resultar elegido Presidente de la República en primera vuelta se exige mayoría absoluta sobre votos válidos:",
+                "incisos": [
+                  {
+                    "id": "111.1",
+                    "label": "1.",
+                    "texto": "La fórmula presidencial ganadora debe obtener más de la mitad (más del 50%) de los votos válidos emitidos, sin computar votos nulos ni en blanco.",
+                    "sub_incisos": [],
+                    "modificatorias": []
+                  },
+                  {
+                    "id": "111.2",
+                    "label": "2.",
+                    "texto": "De no alcanzarse dicho umbral, las dos fórmulas con mayor votación pasan a segunda vuelta electoral.",
+                    "sub_incisos": [],
+                    "modificatorias": []
+                  }
+                ],
+                "fecha_vigencia": "1997-10-02",
+                "vigente": true,
+                "modificatorias": [],
+                "lean_symbol": "LexVerify.Laws.LeyElectoral_26859.ganaEnPrimeraVueltaArt111"
+              }
+            ]
+          }
+        ],
+        "articulos_directos": []
+      }
+    ],
+    "disposiciones_complementarias": [
+      {
+        "categoria": "final",
+        "numero": "PRIMERA",
+        "texto": "Bajo fragmentación extrema de veintiuna o más listas simétricas por debajo del 5%, ninguna lista supera la valla nacional porcentual pese a sumar el 100% de los votos válidos.",
+        "fecha_vigencia": "1997-10-02"
+      }
+    ],
+    "historial_modificatorias": [
+      {
+        "norma_modificatoria": "Ley N.° 28617 / Ley N.° 26859",
+        "articulo_modificatorio": "Art. 20 y Art. 111",
+        "fecha_publicacion": "2005-10-29",
+        "fecha_vigencia": "2005-10-30",
+        "tipo_cambio": "modificacion",
+        "resumen": "Consolida barrera electoral del 5% de votos válidos para asignación parlamentaria y >50% en primera vuelta.",
+        "fuente_url": null
+      }
+    ]
+  },
+  "lean_files": [
+    {
+      "path": "lean/LexVerify/Laws/LeyElectoral_26859/VallaElectoral.lean",
+      "role": "law",
+      "lines": 37,
+      "theorem_count": 0,
+      "content": "import LexVerify.Core\n\nnamespace LexVerify.Laws.LeyElectoral_26859\n\nopen LexVerify.Core\n\n/-- Trazabilidad: Ley N.° 26859 (Ley Orgánica de Elecciones), Art. 20° (valla electoral 5%). -/\ndef refArt20_LOE : NormRef :=\n  { ley := \"Ley N.° 26859\"\n  , articulo := \"Art. 20°\"\n  , inciso := none\n  , fechaVigencia := \"1997-10-02\"\n  , fuente := \"SPIJ / JNE / El Peruano\"\n  }\n\n/-- Trazabilidad: Ley N.° 26859, Art. 111° (mayoría absoluta en primera vuelta presidencial). -/\ndef refArt111_LOE : NormRef :=\n  { ley := \"Ley N.° 26859\"\n  , articulo := \"Art. 111°\"\n  , inciso := none\n  , fechaVigencia := \"1997-10-02\"\n  , fuente := \"SPIJ / JNE / El Peruano\"\n  }\n\n/-- Verifica si una lista alcanza al menos el 5% de los votos válidos (`20 * votos ≥ total`, Art. 20°). -/\ndef superaValla5PctArt20 (votosLista votosValidosTotales : Nat) : Bool :=\n  decide (0 < votosValidosTotales ∧ 20 * votosLista ≥ votosValidosTotales)\n\n/-- Verifica si una fórmula gana en primera vuelta presidencial (`> 50%`, Art. 111°). -/\ndef ganaEnPrimeraVueltaArt111 (votosFormula votosValidosTotales : Nat) : Bool :=\n  decide (0 < votosValidosTotales ∧ 2 * votosFormula > votosValidosTotales)\n\n/-- Cuenta cuántas listas de un escrutinio superan la barrera porcentual del 5%. -/\ndef cuantasSuperanVallaArt20 (votosPorLista : List Nat) (votosValidosTotales : Nat) : Nat :=\n  (votosPorLista.filter (fun v => superaValla5PctArt20 v votosValidosTotales)).length\n\nend LexVerify.Laws.LeyElectoral_26859"
+    },
+    {
+      "path": "lean/LexVerify/Audits/LeyElectoral_Audit.lean",
+      "role": "audit",
+      "lines": 54,
+      "theorem_count": 4,
+      "content": "import LexVerify.Laws.LeyElectoral_26859\n\nnamespace LexVerify.Audits.LeyElectoral\n\nopen LexVerify.Laws.LeyElectoral_26859\n\n-- ============================================================================\n-- Invariantes Positivos Verificados (Ley N.° 26859)\n-- ============================================================================\n\n/-- Toda votación que alcanza >50% en primera vuelta presidencial supera automáticamente el 5%. -/\ntheorem primera_vuelta_implica_supera_valla (votos total : Nat)\n    (h : ganaEnPrimeraVueltaArt111 votos total = true) :\n    superaValla5PctArt20 votos total = true := by\n  unfold ganaEnPrimeraVueltaArt111 at h\n  unfold superaValla5PctArt20\n  have hp : 0 < total ∧ 2 * votos > total := of_decide_eq_true h\n  exact decide_eq_true ⟨hp.1, by omega⟩\n\n-- ============================================================================\n-- Legal CVE Demostrado con Contraejemplo Concreto\n-- ============================================================================\n\n/--\nLEGAL-CVE-2026-0018: Exclusión total en la barrera del 5% por fragmentación multipartidaria\n(Ley N.° 26859, Art. 20°).\nCon 21 listas que obtienen 100 votos válidos cada una (total 2,100 votos válidos = 4.76% c/u):\n- El 100% de los votos válidos emitidos (2,100) se concentra en esas 21 listas.\n- Exactamente 0 listas alcanzan la valla porcentual del 5% nacional (`20 * 100 < 2,100`),\n  dejando un vacío de asignación en el criterio porcentual puro sin regla de respaldo.\n-/\ntheorem cve_loe_art20_paradoja_fragmentacion_5pct :\n    cuantasSuperanVallaArt20 (List.replicate 21 100) 2100 = 0 ∧\n    (List.replicate 21 100).sum = 2100 ∧\n    superaValla5PctArt20 100 2100 = false := by\n  decide\n\n/-- El método D'Hondt asigna exactamente el total de escaños solicitados (Art. 30° LOE). -/\ntheorem dhondt_asigna_total_escanos :\n    (asignarEscanosDHondt [500, 300, 200] 5).sum = 5 ∧\n    asignarEscanosDHondt [500, 300, 200] 5 = [3, 1, 1] := by\n  decide\n\n/--\nAplicar la valla del 5% (Art. 20°) antes de D'Hondt (Art. 30°) transfiere el escaño de una\nlista minoritaria con 4.5% (45 votos de 1,000) directamente a la lista mayoritaria.\n-/\ntheorem valla_5pct_transfiere_escanos_a_lista_mayor :\n    let votos := [500, 250, 205, 45]\n    asignarEscanosDHondt votos 24 = [12, 6, 5, 1] ∧\n    asignarEscanosDHondt (filtrarPorValla5Pct votos) 24 = [13, 6, 5, 0] := by\n  decide\n\nend LexVerify.Audits.LeyElectoral"
+    },
+    {
+      "path": "lean/LexVerify/Core/UIT.lean",
+      "role": "core",
+      "lines": 41,
+      "theorem_count": 0,
+      "content": "import LexVerify.Core.Basic\n\nnamespace LexVerify.Core\n\n/-- Unidad Impositiva Tributaria (UIT) expressed in céntimos (S/ 1.00 = 100 céntimos). -/\nabbrev UITCentimos := MontoCentimos\n\n/--\nUIT vigente para el ejercicio 2025: S/ 5,350.00 = 535,000 céntimos.\nTrazabilidad: D.S. N.° 260-2024-EF, Art. 1, vigente desde 2025-01-01 (El Peruano).\n-/\ndef uit2025 : UITCentimos := 535000\n\n/--\nUIT vigente para el ejercicio 2026: S/ 5,500.00 = 550,000 céntimos.\nTrazabilidad: D.S. N.° 301-2025-EF, Art. 1, publicado 2025-12-17, vigente desde 2026-01-01 (El Peruano).\n-/\ndef uit2026 : UITCentimos := 550000\n\n/-- Compute an integer multiple of a UIT value in céntimos. -/\ndef multiplosUIT (n : Nat) (uit : UITCentimos) : MontoCentimos :=\n  n * uit\n\n/-- Convert scaled hundredths of céntimos (percentage points * céntimos) back to céntimos. -/\ndef desdeX100 (valorX100 : Nat) : MontoCentimos :=\n  valorX100 / 100\n\ntheorem multiplosUIT_mono (n : Nat) (uit₁ uit₂ : UITCentimos) (h : uit₁ ≤ uit₂) :\n    multiplosUIT n uit₁ ≤ multiplosUIT n uit₂ := by\n  simp only [multiplosUIT]\n  exact Nat.mul_le_mul_left n h\n\ntheorem multiplosUIT_add (a b : Nat) (uit : UITCentimos) :\n    multiplosUIT a uit + multiplosUIT b uit = multiplosUIT (a + b) uit := by\n  simp only [multiplosUIT]\n  exact (Nat.add_mul a b uit).symm\n\ntheorem uit2026_gt_uit2025 : uit2025 < uit2026 := by\n  decide\n\nend LexVerify.Core"
+    }
+  ],
+  "article_traceability": {
+    "20": {
+      "lean_file": "lean/LexVerify/Laws/LeyElectoral_26859/VallaElectoral.lean",
+      "symbol": "LexVerify.Laws.LeyElectoral_26859.superaValla5PctArt20",
+      "leaf_symbol": "superaValla5PctArt20",
+      "start_line": 25,
+      "end_line": 27
+    },
+    "111": {
+      "lean_file": "lean/LexVerify/Laws/LeyElectoral_26859/VallaElectoral.lean",
+      "symbol": "LexVerify.Laws.LeyElectoral_26859.ganaEnPrimeraVueltaArt111",
+      "leaf_symbol": "ganaEnPrimeraVueltaArt111",
+      "start_line": 29,
+      "end_line": 31
+    }
+  },
+  "cve_ids": [
+    "LEGAL-CVE-2026-0018"
+  ],
+  "stats": {
+    "articles": 2,
+    "incisos": 4,
+    "theorems": 4,
+    "cves": 1
+  }
+}

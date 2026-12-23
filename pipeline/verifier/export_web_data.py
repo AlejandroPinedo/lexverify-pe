@@ -363,17 +363,74 @@ def build_web_bundle(repo_root: Path) -> dict[str, Any]:
     }
 
 
+def export_split_web_data(
+    bundle: dict[str, Any],
+    public_data_dir: Path,
+) -> tuple[Path, list[Path]]:
+    """Write lightweight `index.json` and per-law JSON chunks for lazy Web loading."""
+    laws_dir = public_data_dir / "laws"
+    laws_dir.mkdir(parents=True, exist_ok=True)
+
+    light_laws: list[dict[str, Any]] = []
+    law_paths: list[Path] = []
+    for law in bundle["laws"]:
+        law_file = laws_dir / f"{law['id']}.json"
+        law_file.write_text(
+            f"{json.dumps(law, indent=2, ensure_ascii=False)}\n", encoding="utf-8"
+        )
+        law_paths.append(law_file)
+
+        light_canonical = {
+            **law["canonical"],
+            "titulos": [],
+            "disposiciones_complementarias": [],
+        }
+        light_laws.append(
+            {
+                "id": law["id"],
+                "registry_status": law["registry_status"],
+                "verification_status": law["verification_status"],
+                "source_format": law["source_format"],
+                "canonical": light_canonical,
+                "lean_files": [],
+                "article_traceability": {},
+                "cve_ids": law["cve_ids"],
+                "stats": law["stats"],
+            }
+        )
+
+    index_payload = {
+        "schema_version": bundle["schema_version"],
+        "summary": bundle["summary"],
+        "laws": light_laws,
+        "cves": bundle["cves"],
+        "amendments": bundle["amendments"],
+    }
+    index_path = public_data_dir / "index.json"
+    index_path.parent.mkdir(parents=True, exist_ok=True)
+    index_path.write_text(
+        f"{json.dumps(index_payload, indent=2, ensure_ascii=False)}\n", encoding="utf-8"
+    )
+    return index_path, law_paths
+
+
 def main(argv: list[str] | None = None) -> int:
-    """CLI entrypoint to export `web/src/data/lexverify-bundle.json`."""
+    """CLI entrypoint to export monolithic and split lazy-loaded Web JSON artifacts."""
     repo_root = Path(__file__).resolve().parents[2]
     parser = argparse.ArgumentParser(
-        description="Export verified LexVerify-PE artifacts to web/src/data/lexverify-bundle.json."
+        description="Export verified LexVerify-PE artifacts to web JSON bundles."
     )
     parser.add_argument(
         "--output",
         type=Path,
         default=repo_root / "web" / "src" / "data" / "lexverify-bundle.json",
-        help="Destination JSON bundle path.",
+        help="Destination monolithic JSON bundle path.",
+    )
+    parser.add_argument(
+        "--split-dir",
+        type=Path,
+        default=repo_root / "web" / "public" / "data",
+        help="Destination directory for lazy-loading index.json and laws/*.json.",
     )
     args = parser.parse_args(argv)
 
@@ -381,7 +438,9 @@ def main(argv: list[str] | None = None) -> int:
     args.output.parent.mkdir(parents=True, exist_ok=True)
     serialized = json.dumps(bundle, indent=2, ensure_ascii=False)
     args.output.write_text(f"{serialized}\n", encoding="utf-8")
+    index_path, law_paths = export_split_web_data(bundle, args.split_dir)
     print(f"Exported web bundle to {args.output}")
+    print(f"Exported split lazy data to {index_path} ({len(law_paths)} law chunks)")
     return 0
 
 

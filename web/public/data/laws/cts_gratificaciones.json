@@ -1,0 +1,147 @@
+{
+  "id": "cts_gratificaciones",
+  "registry_status": "auto_ingested",
+  "verification_status": "formalizado_auditado",
+  "source_format": "txt",
+  "canonical": {
+    "schema_version": "1.0.0",
+    "metadata": {
+      "id": "cts_gratificaciones",
+      "codigo_oficial": "D.S. N.° 001-97-TR (TUO CTS) y Ley N.° 27735 (Gratificaciones)",
+      "titulo": "Régimen de CTS (Jornada Mínima 4h) y Gratificaciones Legales (Mes Calendario Completo)",
+      "tipo": "tuo",
+      "entidad_emisora": "Ministerio de Trabajo y Congreso de la República",
+      "fecha_publicacion": "2002-05-28",
+      "fecha_vigencia": "2002-05-29",
+      "fecha_corte": "2026-12-16",
+      "fuente_oficial": "SPIJ / MTPE / Diario Oficial El Peruano",
+      "fuente_url": "https://spij.minjus.gob.pe/",
+      "archivo_raw": "data/raw/cts_ds_001_97_tr_y_gratificaciones_27735.txt"
+    },
+    "titulos": [
+      {
+        "numero": "I",
+        "titulo": "BENEFICIOS SOCIALES DEL RÉGIMEN PRIVADO",
+        "capitulos": [
+          {
+            "numero": "I",
+            "titulo": "JORNADA MÍNIMA PARA CTS Y MES COMPLETO PARA GRATIFICACIONES",
+            "articulos": [
+              {
+                "numero": "4",
+                "epigrafe": "Requisito de jornada mínima para la CTS (D.S",
+                "texto": "N.° 001-97-TR) Solo están comprendidos en el beneficio de Compensación por Tiempo de Servicios los trabajadores sujetos al régimen laboral de la actividad privada que cumplan una jornada mínima diaria promedio.",
+                "incisos": [
+                  {
+                    "id": "4.1",
+                    "label": "1.",
+                    "texto": "El trabajador debe cumplir, cuando menos en promedio, una jornada mínima diaria de cuatro (4) horas, equivalente a doscientos cuarenta (240) minutos diarios.",
+                    "sub_incisos": [],
+                    "modificatorias": []
+                  },
+                  {
+                    "id": "4.2",
+                    "label": "2.",
+                    "texto": "Quien labore por debajo de cuatro (4) horas diarias promedio queda excluido íntegramente del depósito de CTS.",
+                    "sub_incisos": [],
+                    "modificatorias": []
+                  }
+                ],
+                "fecha_vigencia": "2002-05-29",
+                "vigente": true,
+                "modificatorias": [],
+                "lean_symbol": "LexVerify.Laws.CTS_Gratificaciones.tieneDerechoCTSArt4"
+              },
+              {
+                "numero": "6",
+                "epigrafe": "Requisitos de mes calendario completo para Gratificaciones (Ley N.° 27735)",
+                "texto": "Para tener derecho a la gratificación ordinaria o trunca en función de meses laborados se exige haber cumplido mes calendario completo.",
+                "incisos": [
+                  {
+                    "id": "6.1",
+                    "label": "1.",
+                    "texto": "El trabajador debe haber laborado como mínimo un mes calendario completo en el semestre correspondiente para percibir cada sexto computable.",
+                    "sub_incisos": [],
+                    "modificatorias": []
+                  },
+                  {
+                    "id": "6.2",
+                    "label": "2.",
+                    "texto": "Las fracciones menores a un mes calendario completo (por ejemplo, veintinueve días laborados sin completar el mes) no otorgan pago proporcional de gratificación.",
+                    "sub_incisos": [],
+                    "modificatorias": []
+                  }
+                ],
+                "fecha_vigencia": "2002-05-29",
+                "vigente": true,
+                "modificatorias": [],
+                "lean_symbol": "LexVerify.Laws.CTS_Gratificaciones.mesesComputablesGratificacionArt6"
+              }
+            ]
+          }
+        ],
+        "articulos_directos": []
+      }
+    ],
+    "disposiciones_complementarias": [
+      {
+        "categoria": "final",
+        "numero": "PRIMERA",
+        "texto": "Tanto el umbral de cuatro horas diarias en CTS como el requisito de mes calendario completo en gratificaciones generan discontinuidades tipo todo-o-nada frente a reducciones mínimas de jornada o días trabajados.",
+        "fecha_vigencia": "2002-05-29"
+      }
+    ],
+    "historial_modificatorias": [
+      {
+        "norma_modificatoria": "Ley N.° 27735 / D.S. N.° 001-97-TR",
+        "articulo_modificatorio": "Art. 4 CTS y Art. 6 Gratificaciones",
+        "fecha_publicacion": "2002-05-28",
+        "fecha_vigencia": "2002-05-29",
+        "tipo_cambio": "creacion",
+        "resumen": "Exige jornada mínima de 4 horas diarias para CTS y meses calendario completos para gratificaciones.",
+        "fuente_url": null
+      }
+    ]
+  },
+  "lean_files": [
+    {
+      "path": "lean/LexVerify/Laws/CTS_Gratificaciones/BeneficiosSociales.lean",
+      "role": "law",
+      "lines": 49,
+      "theorem_count": 0,
+      "content": "import LexVerify.Core\n\nnamespace LexVerify.Laws.CTS_Gratificaciones\n\nopen LexVerify.Core\n\n/-- Trazabilidad: D.S. N.° 001-97-TR (TUO CTS), Art. 4° (jornada mínima de 4 horas). -/\ndef refArt4_CTS : NormRef :=\n  { ley := \"D.S. N.° 001-97-TR (TUO CTS)\"\n  , articulo := \"Art. 4°\"\n  , inciso := none\n  , fechaVigencia := \"1997-03-01\"\n  , fuente := \"SPIJ / MTPE / El Peruano\"\n  }\n\n/-- Trazabilidad: Ley N.° 27735 (Gratificaciones), Art. 6° (mes calendario completo). -/\ndef refArt6_Gratificaciones : NormRef :=\n  { ley := \"Ley N.° 27735\"\n  , articulo := \"Art. 6°\"\n  , inciso := none\n  , fechaVigencia := \"2002-05-29\"\n  , fuente := \"SPIJ / MTPE / El Peruano\"\n  }\n\n/-- Jornada mínima diaria promedio exigida para CTS: 4 horas = 240 minutos (Art. 4°). -/\ndef jornadaMinimaCTSMinutos : Nat := 240\n\n/-- Verifica acceso a CTS según jornada diaria promedio en minutos (Art. 4°). -/\ndef tieneDerechoCTSArt4 (minutosDiariosPromedio : Nat) : Bool :=\n  decide (jornadaMinimaCTSMinutos ≤ minutosDiariosPromedio)\n\n/-- Depósito semestral de CTS en céntimos según jornada y meses completos del semestre. -/\ndef depositoCTSSemestralCentimos (remuneracionComputableCentimos : MontoCentimos)\n    (minutosDiariosPromedio mesesCompletosSemestre : Nat) : MontoCentimos :=\n  if tieneDerechoCTSArt4 minutosDiariosPromedio then\n    (remuneracionComputableCentimos * min mesesCompletosSemestre 6) / 12\n  else\n    0\n\n/-- Meses calendario completos computables en un mes de 30 días para gratificación (Art. 6°). -/\ndef mesesComputablesEnMesCalendarioArt6 (diasLaboradosEnMes : Nat) : Nat :=\n  if 30 ≤ diasLaboradosEnMes then 1 else 0\n\n/-- Gratificación computable en céntimos para un periodo de un mes calendario (sexto). -/\ndef gratificacionSextoCentimosArt6 (remuneracionCentimos : MontoCentimos)\n    (diasLaboradosEnMes : Nat) : MontoCentimos :=\n  (remuneracionCentimos * mesesComputablesEnMesCalendarioArt6 diasLaboradosEnMes) / 6\n\nend LexVerify.Laws.CTS_Gratificaciones"
+    },
+    {
+      "path": "lean/LexVerify/Audits/CTS_Gratificaciones_Audit.lean",
+      "role": "audit",
+      "lines": 46,
+      "theorem_count": 3,
+      "content": "import LexVerify.Laws.CTS_Gratificaciones\n\nnamespace LexVerify.Audits.CTS_Gratificaciones\n\nopen LexVerify.Core\nopen LexVerify.Laws.CTS_Gratificaciones\n\n-- ============================================================================\n-- Invariantes Positivos Verificados (CTS y Gratificaciones)\n-- ============================================================================\n\n/-- Cualquier trabajador con promedio diario inferior a 240 minutos (4h) recibe 0 CTS. -/\ntheorem cts_bajo_240_min_es_cero (remuneracion : MontoCentimos) (mins meses : Nat)\n    (h : mins < 240) :\n    depositoCTSSemestralCentimos remuneracion mins meses = 0 := by\n  unfold depositoCTSSemestralCentimos tieneDerechoCTSArt4 jornadaMinimaCTSMinutos\n  have hFalse : decide (240 ≤ mins) = false := decide_eq_false (by omega)\n  simp [hFalse]\n\n/-- Toda fracción inferior a 30 días calendario en el mes genera 0 gratificación computable. -/\ntheorem gratificacion_incompleta_es_cero (remuneracion : MontoCentimos) (dias : Nat)\n    (h : dias < 30) :\n    gratificacionSextoCentimosArt6 remuneracion dias = 0 := by\n  unfold gratificacionSextoCentimosArt6 mesesComputablesEnMesCalendarioArt6\n  have hNot : ¬ (30 ≤ dias) := by omega\n  simp [hNot]\n\n-- ============================================================================\n-- Legal CVE Demostrado con Contraejemplo Concreto\n-- ============================================================================\n\n/--\nLEGAL-CVE-2026-0016: Acantilado todo-o-nada en beneficios sociales por 1 minuto de jornada (CTS,\nD.S. N.° 001-97-TR Art. 4°) o 1 día calendario (Gratificaciones, Ley N.° 27735 Art. 6°).\nCon remuneración mensual computable de S/ 3,000.00 (300,000 céntimos):\n- 239 min/día (3h 59m) → S/ 0.00 de CTS semestral; 240 min/día (4h 00m) → S/ 1,500.00.\n- 29 días laborados en el mes → S/ 0.00 de sexto de gratificación; 30 días → S/ 500.00.\n-/\ntheorem cve_cts_gratificaciones_acantilado_parcial :\n    depositoCTSSemestralCentimos 300000 239 6 = 0 ∧\n    depositoCTSSemestralCentimos 300000 240 6 = 150000 ∧\n    gratificacionSextoCentimosArt6 300000 29 = 0 ∧\n    gratificacionSextoCentimosArt6 300000 30 = 50000 := by\n  decide\n\nend LexVerify.Audits.CTS_Gratificaciones"
+    },
+    {
+      "path": "lean/LexVerify/Core/UIT.lean",
+      "role": "core",
+      "lines": 41,
+      "theorem_count": 0,
+      "content": "import LexVerify.Core.Basic\n\nnamespace LexVerify.Core\n\n/-- Unidad Impositiva Tributaria (UIT) expressed in céntimos (S/ 1.00 = 100 céntimos). -/\nabbrev UITCentimos := MontoCentimos\n\n/--\nUIT vigente para el ejercicio 2025: S/ 5,350.00 = 535,000 céntimos.\nTrazabilidad: D.S. N.° 260-2024-EF, Art. 1, vigente desde 2025-01-01 (El Peruano).\n-/\ndef uit2025 : UITCentimos := 535000\n\n/--\nUIT vigente para el ejercicio 2026: S/ 5,500.00 = 550,000 céntimos.\nTrazabilidad: D.S. N.° 301-2025-EF, Art. 1, publicado 2025-12-17, vigente desde 2026-01-01 (El Peruano).\n-/\ndef uit2026 : UITCentimos := 550000\n\n/-- Compute an integer multiple of a UIT value in céntimos. -/\ndef multiplosUIT (n : Nat) (uit : UITCentimos) : MontoCentimos :=\n  n * uit\n\n/-- Convert scaled hundredths of céntimos (percentage points * céntimos) back to céntimos. -/\ndef desdeX100 (valorX100 : Nat) : MontoCentimos :=\n  valorX100 / 100\n\ntheorem multiplosUIT_mono (n : Nat) (uit₁ uit₂ : UITCentimos) (h : uit₁ ≤ uit₂) :\n    multiplosUIT n uit₁ ≤ multiplosUIT n uit₂ := by\n  simp only [multiplosUIT]\n  exact Nat.mul_le_mul_left n h\n\ntheorem multiplosUIT_add (a b : Nat) (uit : UITCentimos) :\n    multiplosUIT a uit + multiplosUIT b uit = multiplosUIT (a + b) uit := by\n  simp only [multiplosUIT]\n  exact (Nat.add_mul a b uit).symm\n\ntheorem uit2026_gt_uit2025 : uit2025 < uit2026 := by\n  decide\n\nend LexVerify.Core"
+    }
+  ],
+  "article_traceability": {
+    "4": {
+      "lean_file": "lean/LexVerify/Laws/CTS_Gratificaciones/BeneficiosSociales.lean",
+      "symbol": "LexVerify.Laws.CTS_Gratificaciones.tieneDerechoCTSArt4",
+      "leaf_symbol": "tieneDerechoCTSArt4",
+      "start_line": 28,
+      "end_line": 30
+    }
+  },
+  "cve_ids": [
+    "LEGAL-CVE-2026-0016"
+  ],
+  "stats": {
+    "articles": 2,
+    "incisos": 4,
+    "theorems": 3,
+    "cves": 1
+  }
+}

@@ -98,6 +98,10 @@ jobs:
         working-directory: web
         run: npm ci
 
+      - name: Run Lean <-> TypeScript parity tests
+        working-directory: web
+        run: npm run test:parity
+
       - name: Build production bundle
         working-directory: web
         run: npm run build
