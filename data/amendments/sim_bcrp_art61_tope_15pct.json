@@ -1,0 +1,19 @@
+{
+  "amendment_id": "SIM-BCRP-2026-019",
+  "norma_propuesta": "Proyecto de Modificatoria al D.L. N.° 26123 (Simulación) — Ampliación del tope anual de compra de bonos del Tesoro de 5% a 15% (Art. 61°)",
+  "ley_afectada_id": "ley_bcrp_26123",
+  "audit_module": "LexVerify.Audits.BCRP_Audit",
+  "fecha_propuesta": "2026-12-23",
+  "descripcion": "Simula triplicar el límite anual de compras secundarias de valores del Tesoro Público por el BCRP de 5% a 15% de la base monetaria.",
+  "patches": [
+    {
+      "article_numero": "61",
+      "inciso_id": "1",
+      "texto_anterior": "El incremento anual de tenencias de valores del Tesoro no puede superar el cinco por ciento (5%) del saldo de la base monetaria al cierre del ejercicio precedente.",
+      "texto_nuevo": "El incremento anual de tenencias de valores del Tesoro no puede superar el quince por ciento (15%) del saldo de la base monetaria al cierre del ejercicio precedente.",
+      "lean_file": "lean/LexVerify/Laws/BCRP_26123/EstabilidadMonetaria.lean",
+      "lean_target_snippet": "def topeAnualCompraTesoroPctArt61 : Nat := 5",
+      "lean_replacement_snippet": "def topeAnualCompraTesoroPctArt61 : Nat := 15"
+    }
+  ]
+}

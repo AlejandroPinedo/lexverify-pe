@@ -1,0 +1,86 @@
+{
+  "schema_version": "1.0.0",
+  "metadata": {
+    "id": "ley_bcrp_26123",
+    "codigo_oficial": "Decreto Ley N.° 26123 (Ley Orgánica del BCRP)",
+    "titulo": "Ley Orgánica del Banco Central de Reserva del Perú (Autonomía y Tope 5% Base Monetaria)",
+    "tipo": "ley",
+    "entidad_emisora": "Banco Central de Reserva del Perú (BCRP)",
+    "fecha_publicacion": "1992-12-30",
+    "fecha_vigencia": "1993-01-01",
+    "fecha_corte": "2026-12-23",
+    "fuente_oficial": "BCRP / SPIJ / Diario Oficial El Peruano",
+    "fuente_url": "https://www.bcrp.gob.pe/",
+    "archivo_raw": "data/raw/ley_organica_bcrp_26123.txt"
+  },
+  "titulos": [
+    {
+      "numero": "I",
+      "titulo": "AUTONOMÍA MONETARIA Y LÍMITES AL FINANCIAMIENTO DEL TESORO",
+      "capitulos": [
+        {
+          "numero": "I",
+          "titulo": "PROHIBICIÓN DE FINANCIAMIENTO DIRECTO Y TOPE EN MERCADO SECUNDARIO",
+          "articulos": [
+            {
+              "numero": "61",
+              "epigrafe": "Adquisición anual máxima de valores del Tesoro Público",
+              "texto": "El Banco Central puede intervenir en el mercado secundario de valores emitidos por el Tesoro Público con un límite anual estricto:",
+              "incisos": [
+                {
+                  "id": "61.1",
+                  "label": "1.",
+                  "texto": "El incremento anual de tenencias de valores del Tesoro no puede superar el cinco por ciento (5%) del saldo de la base monetaria al cierre del ejercicio precedente.",
+                  "sub_incisos": [],
+                  "modificatorias": []
+                }
+              ],
+              "fecha_vigencia": "1993-01-01",
+              "vigente": true,
+              "modificatorias": [],
+              "lean_symbol": "LexVerify.Laws.BCRP_26123.compraAnualPermitidaArt61"
+            },
+            {
+              "numero": "77",
+              "epigrafe": "Prohibición de financiamiento directo al Tesoro Público",
+              "texto": "Para preservar la estabilidad monetaria, el Banco Central tiene prohibido otorgar crédito directo al fisco:",
+              "incisos": [
+                {
+                  "id": "77.1",
+                  "label": "1.",
+                  "texto": "El Banco está prohibido de conceder financiamiento directo al Tesoro Público, salvo la operación secundaria reglada en el artículo 61°.",
+                  "sub_incisos": [],
+                  "modificatorias": []
+                }
+              ],
+              "fecha_vigencia": "1993-01-01",
+              "vigente": true,
+              "modificatorias": [],
+              "lean_symbol": "LexVerify.Laws.BCRP_26123.prohibeFinanciamientoDirectoArt77"
+            }
+          ]
+        }
+      ],
+      "articulos_directos": []
+    }
+  ],
+  "disposiciones_complementarias": [
+    {
+      "categoria": "final",
+      "numero": "PRIMERA",
+      "texto": "Al formularse el tope del 5% como flujo anual y no como stock acumulado plurianual, cinco ejercicios consecutivos al máximo legal acumulan el 25% del saldo de la base monetaria inicial en valores del Tesoro.",
+      "fecha_vigencia": "1993-01-01"
+    }
+  ],
+  "historial_modificatorias": [
+    {
+      "norma_modificatoria": "Decreto Ley N.° 26123",
+      "articulo_modificatorio": "Arts. 61 y 77",
+      "fecha_publicacion": "1992-12-30",
+      "fecha_vigencia": "1993-01-01",
+      "tipo_cambio": "creacion",
+      "resumen": "Prohíbe crédito directo al Tesoro salvo compras secundarias hasta 5% anual de la base monetaria.",
+      "fuente_url": null
+    }
+  ]
+}

@@ -47,6 +47,12 @@ def test_laws_registry_validates_and_rejects_duplicate_ids() -> None:
         "sociedades_26887",
         "cas_1057",
         "ambiente_28611",
+        "responsabilidad_fiscal_1276",
+        "ley_bcrp_26123",
+        "salud_essalud_26790",
+        "pensiones_spp_054_97",
+        "municipalidades_27972",
+        "procesal_constitucional_31307",
     ]
 
     first = registry.laws[0]

@@ -32,3 +32,9 @@ Inconsistencias normativas demostradas formalmente en Lean 4 sin `sorry`.
 | [LEGAL-CVE-2026-0026](./LEGAL-CVE-2026-0026.md) | `alta` | `descalce_aritmetico` | Ley N.° 26887 (Ley General de Sociedades) | `cve_lgs_art220_art407_acantilado_tercio_capital` | `verificado` |
 | [LEGAL-CVE-2026-0027](./LEGAL-CVE-2026-0027.md) | `alta` | `descalce_aritmetico` | D.L. N.° 1057 mod. Ley N.° 31131 | `cve_cas_art6_asimetria_beneficios_vs_privado` | `verificado` |
 | [LEGAL-CVE-2026-0028](./LEGAL-CVE-2026-0028.md) | `critica` | `contradiccion` | Ley N.° 28611 mod. Ley N.° 30011 | `cve_lga_art136_colision_30000uit_vs_ingresos_cero_2026` | `verificado` |
+| [LEGAL-CVE-2026-0029](./LEGAL-CVE-2026-0029.md) | `alta` | `contradiccion` | Decreto Legislativo N.° 1276 (Marco de Responsabilidad y Transparencia Fiscal) | `cve_dl1276_art6_deriva_deuda_con_deficit_1pct` | `verificado` |
+| [LEGAL-CVE-2026-0030](./LEGAL-CVE-2026-0030.md) | `alta` | `vacio_legal` | Decreto Ley N.° 26123 (Ley Orgánica del BCRP) | `cve_bcrp_art61_art77_efecto_compuesto_base_monetaria` | `verificado` |
+| [LEGAL-CVE-2026-0031](./LEGAL-CVE-2026-0031.md) | `alta` | `descalce_aritmetico` | Ley N.° 26790 (Seguridad Social en Salud — EsSalud) | `cve_essalud_art6_tasa_efectiva_part_time_sobre_rmv` | `verificado` |
+| [LEGAL-CVE-2026-0032](./LEGAL-CVE-2026-0032.md) | `alta` | `descalce_aritmetico` | D.S. N.° 054-97-EF (TUO del Sistema Privado de Pensiones) | `cve_spp_art30_art41_acantilado_edad_65_y_densidad` | `verificado` |
+| [LEGAL-CVE-2026-0033](./LEGAL-CVE-2026-0033.md) | `media` | `descalce_aritmetico` | Ley N.° 27972 (Ley Orgánica de Municipalidades) | `cve_lom_art23_asimetria_redondeo_dos_tercios` | `verificado` |
+| [LEGAL-CVE-2026-0034](./LEGAL-CVE-2026-0034.md) | `alta` | `error_plazo` | Ley N.° 31307 (Nuevo Código Procesal Constitucional) | `cve_ncpc_art45_asimetria_plazo_amparo_60_vs_30` | `verificado` |

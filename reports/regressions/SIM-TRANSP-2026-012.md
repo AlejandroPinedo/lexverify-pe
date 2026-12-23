@@ -40,15 +40,15 @@
 ## Salida del Compilador (`lake build`)
 
 ```text
-✔ [3/18] Built LexVerify.Core.Basic (379ms)
-✔ [5/18] Built LexVerify.Core.Plazos (416ms)
-✔ [7/18] Built LexVerify.Core.Silencio (412ms)
-✔ [9/18] Built LexVerify.Core.UIT (290ms)
-✔ [11/18] Built LexVerify.Core (258ms)
-✔ [13/18] Built LexVerify.Laws.Transparencia_27806.AccesoInformacion (269ms)
-✔ [15/18] Built LexVerify.Laws.Transparencia_27806 (249ms)
-✖ [17/18] Building LexVerify.Audits.Transparencia_Audit (254ms)
-trace: .> LEAN_PATH=/private/var/folders/y9/l517gtzj3n3_m2f5kz_mf56r0000gp/T/lexverify-shadow-n2lyik73/lean/.lake/build/lib/lean /Users/herivera/.elan/toolchains/leanprover--lean4---v4.37.0/bin/lean /private/var/folders/y9/l517gtzj3n3_m2f5kz_mf56r0000gp/T/lexverify-shadow-n2lyik73/lean/LexVerify/Audits/Transparencia_Audit.lean -o /private/var/folders/y9/l517gtzj3n3_m2f5kz_mf56r0000gp/T/lexverify-shadow-n2lyik73/lean/.lake/build/lib/lean/LexVerify/Audits/Transparencia_Audit.olean -i /private/var/folders/y9/l517gtzj3n3_m2f5kz_mf56r0000gp/T/lexverify-shadow-n2lyik73/lean/.lake/build/lib/lean/LexVerify/Audits/Transparencia_Audit.ilean -c /private/var/folders/y9/l517gtzj3n3_m2f5kz_mf56r0000gp/T/lexverify-shadow-n2lyik73/lean/.lake/build/ir/LexVerify/Audits/Transparencia_Audit.c --setup /private/var/folders/y9/l517gtzj3n3_m2f5kz_mf56r0000gp/T/lexverify-shadow-n2lyik73/lean/.lake/build/ir/LexVerify/Audits/Transparencia_Audit.setup.json --json
+✔ [3/18] Built LexVerify.Core.Basic (381ms)
+✔ [5/18] Built LexVerify.Core.Plazos (401ms)
+✔ [7/18] Built LexVerify.Core.Silencio (401ms)
+✔ [9/18] Built LexVerify.Core.UIT (278ms)
+✔ [11/18] Built LexVerify.Core (257ms)
+✔ [13/18] Built LexVerify.Laws.Transparencia_27806.AccesoInformacion (257ms)
+✔ [15/18] Built LexVerify.Laws.Transparencia_27806 (247ms)
+✖ [17/18] Building LexVerify.Audits.Transparencia_Audit (247ms)
+trace: .> LEAN_PATH=/private/var/folders/y9/l517gtzj3n3_m2f5kz_mf56r0000gp/T/lexverify-shadow-mq8uwmn6/lean/.lake/build/lib/lean /Users/herivera/.elan/toolchains/leanprover--lean4---v4.37.0/bin/lean /private/var/folders/y9/l517gtzj3n3_m2f5kz_mf56r0000gp/T/lexverify-shadow-mq8uwmn6/lean/LexVerify/Audits/Transparencia_Audit.lean -o /private/var/folders/y9/l517gtzj3n3_m2f5kz_mf56r0000gp/T/lexverify-shadow-mq8uwmn6/lean/.lake/build/lib/lean/LexVerify/Audits/Transparencia_Audit.olean -i /private/var/folders/y9/l517gtzj3n3_m2f5kz_mf56r0000gp/T/lexverify-shadow-mq8uwmn6/lean/.lake/build/lib/lean/LexVerify/Audits/Transparencia_Audit.ilean -c /private/var/folders/y9/l517gtzj3n3_m2f5kz_mf56r0000gp/T/lexverify-shadow-mq8uwmn6/lean/.lake/build/ir/LexVerify/Audits/Transparencia_Audit.c --setup /private/var/folders/y9/l517gtzj3n3_m2f5kz_mf56r0000gp/T/lexverify-shadow-mq8uwmn6/lean/.lake/build/ir/LexVerify/Audits/Transparencia_Audit.setup.json --json
 error: LexVerify/Audits/Transparencia_Audit.lean:15:2: Tactic `decide` proved that the proposition
   plazoEfectivoEntregaHabiles false 0 = 10 ∧ plazoAvisoProrrogaHabiles = 2
 is false

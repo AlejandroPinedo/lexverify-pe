@@ -788,3 +788,94 @@ export function evaluateAmbienteOefaArt136(
     multaMaximaExigibleSoles: Math.min(techo30000UitSoles, tope10PctIngresosSoles),
   };
 }
+
+export function evaluateResponsabilidadFiscalArt6(
+  deudaPctPbi: number,
+  deficitPctPbi: number,
+): {
+  deudaInicialCumple: boolean;
+  deficitAnualCumple: boolean;
+  deudaFinalPctPbi: number;
+  deudaFinalViolaTecho: boolean;
+} {
+  const deudaFinalPctPbi = deudaPctPbi + deficitPctPbi;
+  return {
+    deudaInicialCumple: deudaPctPbi <= 30,
+    deficitAnualCumple: deficitPctPbi <= 1,
+    deudaFinalPctPbi,
+    deudaFinalViolaTecho: deudaFinalPctPbi > 30,
+  };
+}
+
+export function evaluateBcrpArt61(
+  baseMonetaria: number,
+  compraAnualPct: number,
+  anios: number,
+): {
+  compraAnualPermitida: boolean;
+  stockAcumuladoMonto: number;
+  stockAcumuladoPctBase: number;
+} {
+  const compraAnualMonto = (baseMonetaria * compraAnualPct) / 100;
+  const stockAcumuladoMonto = compraAnualMonto * anios;
+  return {
+    compraAnualPermitida: compraAnualPct <= 5,
+    stockAcumuladoMonto,
+    stockAcumuladoPctBase: compraAnualPct * anios,
+  };
+}
+
+export function evaluateEsSaludArt6(
+  remuneracionSoles: number,
+  rmvSoles: number,
+): {
+  aporteSoles: number;
+  tasaEfectivaPct: number;
+} {
+  const aporteSoles = (Math.max(remuneracionSoles, rmvSoles) * 9) / 100;
+  return {
+    aporteSoles,
+    tasaEfectivaPct: remuneracionSoles > 0 ? (aporteSoles / remuneracionSoles) * 100 : 0,
+  };
+}
+
+export function evaluatePensionesSppArt41(
+  edad: number,
+  remuneracionSoles: number,
+  mesesAporte: number,
+): {
+  calificaEdad65: boolean;
+  fondoAcumuladoSoles: number;
+  pensionLineal240mSoles: number;
+  tasaReemplazoPct: number;
+} {
+  const fondoAcumuladoSoles = remuneracionSoles * 0.1 * mesesAporte;
+  const pensionLineal240mSoles = fondoAcumuladoSoles / 240;
+  return {
+    calificaEdad65: edad >= 65,
+    fondoAcumuladoSoles,
+    pensionLineal240mSoles,
+    tasaReemplazoPct: remuneracionSoles > 0 ? (pensionLineal240mSoles / remuneracionSoles) * 100 : 0,
+  };
+}
+
+export function evaluateMunicipalidadVacanciaArt23(miembros: number): {
+  votosMinimos: number;
+  porcentajeEfectivo: number;
+} {
+  const votosMinimos = Math.floor((2 * miembros + 2) / 3);
+  return {
+    votosMinimos,
+    porcentajeEfectivo: miembros > 0 ? Math.floor((100 * votosMinimos) / miembros) : 0,
+  };
+}
+
+export function evaluateAmparoArt45(diaHabil: number): {
+  amparoGeneralVigente: boolean;
+  amparoJudicialVigente: boolean;
+} {
+  return {
+    amparoGeneralVigente: diaHabil <= 60,
+    amparoJudicialVigente: diaHabil <= 30,
+  };
+}

@@ -21,4 +21,10 @@ import LexVerify.Audits.LibreCompetencia_Audit
 import LexVerify.Audits.Sociedades_Audit
 import LexVerify.Audits.CAS_Audit
 import LexVerify.Audits.Ambiente_Audit
+import LexVerify.Audits.ResponsabilidadFiscal_Audit
+import LexVerify.Audits.BCRP_Audit
+import LexVerify.Audits.EsSalud_Audit
+import LexVerify.Audits.Pensiones_SPP_Audit
+import LexVerify.Audits.Municipalidades_Audit
+import LexVerify.Audits.ProcesalConstitucional_Audit
 import LexVerify.Audits.CrossLaw_Audit

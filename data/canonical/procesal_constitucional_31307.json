@@ -1,0 +1,93 @@
+{
+  "schema_version": "1.0.0",
+  "metadata": {
+    "id": "procesal_constitucional_31307",
+    "codigo_oficial": "Ley N.° 31307 (Nuevo Código Procesal Constitucional)",
+    "titulo": "Nuevo Código Procesal Constitucional (Plazos del Proceso de Amparo)",
+    "tipo": "ley",
+    "entidad_emisora": "Congreso de la República / Tribunal Constitucional",
+    "fecha_publicacion": "2021-07-23",
+    "fecha_vigencia": "2021-07-24",
+    "fecha_corte": "2026-12-23",
+    "fuente_oficial": "TC / SPIJ / Diario Oficial El Peruano",
+    "fuente_url": "https://spij.minjus.gob.pe/",
+    "archivo_raw": "data/raw/procesal_constitucional_31307.txt"
+  },
+  "titulos": [
+    {
+      "numero": "I",
+      "titulo": "PROCESO DE AMPARO Y PLAZOS DE INTERPOSICIÓN",
+      "capitulos": [
+        {
+          "numero": "I",
+          "titulo": "REGLA GENERAL Y PLAZO REDUCIDO CONTRA RESOLUCIONES JUDICIALES",
+          "articulos": [
+            {
+              "numero": "44",
+              "epigrafe": "Procedencia y objeto del proceso de amparo",
+              "texto": "El proceso de amparo procede contra hechos u omisiones de cualquier autoridad, funcionario o persona que vulneren o amenacen derechos constitucionales distintos a la libertad personal e información pública.",
+              "incisos": [
+                {
+                  "id": "44.1",
+                  "label": "1.",
+                  "texto": "Tutela de urgencia frente a vulneraciones directas de derechos fundamentales.",
+                  "sub_incisos": [],
+                  "modificatorias": []
+                }
+              ],
+              "fecha_vigencia": "2021-07-24",
+              "vigente": true,
+              "modificatorias": [],
+              "lean_symbol": "LexVerify.Laws.ProcesalConstitucional_31307.plazoAmparoGeneralHabilesArt45"
+            },
+            {
+              "numero": "45",
+              "epigrafe": "Plazo de interposición de la demanda de amparo",
+              "texto": "El plazo legal para demandar amparo difiere según la naturaleza del acto lesivo impugnado:",
+              "incisos": [
+                {
+                  "id": "45.1",
+                  "label": "1.",
+                  "texto": "Regla general: el amparo prescribe a los sesenta (60) días hábiles de producida la afectación o conocido el acto lesivo.",
+                  "sub_incisos": [],
+                  "modificatorias": []
+                },
+                {
+                  "id": "45.2",
+                  "label": "2.",
+                  "texto": "Excepción contra resoluciones judiciales firmes o laudos arbitrales: el plazo se reduce a treinta (30) días hábiles contados desde la notificación respectiva.",
+                  "sub_incisos": [],
+                  "modificatorias": []
+                }
+              ],
+              "fecha_vigencia": "2021-07-24",
+              "vigente": true,
+              "modificatorias": [],
+              "lean_symbol": "LexVerify.Laws.ProcesalConstitucional_31307.amparoVigenteEnDiaArt45"
+            }
+          ]
+        }
+      ],
+      "articulos_directos": []
+    }
+  ],
+  "disposiciones_complementarias": [
+    {
+      "categoria": "final",
+      "numero": "PRIMERA",
+      "texto": "En el día hábil 31 posterior a la notificación, un ciudadano afectado por un acto administrativo todavía dispone de plazo para amparo, mientras el afectado por una resolución judicial firme ya ha perdido la acción constitucional.",
+      "fecha_vigencia": "2021-07-24"
+    }
+  ],
+  "historial_modificatorias": [
+    {
+      "norma_modificatoria": "Ley N.° 31307",
+      "articulo_modificatorio": "Arts. 44 y 45",
+      "fecha_publicacion": "2021-07-23",
+      "fecha_vigencia": "2021-07-24",
+      "tipo_cambio": "creacion",
+      "resumen": "Fija 60 días hábiles para amparo general y 30 días hábiles contra resoluciones judiciales.",
+      "fuente_url": null
+    }
+  ]
+}

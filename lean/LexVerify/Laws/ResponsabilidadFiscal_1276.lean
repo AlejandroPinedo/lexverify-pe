@@ -1,0 +1,1 @@
+import LexVerify.Laws.ResponsabilidadFiscal_1276.ReglasMacrofiscales

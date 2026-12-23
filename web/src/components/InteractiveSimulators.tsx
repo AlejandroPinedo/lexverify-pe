@@ -27,6 +27,12 @@ import {
   evaluateSociedadesLey26887,
   evaluateCasVsPrivado,
   evaluateAmbienteOefaArt136,
+  evaluateResponsabilidadFiscalArt6,
+  evaluateBcrpArt61,
+  evaluateEsSaludArt6,
+  evaluatePensionesSppArt41,
+  evaluateMunicipalidadVacanciaArt23,
+  evaluateAmparoArt45,
   type ConsumidorGravedad,
   type LpdpGravedad,
   type RntGravedad,
@@ -138,6 +144,16 @@ export function InteractiveSimulators({ activeCveId }: SimulatorProps) {
   const [casRemuneracionSoles, setCasRemuneracionSoles] = useState(4000);
   const [oefaIngresosSoles, setOefaIngresosSoles] = useState(0);
 
+  // New 6 foundational laws states (0029-0034)
+  const [fiscDeudaPct, setFiscDeudaPct] = useState(30);
+  const [fiscDeficitPct, setFiscDeficitPct] = useState(1);
+  const [bcrpAnios, setBcrpAnios] = useState(5);
+  const [essaludRemSoles, setEssaludRemSoles] = useState(500);
+  const [sppEdad, setSppEdad] = useState(64);
+  const [sppMesesAporte, setSppMesesAporte] = useState(240);
+  const [lomMiembros, setLomMiembros] = useState(7);
+  const [ncpcDiaHabil, setNcpcDiaHabil] = useState(31);
+
   useEffect(() => {
     if (activeCveId === "LEGAL-CVE-2026-0001") {
       setRecurso225("apelacion");
@@ -220,6 +236,20 @@ export function InteractiveSimulators({ activeCveId }: SimulatorProps) {
       setCasRemuneracionSoles(4000);
     } else if (activeCveId === "LEGAL-CVE-2026-0028") {
       setOefaIngresosSoles(0);
+    } else if (activeCveId === "LEGAL-CVE-2026-0029") {
+      setFiscDeudaPct(30);
+      setFiscDeficitPct(1);
+    } else if (activeCveId === "LEGAL-CVE-2026-0030") {
+      setBcrpAnios(5);
+    } else if (activeCveId === "LEGAL-CVE-2026-0031") {
+      setEssaludRemSoles(500);
+    } else if (activeCveId === "LEGAL-CVE-2026-0032") {
+      setSppEdad(64);
+      setSppMesesAporte(240);
+    } else if (activeCveId === "LEGAL-CVE-2026-0033") {
+      setLomMiembros(7);
+    } else if (activeCveId === "LEGAL-CVE-2026-0034") {
+      setNcpcDiaHabil(31);
     }
   }, [activeCveId]);
 
@@ -2068,6 +2098,335 @@ export function InteractiveSimulators({ activeCveId }: SimulatorProps) {
         <div className="rounded-lg border border-[#991B1B]/40 bg-red-50 p-3 text-xs text-red-950">
           Multa máxima exigible OEFA:{" "}
           <strong className="font-mono">{PEN_FORMAT.format(res.multaMaximaExigibleSoles)}</strong>
+        </div>
+      </div>
+    );
+  }
+
+  if (activeCveId === "LEGAL-CVE-2026-0029") {
+    const res = evaluateResponsabilidadFiscalArt6(fiscDeudaPct, fiscDeficitPct);
+    return (
+      <div className="space-y-4 rounded-xl border border-[#E5E2DA] bg-[#F8F7F4] p-5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 className="text-sm font-bold text-[#111827]">
+              Simulador Interactivo — Deriva Fiscal (D.L. 1276 Art. 6°: 30% Deuda vs 1% Déficit)
+            </h3>
+            <p className="text-xs text-[#6B7280]">
+              Cumplir déficit ≤ 1% desde el tope de 30% perfora el techo de deuda pública.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => {
+              setFiscDeudaPct(30);
+              setFiscDeficitPct(1);
+            }}
+            className="inline-flex items-center gap-1 rounded border border-[#991B1B]/30 bg-white px-2.5 py-1 text-xs font-medium text-[#991B1B]"
+          >
+            <RotateCcw className="h-3 w-3" />
+            30% + 1%
+          </button>
+        </div>
+
+        <div className="grid gap-4 sm:grid-cols-2">
+          <div className="rounded-lg border border-[#E5E2DA] bg-white p-3">
+            <div className="flex justify-between text-xs">
+              <span>Deuda inicial (% PBI)</span>
+              <span className="font-mono font-bold">{fiscDeudaPct}%</span>
+            </div>
+            <input
+              type="range"
+              min={20}
+              max={35}
+              step={0.5}
+              value={fiscDeudaPct}
+              onChange={(e) => setFiscDeudaPct(Number(e.target.value))}
+              className="mt-2 w-full accent-[#0F172A]"
+            />
+          </div>
+          <div className="rounded-lg border border-[#E5E2DA] bg-white p-3">
+            <div className="flex justify-between text-xs">
+              <span>Déficit anual (% PBI)</span>
+              <span className="font-mono font-bold">{fiscDeficitPct}%</span>
+            </div>
+            <input
+              type="range"
+              min={0}
+              max={3}
+              step={0.5}
+              value={fiscDeficitPct}
+              onChange={(e) => setFiscDeficitPct(Number(e.target.value))}
+              className="mt-2 w-full accent-[#0F172A]"
+            />
+          </div>
+        </div>
+
+        <div className="rounded-lg border border-[#991B1B]/40 bg-red-50 p-3 text-xs text-red-950">
+          Deuda cierre: <strong className="font-mono">{res.deudaFinalPctPbi.toFixed(1)}% PBI</strong>{" "}
+          — {res.deudaFinalViolaTecho ? "VIOLA el techo del 30%." : "Dentro del límite."}
+        </div>
+      </div>
+    );
+  }
+
+  if (activeCveId === "LEGAL-CVE-2026-0030") {
+    const res = evaluateBcrpArt61(10000, 5, bcrpAnios);
+    return (
+      <div className="space-y-4 rounded-xl border border-[#E5E2DA] bg-[#F8F7F4] p-5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 className="text-sm font-bold text-[#111827]">
+              Simulador Interactivo — Acumulación Plurianual BCRP (D.L. 26123 Art. 61°)
+            </h3>
+            <p className="text-xs text-[#6B7280]">
+              Tope anual de flujo de 5% sin límite consolidado de stock plurianual.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => setBcrpAnios(5)}
+            className="inline-flex items-center gap-1 rounded border border-[#991B1B]/30 bg-white px-2.5 py-1 text-xs font-medium text-[#991B1B]"
+          >
+            <RotateCcw className="h-3 w-3" />
+            5 Años (25%)
+          </button>
+        </div>
+
+        <div className="rounded-lg border border-[#E5E2DA] bg-white p-3">
+          <div className="flex justify-between text-xs">
+            <span>Años consecutivos comprando 5%/año</span>
+            <span className="font-mono font-bold">{bcrpAnios} años</span>
+          </div>
+          <input
+            type="range"
+            min={1}
+            max={10}
+            value={bcrpAnios}
+            onChange={(e) => setBcrpAnios(Number(e.target.value))}
+            className="mt-2 w-full accent-[#0F172A]"
+          />
+        </div>
+
+        <div className="rounded-lg border border-[#991B1B]/40 bg-red-50 p-3 text-xs text-red-950">
+          Stock acumulado de bonos del Tesoro:{" "}
+          <strong className="font-mono">{res.stockAcumuladoPctBase}%</strong> de la base monetaria inicial.
+        </div>
+      </div>
+    );
+  }
+
+  if (activeCveId === "LEGAL-CVE-2026-0031") {
+    const res = evaluateEsSaludArt6(essaludRemSoles, 1130);
+    return (
+      <div className="space-y-4 rounded-xl border border-[#E5E2DA] bg-[#F8F7F4] p-5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 className="text-sm font-bold text-[#111827]">
+              Simulador Interactivo — Tasa Efectiva EsSalud Part-Time (Ley 26790 Art. 6°)
+            </h3>
+            <p className="text-xs text-[#6B7280]">
+              Base mínima obligatoria = RMV (S/ 1,130.00) aunque el sueldo real sea menor.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => setEssaludRemSoles(500)}
+            className="inline-flex items-center gap-1 rounded border border-[#991B1B]/30 bg-white px-2.5 py-1 text-xs font-medium text-[#991B1B]"
+          >
+            <RotateCcw className="h-3 w-3" />
+            Sueldo S/ 500
+          </button>
+        </div>
+
+        <div className="rounded-lg border border-[#E5E2DA] bg-white p-3">
+          <div className="flex justify-between text-xs">
+            <span>Remuneración mensual part-time</span>
+            <span className="font-mono font-bold">{PEN_FORMAT.format(essaludRemSoles)}</span>
+          </div>
+          <input
+            type="range"
+            min={300}
+            max={2000}
+            step={50}
+            value={essaludRemSoles}
+            onChange={(e) => setEssaludRemSoles(Number(e.target.value))}
+            className="mt-2 w-full accent-[#0F172A]"
+          />
+        </div>
+
+        <div className="rounded-lg border border-[#991B1B]/40 bg-red-50 p-3 text-xs text-red-950">
+          Aporte obligatorio: <strong className="font-mono">{PEN_FORMAT.format(res.aporteSoles)}</strong>{" "}
+          — Tasa efectiva: <strong className="font-mono">{res.tasaEfectivaPct.toFixed(2)}%</strong> (vs 9% nominal).
+        </div>
+      </div>
+    );
+  }
+
+  if (activeCveId === "LEGAL-CVE-2026-0032") {
+    const res = evaluatePensionesSppArt41(sppEdad, 1130, sppMesesAporte);
+    return (
+      <div className="space-y-4 rounded-xl border border-[#E5E2DA] bg-[#F8F7F4] p-5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 className="text-sm font-bold text-[#111827]">
+              Simulador Interactivo — Edad 65 y Tasa de Reemplazo SPP (D.S. 054-97-EF)
+            </h3>
+            <p className="text-xs text-[#6B7280]">
+              Aporte 10% sobre RMV (S/ 1,130.00) sin rentabilidad neta real a 20 años de retiro.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => {
+              setSppEdad(64);
+              setSppMesesAporte(240);
+            }}
+            className="inline-flex items-center gap-1 rounded border border-[#991B1B]/30 bg-white px-2.5 py-1 text-xs font-medium text-[#991B1B]"
+          >
+            <RotateCcw className="h-3 w-3" />
+            64 años / 240m
+          </button>
+        </div>
+
+        <div className="grid gap-4 sm:grid-cols-2">
+          <div className="rounded-lg border border-[#E5E2DA] bg-white p-3">
+            <div className="flex justify-between text-xs">
+              <span>Edad del afiliado</span>
+              <span className="font-mono font-bold">{sppEdad} años</span>
+            </div>
+            <input
+              type="range"
+              min={55}
+              max={70}
+              value={sppEdad}
+              onChange={(e) => setSppEdad(Number(e.target.value))}
+              className="mt-2 w-full accent-[#0F172A]"
+            />
+          </div>
+          <div className="rounded-lg border border-[#E5E2DA] bg-white p-3">
+            <div className="flex justify-between text-xs">
+              <span>Meses aportados</span>
+              <span className="font-mono font-bold">{sppMesesAporte} meses</span>
+            </div>
+            <input
+              type="range"
+              min={60}
+              max={420}
+              step={12}
+              value={sppMesesAporte}
+              onChange={(e) => setSppMesesAporte(Number(e.target.value))}
+              className="mt-2 w-full accent-[#0F172A]"
+            />
+          </div>
+        </div>
+
+        <div className="rounded-lg border border-[#991B1B]/40 bg-red-50 p-3 text-xs text-red-950">
+          Jubilación ordinaria: <strong>{res.calificaEdad65 ? "SÍ" : "NO"}</strong> | Pensión lineal:{" "}
+          <strong className="font-mono">{PEN_FORMAT.format(res.pensionLineal240mSoles)}</strong>{" "}
+          (Tasa de reemplazo: <strong>{res.tasaReemplazoPct.toFixed(1)}%</strong>).
+        </div>
+      </div>
+    );
+  }
+
+  if (activeCveId === "LEGAL-CVE-2026-0033") {
+    const res = evaluateMunicipalidadVacanciaArt23(lomMiembros);
+    return (
+      <div className="space-y-4 rounded-xl border border-[#E5E2DA] bg-[#F8F7F4] p-5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 className="text-sm font-bold text-[#111827]">
+              Simulador Interactivo — Redondeo 2/3 Vacancia Municipal (Ley 27972 Art. 23°)
+            </h3>
+            <p className="text-xs text-[#6B7280]">
+              Compara la fracción efectiva de votos requeridos según tamaño del concejo.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => setLomMiembros(7)}
+            className="inline-flex items-center gap-1 rounded border border-[#991B1B]/30 bg-white px-2.5 py-1 text-xs font-medium text-[#991B1B]"
+          >
+            <RotateCcw className="h-3 w-3" />
+            7 Miembros (71%)
+          </button>
+        </div>
+
+        <div className="rounded-lg border border-[#E5E2DA] bg-white p-3">
+          <div className="flex justify-between text-xs">
+            <span>Número legal de miembros del concejo</span>
+            <span className="font-mono font-bold">{lomMiembros} miembros</span>
+          </div>
+          <input
+            type="range"
+            min={5}
+            max={15}
+            value={lomMiembros}
+            onChange={(e) => setLomMiembros(Number(e.target.value))}
+            className="mt-2 w-full accent-[#0F172A]"
+          />
+        </div>
+
+        <div className="rounded-lg border border-[#991B1B]/40 bg-red-50 p-3 text-xs text-red-950">
+          Votos mínimos exigidos: <strong className="font-mono">{res.votosMinimos} / {lomMiembros}</strong>{" "}
+          (<strong>{res.porcentajeEfectivo}%</strong> efectivo).
+        </div>
+      </div>
+    );
+  }
+
+  if (activeCveId === "LEGAL-CVE-2026-0034") {
+    const res = evaluateAmparoArt45(ncpcDiaHabil);
+    return (
+      <div className="space-y-4 rounded-xl border border-[#E5E2DA] bg-[#F8F7F4] p-5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 className="text-sm font-bold text-[#111827]">
+              Simulador Interactivo — Plazos de Amparo (Ley 31307 Art. 45°: 60 vs 30 días hábiles)
+            </h3>
+            <p className="text-xs text-[#6B7280]">
+              En el día hábil 31 el amparo judicial ya prescribió mientras el ordinario sigue abierto.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => setNcpcDiaHabil(31)}
+            className="inline-flex items-center gap-1 rounded border border-[#991B1B]/30 bg-white px-2.5 py-1 text-xs font-medium text-[#991B1B]"
+          >
+            <RotateCcw className="h-3 w-3" />
+            Día Hábil 31
+          </button>
+        </div>
+
+        <div className="rounded-lg border border-[#E5E2DA] bg-white p-3">
+          <div className="flex justify-between text-xs">
+            <span>Día hábil desde la notificación</span>
+            <span className="font-mono font-bold">Día {ncpcDiaHabil}</span>
+          </div>
+          <input
+            type="range"
+            min={1}
+            max={70}
+            value={ncpcDiaHabil}
+            onChange={(e) => setNcpcDiaHabil(Number(e.target.value))}
+            className="mt-2 w-full accent-[#0F172A]"
+          />
+        </div>
+
+        <div className="grid gap-3 sm:grid-cols-2 text-xs">
+          <div className="rounded-lg border border-[#E5E2DA] bg-white p-3">
+            <p className="text-[#6B7280]">Amparo Judicial / Arbitral (30 días)</p>
+            <p className="mt-1 font-mono font-bold text-[#991B1B]">
+              {res.amparoJudicialVigente ? "VIGENTE" : "PRESCRITO"}
+            </p>
+          </div>
+          <div className="rounded-lg border border-[#E5E2DA] bg-white p-3">
+            <p className="text-[#6B7280]">Amparo General (60 días)</p>
+            <p className="mt-1 font-mono font-bold text-emerald-700">
+              {res.amparoGeneralVigente ? "VIGENTE" : "PRESCRITO"}
+            </p>
+          </div>
         </div>
       </div>
     );

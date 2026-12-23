@@ -1,0 +1,19 @@
+{
+  "amendment_id": "SIM-ESSALUD-2026-020",
+  "norma_propuesta": "Proyecto de Modificatoria a la Ley N.° 26790 (Simulación) — Reducción de la carencia de incapacidad a cargo del empleador de 20 a 15 días (Art. 12°)",
+  "ley_afectada_id": "salud_essalud_26790",
+  "audit_module": "LexVerify.Audits.EsSalud_Audit",
+  "fecha_propuesta": "2026-12-23",
+  "descripcion": "Simula reducir de 20 a 15 días anuales los descansos médicos asumidos por el empleador antes de que EsSalud pague subsidio por incapacidad temporal.",
+  "patches": [
+    {
+      "article_numero": "12",
+      "inciso_id": "1",
+      "texto_anterior": "Los primeros veinte (20) días acumulados de incapacidad temporal en el año calendario son asumidos por el empleador.",
+      "texto_nuevo": "Los primeros quince (15) días acumulados de incapacidad temporal en el año calendario son asumidos por el empleador.",
+      "lean_file": "lean/LexVerify/Laws/EsSalud_26790/AportesYSubsidios.lean",
+      "lean_target_snippet": "def diasCargoEmpleadorArt12 : Nat := 20",
+      "lean_replacement_snippet": "def diasCargoEmpleadorArt12 : Nat := 15"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "amendment_id": "SIM-LOM-2026-022",
+  "norma_propuesta": "Proyecto de Modificatoria a la Ley N.° 27972 (Simulación) — Recorte del plazo municipal de vacancia de 30 a 10 días hábiles (Art. 23°)",
+  "ley_afectada_id": "municipalidades_27972",
+  "audit_module": "LexVerify.Audits.Municipalidades_Audit",
+  "fecha_propuesta": "2026-12-23",
+  "descripcion": "Simula reducir de 30 a 10 días hábiles el plazo que tiene el concejo municipal para pronunciarse sobre solicitudes de vacancia (Art. 23° LOM).",
+  "patches": [
+    {
+      "article_numero": "23",
+      "inciso_id": "2",
+      "texto_anterior": "El concejo municipal se pronuncia en un plazo máximo de treinta (30) días hábiles contados desde la presentación de la solicitud sustentada.",
+      "texto_nuevo": "El concejo municipal se pronuncia en un plazo máximo de diez (10) días hábiles contados desde la presentación de la solicitud sustentada.",
+      "lean_file": "lean/LexVerify/Laws/Municipalidades_27972/VacanciaYConcejo.lean",
+      "lean_target_snippet": "def plazoResolucionVacanciaHabilesArt23 : Nat := 30",
+      "lean_replacement_snippet": "def plazoResolucionVacanciaHabilesArt23 : Nat := 10"
+    }
+  ]
+}

@@ -202,7 +202,7 @@ def test_regression_detector_catches_constitucion_art134_amendment() -> None:
 def test_all_amendment_proposals_detect_regressions_and_have_reports() -> None:
     """Verify every amendment proposal in data/amendments/ detects a regression and has a report."""
     proposal_paths = sorted(AMENDMENTS_DIR.glob("*.json"))
-    assert len(proposal_paths) >= 17
+    assert len(proposal_paths) >= 23
 
     for prop_path in proposal_paths:
         proposal = load_amendment_proposal(prop_path)

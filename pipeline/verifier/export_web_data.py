@@ -130,6 +130,36 @@ _LAW_LEAN_FILES: dict[str, list[tuple[str, str]]] = {
         ("audit", "lean/LexVerify/Audits/Ambiente_Audit.lean"),
         ("core", "lean/LexVerify/Core/UIT.lean"),
     ],
+    "responsabilidad_fiscal_1276": [
+        ("law", "lean/LexVerify/Laws/ResponsabilidadFiscal_1276/ReglasMacrofiscales.lean"),
+        ("audit", "lean/LexVerify/Audits/ResponsabilidadFiscal_Audit.lean"),
+        ("core", "lean/LexVerify/Core/UIT.lean"),
+    ],
+    "ley_bcrp_26123": [
+        ("law", "lean/LexVerify/Laws/BCRP_26123/EstabilidadMonetaria.lean"),
+        ("audit", "lean/LexVerify/Audits/BCRP_Audit.lean"),
+        ("core", "lean/LexVerify/Core/UIT.lean"),
+    ],
+    "salud_essalud_26790": [
+        ("law", "lean/LexVerify/Laws/EsSalud_26790/AportesYSubsidios.lean"),
+        ("audit", "lean/LexVerify/Audits/EsSalud_Audit.lean"),
+        ("core", "lean/LexVerify/Core/UIT.lean"),
+    ],
+    "pensiones_spp_054_97": [
+        ("law", "lean/LexVerify/Laws/Pensiones_SPP_054_97/SistemaPensiones.lean"),
+        ("audit", "lean/LexVerify/Audits/Pensiones_SPP_Audit.lean"),
+        ("core", "lean/LexVerify/Core/UIT.lean"),
+    ],
+    "municipalidades_27972": [
+        ("law", "lean/LexVerify/Laws/Municipalidades_27972/VacanciaYConcejo.lean"),
+        ("audit", "lean/LexVerify/Audits/Municipalidades_Audit.lean"),
+        ("core", "lean/LexVerify/Core/UIT.lean"),
+    ],
+    "procesal_constitucional_31307": [
+        ("law", "lean/LexVerify/Laws/ProcesalConstitucional_31307/AmparoPlazos.lean"),
+        ("audit", "lean/LexVerify/Audits/ProcesalConstitucional_Audit.lean"),
+        ("core", "lean/LexVerify/Core/UIT.lean"),
+    ],
 }
 
 _THEOREM_DECL_RE = re.compile(r"^\s*(?:private\s+|protected\s+)?theorem\s+([A-Za-z0-9_'.]+)\b")

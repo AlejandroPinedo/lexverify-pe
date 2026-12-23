@@ -1,0 +1,93 @@
+{
+  "schema_version": "1.0.0",
+  "metadata": {
+    "id": "responsabilidad_fiscal_1276",
+    "codigo_oficial": "Decreto Legislativo N.° 1276 (Responsabilidad y Transparencia Fiscal)",
+    "titulo": "Marco de Responsabilidad y Transparencia Fiscal del Sector Público No Financiero",
+    "tipo": "decreto_legislativo",
+    "entidad_emisora": "Ministerio de Economía y Finanzas / Poder Ejecutivo",
+    "fecha_publicacion": "2016-12-23",
+    "fecha_vigencia": "2016-12-24",
+    "fecha_corte": "2026-12-23",
+    "fuente_oficial": "SPIJ / MEF / Consejo Fiscal / El Peruano",
+    "fuente_url": "https://www.mef.gob.pe/",
+    "archivo_raw": "data/raw/responsabilidad_fiscal_dl_1276.txt"
+  },
+  "titulos": [
+    {
+      "numero": "I",
+      "titulo": "REGLAS MACROFISCALES DEL SECTOR PÚBLICO NO FINANCIERO",
+      "capitulos": [
+        {
+          "numero": "I",
+          "titulo": "TECHOS DE DEUDA PÚBLICA Y DÉFICIT FISCAL ANUAL",
+          "articulos": [
+            {
+              "numero": "6",
+              "epigrafe": "Reglas macrofiscales obligatorias del SPNF",
+              "texto": "La política fiscal del Sector Público No Financiero se sujeta a reglas numéricas permanentes expresadas como porcentaje del PBI:",
+              "incisos": [
+                {
+                  "id": "6.1",
+                  "label": "1.",
+                  "texto": "La deuda bruta total del Sector Público No Financiero no debe ser mayor al treinta por ciento (30%) del Producto Bruto Interno (PBI).",
+                  "sub_incisos": [],
+                  "modificatorias": []
+                },
+                {
+                  "id": "6.2",
+                  "label": "2.",
+                  "texto": "El déficit fiscal anual del Sector Público No Financiero no debe ser mayor al uno por ciento (1%) del PBI.",
+                  "sub_incisos": [],
+                  "modificatorias": []
+                }
+              ],
+              "fecha_vigencia": "2016-12-24",
+              "vigente": true,
+              "modificatorias": [],
+              "lean_symbol": "LexVerify.Laws.ResponsabilidadFiscal_1276.cumpleReglaDeudaArt6"
+            },
+            {
+              "numero": "7",
+              "epigrafe": "Cláusulas de excepción y convergencia",
+              "texto": "En casos de desastre o recesión severa pueden suspenderse temporalmente las reglas macrofiscales mediante ley o norma expresa.",
+              "incisos": [
+                {
+                  "id": "7.1",
+                  "label": "1.",
+                  "texto": "Debe establecerse una trayectoria anual de retorno hacia el techo del 30% de deuda y 1% de déficit.",
+                  "sub_incisos": [],
+                  "modificatorias": []
+                }
+              ],
+              "fecha_vigencia": "2016-12-24",
+              "vigente": true,
+              "modificatorias": [],
+              "lean_symbol": "LexVerify.Laws.ResponsabilidadFiscal_1276.cumpleReglaDeficitArt6"
+            }
+          ]
+        }
+      ],
+      "articulos_directos": []
+    }
+  ],
+  "disposiciones_complementarias": [
+    {
+      "categoria": "final",
+      "numero": "PRIMERA",
+      "texto": "Cuando la deuda ya se encuentra exactamente en el tope del 30% del PBI, incurrir en un déficit anual permitido del 1% del PBI eleva el cociente a 31%, violando la regla de deuda pese a cumplir la regla de déficit.",
+      "fecha_vigencia": "2016-12-24"
+    }
+  ],
+  "historial_modificatorias": [
+    {
+      "norma_modificatoria": "Decreto Legislativo N.° 1276",
+      "articulo_modificatorio": "Arts. 6 y 7",
+      "fecha_publicacion": "2016-12-23",
+      "fecha_vigencia": "2016-12-24",
+      "tipo_cambio": "creacion",
+      "resumen": "Establece reglas macrofiscales de deuda ≤ 30% del PBI y déficit fiscal anual ≤ 1% del PBI.",
+      "fuente_url": null
+    }
+  ]
+}

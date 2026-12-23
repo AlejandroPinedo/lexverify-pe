@@ -1,0 +1,1 @@
+import LexVerify.Laws.ProcesalConstitucional_31307.AmparoPlazos

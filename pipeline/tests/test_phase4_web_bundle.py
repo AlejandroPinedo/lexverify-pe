@@ -20,16 +20,16 @@ def test_web_bundle_matches_exported_json() -> None:
 
 
 def test_web_bundle_traceability_and_cves() -> None:
-    """Verify all 23 laws, 28 Legal CVEs, 17 amendments, and Lean traceability ranges."""
+    """Verify all 29 laws, 34 Legal CVEs, 23 amendments, and Lean traceability ranges."""
     bundle = json.loads(BUNDLE_PATH.read_text(encoding="utf-8"))
     summary = bundle["summary"]
-    assert summary["total_laws"] == 23
-    assert summary["formalized_laws"] == 23
-    assert summary["auto_ingested_laws"] == 21
-    assert summary["total_articles"] == 66
-    assert summary["total_cves"] == 28
+    assert summary["total_laws"] == 29
+    assert summary["formalized_laws"] == 29
+    assert summary["auto_ingested_laws"] == 27
+    assert summary["total_articles"] == 78
+    assert summary["total_cves"] == 34
     assert summary["sorry_count"] == 0
-    assert len(bundle["amendments"]) == 17
+    assert len(bundle["amendments"]) == 23
     for amendment in bundle["amendments"]:
         assert amendment["report_markdown"]
         assert "REGRESIÓN DETECTADA" in amendment["report_markdown"]
@@ -59,6 +59,12 @@ def test_web_bundle_traceability_and_cves() -> None:
         "sociedades_26887",
         "cas_1057",
         "ambiente_28611",
+        "responsabilidad_fiscal_1276",
+        "ley_bcrp_26123",
+        "salud_essalud_26790",
+        "pensiones_spp_054_97",
+        "municipalidades_27972",
+        "procesal_constitucional_31307",
     }
 
     for law in bundle["laws"]:

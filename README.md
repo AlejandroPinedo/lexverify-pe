@@ -21,7 +21,7 @@ flowchart LR
   E --> G["web/ (React + TS + Tailwind Explorer)"]
 ```
 
-## Normas Auditadas (23 Leyes y Resoluciones en Lean 4)
+## Normas Auditadas (29 Leyes y Resoluciones en Lean 4)
 
 | ID | Norma Oficial | Módulo Lean 4 | Estado |
 | :--- | :--- | :--- | :--- |
@@ -48,8 +48,14 @@ flowchart LR
 | `sociedades_26887` | Ley N.° 26887 (Ley General de Sociedades) | `LexVerify.Laws.Sociedades_26887` | Formalizada y Auditada |
 | `cas_1057` | D.L. N.° 1057 mod. Ley N.° 31131 (Régimen Especial CAS) | `LexVerify.Laws.CAS_1057` | Formalizada y Auditada |
 | `ambiente_28611` | Ley N.° 28611 mod. Ley N.° 30011 (Ley General del Ambiente / OEFA) | `LexVerify.Laws.Ambiente_28611` | Formalizada y Auditada |
+| `responsabilidad_fiscal_1276` | D.L. N.° 1276 (Responsabilidad y Transparencia Fiscal) | `LexVerify.Laws.ResponsabilidadFiscal_1276` | Formalizada y Auditada |
+| `ley_bcrp_26123` | Decreto Ley N.° 26123 (Ley Orgánica del BCRP) | `LexVerify.Laws.BCRP_26123` | Formalizada y Auditada |
+| `salud_essalud_26790` | Ley N.° 26790 (Seguridad Social en Salud — EsSalud) | `LexVerify.Laws.EsSalud_26790` | Formalizada y Auditada |
+| `pensiones_spp_054_97` | D.S. N.° 054-97-EF (TUO Sistema Privado de Pensiones / AFP) | `LexVerify.Laws.Pensiones_SPP_054_97` | Formalizada y Auditada |
+| `municipalidades_27972` | Ley N.° 27972 (Ley Orgánica de Municipalidades) | `LexVerify.Laws.Municipalidades_27972` | Formalizada y Auditada |
+| `procesal_constitucional_31307` | Ley N.° 31307 (Nuevo Código Procesal Constitucional) | `LexVerify.Laws.ProcesalConstitucional_31307` | Formalizada y Auditada |
 
-## Catálogo de Legal CVEs Verificados (28)
+## Catálogo de Legal CVEs Verificados (34)
 
 Ver el índice completo en [reports/README.md](./reports/README.md):
 * `LEGAL-CVE-2026-0001`..`0003`: Colisión y vacío en Art. 225 LPAG + ventana asimétrica post Ley N.° 31603.
@@ -78,8 +84,14 @@ Ver el índice completo en [reports/README.md](./reports/README.md):
 * `LEGAL-CVE-2026-0026`: Acantilado societario de disolución en 1/3 del capital pagado (Ley N.° 26887 Arts. 220° y 407°).
 * `LEGAL-CVE-2026-0027`: Asimetría salarial de 20x en beneficios anuales CAS vs régimen privado (D.L. 1057 Art. 6°).
 * `LEGAL-CVE-2026-0028`: Colisión entre techo de 30,000 UIT (Ley 28611/30011 Art. 136°) y límite 10% con ingresos cero.
+* `LEGAL-CVE-2026-0029`: Deriva dinámica de deuda pública (30% → 31% PBI) bajo déficit anual de 1% (D.L. 1276 Art. 6°).
+* `LEGAL-CVE-2026-0030`: Acumulación plurianual sin tope de stock en compras secundarias del BCRP (D.L. 26123 Arts. 61° y 77°).
+* `LEGAL-CVE-2026-0031`: Tasa efectiva >20% en EsSalud para contratos part-time por piso de RMV (Ley 26790 Art. 6°).
+* `LEGAL-CVE-2026-0032`: Acantilado etario a los 65 años y reemplazo del 10% en el SPP (D.S. 054-97-EF Arts. 30° y 41°).
+* `LEGAL-CVE-2026-0033`: Asimetría de redondeo entero en dos tercios (66% vs 71%) para vacancia municipal (Ley 27972 Art. 23°).
+* `LEGAL-CVE-2026-0034`: Asimetría temporal 2x (60 vs 30 días hábiles) en prescripción del amparo (Ley 31307 Art. 45°).
 
-## Detector de Regresiones por Modificatorias (17 Simulaciones)
+## Detector de Regresiones por Modificatorias (23 Simulaciones)
 
 El detector aislado en `lean/` ([regression.py](./pipeline/verifier/regression.py)) evalúa propuestas de reforma en `data/amendments/*.json` y genera reportes Markdown en `reports/regressions/`:
 
@@ -88,7 +100,7 @@ cd pipeline
 .venv/bin/python -m verifier.regression --all --expect-regression --output-dir ../reports/regressions
 ```
 
-Cubre 17 simulaciones activas en `data/amendments/*.json`, cubriendo LIR Art. 46°, LPAG Art. 218°, Constitución Art. 134°, Contrataciones Ley 32069, LPDP Art. 39°, Código Penal Art. 84°, CTS Art. 4°, Nuevo RUS Art. 7°, Ley Electoral Art. 20°, Ley N.° 26702 Art. 199°, Res. SBS 3274-2017 Art. 33°, Transparencia Art. 11°, SST Art. 29°, Libre Competencia Art. 46°, Sociedades Art. 407°, CAS Art. 6° y Ambiente Art. 136°.
+Cubre 23 simulaciones activas en `data/amendments/*.json`, incluyendo todas las áreas clave: macrofiscal (D.L. 1276), monetaria (BCRP 26123), tributaria (LIR, CT, Nuevo RUS), laboral y salud (D.L. 728, MYPE, CTS, CAS, SST, EsSalud), pensiones (SPP), financiera (Ley 26702, SBS 3274-2017), competencia y consumidor (D.L. 1034, Ley 29571), societaria (LGS), ambiental (OEFA), contratación pública (Ley 32069), administrativa y transparencia (LPAG, Ley 27806), civil, penal, municipal, electoral y constitucional.
 
 ## Configuración Local
 

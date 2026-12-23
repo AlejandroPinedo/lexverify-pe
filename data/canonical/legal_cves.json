@@ -770,6 +770,167 @@
       "fecha_deteccion": "2026-12-19",
       "estado": "verificado",
       "recomendacion_legislativa": "Definir una base alternativa sobre el capital invertido o presupuesto del proyecto cuando el infractor carezca de ingresos operativos previos."
+    },
+    {
+      "cve_id": "LEGAL-CVE-2026-0029",
+      "titulo": "Deriva dinámica de deuda pública (30% → 31% PBI) bajo cumplimiento del déficit anual permitido (D.L. 1276 Art. 6°)",
+      "severidad": "alta",
+      "categoria": "contradiccion",
+      "ley_id": "responsabilidad_fiscal_1276",
+      "norma_oficial": "Decreto Legislativo N.° 1276 (Marco de Responsabilidad y Transparencia Fiscal)",
+      "articulos_afectados": [
+        "Art. 6° (num. 1 y 2)",
+        "Art. 7°"
+      ],
+      "invariante_violado": "Cierre intertemporal: cumplir la regla de déficit anual no debe perforar el techo de deuda bruta",
+      "descripcion": "El artículo 6° exige simultáneamente deuda bruta ≤ 30% del PBI y déficit fiscal anual ≤ 1% del PBI. Con PBI = 1,000 y deuda exacta de 300 (30%), ejecutar un déficit permitido de 10 (1%) eleva la deuda acumulada a 310 (31%), violando el techo de deuda pese a respetar el límite anual de déficit.",
+      "contraejemplo": {
+        "pbi_base": 1000,
+        "deuda_inicial": 300,
+        "deficit_anual_permitido": 10,
+        "deuda_final": 310,
+        "viola_techo_30pct": true
+      },
+      "archivo_lean": "lean/LexVerify/Audits/ResponsabilidadFiscal_Audit.lean",
+      "teorema_lean": "cve_dl1276_art6_deriva_deuda_con_deficit_1pct",
+      "comando_verificacion": "cd lean && lake build LexVerify.Audits.ResponsabilidadFiscal_Audit",
+      "fecha_deteccion": "2026-12-23",
+      "estado": "verificado",
+      "recomendacion_legislativa": "Activar un freno automático de déficit máximo cero o superávit primario proporcional cuando la deuda pública alcance el 28% del PBI."
+    },
+    {
+      "cve_id": "LEGAL-CVE-2026-0030",
+      "titulo": "Acumulación plurianual sin tope de stock en compras secundarias del BCRP (D.L. 26123 Arts. 61° y 77°)",
+      "severidad": "alta",
+      "categoria": "vacio_legal",
+      "ley_id": "ley_bcrp_26123",
+      "norma_oficial": "Decreto Ley N.° 26123 (Ley Orgánica del BCRP)",
+      "articulos_afectados": [
+        "Art. 61°",
+        "Art. 77°"
+      ],
+      "invariante_violado": "Acotamiento acumulado del balance del banco central frente al financiamiento indirecto del Tesoro",
+      "descripcion": "Aunque el Art. 77° prohíbe crédito directo y el Art. 61° acota el incremento anual de valores del Tesoro al 5% de la base monetaria, la norma carece de un límite consolidado de stock plurianual. Cinco años consecutivos en el máximo legal (500 sobre base 10,000) acumulan 2,500 (25% de la base monetaria inicial).",
+      "contraejemplo": {
+        "base_monetaria": 10000,
+        "compra_anual_5pct": 500,
+        "anios_consecutivos": 5,
+        "stock_acumulado": 2500,
+        "porcentaje_base_inicial": "25%"
+      },
+      "archivo_lean": "lean/LexVerify/Audits/BCRP_Audit.lean",
+      "teorema_lean": "cve_bcrp_art61_art77_efecto_compuesto_base_monetaria",
+      "comando_verificacion": "cd lean && lake build LexVerify.Audits.BCRP_Audit",
+      "fecha_deteccion": "2026-12-23",
+      "estado": "verificado",
+      "recomendacion_legislativa": "Complementar el tope anual de flujo con un límite explícito de tenencia acumulada respecto de la base monetaria."
+    },
+    {
+      "cve_id": "LEGAL-CVE-2026-0031",
+      "titulo": "Tasa efectiva >20% en EsSalud para contratos a tiempo parcial por piso de RMV (Ley N.° 26790 Art. 6°)",
+      "severidad": "alta",
+      "categoria": "descalce_aritmetico",
+      "ley_id": "salud_essalud_26790",
+      "norma_oficial": "Ley N.° 26790 (Seguridad Social en Salud — EsSalud)",
+      "articulos_afectados": [
+        "Art. 6°",
+        "Art. 12°"
+      ],
+      "invariante_violado": "Proporcionalidad de la carga contributiva respecto del salario real devengado",
+      "descripcion": "El Art. 6° fija una tasa nominal del 9% con base imponible mínima igual a la RMV (S/ 1,130.00). Para un trabajador a tiempo parcial con sueldo de S/ 500.00 mensuales, el aporte obligatorio de S/ 101.70 equivale a una tasa efectiva del 20.34% del salario real, desincentivando la contratación formal parcial.",
+      "contraejemplo": {
+        "remuneracion_centimos": 50000,
+        "rmv_centimos": 113000,
+        "aporte_essalud_centimos": 10170,
+        "tasa_efectiva": "20.34% (> 20%)"
+      },
+      "archivo_lean": "lean/LexVerify/Audits/EsSalud_Audit.lean",
+      "teorema_lean": "cve_essalud_art6_tasa_efectiva_part_time_sobre_rmv",
+      "comando_verificacion": "cd lean && lake build LexVerify.Audits.EsSalud_Audit",
+      "fecha_deteccion": "2026-12-23",
+      "estado": "verificado",
+      "recomendacion_legislativa": "Permitir aportes proporcionales a la jornada efectiva o cofinanciamiento estatal solidario para contratos formales a tiempo parcial."
+    },
+    {
+      "cve_id": "LEGAL-CVE-2026-0032",
+      "titulo": "Acantilado etario a los 65 años y tasa de reemplazo del 10% en el SPP sin rentabilidad neta (D.S. 054-97-EF Arts. 30° y 41°)",
+      "severidad": "alta",
+      "categoria": "descalce_aritmetico",
+      "ley_id": "pensiones_spp_054_97",
+      "norma_oficial": "D.S. N.° 054-97-EF (TUO del Sistema Privado de Pensiones)",
+      "articulos_afectados": [
+        "Art. 30°",
+        "Art. 41°"
+      ],
+      "invariante_violado": "Suficiencia previsional mínima y gradualidad del retiro tras veinte años de aportación",
+      "descripcion": "Mientras a los 64 años no se accede a la jubilación ordinaria del Art. 41°, con 20 años (240 meses) de aporte obligatorio del 10% sobre RMV (S/ 1,130.00) bajo rentabilidad neta real nula distribuidos en 240 meses de retiro, la pensión lineal resultante es S/ 113.00 mensuales (exactamente 10% de tasa de reemplazo).",
+      "contraejemplo": {
+        "edad_64_califica": false,
+        "edad_65_califica": true,
+        "remuneracion_rmv_centimos": 113000,
+        "pension_lineal_240m_centimos": 11300,
+        "tasa_reemplazo": "10%"
+      },
+      "archivo_lean": "lean/LexVerify/Audits/Pensiones_SPP_Audit.lean",
+      "teorema_lean": "cve_spp_art30_art41_acantilado_edad_65_y_densidad",
+      "comando_verificacion": "cd lean && lake build LexVerify.Audits.Pensiones_SPP_Audit",
+      "fecha_deteccion": "2026-12-23",
+      "estado": "verificado",
+      "recomendacion_legislativa": "Establecer un pilar solidario de pensión mínima garantizada y opciones flexibles de jubilación gradual desde los 60 años."
+    },
+    {
+      "cve_id": "LEGAL-CVE-2026-0033",
+      "titulo": "Asimetría de redondeo entero en los dos tercios (66% vs 71%) para vacancia municipal (Ley N.° 27972 Art. 23°)",
+      "severidad": "media",
+      "categoria": "descalce_aritmetico",
+      "ley_id": "municipalidades_27972",
+      "norma_oficial": "Ley N.° 27972 (Ley Orgánica de Municipalidades)",
+      "articulos_afectados": [
+        "Art. 16°",
+        "Art. 23°"
+      ],
+      "invariante_violado": "Uniformidad porcentual del umbral de vacancia entre concejos municipales de tamaño contiguo",
+      "descripcion": "El redondeo hacia arriba del requisito de dos tercios (2/3) en votaciones discretas exige 4 de 6 miembros (66% efectivo) en un concejo de 6, pero exige 5 de 7 miembros (71% efectivo) en uno de 7, generando una diferencia de 5 puntos porcentuales entre concejos vecinos.",
+      "contraejemplo": {
+        "concejo_6_votos_min": 4,
+        "concejo_6_porcentaje": "66%",
+        "concejo_7_votos_min": 5,
+        "concejo_7_porcentaje": "71%",
+        "cuatro_de_siete_aprueba": false
+      },
+      "archivo_lean": "lean/LexVerify/Audits/Municipalidades_Audit.lean",
+      "teorema_lean": "cve_lom_art23_asimetria_redondeo_dos_tercios",
+      "comando_verificacion": "cd lean && lake build LexVerify.Audits.Municipalidades_Audit",
+      "fecha_deteccion": "2026-12-23",
+      "estado": "verificado",
+      "recomendacion_legislativa": "Estandarizar los tamaños impares/múltiplos de tres de los concejos municipales o explicitar la fórmula entera exacta."
+    },
+    {
+      "cve_id": "LEGAL-CVE-2026-0034",
+      "titulo": "Asimetría temporal 2x (60 vs 30 días hábiles) en la prescripción del amparo (Ley N.° 31307 Art. 45°)",
+      "severidad": "alta",
+      "categoria": "error_plazo",
+      "ley_id": "procesal_constitucional_31307",
+      "norma_oficial": "Ley N.° 31307 (Nuevo Código Procesal Constitucional)",
+      "articulos_afectados": [
+        "Art. 44°",
+        "Art. 45°"
+      ],
+      "invariante_violado": "Igualdad de plazo hábil para tutelar derechos fundamentales equivalentes en sede de amparo",
+      "descripcion": "El artículo 45° otorga 60 días hábiles para demandar amparo frente a actos administrativos o de particulares, pero reduce el plazo exactamente a la mitad (30 días hábiles) cuando el acto lesivo proviene de una resolución judicial firme o laudo arbitral. En el día hábil 31 una demanda sigue vigente y la otra ya prescribió.",
+      "contraejemplo": {
+        "dia_habil_evaluado": 31,
+        "amparo_general_plazo": 60,
+        "amparo_general_vigente_dia_31": true,
+        "amparo_judicial_plazo": 30,
+        "amparo_judicial_vigente_dia_31": false
+      },
+      "archivo_lean": "lean/LexVerify/Audits/ProcesalConstitucional_Audit.lean",
+      "teorema_lean": "cve_ncpc_art45_asimetria_plazo_amparo_60_vs_30",
+      "comando_verificacion": "cd lean && lake build LexVerify.Audits.ProcesalConstitucional_Audit",
+      "fecha_deteccion": "2026-12-23",
+      "estado": "verificado",
+      "recomendacion_legislativa": "Unificar el plazo del proceso de amparo en 60 días hábiles o habilitar cómputo uniforme desde la notificación fehaciente de agotamiento."
     }
   ]
 }

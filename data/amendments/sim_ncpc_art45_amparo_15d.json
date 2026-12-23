@@ -1,0 +1,19 @@
+{
+  "amendment_id": "SIM-NCPC-2026-023",
+  "norma_propuesta": "Proyecto de Modificatoria a la Ley N.° 31307 (Simulación) — Recorte del plazo general de amparo de 60 a 15 días hábiles (Art. 45°)",
+  "ley_afectada_id": "procesal_constitucional_31307",
+  "audit_module": "LexVerify.Audits.ProcesalConstitucional_Audit",
+  "fecha_propuesta": "2026-12-23",
+  "descripcion": "Simula reducir el plazo ordinario de prescripción del proceso de amparo en el Art. 45° del Nuevo Código Procesal Constitucional de 60 a 15 días hábiles.",
+  "patches": [
+    {
+      "article_numero": "45",
+      "inciso_id": "1",
+      "texto_anterior": "Regla general: el amparo prescribe a los sesenta (60) días hábiles de producida la afectación o conocido el acto lesivo.",
+      "texto_nuevo": "Regla general: el amparo prescribe a los quince (15) días hábiles de producida la afectación o conocido el acto lesivo.",
+      "lean_file": "lean/LexVerify/Laws/ProcesalConstitucional_31307/AmparoPlazos.lean",
+      "lean_target_snippet": "def plazoAmparoGeneralHabilesArt45 : Nat := 60",
+      "lean_replacement_snippet": "def plazoAmparoGeneralHabilesArt45 : Nat := 15"
+    }
+  ]
+}

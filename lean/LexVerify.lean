@@ -22,4 +22,10 @@ import LexVerify.Laws.LibreCompetencia_1034
 import LexVerify.Laws.Sociedades_26887
 import LexVerify.Laws.CAS_1057
 import LexVerify.Laws.Ambiente_28611
+import LexVerify.Laws.ResponsabilidadFiscal_1276
+import LexVerify.Laws.BCRP_26123
+import LexVerify.Laws.EsSalud_26790
+import LexVerify.Laws.Pensiones_SPP_054_97
+import LexVerify.Laws.Municipalidades_27972
+import LexVerify.Laws.ProcesalConstitucional_31307
 import LexVerify.Audits

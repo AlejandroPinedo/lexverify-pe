@@ -1,0 +1,100 @@
+{
+  "schema_version": "1.0.0",
+  "metadata": {
+    "id": "municipalidades_27972",
+    "codigo_oficial": "Ley N.° 27972 (Ley Orgánica de Municipalidades)",
+    "titulo": "Ley Orgánica de Municipalidades (Quórum y Vacancia por Dos Tercios)",
+    "tipo": "ley",
+    "entidad_emisora": "Congreso de la República / JNE",
+    "fecha_publicacion": "2003-05-27",
+    "fecha_vigencia": "2003-05-28",
+    "fecha_corte": "2026-12-23",
+    "fuente_oficial": "SPIJ / JNE / Diario Oficial El Peruano",
+    "fuente_url": "https://spij.minjus.gob.pe/",
+    "archivo_raw": "data/raw/municipalidades_ley_27972.txt"
+  },
+  "titulos": [
+    {
+      "numero": "I",
+      "titulo": "GOBIERNO LOCAL Y PROCEDIMIENTO DE VACANCIA",
+      "capitulos": [
+        {
+          "numero": "I",
+          "titulo": "CONCEJO MUNICIPAL, VOTACIÓN CALIFICADA Y PLAZOS",
+          "articulos": [
+            {
+              "numero": "16",
+              "epigrafe": "Quórum del concejo municipal",
+              "texto": "El quórum para las sesiones del concejo municipal se establece sobre el número hábil de sus integrantes:",
+              "incisos": [
+                {
+                  "id": "16.1",
+                  "label": "1.",
+                  "texto": "El quórum mínimo corresponde a la mitad más uno de los miembros hábiles del concejo.",
+                  "sub_incisos": [],
+                  "modificatorias": []
+                }
+              ],
+              "fecha_vigencia": "2003-05-28",
+              "vigente": true,
+              "modificatorias": [],
+              "lean_symbol": "LexVerify.Laws.Municipalidades_27972.plazoResolucionVacanciaHabilesArt23"
+            },
+            {
+              "numero": "23",
+              "epigrafe": "Procedimiento de declaración de vacancia",
+              "texto": "La vacancia del cargo de alcalde o regidor se resuelve mediante votación calificada en sesión extraordinaria:",
+              "incisos": [
+                {
+                  "id": "23.1",
+                  "label": "1.",
+                  "texto": "Se requiere el voto aprobatorio de al menos dos tercios (2/3) del número legal de miembros del concejo municipal.",
+                  "sub_incisos": [],
+                  "modificatorias": []
+                },
+                {
+                  "id": "23.2",
+                  "label": "2.",
+                  "texto": "El concejo municipal se pronuncia en un plazo máximo de treinta (30) días hábiles contados desde la presentación de la solicitud sustentada.",
+                  "sub_incisos": [],
+                  "modificatorias": []
+                },
+                {
+                  "id": "23.3",
+                  "label": "3.",
+                  "texto": "El acuerdo es susceptible de reconsideración o apelación ante el Jurado Nacional de Elecciones dentro de quince (15) días hábiles.",
+                  "sub_incisos": [],
+                  "modificatorias": []
+                }
+              ],
+              "fecha_vigencia": "2003-05-28",
+              "vigente": true,
+              "modificatorias": [],
+              "lean_symbol": "LexVerify.Laws.Municipalidades_27972.apruebaVacanciaArt23"
+            }
+          ]
+        }
+      ],
+      "articulos_directos": []
+    }
+  ],
+  "disposiciones_complementarias": [
+    {
+      "categoria": "final",
+      "numero": "PRIMERA",
+      "texto": "El redondeo entero hacia arriba de los dos tercios genera umbrales porcentuales efectivos asimétricos según el tamaño del concejo (66% con 6 miembros frente a 71% con 7 miembros).",
+      "fecha_vigencia": "2003-05-28"
+    }
+  ],
+  "historial_modificatorias": [
+    {
+      "norma_modificatoria": "Ley N.° 27972",
+      "articulo_modificatorio": "Arts. 16 y 23",
+      "fecha_publicacion": "2003-05-27",
+      "fecha_vigencia": "2003-05-28",
+      "tipo_cambio": "creacion",
+      "resumen": "Exige dos tercios del número legal del concejo municipal y plazo de 30 días hábiles para vacancia.",
+      "fuente_url": null
+    }
+  ]
+}

@@ -743,6 +743,198 @@
           "resumen": "Eleva el tope máximo de multas ambientales a 30,000 UIT en infracciones muy graves."
         }
       ]
+    },
+    {
+      "id": "responsabilidad_fiscal_1276",
+      "codigo_oficial": "Decreto Legislativo N.° 1276 (Responsabilidad y Transparencia Fiscal)",
+      "titulo": "Marco de Responsabilidad y Transparencia Fiscal del Sector Público No Financiero",
+      "tipo": "decreto_legislativo",
+      "entidad_emisora": "Ministerio de Economía y Finanzas / Poder Ejecutivo",
+      "fecha_publicacion": "2016-12-23",
+      "fecha_vigencia": "2016-12-24",
+      "fecha_corte": "2026-12-23",
+      "fuente_oficial": "SPIJ / MEF / Consejo Fiscal / El Peruano",
+      "fuente_url": "https://www.mef.gob.pe/",
+      "source_kind": "local_file",
+      "source_format": "txt",
+      "source_path": "data/raw/responsabilidad_fiscal_dl_1276.txt",
+      "output_canonical": "data/canonical/responsabilidad_fiscal_1276.json",
+      "status": "auto_ingested",
+      "expected_articles": ["6", "7"],
+      "lean_symbols": {
+        "6": "LexVerify.Laws.ResponsabilidadFiscal_1276.cumpleReglaDeudaArt6",
+        "7": "LexVerify.Laws.ResponsabilidadFiscal_1276.cumpleReglaDeficitArt6"
+      },
+      "historial_modificatorias": [
+        {
+          "norma_modificatoria": "Decreto Legislativo N.° 1276",
+          "articulo_modificatorio": "Arts. 6 y 7",
+          "fecha_publicacion": "2016-12-23",
+          "fecha_vigencia": "2016-12-24",
+          "tipo_cambio": "creacion",
+          "resumen": "Establece reglas macrofiscales de deuda ≤ 30% del PBI y déficit fiscal anual ≤ 1% del PBI."
+        }
+      ]
+    },
+    {
+      "id": "ley_bcrp_26123",
+      "codigo_oficial": "Decreto Ley N.° 26123 (Ley Orgánica del BCRP)",
+      "titulo": "Ley Orgánica del Banco Central de Reserva del Perú (Autonomía y Tope 5% Base Monetaria)",
+      "tipo": "ley",
+      "entidad_emisora": "Banco Central de Reserva del Perú (BCRP)",
+      "fecha_publicacion": "1992-12-30",
+      "fecha_vigencia": "1993-01-01",
+      "fecha_corte": "2026-12-23",
+      "fuente_oficial": "BCRP / SPIJ / Diario Oficial El Peruano",
+      "fuente_url": "https://www.bcrp.gob.pe/",
+      "source_kind": "local_file",
+      "source_format": "txt",
+      "source_path": "data/raw/ley_organica_bcrp_26123.txt",
+      "output_canonical": "data/canonical/ley_bcrp_26123.json",
+      "status": "auto_ingested",
+      "expected_articles": ["61", "77"],
+      "lean_symbols": {
+        "61": "LexVerify.Laws.BCRP_26123.compraAnualPermitidaArt61",
+        "77": "LexVerify.Laws.BCRP_26123.prohibeFinanciamientoDirectoArt77"
+      },
+      "historial_modificatorias": [
+        {
+          "norma_modificatoria": "Decreto Ley N.° 26123",
+          "articulo_modificatorio": "Arts. 61 y 77",
+          "fecha_publicacion": "1992-12-30",
+          "fecha_vigencia": "1993-01-01",
+          "tipo_cambio": "creacion",
+          "resumen": "Prohíbe crédito directo al Tesoro salvo compras secundarias hasta 5% anual de la base monetaria."
+        }
+      ]
+    },
+    {
+      "id": "salud_essalud_26790",
+      "codigo_oficial": "Ley N.° 26790 (Seguridad Social en Salud — EsSalud)",
+      "titulo": "Ley de Modernización de la Seguridad Social en Salud (Aporte 9% RMV y Carencia 20 Días)",
+      "tipo": "ley",
+      "entidad_emisora": "Congreso de la República / EsSalud",
+      "fecha_publicacion": "1997-05-17",
+      "fecha_vigencia": "1997-05-18",
+      "fecha_corte": "2026-12-23",
+      "fuente_oficial": "EsSalud / SPIJ / Diario Oficial El Peruano",
+      "fuente_url": "https://spij.minjus.gob.pe/",
+      "source_kind": "local_file",
+      "source_format": "txt",
+      "source_path": "data/raw/essalud_ley_26790.txt",
+      "output_canonical": "data/canonical/salud_essalud_26790.json",
+      "status": "auto_ingested",
+      "expected_articles": ["6", "12"],
+      "lean_symbols": {
+        "6": "LexVerify.Laws.EsSalud_26790.aporteMensualEsSaludCentimosArt6",
+        "12": "LexVerify.Laws.EsSalud_26790.pagaEsSaludDiaArt12"
+      },
+      "historial_modificatorias": [
+        {
+          "norma_modificatoria": "Ley N.° 26790",
+          "articulo_modificatorio": "Arts. 6 y 12",
+          "fecha_publicacion": "1997-05-17",
+          "fecha_vigencia": "1997-05-18",
+          "tipo_cambio": "creacion",
+          "resumen": "Fija aporte EsSalud de 9% sobre base mínima de RMV y subsidio recién desde el día 21 de incapacidad."
+        }
+      ]
+    },
+    {
+      "id": "pensiones_spp_054_97",
+      "codigo_oficial": "D.S. N.° 054-97-EF (TUO del Sistema Privado de Pensiones)",
+      "titulo": "TUO de la Ley del Sistema Privado de Administración de Fondos de Pensiones (SPP / AFP)",
+      "tipo": "tuo",
+      "entidad_emisora": "Ministerio de Economía y Finanzas / SBS",
+      "fecha_publicacion": "1997-05-14",
+      "fecha_vigencia": "1997-05-15",
+      "fecha_corte": "2026-12-23",
+      "fuente_oficial": "SBS / MEF / SPIJ / El Peruano",
+      "fuente_url": "https://spij.minjus.gob.pe/",
+      "source_kind": "local_file",
+      "source_format": "txt",
+      "source_path": "data/raw/pensiones_spp_ds_054_97.txt",
+      "output_canonical": "data/canonical/pensiones_spp_054_97.json",
+      "status": "auto_ingested",
+      "expected_articles": ["30", "41"],
+      "lean_symbols": {
+        "30": "LexVerify.Laws.Pensiones_SPP_054_97.fondoAcumuladoSinRentabilidad",
+        "41": "LexVerify.Laws.Pensiones_SPP_054_97.calificaJubilacionOrdinariaArt41"
+      },
+      "historial_modificatorias": [
+        {
+          "norma_modificatoria": "D.S. N.° 054-97-EF",
+          "articulo_modificatorio": "Arts. 30 y 41",
+          "fecha_publicacion": "1997-05-14",
+          "fecha_vigencia": "1997-05-15",
+          "tipo_cambio": "creacion",
+          "resumen": "Consolida aporte obligatorio del 10% a la CIC y edad legal de jubilación de 65 años."
+        }
+      ]
+    },
+    {
+      "id": "municipalidades_27972",
+      "codigo_oficial": "Ley N.° 27972 (Ley Orgánica de Municipalidades)",
+      "titulo": "Ley Orgánica de Municipalidades (Quórum y Vacancia por Dos Tercios)",
+      "tipo": "ley",
+      "entidad_emisora": "Congreso de la República / JNE",
+      "fecha_publicacion": "2003-05-27",
+      "fecha_vigencia": "2003-05-28",
+      "fecha_corte": "2026-12-23",
+      "fuente_oficial": "SPIJ / JNE / Diario Oficial El Peruano",
+      "fuente_url": "https://spij.minjus.gob.pe/",
+      "source_kind": "local_file",
+      "source_format": "txt",
+      "source_path": "data/raw/municipalidades_ley_27972.txt",
+      "output_canonical": "data/canonical/municipalidades_27972.json",
+      "status": "auto_ingested",
+      "expected_articles": ["16", "23"],
+      "lean_symbols": {
+        "16": "LexVerify.Laws.Municipalidades_27972.plazoResolucionVacanciaHabilesArt23",
+        "23": "LexVerify.Laws.Municipalidades_27972.apruebaVacanciaArt23"
+      },
+      "historial_modificatorias": [
+        {
+          "norma_modificatoria": "Ley N.° 27972",
+          "articulo_modificatorio": "Arts. 16 y 23",
+          "fecha_publicacion": "2003-05-27",
+          "fecha_vigencia": "2003-05-28",
+          "tipo_cambio": "creacion",
+          "resumen": "Exige dos tercios del número legal del concejo municipal y plazo de 30 días hábiles para vacancia."
+        }
+      ]
+    },
+    {
+      "id": "procesal_constitucional_31307",
+      "codigo_oficial": "Ley N.° 31307 (Nuevo Código Procesal Constitucional)",
+      "titulo": "Nuevo Código Procesal Constitucional (Plazos del Proceso de Amparo)",
+      "tipo": "ley",
+      "entidad_emisora": "Congreso de la República / Tribunal Constitucional",
+      "fecha_publicacion": "2021-07-23",
+      "fecha_vigencia": "2021-07-24",
+      "fecha_corte": "2026-12-23",
+      "fuente_oficial": "TC / SPIJ / Diario Oficial El Peruano",
+      "fuente_url": "https://spij.minjus.gob.pe/",
+      "source_kind": "local_file",
+      "source_format": "txt",
+      "source_path": "data/raw/procesal_constitucional_31307.txt",
+      "output_canonical": "data/canonical/procesal_constitucional_31307.json",
+      "status": "auto_ingested",
+      "expected_articles": ["44", "45"],
+      "lean_symbols": {
+        "44": "LexVerify.Laws.ProcesalConstitucional_31307.plazoAmparoGeneralHabilesArt45",
+        "45": "LexVerify.Laws.ProcesalConstitucional_31307.amparoVigenteEnDiaArt45"
+      },
+      "historial_modificatorias": [
+        {
+          "norma_modificatoria": "Ley N.° 31307",
+          "articulo_modificatorio": "Arts. 44 y 45",
+          "fecha_publicacion": "2021-07-23",
+          "fecha_vigencia": "2021-07-24",
+          "tipo_cambio": "creacion",
+          "resumen": "Fija 60 días hábiles para amparo general y 30 días hábiles contra resoluciones judiciales."
+        }
+      ]
     }
   ]
 }

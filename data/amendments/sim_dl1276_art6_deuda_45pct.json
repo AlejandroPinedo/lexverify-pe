@@ -1,0 +1,19 @@
+{
+  "amendment_id": "SIM-FISC-2026-018",
+  "norma_propuesta": "Proyecto de Modificatoria al D.L. N.° 1276 (Simulación) — Elevación del techo de deuda pública de 30% a 45% del PBI (Art. 6°)",
+  "ley_afectada_id": "responsabilidad_fiscal_1276",
+  "audit_module": "LexVerify.Audits.ResponsabilidadFiscal_Audit",
+  "fecha_propuesta": "2026-12-23",
+  "descripcion": "Simula elevar el techo legal de deuda pública bruta del Sector Público No Financiero de 30% a 45% del PBI en el Art. 6° del D.L. N.° 1276.",
+  "patches": [
+    {
+      "article_numero": "6",
+      "inciso_id": "1",
+      "texto_anterior": "La deuda bruta total del Sector Público No Financiero no debe ser mayor al treinta por ciento (30%) del Producto Bruto Interno (PBI).",
+      "texto_nuevo": "La deuda bruta total del Sector Público No Financiero no debe ser mayor al cuarenta y cinco por ciento (45%) del Producto Bruto Interno (PBI).",
+      "lean_file": "lean/LexVerify/Laws/ResponsabilidadFiscal_1276/ReglasMacrofiscales.lean",
+      "lean_target_snippet": "def techoDeudaPctPBIArt6 : Nat := 30",
+      "lean_replacement_snippet": "def techoDeudaPctPBIArt6 : Nat := 45"
+    }
+  ]
+}

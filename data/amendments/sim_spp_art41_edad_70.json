@@ -1,0 +1,19 @@
+{
+  "amendment_id": "SIM-SPP-2026-021",
+  "norma_propuesta": "Proyecto de Modificatoria al D.S. N.° 054-97-EF (Simulación) — Elevación de la edad legal de jubilación de 65 a 70 años (Art. 41°)",
+  "ley_afectada_id": "pensiones_spp_054_97",
+  "audit_module": "LexVerify.Audits.Pensiones_SPP_Audit",
+  "fecha_propuesta": "2026-12-23",
+  "descripcion": "Simula elevar la edad legal de jubilación ordinaria del Sistema Privado de Pensiones de 65 a 70 años en el Art. 41° del D.S. N.° 054-97-EF.",
+  "patches": [
+    {
+      "article_numero": "41",
+      "inciso_id": "1",
+      "texto_anterior": "Los afiliados tienen derecho a jubilarse ordinariamente a partir de los sesenta y cinco (65) años de edad.",
+      "texto_nuevo": "Los afiliados tienen derecho a jubilarse ordinariamente a partir de los setenta (70) años de edad.",
+      "lean_file": "lean/LexVerify/Laws/Pensiones_SPP_054_97/SistemaPensiones.lean",
+      "lean_target_snippet": "def edadJubilacionLegalArt41 : Nat := 65",
+      "lean_replacement_snippet": "def edadJubilacionLegalArt41 : Nat := 70"
+    }
+  ]
+}
